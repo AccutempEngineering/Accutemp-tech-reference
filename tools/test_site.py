@@ -71,7 +71,7 @@ def main():
             check(opened, f"tab {t + 1}: Expand all opens every card")
             pg.click("text=Collapse all")
             check(pg.evaluate("[...document.querySelectorAll('details.cd')].every(d => !d.open)"), f"tab {t + 1}: Collapse all closes every card")
-        check(total >= 162, f"all cards rendered across tabs ({total})")
+        check(total >= 178, f"all cards rendered across tabs ({total})")
         check(ntabs == 3 and "Tests" not in pg.inner_text("#tabbar"), f"hidden Tests tab is not shown ({ntabs} tabs)")
         small = pg.evaluate("""[...document.querySelectorAll('#tabbar button, .tools button, #filterbtn, #q')].filter(e => e.getBoundingClientRect().height < 44).length""")
         check(small == 0, "main controls are at least 44px tall")
@@ -91,6 +91,8 @@ def main():
             "ignitor": "Trane Voyager", "voyager": "Trane Voyager", "superheat": None, "City Multi": None,
             "r410a": "R-410A P-T chart", "r-454b": "R-454B P-T chart", "448a": "R-448A P-T chart", "407c pt": "R-407C P-T chart",
             "unit heater": "Gas unit heater", "thermocouple": "Gas unit heater", "modine": "Gas unit heater",
+            "filter drier": "Filter Driers: Field Reference", "redlink": "Honeywell RedLINK", "LF24-SR-S": "Damper actuator swap",
+            "glycol": "Glycol loop freeze test", "regulator vent": "LP Gas Regulator Vent", "starved box": "VAV boxes low on airflow",
         }
         for q, want in cases.items():
             head, titles = search(pg, q)
@@ -131,6 +133,18 @@ def main():
         pg.goto(base + "#uh-154"); pg.wait_for_timeout(400)
         check(pg.locator("#uh-154 .quickcheck").count() == 1 and pg.locator("#uh-154 .cardmeta .reviewed").count() == 1, "unit heater card shows Check this first and Reviewed")
         check(pg.locator("#rtu-99 .quickcheck").count() == 1, "new Check this first box renders (rtu-99)")
+        pg.goto(base + "#eq-164"); pg.wait_for_timeout(400)
+        check(pg.evaluate("document.getElementById('eq-164').open") and pg.locator("#eq-164 .quickcheck").count() == 1, "general drier card deep link opens with Check this first")
+        pg.goto(base + "#txv-127"); pg.wait_for_timeout(400)
+        check(pg.locator("#txv-127 .quickcheck").count() == 1, "Nov 25 Check this first box renders (txv-127)")
+        pg.goto(base + "#mot-124"); pg.wait_for_timeout(400)
+        check("thermal protector" in pg.inner_text("#mot-124 .quickcheck").lower(), "mot-124 Check this first leads with the jumped thermal protector rule")
+        pg.goto(base); pg.wait_for_selector("details.cd")
+        pg.click("#filterbtn"); pg.click("#chips .chip:has-text('Filter Drier')"); pg.wait_for_timeout(200)
+        dtags = pg.evaluate("[...document.querySelectorAll('.result > details')].map(d => d.id)")
+        print("  chip Filter Drier:", dtags)
+        check("eq-164" in dtags and not any(x.split('-')[0] in ("rtu", "split", "txv", "vrf") for x in dtags), "Filter Drier chip shows the general card and no unit cards")
+        pg.click("#clearfilter"); pg.wait_for_timeout(200)
         # offline
         pg.goto(base); pg.wait_for_timeout(500)
         pg.evaluate("navigator.serviceWorker.ready.then(() => true)")

@@ -129,6 +129,10 @@ window.ACCUTEMP_DATA = {
   {
    "tag": "motors",
    "label": "Motors / ECM"
+  },
+  {
+   "tag": "startup",
+   "label": "Startup / Commissioning"
   }
  ],
  "tabs": [
@@ -418,6 +422,12 @@ window.ACCUTEMP_DATA = {
          "name": "Fresh Air in Commercial Buildings: Economizer Sensors and Settings — HVAC School",
          "url": "https://www.hvacrschool.com/fresh-air-in-commercial-buildings-economizer-sensors-and-settings/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Damper minimum position",
+         "text": "% outdoor air = (Return air temp − Mixed air temp) ÷ (Return air temp − Outdoor air temp) × 100"
+        }
        ]
       },
       {
@@ -634,8 +644,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "updated": "2026-11-09",
-       "reviewed": "2026-11-13",
-       "reviewNote": "All specs (cold resistance, amp draw, flame signal, TNS2 voltage, tip-to-housing distance, kit and part numbers) match the Trane Help Center article as of Nov 13, 2026."
+       "reviewed": "2026-11-25",
+       "reviewNote": "All specs (cold resistance, amp draw, flame signal, TNS2 voltage, tip-to-housing distance, kit and part numbers) match the Trane Help Center article (updated Nov 10, 2026) as checked on Nov 25, 2026."
       }
      ]
     },
@@ -657,7 +667,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Compressor valve wear</div><div class=\"fval\">Amps below RLA despite otherwise normal charge signs. Gauges will confirm: suction high for the load, head low for ambient, SH high/SC low despite adequate charge. Low compression ratio is the tell &mdash; see Compression Ratio under the Reference tab.</div></div><div class=\"frow\"><div class=\"flabel\">Non-condensables</div><div class=\"fval\">Amps at/above RLA, all lines proportionally hot to the touch. Gauges will confirm: head high for ambient, and condenser sat temp reads higher than SC/ambient can explain.</div></div><div class=\"frow\"><div class=\"flabel\">Dirty/restricted condenser airflow</div><div class=\"fval\">Fan amps/RPM confirmed correct but the condenser coil is visibly dirty or blocked &rarr; points to coil face restriction, not the fan. Gauges will confirm: head high for ambient.</div></div></div><div class=\"tip\"><b>Field tip:</b> If condenser airflow independently confirms good and the ambient-to-sat-temp delta is still abnormal, suspect non-condensables over a dirty coil.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Dirty/restricted condenser airflow",
+         "text": "Fan amps/RPM confirmed correct but the condenser coil is visibly dirty or blocked → points to coil face restriction, not the fan."
+        },
+        {
+         "label": "Field tip",
+         "text": "If condenser airflow independently confirms good and the ambient-to-sat-temp delta is still abnormal, suspect non-condensables over a dirty coil."
+        }
+       ]
       },
       {
        "id": "rtu-12",
@@ -854,7 +874,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Purpose</div><div class=\"fval\">Removes ice from outdoor coil during heating mode to maintain airflow/heat transfer</div></div><div class=\"frow\"><div class=\"flabel\">Defrost types</div><div class=\"fval\">Time/temperature (preset intervals) vs demand defrost (coil sensor + ambient delta &mdash; more efficient, common on Rheem/Trane/Carrier)</div></div><div class=\"frow\"><div class=\"flabel\">Defrost initiation</div><div class=\"fval\">Coil sensor ~30&deg;F with outdoor fan running in heating. Compressor keeps running, outdoor fan shuts off, reversing valve shifts to cooling</div></div><div class=\"frow\"><div class=\"flabel\">Defrost termination</div><div class=\"fval\">Coil temp rises to ~55&deg;F or max time (typically 10 min) expires. Board resets to heating, fan restarts, valve returns to heat</div></div><div class=\"frow\"><div class=\"flabel\">Sensor resistance check</div><div class=\"fval\">Typically 10k&ndash;30k&Omega; at 32&deg;F &mdash; replace sensor if out of range</div></div><div class=\"frow\"><div class=\"flabel\">Common issues</div><div class=\"fval\">Sensor out of range/open circuit, failed reversing valve, board not sending defrost command, fan relay stuck on</div></div></div><div class=\"tip\"><b>Field tip:</b> Never defrosts &rarr; check coil sensor and board voltage output. Stays in defrost &rarr; termination sensor or relay stuck.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Never defrosts → check coil sensor and board voltage output. Stays in defrost → termination sensor or relay stuck."
+        },
+        {
+         "label": "Common issues",
+         "text": "Sensor out of range/open circuit, failed reversing valve, board not sending defrost command, fan relay stuck on"
+        }
+       ]
       },
       {
        "id": "split-16",
@@ -999,7 +1029,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Chilled water flow switch</div><div class=\"fval\">Prevents the compressor from running with no/low water flow through the evaporator &mdash; a flowing evaporator is what keeps the refrigerant from freezing solid. Nuisance trips are usually a dirty strainer, air in the system, or a failed pump, not the switch itself</div></div><div class=\"frow\"><div class=\"flabel\">Low temp / freeze protection cutout</div><div class=\"fval\">Second layer of protection behind the flow switch &mdash; trips on low leaving water temp or low refrigerant temp/pressure before the evaporator can freeze and split. Never bypass this to keep a unit running</div></div><div class=\"frow\"><div class=\"flabel\">Why evaporators freeze</div><div class=\"fval\">Low water flow, low charge, or a failing TXV/EEV all drop evaporator temp below 32&deg;F at the tube wall &mdash; ice expands and can crack copper tubes, turning a service call into a full evaporator replacement</div></div><div class=\"frow\"><div class=\"flabel\">High/low pressure safeties</div><div class=\"fval\">Same purpose as any DX system &mdash; protect the compressor from operating outside its envelope. On larger machines these are often electronic (transducer + control board) rather than mechanical switches</div></div><div class=\"frow\"><div class=\"flabel\">Purge unit (low-pressure centrifugal only)</div><div class=\"fval\">Since the evaporator runs below atmospheric pressure, air and moisture leak in over time rather than refrigerant leaking out. The purge unit periodically pulls this air off and vents it, keeping non-condensables from building up and killing capacity/efficiency</div></div><div class=\"frow\"><div class=\"flabel\">Staging / lead-lag (multi-chiller plants)</div><div class=\"fval\">Where more than one chiller feeds a common loop, a plant controller stages chillers on/off based on load, and rotates which unit is \"lead\" to even out run hours &mdash; don't assume a chiller that's off is faulty, check the plant controller first</div></div></div><div class=\"tip\"><b>Field tip:</b> A chiller that trips on low temp cutout repeatedly is telling you something upstream is wrong (flow, charge, or metering) &mdash; resetting it without finding the cause just delays a frozen/split evaporator.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div>"
         }
        ],
-       "updated": "2026-08-19"
+       "updated": "2026-08-19",
+       "quickCheck": [
+        {
+         "label": "Chilled water flow switch",
+         "text": "Nuisance trips are usually a dirty strainer, air in the system, or a failed pump, not the switch itself"
+        },
+        {
+         "label": "Low temp / freeze protection cutout",
+         "text": "Never bypass this to keep a unit running"
+        }
+       ]
       }
      ]
     },
@@ -1055,6 +1095,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Combustion troubleshooting & targets PDF",
          "url": "refs/sauermann-combustion-troubleshooting.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "When tuning, verify air intake, gas pressure, and venting first"
+        },
+        {
+         "label": "Field tip",
+         "text": "Adjust O₂ in 0.1–0.2% steps and recheck CO after every change."
         }
        ]
       },
@@ -1173,6 +1223,192 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "updated": "2026-08-13"
+      },
+      {
+       "id": "boil-169",
+       "title": "Glycol loop freeze test and top-off",
+       "level": "sub",
+       "tags": [
+        "hydronic"
+       ],
+       "intro": "Field cases: AE1813 / AE1907 (Flume Gorge, Nov 2026) loop tested at +5°F with a Rec to bring it to -25°F (55 gal propylene glycol); makeup found off and a weeping backflow preventer shut off. AE1690 (NHES) loops tested at 30°F after a leak repair; piping repairs need a glycol drain and refill.",
+       "rows": [
+        [
+         "Safety",
+         "Let hot loops cool and relieve pressure before opening. LOTO the pumps before opening the loop. Gloves and eye protection. Collect drained glycol for proper disposal. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Identify the fluid",
+         "Propylene glycol (PG) or ethylene glycol (EG), and the brand. Check the tag, fill records or BAS notes. Use that maker's chart and a refractometer scale for that glycol type."
+        ],
+        [
+         "2. Test",
+         "Pull the sample from a running loop, not a dead leg. Read the freeze point on the refractometer and record it with the target."
+        ],
+        [
+         "3. Target",
+         "Pick a freeze point at least 5°F (3°C) below the lowest expected ambient (Dow guidance)."
+        ],
+        [
+         "4. DOWFROST (PG) example",
+         "Volume % DOWFROST for freeze protection: 20°F 18.8%, 10°F 30.4%, 0°F 37.7%, -10°F 44.0%, -20°F 48.2%, -30°F 52.4%, -40°F 56.5%. Burst protection needs less (for example 31.4% at -20°F). Dow calls these typical numbers, not specifications. For any other product, use its own chart."
+        ],
+        [
+         "5. How much to add",
+         "Loop volume V, measured concentration C1 (%), target concentration C2 (%) from the chart. Drain X gallons of loop fluid and replace with concentrate: X = V x (C2 - C1) / (100 - C1). Get V from design documents or the fill records. If V is unknown, say so on the Rec instead of guessing."
+        ],
+        [
+         "6. Makeup and backflow",
+         "Check the makeup water valve and the backflow preventer. Water makeup dilutes the glycol; a weeping backflow preventer loses fluid. Record their state and write a Rec for any repair."
+        ],
+        [
+         "7. Inhibitor",
+         "Dow: inhibitor levels should be adjusted for solutions under 30% glycol. Ask the glycol supplier or water treater before leaving a loop that weak."
+        ],
+        [
+         "8. Record",
+         "Glycol type, reading, target, loop volume, gallons added, and makeup / backflow state, on the visit and on the Rec."
+        ]
+       ],
+       "tip": "Write the glycol type, reading, target and loop volume on every glycol Rec. Without them the office can't quote the top-off.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Dow DOWFROST Heat Transfer Fluid technical data sheet, Form No. 180-01314-1019 (distributor-hosted copy)",
+         "date": "Oct 2019",
+         "url": "https://www.glycolsales.com.au/wp-content/uploads/2022/10/180-01314-01-dowfrost-tds.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Identify the fluid",
+         "text": "Propylene glycol (PG) or ethylene glycol (EG), and the brand. Check the tag, fill records or BAS notes. Use that maker's chart and a refractometer scale for that glycol type."
+        },
+        {
+         "label": "3. Target",
+         "text": "Pick a freeze point at least 5°F (3°C) below the lowest expected ambient (Dow guidance)."
+        },
+        {
+         "label": "6. Makeup and backflow",
+         "text": "Check the makeup water valve and the backflow preventer. Water makeup dilutes the glycol; a weeping backflow preventer loses fluid. Record their state and write a Rec for any repair."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "DOWFROST freeze and burst percentages, the 5°F (3°C) margin and the inhibitor note checked against Dow Form No. 180-01314-1019. The top-off formula is mixing arithmetic, not a Dow value."
+      },
+      {
+       "id": "boil-173",
+       "title": "Peerless Series 63 flue collector rusted through: shut down, inspect, parts",
+       "level": "sub",
+       "tags": [
+        "combustion",
+        "boiler-safety"
+       ],
+       "intro": "Field case (apartment building, Nov 2026): Peerless / PB Heat 63-05-SPRK-W/S, 236 MBH natural gas, one of three boilers in the room. Flue collector rusted through, heat exchanger rotting, circulator failing. A hole in the collector is an open path for flue gas and CO into the boiler room.",
+       "rows": [
+        [
+         "Safety",
+         "Shut the boiler off, close its gas cock and LOTO. Leave it off and tagged until it is repaired or replaced; do not patch the collector. Check CO in the boiler room. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Why it is a shutdown",
+         "PB Heat: inspect the venting for blockage, restriction, leakage, corrosion and other deficiencies which could cause an unsafe condition. A rusted-through flue collector or draft hood is leakage and corrosion in the flue gas path."
+        ],
+        [
+         "2. Inspect before ordering",
+         "With the boiler off and cool, remove the vent pipe, vent damper, top jacket panels and flue collector (IOM maintenance steps) and look at the sections and flueways. If the sections are failed or rotted through, do not order flue parts: quote a replacement."
+        ],
+        [
+         "3. Find the cause",
+         "Rot from the inside points to flue gas condensation. The IOM lists chimney design, flue connector length and common venting as factors. Check vent size and pitch, then test for spillage at the draft hood relief opening after 5 minutes of main burner operation."
+        ],
+        [
+         "4. Parts (IOM Table 12.2)",
+         "Read the model first: L models take different parts. Flue collector 63-05: 50285; 63-05L: 50286. Draft hood 63-05(L): 50368. Vent reducer 63-05(L): 50371. Flue collector blanket seal, 1/2\" x 3/4\", 63 series: 50866 (6 ft). Give the boiler model and serial number when ordering."
+        ],
+        [
+         "5. Shared vent",
+         "If other appliances share the vent, make sure they still vent properly with this boiler out of service (see Boiler down: temporary heat)."
+        ],
+        [
+         "6. Record",
+         "Photos of the hole, model and serial, CO readings, and the shutdown / tag on the visit; Rec for repair or replacement."
+        ]
+       ],
+       "tip": "Decide repair or replace from the sections, not the collector. Look at the block before anyone orders flue parts.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "PB Heat Peerless Series 63 & 64 IOM, TT8066-R22",
+         "url": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/TT8066-R22_6364_IOM_web0426.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Why it is a shutdown",
+         "text": "PB Heat: inspect the venting for blockage, restriction, leakage, corrosion and other deficiencies which could cause an unsafe condition. A rusted-through flue collector or draft hood is leakage and corrosion in the flue gas path."
+        },
+        {
+         "label": "2. Inspect before ordering",
+         "text": "With the boiler off and cool, remove the vent pipe, vent damper, top jacket panels and flue collector (IOM maintenance steps) and look at the sections and flueways. If the sections are failed or rotted through, do not order flue parts: quote a replacement."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Vent inspection wording, maintenance steps, spillage test and every part number checked against PB Heat TT8066-R22 (Table 12.2, printed page 50)."
+      },
+      {
+       "id": "boil-174",
+       "title": "Boiler down: temporary heat decisions",
+       "level": "sub",
+       "tags": [
+        "hydronic",
+        "boiler-safety"
+       ],
+       "intro": "For a plant with more than one boiler where one heating boiler has to stay off (for example the Peerless 63 flue collector case, Nov 2026). Work the steps in order.",
+       "rows": [
+        [
+         "Safety",
+         "The failed boiler stays off with its gas closed, locked out and tagged. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Can the other boiler carry it?",
+         "Compare the remaining heating boiler's output (nameplate) to the building's need and tell the customer what to expect. Watch it run through a full cycle."
+        ],
+        [
+         "2. Shared vent check",
+         "If the failed boiler shares a vent or breeching, make sure flue gas can't escape through it, and test what is still connected: close doors and windows, turn on exhaust fans, run the appliance, and test for spillage at the draft hood relief opening after 5 minutes of main burner operation (PB Heat IOM venting check)."
+        ],
+        [
+         "3. Rental boiler",
+         "If the remaining boiler can't hold the building, a rental boiler tied into the system heats the existing radiation. Before calling, know: steam or hot water, the output needed, connection sizes and location, power and fuel available, and venting. Rental vendor: through the office (contacts not in this file yet)."
+        ],
+        [
+         "4. DHW boiler down",
+         "Treat it as a domestic hot water problem (temporary water heater), separate from space heat."
+        ],
+        [
+         "5. Record",
+         "What is off and why, what is carrying the load, and the plan, on the visit and with the customer."
+        ]
+       ],
+       "tip": "Offer temporary heat early. It takes pressure off the repair-or-replace decision.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "PB Heat Peerless Series 63 & 64 IOM, TT8066-R22",
+         "url": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/TT8066-R22_6364_IOM_web0426.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Can the other boiler carry it?",
+         "text": "Compare the remaining heating boiler's output (nameplate) to the building's need and tell the customer what to expect. Watch it run through a full cycle."
+        },
+        {
+         "label": "2. Shared vent check",
+         "text": "If the failed boiler shares a vent or breeching, make sure flue gas can't escape through it, and test what is still connected: close doors and windows, turn on exhaust fans, run the appliance, and test for spillage at the draft hood relief opening after 5 minutes of main burner operation (PB Heat IOM venting check)."
+        }
+       ]
       }
      ]
     },
@@ -1194,7 +1430,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Head (ft)</div><div class=\"fval\">Resistance the pump must overcome. 1 ft of head &asymp; 0.433 psi (30 ft head = 13 psi)</div></div><div class=\"frow\"><div class=\"flabel\">Reading a curve</div><div class=\"fval\">As flow increases, head decreases &mdash; curve slopes downward. Operating point = where pump curve meets system curve</div></div><div class=\"frow\"><div class=\"flabel\">Sizing example</div><div class=\"fval\">Coil needs 10 GPM at 30 ft head &mdash; select a pump whose curve passes through that point near mid-range</div></div><div class=\"frow\"><div class=\"flabel\">Oversized pump</div><div class=\"fval\">Too much flow &rarr; noise, erosion, wasted energy. Verify by measuring &Delta;P vs expected TDH; may need impeller trim or VFD</div></div><div class=\"frow\"><div class=\"flabel\">Undersized pump</div><div class=\"fval\">Can't reach design flow &rarr; poor heating/cooling. Check voltage, rotation, or clogging before assuming replacement</div></div><div class=\"frow\"><div class=\"flabel\">Field verification</div><div class=\"fval\">Use suction/discharge gauges to measure differential pressure across the pump, convert psi to feet of head (psi &times; 2.31)</div></div></div><div class=\"tip\"><b>Field tip:</b> Ideal operation is near the middle of the pump curve, where it runs efficiently and quietly.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field verification",
+         "text": "Use suction/discharge gauges to measure differential pressure across the pump, convert psi to feet of head (psi × 2.31)"
+        },
+        {
+         "label": "Undersized pump",
+         "text": "Check voltage, rotation, or clogging before assuming replacement"
+        }
+       ]
       }
      ]
     },
@@ -1279,6 +1525,75 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "updated": "2026-08-19"
+      },
+      {
+       "id": "tower-175",
+       "title": "Cooling tower cleaning, shutdown and winterization checklist (BAC Series 3000 example)",
+       "level": "sub",
+       "tags": [
+        "cooling-tower",
+        "pm-checklist"
+       ],
+       "intro": "Seasonal shutdown and cold weather checklist built from the BAC Series 3000 O&M manual. Write down which steps were done (makeup closed, basin drained, heaters on or off) so the spring start-up crew knows the state.",
+       "rows": [
+        [
+         "Safety",
+         "Disconnect, lock out and tag out all fans and pumps before any work in or near the tower. Tower water can carry Legionella: anyone in the discharge air or drift, or cleaning with high pressure water or compressed air, must wear approved respiratory protection. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Shutdown (over 3 days)",
+         "Close the makeup water shut-off. Drain the cold water basin and all exposed water piping. BAC recommends draining the entire system to cut biological risk. Leave the basin drain open so rain and snow melt drain out."
+        ],
+        [
+         "2. Clean",
+         "Remove leaves and dirt inside and out, including louvers or inlet shields. Clean and flush the basin with the strainer in place, then clean and reinstall the strainer."
+        ],
+        [
+         "3. Lay-up",
+         "Cover the fan discharge. Lubricate the fan shaft bearings, motor base and adjusting screw. Coat steel shafts with rust preventive. Inspect and touch up the finish. Lock the fan motor starter OFF."
+        ],
+        [
+         "4. Freeze protection",
+         "Heat trace and insulate exposed piping. Basin heaters keep the basin from freezing during shutdown or standby only, not during operation. Inspect them every year before freezing weather, and make sure the element is fully under water before energizing. The BAC heater control shuts the heaters off above 45°F basin water or when the probe is not under water."
+        ],
+        [
+         "5. Running in freezing weather",
+         "Inspect often. Check capacity and freeze controls. Keep the basin from overflowing. Keep leaving water temperature as high as possible and run each cell at the highest load it can take; bypass idle cells and drain their basins."
+        ],
+        [
+         "6. Gear drive (if equipped)",
+         "After a long shutdown, drain the gearbox fully and refill with new oil to the middle of the sight gauge, and reinstall the air breather. Do not mix synthetic and mineral oils."
+        ],
+        [
+         "7. Restart: biocide first",
+         "Run the pump only and treat before starting fans: either the previous biocide at its maximum recommended residual for the time the water treater gives, or adjust pH to 7.0 to 7.6 and hold 4 to 5 ppm free chlorine for six hours. Start the fans only after treatment."
+        ],
+        [
+         "Other brands",
+         "Use that tower's own O&M manual. Steps and values differ by maker."
+        ]
+       ],
+       "tip": "Note the as-left state on the visit: makeup valve, basin drain, heaters, starter lockout.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "BAC Series 3000 Cooling Tower Operation & Maintenance Manual, RGOM300E01 R6.0",
+         "date": "Mar 2023",
+         "url": "https://baltimoreaircoil.com/download_api_endpoint/5765/RGOM300E01_R6.0_20230314_0.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Shutdown (over 3 days)",
+         "text": "Close the makeup water shut-off. Drain the cold water basin and all exposed water piping. BAC recommends draining the entire system to cut biological risk. Leave the basin drain open so rain and snow melt drain out."
+        },
+        {
+         "label": "7. Restart: biocide first",
+         "text": "Run the pump only and treat before starting fans: either the previous biocide at its maximum recommended residual for the time the water treater gives, or adjust pH to 7.0 to 7.6 and hold 4 to 5 ppm free chlorine for six hours. Start the fans only after treatment."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Every step and value checked against BAC RGOM300E01 R6.0 (Series 3000 O&M)."
       }
      ]
     },
@@ -1527,6 +1842,153 @@ window.ACCUTEMP_DATA = {
          "url": "https://www.hvacrschool.com/4-20ma-control-basics/"
         }
        ]
+      },
+      {
+       "id": "bas-168",
+       "title": "Damper actuator swap: Belimo LF24-SR vs LF24-SR-S, and JCI M9116",
+       "level": "sub",
+       "tags": [
+        "vav-bas",
+        "economizer"
+       ],
+       "intro": "Field case AE1326 / AE1956 (Microspec RTU 2, Nov 2026): Belimo LF24-SR on order for the economizer damper. Use this card to pick the right replacement and to swap like-for-like.",
+       "rows": [
+        [
+         "Safety",
+         "Turn off and LOTO the unit before working at the damper. A spring return actuator drives the damper when power drops: keep hands clear of blades and linkage. Follow Accutemp safety rules."
+        ],
+        [
+         "LF24-SR US vs LF24-SR-S US",
+         "Same actuator: 35 in-lb, AC/DC 24 V, spring return, 2 to 10 V control (Y), 2 to 10 V position feedback (U), max 95° rotation, 150 s motor running time, spring return under 20 s. The only difference: the -S has one built-in SPDT auxiliary switch, adjustable 0 to 95°, rated 1 mA to 3 A (0.5 A inductive), DC 5 V to AC 250 V."
+        ],
+        [
+         "Which one to order",
+         "Look at the old actuator before ordering. If its auxiliary switch wires (S1, S2, S3) are landed on something (an end switch to a fan interlock, an alarm, a BAS status point), order the -S. If they are not used, the LF24-SR is the match."
+        ],
+        [
+         "Aux switch (-S)",
+         "Set the switch point on the actuator. As the actuator rotates past it, S1 to S2 opens and S1 to S3 closes."
+        ],
+        [
+         "JCI M9116 (like-for-like)",
+         "M9116 is non-spring return, 140 lb-in, 24 VAC/VDC. GGA wiring: 1 common, 2 power, 4 current input, 5 voltage input, 6 feedback output. Factory jumpers on GGx models: W1 direct acting (DA); W2 and W4 in their 0 to 10 VDC positions. Feedback can be 0 to 10 or 2 to 10 VDC. Before removing the old one, photo the wiring, the jumper positions and the coupler / rotation setting, and match them on the new one."
+        ],
+        [
+         "M9116 mounting",
+         "Close the damper, set the coupler, and tighten the U-bolt to 100 to 125 lb-in. Hold the gear release and turn the coupler fully closed to fully open to confirm free travel."
+        ],
+        [
+         "Don't mix types",
+         "A non-spring return M9116 does not replace a spring return Belimo LF (or the other way round) where the damper has to close on power loss. Check what the sequence needs before substituting."
+        ],
+        [
+         "Verify",
+         "Stroke 0, 50 and 100% from the controller. The damper must follow, and the controller / BAS feedback must read the same position. Bring in controls if the model or signal type changes or the feedback needs rescaling."
+        ]
+       ],
+       "tip": "Before ordering, look at the old actuator for landed aux switch wires. That one check decides LF24-SR or LF24-SR-S.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Belimo LF24-SR US technical data sheet",
+         "date": "Aug 18, 2026",
+         "url": "https://www.belimo.com/mam/general-documents/datasheets/en-us/belimo_LF24-SR_US_datasheet_en-us.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Belimo LF24-SR-S US technical data sheet",
+         "date": "Sep 1, 2026",
+         "url": "https://www.belimo.com/mam/general-documents/datasheets/en-us/belimo_LF24-SR-S_US_datasheet_en-us.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Belimo LF series installation instructions (auxiliary switch)",
+         "url": "https://www.belimo.com/mam/general-documents/installation-instructions/belimo_LF_installation-instructions_en-us.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Johnson Controls M9108/M9116/M9124/M9132 installation instructions, 34-636-399 Rev. R",
+         "date": "May 2021",
+         "url": "https://docs.johnsoncontrols.com/bas/api/khub/documents/wqzEPgDfbQz7QEfyYhcTUw/content"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Which one to order",
+         "text": "Look at the old actuator before ordering. If its auxiliary switch wires (S1, S2, S3) are landed on something (an end switch to a fan interlock, an alarm, a BAS status point), order the -S. If they are not used, the LF24-SR is the match."
+        },
+        {
+         "label": "Verify",
+         "text": "Stroke 0, 50 and 100% from the controller. The damper must follow, and the controller / BAS feedback must read the same position. Bring in controls if the model or signal type changes or the feedback needs rescaling."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Belimo values checked against the LF24-SR US (2026-08-18) and LF24-SR-S US (2026-09-01) data sheets and LF installation instructions; M9116 values against JCI 34-636-399 Rev. R."
+      },
+      {
+       "id": "bas-176",
+       "title": "VAV boxes low on airflow: check the air supply before the sensors",
+       "level": "sub",
+       "tags": [
+        "vav-bas",
+        "airflow"
+       ],
+       "intro": "Field case (Medicus controls PM, Nov 2026): six VAV boxes at 7 to 43% of setpoint, with changes made and no values recorded. When many boxes are low at the same time, start at the air supply. For KMC CSP-5001/5002 boxes, also see that card.",
+       "rows": [
+        [
+         "Safety",
+         "LOTO the AHU or RTU before working on fans or drives. Ladder safety at the boxes. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Many boxes low?",
+         "Look at every box on the system first. Many boxes low with dampers at 100% open means starved boxes: check supply duct static against setpoint, the static setpoint itself, and the RTU / AHU fan and VFD before touching any box sensors. JCI flags a starved box when the controller has called for a 100% open damper for at least ten minutes."
+        ],
+        [
+         "2. Static near the box",
+         "Measure static pressure near the box. A starved box with low static points to the supply side: fan, VFD, setpoint, or a duct blockage or disconnection."
+        ],
+        [
+         "3. Box mechanics",
+         "Check the damper linkage and shaft coupling, and that the actuator really strokes the damper (a loose set screw can show up as a starved box). Check that the flow setpoints are realistic for the installed box size."
+        ],
+        [
+         "4. Box size and pickup gain",
+         "Box inlet size and flow pickup gain (K factor) must be entered correctly for the controller to calculate airflow. Check them against the box label."
+        ],
+        [
+         "5. Tubing and DP sensor",
+         "Check the high and low pickup tubes for kinks, cracks, swaps or disconnection. Recalibrate the DP sensor with the tubes disconnected, then reconnect high and low correctly."
+        ],
+        [
+         "6. Inlet duct",
+         "Flex duct at the inlet, or a transition less than three duct diameters upstream of the pickup, can distort the reading. JCI's fix: straight hard duct at least three diameters long ahead of the box."
+        ],
+        [
+         "7. Record",
+         "Box min / max CFM setpoints and measured CFM before and after any change, plus duct static and its setpoint."
+        ]
+       ],
+       "tip": "One low box is a box problem. Many low boxes is a supply problem.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Johnson Controls Troubleshooting VMA1400 Series Controllers technical bulletin, LIT-6363135",
+         "date": "Nov 2001",
+         "url": "https://docs.johnsoncontrols.com/bas/api/khub/documents/6DtdV5kLZWrIvYO7rp4yQw/content"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Many boxes low?",
+         "text": "Look at every box on the system first. Many boxes low with dampers at 100% open means starved boxes: check supply duct static against setpoint, the static setpoint itself, and the RTU / AHU fan and VFD before touching any box sensors. JCI flags a starved box when the controller has called for a 100% open damper for at least ten minutes."
+        },
+        {
+         "label": "7. Record",
+         "text": "Box min / max CFM setpoints and measured CFM before and after any change, plus duct static and its setpoint."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Starved box definition, troubleshooting steps and the three-diameter duct rule checked against JCI LIT-6363135."
       }
      ]
     },
@@ -1548,7 +2010,14 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Low voltage wiring</div><div class=\"fval\">Typically &le;50V, most common is 24VAC in HVAC (thermostats, controls, safeties). Carries control/signal current, not load current. \"Safer\" than line voltage but still causes damage or comm failures if poorly wired. Sensitive to EMI near power lines/motors &mdash; run separate from high voltage, shield if needed. Match voltage type (24VAC vs 12/24VDC) &mdash; mismatch damages components</div></div><div class=\"frow\"><div class=\"flabel\">Relay basics</div><div class=\"fval\">Coil (receives the low voltage signal) &rarr; armature &rarr; contacts (open/close) &rarr; spring (returns to rest state). A relay bridges low voltage control to a high voltage load &mdash; e.g. a 24V thermostat signal energizes a relay coil, which switches 240V to the compressor</div></div><div class=\"frow\"><div class=\"flabel\">EMR (electromechanical)</div><div class=\"fval\">Physical contacts &mdash; the traditional relay type, visible/audible click on operation</div></div><div class=\"frow\"><div class=\"flabel\">SSR (solid state)</div><div class=\"fval\">No moving contacts &mdash; faster switching, silent, more reliable long-term, higher cost</div></div><div class=\"frow\"><div class=\"flabel\">Latching relay</div><div class=\"fval\">Holds its position with power removed &mdash; power-saving design, common where the load needs to stay set without continuous coil power</div></div><div class=\"frow\"><div class=\"flabel\">Time delay relay</div><div class=\"fval\">Controlled on/off delay, used in sequencing (e.g. staggering compressor starts, blower-off delay)</div></div><div class=\"frow\"><div class=\"flabel\">Contact rating</div><div class=\"fval\">Must match the load &mdash; underrated contacts arc, weld shut, and fail early</div></div><div class=\"frow\"><div class=\"flabel\">Coil voltage</div><div class=\"fval\">Must match the control signal exactly, including AC vs DC &mdash; a DC coil on an AC signal (or vice versa) won't operate correctly even if the voltage number looks right</div></div><div class=\"frow\"><div class=\"flabel\">Inductive loads</div><div class=\"fval\">Motors and solenoids need spike protection (snubber circuits) &mdash; the collapsing magnetic field on de-energization generates a voltage spike that can damage contacts/electronics without one</div></div><div class=\"frow\"><div class=\"flabel\">Isolation</div><div class=\"fval\">Relays provide electrical isolation between the control circuit and the load circuit &mdash; this is a safety function, not just a switching convenience</div></div></div><div class=\"tip\"><b>Field tip:</b> A relay that hums or chatters instead of pulling in cleanly is usually low coil voltage or a worn/misaligned armature &mdash; check coil voltage first before condemning the relay.</div><div class=\"unitnote\">Source: George Carey, Indoor Comfort Marketing, July 2025.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "sources": [
+        {
+         "name": "Understanding Low Voltage Wiring, George Carey, Indoor Comfort Marketing",
+         "date": "Jul 8, 2025",
+         "url": "https://www.indoorcomfortmarketing.com/understanding-low-voltage-wiring/"
+        }
+       ]
       },
       {
        "id": "therm-123",
@@ -1569,6 +2038,127 @@ window.ACCUTEMP_DATA = {
          "url": "https://www.hvacrschool.com/short-cycling/"
         }
        ]
+      },
+      {
+       "id": "therm-166",
+       "title": "Thermostat setup after an RTU changeout (or thermostat swap)",
+       "level": "sub",
+       "tags": [
+        "low-voltage",
+        "startup"
+       ],
+       "intro": "Field case ATE78919 / AE2036 (Seaboard International, Nov 2026): after the RTU changeout, RTU-1 was stuck in emergency heat, the thermostats were not holding schedules, and there was a no-heat call on new RTUs 1 and 2. The Venstar T2900 thermostats are being replaced with 2-stage Honeywell touchscreens with remote sensors. Do the setup in this order.",
+       "rows": [
+        [
+         "Safety",
+         "Turn the unit off and LOTO before changing thermostat or unit low-voltage wiring. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Installer setup first",
+         "Before wiring checks or schedules, go through the thermostat's installer setup: system type (gas/electric heat or heat pump), number of heat and cool stages, fan control, and emergency / auxiliary heat. Use the setup codes or menus from that thermostat's own install guide. They are model-specific and are not listed here."
+        ],
+        [
+         "2. Wiring vs the new unit diagram",
+         "Check every thermostat terminal against the new unit's wiring diagram, not the old unit's. A unit that is not a heat pump must not be set up as one. Stuck in emergency heat: check the system type setting and the E / AUX wiring."
+        ],
+        [
+         "3. Clock and schedule last",
+         "Set date and time, then the occupied / unoccupied schedule. Confirm the schedule is running and the thermostat is not left on a permanent hold."
+        ],
+        [
+         "4. Wireless sensors",
+         "Wireless sensors linked to the old thermostat must be disconnected from it and linked to the new one. Honeywell C7189R: hold CONNECT about 10 seconds until the light glows amber, then re-link (see the RedLINK sensor lost communication card)."
+        ],
+        [
+         "5. Test every mode",
+         "Run cool stage 1 and 2, heat stage 1 and 2, fan only, and emergency / auxiliary heat if used. Confirm the unit does what the thermostat calls for at the unit terminals."
+        ],
+        [
+         "6. Record",
+         "Thermostat model, setup choices and schedule in the visit notes, plus a photo of the wiring."
+        ]
+       ],
+       "tip": "Most problems after a changeout come from a thermostat still set up for the old unit. Do installer setup before anything else.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Honeywell C7189R Wireless Indoor Sensor installation guide, 69-2459EFS-09",
+         "url": "https://fergusonprod.a.bigcontent.io/v1/static/4264094_9950861_installation"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Installer setup first",
+         "text": "Before wiring checks or schedules, go through the thermostat's installer setup: system type (gas/electric heat or heat pump), number of heat and cool stages, fan control, and emergency / auxiliary heat. Use the setup codes or menus from that thermostat's own install guide. They are model-specific and are not listed here."
+        },
+        {
+         "label": "2. Wiring vs the new unit diagram",
+         "text": "Check every thermostat terminal against the new unit's wiring diagram, not the old unit's. A unit that is not a heat pump must not be set up as one. Stuck in emergency heat: check the system type setting and the E / AUX wiring."
+        },
+        {
+         "label": "3. Clock and schedule last",
+         "text": "Set date and time, then the occupied / unoccupied schedule. Confirm the schedule is running and the thermostat is not left on a permanent hold."
+        }
+       ]
+      },
+      {
+       "id": "therm-167",
+       "title": "Honeywell RedLINK wireless sensor lost communication (C7189R)",
+       "level": "sub",
+       "tags": [
+        "low-voltage"
+       ],
+       "intro": "Field case AE2020 (Albano, Andover St, Nov 2026): the back production remote sensor lost communication with its batteries at 1.0 VDC. It was reset and linked to the Unit 9 thermostat, and it still needs to move off the main floor because of interference. Work in this order: batteries, link, placement.",
+       "rows": [
+        [
+         "Safety",
+         "If you open the thermostat or unit wiring, turn the unit off first. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Batteries first",
+         "The C7189R uses 2 fresh AAA alkaline batteries. After installing them the status light briefly flashes green; red means the batteries are not good. The thermostat shows a battery warning about 2 months before the sensor batteries run out, and the sensor light flashes red about 2 to 3 weeks before. The install guide gives no minimum battery voltage: replace with fresh AAA alkaline."
+        ],
+        [
+         "2. Re-link",
+         "Put the thermostat in Wireless Setup mode, then press and release CONNECT on the sensor. Green for 15 seconds = linked. Red = not linked: confirm the thermostat is in Wireless Setup mode and the sensor is at least 2 feet from the thermostat or EIM while linking."
+        ],
+        [
+         "3. New thermostat or EIM",
+         "If the thermostat or Equipment Interface Module was replaced, disconnect the sensor from the old device first: hold CONNECT about 10 seconds until the light glows amber, then link it again."
+        ],
+        [
+         "4. Placement",
+         "Interior wall, about 4 to 6 feet above the floor, away from air vents and direct sunlight. Operating range 0 to 120°F; best battery life 35 to 114°F. If it keeps losing communication, move it away from the interference and check the link again."
+        ],
+        [
+         "5. Compatibility",
+         "Works only with RedLINK 2.0 thermostats. One thermostat can use up to 6 wireless indoor sensors."
+        ],
+        [
+         "6. Record",
+         "Battery voltage found, link result, and where the sensor is mounted. If it needs relocating, write it as a Rec."
+        ]
+       ],
+       "tip": "A sensor that drops off again after new batteries and a good link is a placement problem. Move it before replacing parts.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Honeywell C7189R Wireless Indoor Sensor installation guide, 69-2459EFS-09",
+         "url": "https://fergusonprod.a.bigcontent.io/v1/static/4264094_9950861_installation"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Batteries first",
+         "text": "The C7189R uses 2 fresh AAA alkaline batteries. After installing them the status light briefly flashes green; red means the batteries are not good. The thermostat shows a battery warning about 2 months before the sensor batteries run out, and the sensor light flashes red about 2 to 3 weeks before. The install guide gives no minimum battery voltage: replace with fresh AAA alkaline."
+        },
+        {
+         "label": "2. Re-link",
+         "text": "Put the thermostat in Wireless Setup mode, then press and release CONNECT on the sensor. Green for 15 seconds = linked. Red = not linked: confirm the thermostat is in Wireless Setup mode and the sensor is at least 2 feet from the thermostat or EIM while linking."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Battery type, warning times, link steps, placement, temperature ranges, compatibility and sensor count checked against Honeywell 69-2459EFS-09."
       }
      ]
     },
@@ -1615,6 +2205,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Setting and Adjusting Superheat on a TXV System — HVAC School",
          "url": "https://www.hvacrschool.com/setting-and-adjusting-superheat-on-a-txv-system/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Rule out everything else first",
+         "text": "Bulb contact and position (not 6 o'clock), mechanical subcooler operation if present, adequate airflow/load match, and restrictions (dirty filter driers, TXV screens) should all be ruled out before adjusting the stem"
+        },
+        {
+         "label": "Is it even adjustable?",
+         "text": "Attempting to adjust a non-adjustable valve can release the entire system charge"
         }
        ]
       },
@@ -1783,6 +2383,74 @@ window.ACCUTEMP_DATA = {
        ],
        "reviewed": "2026-11-13",
        "reviewNote": "Door closer rule matches 10 CFR 431.306(a)(1) on eCFR. Kolpak hinge steps and Norlake 1/4\" top gap match the two manuals listed."
+      },
+      {
+       "id": "walk-165",
+       "title": "Walk-in freezer warm, coil iced, low suction: LLSV and drier restriction check",
+       "level": "sub",
+       "tags": [
+        "walk-in"
+       ],
+       "intro": "Use when a walk-in freezer is warm with an iced evaporator and the condensing unit short cycles on low pressure. Field case AE1973 (Rockingham Rehab, WIF #2, Nov 2026; Heatcraft CME260BEA evaporator, Heatcraft CDT0750 condensing unit, R-404A): box 30°F, 0/175 psig before and after thawing the coil, more than 10°F drop across the LLSV, oil at a Schrader core on the condenser coil outlet. Core tightened and capped, charged 2 lbs 7 oz R-404A: 15/200 psig, box pulled down to -3°F. LLSV and drier replacement recommended.",
+       "rows": [
+        [
+         "Safety",
+         "LOTO the condensing unit and evaporator before working on fans, heaters or wiring. Recover refrigerant before opening the system. Gloves and eye protection on refrigerant connections. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Confirm the symptom",
+         "Evaporator fans running, coil heavily iced, condensing unit short cycling on the low pressure control. Record box temperature and suction / head pressure."
+        ],
+        [
+         "2. Thaw first, then re-read",
+         "Shut the condensing unit off and clear the coil. If suction stays near 0 psig with a clean coil and fans running, the problem is on the refrigerant side (restriction or low charge), not just ice."
+        ],
+        [
+         "3. Restriction check",
+         "With the unit running, take the temperature on both sides of the liquid line drier and of the liquid line solenoid valve (LLSV), and the pressure drop across the drier where taps allow. A temperature drop across either one means refrigerant is flashing there: that part is the restriction. Sporlan rates drier flow capacity at 1 psi pressure drop; no OEM temperature-drop limit was found, so compare both sides and go by pressure drop."
+        ],
+        [
+         "4. LLSV",
+         "Confirm the coil gets its rated voltage (check the valve coil and wiring diagram) when the box calls. Voltage present and still a temperature drop across the valve: it is restricted or not opening fully. Replace it."
+        ],
+        [
+         "5. Leak and charge",
+         "Oil at a fitting, Schrader core or braze joint marks a leak. Leak search, repair it, then charge using the method on the unit nameplate / IOM. Do not top off without finding the leak."
+        ],
+        [
+         "6. Change the drier when opened",
+         "If the system is opened to replace the LLSV, replace the liquid line drier too. See Filter Driers: Field Reference (all units) on the Reference tab."
+        ],
+        [
+         "7. Verify and record",
+         "Suction / head pressure, box temperature, and the temperatures across the drier and LLSV, before and after. If the LLSV or drier is not replaced on this visit, write it as a Rec with photos."
+        ]
+       ],
+       "tip": "A coil that ices again after a thaw with low suction is a feed problem until proven otherwise. Find the temperature drop in the liquid line before adding refrigerant.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Sporlan Bulletin 40-10, Catch-All Filter-Driers",
+         "date": "Jan 2022",
+         "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-040/40-10-Catch-All-Filter-Driers.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Emerson EK Series liquid line filter driers, R-4892-1",
+         "date": "Mar 2020",
+         "url": "https://www.industrialstores.com/media/industrialstores/product/attachments/Emerson-Flow-Controls-047608-Filter-Dryer-Technical-Datasheet.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "2. Thaw first, then re-read",
+         "text": "Shut the condensing unit off and clear the coil. If suction stays near 0 psig with a clean coil and fans running, the problem is on the refrigerant side (restriction or low charge), not just ice."
+        },
+        {
+         "label": "3. Restriction check",
+         "text": "A temperature drop across either one means refrigerant is flashing there: that part is the restriction."
+        }
+       ]
       }
      ]
     }
@@ -1870,6 +2538,109 @@ window.ACCUTEMP_DATA = {
          "url": "https://www.hvacrschool.com/wide-narrow-wide-diagnosis/"
         }
        ]
+      },
+      {
+       "id": "svc-171",
+       "title": "Before you leave site: photos, nameplates, filters, signature",
+       "level": "sub",
+       "tags": [
+        "pm-checklist"
+       ],
+       "intro": "Nov 2026 audit: 7 visits missing photos, 5 missing nameplate photos, 5 missing signatures, and 3 PMs where filters were noted as at the shop but not as installed. Example: ClearChoice Seabrook (ATE4390-1) takes 20x35x2 filters, quantity 6.",
+       "rows": [
+        [
+         "1. Photos",
+         "Before and after photos of the work, and a nameplate photo of every asset you worked on."
+        ],
+        [
+         "2. Recs",
+         "Every finding entered as a Rec with a photo and the model / size info, not left only in the summary."
+        ],
+        [
+         "3. Filters (every PM)",
+         "Record the filters installed as size x quantity x MERV. If filters were not installed, say why."
+        ],
+        [
+         "4. Readings with units",
+         "Every reading with its unit: in. w.c., amps with the nameplate FLA / RLA, °F, psig, SH / SC in °F, volts, ohms."
+        ],
+        [
+         "5. As-left status",
+         "How you left the equipment: running in auto, or off (and why), locked out, tagged, and who was told."
+        ],
+        [
+         "6. Signature",
+         "Customer signature before you leave."
+        ]
+       ],
+       "tip": "If it is not in the visit, it did not happen as far as the office and the customer can tell.",
+       "quickCheck": [
+        {
+         "label": "1. Photos",
+         "text": "Before and after photos of the work, and a nameplate photo of every asset you worked on."
+        },
+        {
+         "label": "3. Filters (every PM)",
+         "text": "Record the filters installed as size x quantity x MERV. If filters were not installed, say why."
+        },
+        {
+         "label": "6. Signature",
+         "text": "Customer signature before you leave."
+        }
+       ]
+      },
+      {
+       "id": "svc-178",
+       "title": "Return to service after LOTO: release checklist",
+       "level": "sub",
+       "tags": [
+        "pm-checklist"
+       ],
+       "intro": "Field case ATE3671-1 (Nov 2026): a boiler was left with its switch and gas off after the tag was pulled. Follow the Accutemp LOTO procedure; this card is the release checklist, not a replacement for it. Follow Accutemp safety rules.",
+       "rows": [
+        [
+         "1. Equipment ready",
+         "Tools and parts out, panels and guards back on, components operationally intact (OSHA 1910.147(e)(1))."
+        ],
+        [
+         "2. People clear and told",
+         "Everyone clear of the equipment. Tell the affected people (customer, building staff) the locks are coming off before it starts (1910.147(e)(2))."
+        ],
+        [
+         "3. Remove your own lock",
+         "Each lock or tag is removed by the person who put it on (1910.147(e)(3)). Any other case goes through the Accutemp LOTO procedure."
+        ],
+        [
+         "4. Restore every energy source",
+         "Switch / disconnect on, gas cock open, valves open, controls back in auto. Check off each one you shut."
+        ],
+        [
+         "5. Verify it runs",
+         "Run it through a full cycle and confirm it does its job: heat, cooling or flow."
+        ],
+        [
+         "6. As-left status",
+         "Write it in the notes: running and in auto, or off and why, and who was told. Equipment that must stay off stays locked or tagged and the customer is told."
+        ]
+       ],
+       "tip": "Pulling the tag is not the end of the job. The equipment is back in service only when it runs and the status is written down.",
+       "sources": [
+        {
+         "label": "Regulation",
+         "name": "OSHA 29 CFR 1910.147(e), release from lockout or tagout",
+         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "4. Restore every energy source",
+         "text": "Switch / disconnect on, gas cock open, valves open, controls back in auto. Check off each one you shut."
+        },
+        {
+         "label": "6. As-left status",
+         "text": "Write it in the notes: running and in auto, or off and why, and who was told. Equipment that must stay off stays locked or tagged and the customer is told."
+        }
+       ]
       }
      ]
     },
@@ -1883,7 +2654,9 @@ window.ACCUTEMP_DATA = {
        "id": "su-90",
        "title": "Pre-install planning checklist",
        "level": "sub",
-       "tags": [],
+       "tags": [
+        "startup"
+       ],
        "content": [
         {
          "html": "<p class=\"ptext\">The install really starts at the first site visit, days before the crew shows up. A checklist built around these four phases catches most of what causes trips back to the shop, callbacks, and rework.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Sales call / first site visit</div><div class=\"fval\">Take complete measurements (existing unit dimensions, clearances, total available space, platform size) &middot; photos of platform and plenum condition &middot; photos of condenser access and obstacles (bushes, other units, gates) &middot; note any access challenges in writing</div></div><div class=\"frow\"><div class=\"flabel\">Day/night before</div><div class=\"fval\">Review the proposal to understand full scope &middot; check common materials are stocked on the truck (wire nuts, brazing alloys, PVC primer/glue/fittings)</div></div><div class=\"frow\"><div class=\"flabel\">Before leaving the shop</div><div class=\"fval\">Coordinate heavy lifts based on job photos and available crew &middot; confirm large materials/upgrades are loaded (line sets, breakers, surge protectors) &middot; verify all equipment is in the box &middot; test that add-ons work before leaving (e.g. UV light ballasts)</div></div><div class=\"frow\"><div class=\"flabel\">On-site pre-install huddle</div><div class=\"fval\">Hold the safety meeting &middot; verify measurements from the sales call still hold &middot; verify condition/needs for electrical infrastructure, platform, and ductwork &middot; confirm access points before starting</div></div></div><div class=\"tip\"><b>Field tip:</b> When you build this out as an actual printed or laminated checklist, use these four phases as your headings &mdash; checking every box under one heading before moving to the next keeps you from skipping ahead on a rushed morning.</div><div class=\"reflink\">Full reference (Kalos team's real pain-point list and full checklist build-out): <a href=\"https://www.hvacrschool.com/how-to-eliminate-surprises-on-install-jobs/\" target=\"_blank\">How to Eliminate Surprises on Install Jobs &mdash; HVAC School</a></div>"
@@ -1894,6 +2667,64 @@ window.ACCUTEMP_DATA = {
         {
          "name": "How to Eliminate Surprises on Install Jobs — HVAC School",
          "url": "https://www.hvacrschool.com/how-to-eliminate-surprises-on-install-jobs/"
+        }
+       ]
+      },
+      {
+       "id": "su-170",
+       "title": "Replacement RTU: pre-lift and start-up checks",
+       "level": "sub",
+       "tags": [
+        "startup"
+       ],
+       "intro": "Field cases: ATE78919 (Seaboard): new York KE060 MOCP 15 A vs 20 A fuses on the old unit, gas inlet minimum 5\" w.c. vs 4.5\" on the old unit, and a later no-heat call on the new RTUs 1 and 2. Microspec: cooling start-up not verified at 47°F and the start-up checklist left incomplete. Values for your unit come from its nameplate and IOM.",
+       "rows": [
+        [
+         "Safety",
+         "LOTO and verify de-energized before landing power. Shut and lock the gas before connecting, and leak-test the gas connections. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Electrical (before the lift)",
+         "Compare the new unit's nameplate MCA and MOCP to the existing breaker or fuses and wire size. Change the fuses or breaker if the new MOCP is lower than what is installed."
+        ],
+        [
+         "2. Gas (before the lift)",
+         "Compare the new unit's minimum and maximum inlet gas pressure (nameplate / IOM) to the site supply. Measure the supply pressure if it is close."
+        ],
+        [
+         "3. Curb and accessories",
+         "Confirm the curb fits (or the adapter is ordered), and that the economizer and other ordered accessories came on the delivery."
+        ],
+        [
+         "4. Controls",
+         "Thermostat or BAS set up for the new unit. See Thermostat setup after an RTU changeout."
+        ],
+        [
+         "5. Start-up",
+         "Follow the start-up checklist in the unit's IOM and fill it out completely: every heat and cool stage. Record gas pressures, temperature rise, amps vs nameplate, and refrigerant pressures."
+        ],
+        [
+         "6. Too cold to check cooling",
+         "If the outdoor temperature is below the minimum the IOM allows for the cooling check, do not skip it silently: log it as an open start-up item and book a return visit to finish the cooling start-up."
+        ],
+        [
+         "7. Record",
+         "Nameplate photos, the completed start-up sheet, and every open item on the visit."
+        ]
+       ],
+       "tip": "Every new unit gets a complete start-up sheet. Anything you could not check is an open item with a return booked, not a blank.",
+       "quickCheck": [
+        {
+         "label": "1. Electrical (before the lift)",
+         "text": "Compare the new unit's nameplate MCA and MOCP to the existing breaker or fuses and wire size. Change the fuses or breaker if the new MOCP is lower than what is installed."
+        },
+        {
+         "label": "2. Gas (before the lift)",
+         "text": "Compare the new unit's minimum and maximum inlet gas pressure (nameplate / IOM) to the site supply. Measure the supply pressure if it is close."
+        },
+        {
+         "label": "6. Too cold to check cooling",
+         "text": "If the outdoor temperature is below the minimum the IOM allows for the cooling check, do not skip it silently: log it as an open start-up item and book a return visit to finish the cooling start-up."
         }
        ]
       }
@@ -2123,6 +2954,182 @@ window.ACCUTEMP_DATA = {
        "url": "https://www.hvacrschool.com/wp-content/uploads/2020/05/Cheat_Sheet_chart.pdf"
       }
      ]
+    },
+    {
+     "id": "eq-172",
+     "title": "LP Gas Regulator Vent: Position, Clearances & Vent Line Material",
+     "level": "top",
+     "tags": [
+      "gas-valve",
+      "combustion"
+     ],
+     "intro": "For Fisher R600 series (R622, R642, R652) and HSRL LP-gas regulators. For other regulators, follow that regulator's IOM. Field case AE1880 (Kimco, North Conway, Nov 2026): regulator vents extended with electrical liquidtight on more than one RTU; recommended re-running in 3/4\" PVC Schedule 40.",
+     "rows": [
+      [
+       "Safety",
+       "Shut off the gas upstream before working on the regulator or its vent, and leak-test after. Follow Accutemp safety rules."
+      ],
+      [
+       "Vent position (outdoors)",
+       "Vent pointed vertically down. If it can't point down, install the regulator under a separate protective cover. Pointing down lets condensation drain and keeps water, debris and freezing rain out of the vent."
+      ],
+      [
+       "Clearances",
+       "Vent discharge more than 3 ft (0.91 m) horizontally from any building opening below the level of discharge. Regulator at least 18 in. above ground so rain splatter can't freeze in the vent. Not directly under a downspout, gutter or roof line. Heavy snow areas may need a hood or enclosure."
+      ],
+      [
+       "Vent line material",
+       "Vent lines should be at least 3/4 NPT pipe or 3/4 NPT size PVC Schedule 40 rigid conduit meeting UL 651. Electrical liquidtight is not one of the materials Fisher lists."
+      ],
+      [
+       "Routing",
+       "Remove the vent screen and use pipe dope on the male threads. Keep the line as straight as possible with a minimum of bends. The line must not restrict flow from the regulator's internal relief valve. Put a vent assembly such as a Fisher Y602 on the end; the same precautions as for the regulator vent apply to it."
+      ],
+      [
+       "Indoor regulators",
+       "By code, a regulator installed indoors needs a vent line to the outside of the building. Some types (R622H, R622E, R632A, R632E, R652E) are not suitable for indoor installation."
+      ]
+     ],
+     "tip": "A vent extension must not restrict the relief valve. Liquidtight is not a listed vent line material.",
+     "sources": [
+      {
+       "label": "Manufacturer source",
+       "name": "Fisher R600 and HSRL Series LP-Gas Regulators instruction manual, D450133T012",
+       "date": "Feb 2026",
+       "url": "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/manuals-r600-and-hsrl-series-lp-gas-regulators-instruction-manual-fisher.pdf"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Fisher Y602 vent assemblies bulletin",
+       "url": "https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/data-sheets-y602-vent-assemblies-bulletin-fisher-en.pdf"
+      }
+     ],
+     "quickCheck": [
+      {
+       "label": "Vent line material",
+       "text": "Vent lines should be at least 3/4 NPT pipe or 3/4 NPT size PVC Schedule 40 rigid conduit meeting UL 651. Electrical liquidtight is not one of the materials Fisher lists."
+      },
+      {
+       "label": "Clearances",
+       "text": "Vent discharge more than 3 ft (0.91 m) horizontally from any building opening below the level of discharge. Regulator at least 18 in. above ground so rain splatter can't freeze in the vent. Not directly under a downspout, gutter or roof line. Heavy snow areas may need a hood or enclosure."
+      }
+     ],
+     "reviewed": "2026-11-25",
+     "reviewNote": "Vent position, clearances, vent line size and material, routing and indoor rules checked against Fisher D450133T012 (Feb 2026). NFPA 54/58 sections were not checked."
+    },
+    {
+     "id": "eq-164",
+     "title": "Filter Driers: Field Reference (all units)",
+     "level": "top",
+     "tags": [
+      "drier"
+     ],
+     "intro": "General filter drier reference for every unit type: where the drier goes, which type, how to size and cross it, when to change it, and how to check it for a restriction. It is not tied to any one unit. When the unit maker's instructions differ, follow the unit maker.",
+     "rows": [
+      [
+       "Safety",
+       "Recover the refrigerant before opening the system; never cut into a line under pressure. LOTO the unit before brazing. Follow Accutemp safety rules."
+      ],
+      [
+       "Liquid line vs suction line",
+       "Liquid line is the normal spot. Sporlan: Catch-All driers are most effective in the liquid line, immediately ahead of the TXV, solenoid valve and sight glass. Suction line driers are for cleaning up a new system or a system after a hermetic motor burnout. They must be larger than a liquid line drier because suction line velocity is about six times liquid line velocity. Sporlan does not recommend driers in the discharge line."
+      ],
+      [
+       "AC vs heat pump (bi-flow)",
+       "Standard Catch-Alls must never see reverse flow; only the heat pump models (Sporlan HPC) are built for flow both ways. Emerson BFK bi-flow driers lose capacity when a liquid and vapor mix flows through them, so on heat pumps with one expansion valve for heating and cooling Emerson says to pick a larger BFK. Bryant/Carrier residential: a heat pump suction line drier goes between the compressor and the accumulator only, and a suction line drier must never be installed in the liquid line of a Puron (R-410A) system."
+      ],
+      [
+       "Reading the model number",
+       "Sporlan: C = Catch-All, first two digits = cubic inches of desiccant, last one or two digits = fitting size in eighths of an inch, -S = solder (no letter = flare), -HH = charcoal core for burnout clean-up and wax removal, -T = Schrader tap on the inlet. Example: C-163-S = 16 cu in, 3/8\" solder. Emerson EK uses the same layout: EK 163S = 16 cu in, 3/8\" x 3/8\" ODF."
+      ],
+      [
+       "Cross-reference approach",
+       "Match in this order: (1) uni-flow or bi-flow, (2) liquid line or suction line type, (3) desiccant volume in cu in, (4) connection size and flare or solder, (5) HH burnout core if cleaning up, (6) refrigerant and pressure rating on the drier label. Confirm the cross in the maker's catalog or cross-reference tool before ordering. Do not assume a cross from the number alone."
+      ],
+      [
+       "Sizing",
+       "Size by tons, refrigerant and line size from the Sporlan quick selection table (Bulletin 40-10, page 3) or the Emerson/Copeland selection table. Example rows from Sporlan 40-10, A/C field replacement, R-22 / R-407C / R-410A column: 1-1/2 to 2-1/2 tons on a 3/8\" line = C-083(-S); 3 to 6 tons on 3/8\" = C-163(-S), on 1/2\" = C-164(-S); 7 to 9 tons on 5/8\" = C-305(-S). Reversible heat pump, 1 to 5 tons on 3/8\" = HPC-103-S or HPC-163-S-HH. C-30000 and C-40000 shells are not approved for R-410A. For anything else, verify in the Sporlan/Emerson selection table. See also the Filter Drier Sizing card."
+      ],
+      [
+       "Restriction check (pressure / temp drop)",
+       "Measure pressure drop across the drier, preferably with one gauge and a manifold so gauge error cancels out (Copeland). Sporlan rates drier flow capacity at 1 psi pressure drop. A temperature drop across a liquid line drier means the pressure is dropping enough to flash liquid there: treat it as a restriction, confirm with pressures, and replace the drier. Neither Sporlan 40-10 nor Copeland AE24-1105 gives a temperature-drop limit, so go by pressure drop."
+      ],
+      [
+       "Suction line drier max pressure drop",
+       "When the equipment maker gives no value, Sporlan 40-109 and Copeland AE24-1105 list (psi), first for R-22, R-404A, R-407C, R-410A, R-502, R-507, then for R-12, R-134a. Air conditioning: permanent 3 / 2, temporary 8 / 6. Commercial: permanent 2 / 1.5, temporary 4 / 3. Low temperature: permanent 1 / 0.5, temporary 2 / 1. Bryant/Carrier residential: replace the suction and liquid line driers if the suction drier drop exceeds 3 psig."
+      ],
+      [
+       "When to change",
+       "Every time the system is opened (Emerson EK). After a compressor burnout. When the drier is saturated with moisture (moisture indicator) or contaminants, or the pressure drop is too high. Never try to dry out and reuse a drier (Emerson ADK/BFK)."
+      ],
+      [
+       "After a burnout",
+       "Confirm it is a burnout with electrical tests, then acid-test the oil (Sporlan TA-1 or AK-3). Mild: oversized liquid line drier. Severe: suction line drier directly ahead of the compressor plus an oversized liquid line drier; check the suction drier pressure drop in the first hours, replace if needed, and re-test the oil after 24 hours (Sporlan 40-109). Copeland: watch the drop for at least four hours, run 48 hours, check oil color, odor and acid, repeat until clean, then go back to a normal-size liquid line drier and swap the suction drier for a permanent suction line filter or filter-drier. Bryant/Carrier residential: remove the suction drier after 10 hours, never longer than 72 hours. Where these differ, follow the unit maker."
+      ],
+      [
+       "Solid core vs replaceable core",
+       "Sealed (solid core) driers are replaced as a unit. Replaceable core shells (for example Sporlan C-480 through C-19200) take cores: RC-4864 standard; RCW-48 high water capacity for POE oil, a system open to air, or a ruptured water-cooled condenser; RC-4864-HH charcoal for burnout clean-up; RPE-48-BD filter element only, after clean-up, for the lowest suction pressure drop. Mount replaceable core shells horizontally so debris can't drop into the outlet when the core is out."
+      ],
+      [
+       "Brazing it in",
+       "Flow arrow points with refrigerant flow (toward the indoor coil on a split AC liquid line). Wrap the drier in a wet cloth or heat block and point the flame away from the shell (Sporlan; Bryant/Carrier). Emerson: do not exceed 330°C (626°F) body temperature. Purge with dry nitrogen and evacuate when replacing driers (Bryant/Carrier); see Nitrogen purging under Brazing & Refrigerant Handling. Cut the seals off just before installing; they can't be put back on."
+      ]
+     ],
+     "tip": "Pick the drier type first (liquid or suction line, uni-flow or bi-flow), then the size, then the cross.",
+     "sources": [
+      {
+       "label": "Manufacturer source",
+       "name": "Sporlan Bulletin 40-10, Catch-All Filter-Driers",
+       "date": "Jan 2022",
+       "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-040/40-10-Catch-All-Filter-Driers.pdf"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Sporlan Form 40-109, suction and liquid line drier selection and burnout clean-up",
+       "date": "Apr 2007",
+       "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-040/40-109.pdf"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Copeland AE24-1105 R7, Principles of Cleaning Refrigeration Systems",
+       "date": "Jun 2025",
+       "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE24-1105_R7.pdf"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Emerson EK Series liquid line filter driers, R-4892-1",
+       "date": "Mar 2020",
+       "url": "https://www.industrialstores.com/media/industrialstores/product/attachments/Emerson-Flow-Controls-047608-Filter-Dryer-Technical-Datasheet.pdf"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Emerson ADK / BFK / FDB filter drier operating instructions, R09",
+       "date": "Apr 2020",
+       "url": "https://azupcs365docviewer.azurewebsites.net/api/GetDoc?id=7170820&la=SE&sp=BRKANV"
+      },
+      {
+       "label": "Manufacturer source",
+       "name": "Bryant (Carrier) residential AC & heat pump Application Guideline and Service Manual SM01-9",
+       "date": "Sep 2017",
+       "url": "https://byecommstorage.blob.core.windows.net/ecommerce/PIM/Resources/Items/SM01-9.pdf"
+      }
+     ],
+     "quickCheck": [
+      {
+       "label": "When to change",
+       "text": "Every time the system is opened (Emerson EK). After a compressor burnout. When the drier is saturated with moisture (moisture indicator) or contaminants, or the pressure drop is too high. Never try to dry out and reuse a drier (Emerson ADK/BFK)."
+      },
+      {
+       "label": "Restriction check (pressure / temp drop)",
+       "text": "A temperature drop across a liquid line drier means the pressure is dropping enough to flash liquid there: treat it as a restriction, confirm with pressures, and replace the drier."
+      },
+      {
+       "label": "AC vs heat pump (bi-flow)",
+       "text": "Standard Catch-Alls must never see reverse flow; only the heat pump models (Sporlan HPC) are built for flow both ways."
+      }
+     ],
+     "reviewed": "2026-11-25",
+     "reviewNote": "Every value and model number checked against Sporlan 40-10 (Jan 2022, page 3 table and pages 8 to 10), Sporlan 40-109, Copeland AE24-1105 R7 Table 1, the Emerson EK and ADK/BFK documents and Bryant SM01-9 listed below."
     },
     {
      "id": "eq-61",
@@ -2748,11 +3755,15 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">General process-of-elimination approach for an ECM/X13 motor that isn't running. Most of the best practices and diagnostic tools for these come from Regal/Genteq's Dealer Toolbox resources and their TECInspect diagnostic tool.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">1. Confirm power</div><div class=\"fval\">Proper line voltage and 24V calls to the correct terminals in the equipment</div></div><div class=\"frow\"><div class=\"flabel\">2. Confirm control signal</div><div class=\"fval\">Proper control signal reaching the motor from the 24V field wiring/board. Fan speed selection and programming vary by manufacturer &mdash; a dedicated tool like TECInspect helps verify this input signal is actually correct</div></div><div class=\"frow\"><div class=\"flabel\">3&ndash;4. Mechanical check</div><div class=\"fval\">Power off, remove the blower housing, check for abnormal sounds and side-to-side bearing play. These motors have a permanent-magnet rotor, so they won't spin freely by hand like a standard motor &mdash; expect an \"indexing\" feel as you turn the shaft, not free rotation</div></div><div class=\"frow\"><div class=\"flabel\">5. Visual check</div><div class=\"fval\">Look for signs of overheating, burned spots, or other visible damage</div></div><div class=\"frow\"><div class=\"flabel\">6. Isolate the motor</div><div class=\"fval\">Remove the module from the motor and disconnect the plug connecting the motor to the module</div></div><div class=\"frow\"><div class=\"flabel\">7. Winding-to-winding (phase-to-phase)</div><div class=\"fval\">Measure at the plug feeding the motor. Should read less than 20&Omega; and be nearly equal across all windings</div></div><div class=\"frow\"><div class=\"flabel\">8. Winding-to-ground</div><div class=\"fval\">Measure from each winding to the casing/ground. Should read no less than 100k ohms</div></div><div class=\"frow\"><div class=\"flabel\">9. If motor and signal both check out</div><div class=\"fval\">The module itself is the failed part and needs replacement</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip step 2 (confirming the control signal) before condemning the motor &mdash; a motor that tests electrically fine but isn't receiving a proper input signal will never run no matter how good the windings are.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/diagnosing-ecm-x13-motors/\" target=\"_blank\">Diagnosing ECM & X13 Motors &mdash; HVAC School</a></div>"
+         "html": "<p class=\"ptext\">General process-of-elimination approach for an ECM/X13 motor that isn't running. Most of the best practices and diagnostic tools for these come from Regal/Genteq's Dealer Toolbox resources and their TECInspect diagnostic tool.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">1. Confirm power</div><div class=\"fval\">Proper line voltage and 24V calls to the correct terminals in the equipment</div></div><div class=\"frow\"><div class=\"flabel\">2. Confirm control signal</div><div class=\"fval\">Proper control signal reaching the motor from the 24V field wiring/board. Fan speed selection and programming vary by manufacturer &mdash; a dedicated tool like TECInspect helps verify this input signal is actually correct</div></div><div class=\"frow\"><div class=\"flabel\">3&ndash;4. Mechanical check</div><div class=\"fval\">Power off, remove the blower housing, check for abnormal sounds and side-to-side bearing play. These motors have a permanent-magnet rotor, so they won't spin freely by hand like a standard motor &mdash; expect an \"indexing\" feel as you turn the shaft, not free rotation</div></div><div class=\"frow\"><div class=\"flabel\">5. Visual check</div><div class=\"fval\">Look for signs of overheating, burned spots, or other visible damage</div></div><div class=\"frow\"><div class=\"flabel\">6. Isolate the motor</div><div class=\"fval\">Remove the module from the motor and disconnect the plug connecting the motor to the module</div></div><div class=\"frow\"><div class=\"flabel\">7. Winding-to-winding (phase-to-phase)</div><div class=\"fval\">Measure at the plug feeding the motor. Should read less than 20&Omega; and be nearly equal across all windings</div></div><div class=\"frow\"><div class=\"flabel\">8. Winding-to-ground</div><div class=\"fval\">Measure from each winding to the casing/ground. Should read no less than 100k ohms</div></div><div class=\"frow\"><div class=\"flabel\">9. If motor and signal both check out</div><div class=\"fval\">The module itself is the failed part and needs replacement</div></div><div class=\"frow\"><div class=\"flabel\">Thermal protector found jumped</div><div class=\"fval\">Never leave a motor thermal protector jumped. Remove the jumper and find why it opened: amps vs nameplate FLA, external static and airflow, bearings, blower wheel, ambient. Restore the safety, and write it up as a Rec. Field case ATE4391-1 (ClearChoice Tilton RTU-1, Nov 2026): the jumper was only noted in internal tech notes. LOTO before removing the jumper. Follow Accutemp safety rules.</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip step 2 (confirming the control signal) before condemning the motor &mdash; a motor that tests electrically fine but isn't receiving a proper input signal will never run no matter how good the windings are.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/diagnosing-ecm-x13-motors/\" target=\"_blank\">Diagnosing ECM & X13 Motors &mdash; HVAC School</a></div>"
         }
        ],
        "updated": "2026-08-21",
        "quickCheck": [
+        {
+         "label": "Thermal protector found jumped",
+         "text": "Never leave a motor thermal protector jumped."
+        },
         {
          "label": "1. Confirm power",
          "text": "Proper line voltage and 24V calls to the correct terminals in the equipment"
@@ -2906,7 +3917,13 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">A capacitor can test good cold on the bench and still fail once it's hot and under load &mdash; a bench MFD test alone isn't the full picture.</p><img class=\"cardimg\" src=\"refs/capacitor-load-test-guide.jpg\" alt=\"How to test a run capacitor under load - amp clamp on start winding and voltmeter across capacitor terminals - HVAC School diagram\"><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Capacitor load test</div><div class=\"fval\">With the system running, measure amps on the start wire (common/HERM to compressor S terminal) and voltage across the capacitor (C to HERM)</div></div><div class=\"frow\"><div class=\"flabel\">Formula</div><div class=\"fval\">&micro;F = (Amps &times; 2652) &divide; Voltage. The constant 2652 is specific to 60Hz power</div></div><div class=\"frow\"><div class=\"flabel\">Tolerance</div><div class=\"fval\">If the running result is outside &plusmn;6% or &plusmn;10% of the label rating (check which tolerance applies to that cap), replace it &mdash; even if it looks physically fine</div></div><div class=\"frow\"><div class=\"flabel\">Contactor voltage drop test</div><div class=\"fval\">With the system running (contactor closed), measure voltage across each pole: L1 to T1, then L2 to T2</div></div><div class=\"frow\"><div class=\"flabel\">Contactor pass/fail</div><div class=\"fval\">Good contacts read near 0V, ideally <0.1V. More than 0.5V across closed contacts means that resistance is generating heat and starving the compressor of voltage &mdash; replace it. A visual check alone (ants, light burns) isn't definitive</div></div></div><div class=\"tip\"><b>Field tip:</b> If you find a failed capacitor, don't just swap it and move on &mdash; check condenser coil cleanliness and fan amp draw. Excess heat is a leading cause of capacitor failure, and a fresh cap on a dirty coil just buys time before the next one fails too.</div>"
         }
        ],
-       "updated": "2026-10-29"
+       "updated": "2026-10-29",
+       "sources": [
+        {
+         "name": "How To Test a Run Capacitor Under Load, HVAC School (capacitor load test diagram)",
+         "url": "refs/capacitor-load-test-guide.jpg"
+        }
+       ]
       },
       {
        "id": "wire-84",
@@ -2921,7 +3938,24 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">When a compressor won't start, don't assume it's dead &mdash; distinguish the actual failure mode before condemning it.</p><img class=\"cardimg\" src=\"refs/emerson-compressor-not-running-flowchart.jpg\" alt=\"Emerson/Copeland troubleshooting guide flowchart for compressor not starting or running, and instantly blown fuses\"><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Winding resistance check &mdash; single-phase (PSC)</div><div class=\"fval\">Applies to single-phase compressors with Common/Run/Start terminals &mdash; most residential/light commercial reciprocating and single-phase scroll compressors. Measure resistance between C-R, C-S, and S-R. On a healthy compressor: R(C-R) + R(C-S) &asymp; R(S-R)</div></div><div class=\"frow\"><div class=\"flabel\">Winding resistance check &mdash; three-phase (scroll / semi-hermetic)</div><div class=\"fval\">Three-phase compressors don't have a common/run/start configuration &mdash; they have three separate windings. Measure across all three terminal pairs (T1-T2, T2-T3, T1-T3). On a healthy compressor, all three readings should be roughly equal to each other, not summed. A significantly unequal reading among the three points to a winding fault.</div></div><div class=\"frow\"><div class=\"flabel\">Ground check</div><div class=\"fval\">Meter on the highest ohm scale (or a megger) from each terminal to clean copper ground. Any reading other than OL (infinite) indicates winding insulation breakdown</div></div><div class=\"frow\"><div class=\"flabel\">Locked rotor vs mechanical seize</div><div class=\"fval\">Check LRA on the data plate. Pulls LRA and trips the breaker instantly &rarr; mechanically seized. Pulls significantly less than LRA but hums and trips on thermal overload &rarr; possible single-phasing or a loose connection, not a seized compressor</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip the ground check even when winding resistance looks fine &mdash; a compressor can have good winding-to-winding resistance and still be shorted to the shell.</div><div class=\"unitnote\">Source: Emerson/Copeland flowchart 2004ECT-126.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Ground check",
+         "text": "Any reading other than OL (infinite) indicates winding insulation breakdown"
+        },
+        {
+         "label": "Locked rotor vs mechanical seize",
+         "text": "Check LRA on the data plate."
+        }
+       ],
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Emerson/Copeland troubleshooting guide, compressor not starting/running (2004ECT-126)",
+         "url": "refs/emerson-compressor-not-running-flowchart.jpg"
+        }
+       ]
       },
       {
        "id": "wire-85",
@@ -3017,6 +4051,62 @@ window.ACCUTEMP_DATA = {
          "url": "https://www.hvacrschool.com/isolation-diagnosis/"
         }
        ]
+      },
+      {
+       "id": "wire-177",
+       "title": "Contactor and fuse checks under load, and recording readings with units",
+       "level": "sub",
+       "tags": [
+        "wiring"
+       ],
+       "intro": "Field case AE1880 (Kimco, North Conway, Nov 2026): pitted contactors and fuses, with notes that said both \"low resistance\" and \"high resistance (8.3)\" and no units. A reading with no unit and no test condition can't be checked or compared.",
+       "rows": [
+        [
+         "Safety",
+         "Voltage checks under load are live work: proper PPE, a meter rated for the circuit, hands clear. Ohm checks only with power off, locked out and verified dead. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Contactor under load",
+         "With the load running, measure line to line on the line side and on the load side: L1-L2 should equal T1-T2, L2-L3 should equal T2-T3, L1-L3 should equal T1-T3. Voltage drop across closed contacts should be negligible, and any slight drop should be about the same on every pole."
+        ],
+        [
+         "2. Pole by pole",
+         "Measure across each closed pole (L1 to T1, L2 to T2, L3 to T3) with the load running. Write down the volts on each pole and the load amps. A pole reading higher than the others has the bad contact."
+        ],
+        [
+         "3. Fuses, live",
+         "Series check: probes across one fuse with the rest of the circuit complete; voltage across the fuse means it is open. Parallel check at a fused disconnect: L1-L2, then L1-T2, then T1-L2. If L1-T2 has voltage but T1-L2 does not, the L1 fuse is open."
+        ],
+        [
+         "4. Ohm checks",
+         "Only with power off and locked out, and the fuse pulled or the part isolated. Record the value in ohms and the condition it was taken in."
+        ],
+        [
+         "5. Record readings with units",
+         "Gas and static in in. w.c.; amps with the nameplate FLA / RLA next to them; °F; psig; SH / SC in °F; volts; ohms. Say whether it was running, off, or under load."
+        ]
+       ],
+       "tip": "Write the unit and the condition with every number. \"8.3\" alone means nothing on the next visit.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Fluke app note 3105934 A-EN-N Rev A, HVAC applications for electrical testers",
+         "date": "2007",
+         "url": "https://media.fluke.com/b62556c1-b59a-4976-a018-b10600676913_original%20file.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Contactor under load",
+         "text": "With the load running, measure line to line on the line side and on the load side: L1-L2 should equal T1-T2, L2-L3 should equal T2-T3, L1-L3 should equal T1-T3. Voltage drop across closed contacts should be negligible, and any slight drop should be about the same on every pole."
+        },
+        {
+         "label": "5. Record readings with units",
+         "text": "Gas and static in in. w.c.; amps with the nameplate FLA / RLA next to them; °F; psig; SH / SC in °F; volts; ohms. Say whether it was running, off, or under load."
+        }
+       ],
+       "reviewed": "2026-11-25",
+       "reviewNote": "Line-side vs load-side comparison, contact voltage drop and the series and parallel fuse checks match Fluke app note 3105934 A-EN-N Rev A. Fluke gives no numeric pass/fail value, so none is listed."
       }
      ]
     },
