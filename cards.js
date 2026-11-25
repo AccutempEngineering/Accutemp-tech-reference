@@ -1294,7 +1294,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "DOWFROST freeze and burst percentages, the 5°F (3°C) margin and the inhibitor note checked against Dow Form No. 180-01314-1019. The top-off formula is mixing arithmetic, not a Dow value."
+       "reviewNote": "DOWFROST freeze and burst percentages, the 5°F (3°C) margin and the inhibitor note checked against Dow Form No. 180-01314-1019. The top-off formula is mixing arithmetic, not a Dow value.",
+       "updated": "2026-11-25"
       },
       {
        "id": "boil-173",
@@ -1354,7 +1355,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Vent inspection wording, maintenance steps, spillage test and every part number checked against PB Heat TT8066-R22 (Table 12.2, printed page 50)."
+       "reviewNote": "Vent inspection wording, maintenance steps, spillage test and every part number checked against PB Heat TT8066-R22 (Table 12.2, printed page 50).",
+       "updated": "2026-11-25"
       },
       {
        "id": "boil-174",
@@ -1408,7 +1410,8 @@ window.ACCUTEMP_DATA = {
          "label": "2. Shared vent check",
          "text": "If the failed boiler shares a vent or breeching, make sure flue gas can't escape through it, and test what is still connected: close doors and windows, turn on exhaust fans, run the appliance, and test for spillage at the draft hood relief opening after 5 minutes of main burner operation (PB Heat IOM venting check)."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       }
      ]
     },
@@ -1593,7 +1596,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Every step and value checked against BAC RGOM300E01 R6.0 (Series 3000 O&M)."
+       "reviewNote": "Every step and value checked against BAC RGOM300E01 R6.0 (Series 3000 O&M).",
+       "updated": "2026-11-25"
       }
      ]
     },
@@ -1923,7 +1927,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Belimo values checked against the LF24-SR US (2026-08-18) and LF24-SR-S US (2026-09-01) data sheets and LF installation instructions; M9116 values against JCI 34-636-399 Rev. R."
+       "reviewNote": "Belimo values checked against the LF24-SR US (2026-08-18) and LF24-SR-S US (2026-09-01) data sheets and LF installation instructions; M9116 values against JCI 34-636-399 Rev. R.",
+       "updated": "2026-11-25"
       },
       {
        "id": "bas-176",
@@ -1988,7 +1993,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Starved box definition, troubleshooting steps and the three-diameter duct rule checked against JCI LIT-6363135."
+       "reviewNote": "Starved box definition, troubleshooting steps and the three-diameter duct rule checked against JCI LIT-6363135.",
+       "updated": "2026-11-25"
       }
      ]
     },
@@ -2099,7 +2105,8 @@ window.ACCUTEMP_DATA = {
          "label": "3. Clock and schedule last",
          "text": "Set date and time, then the occupied / unoccupied schedule. Confirm the schedule is running and the thermostat is not left on a permanent hold."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       },
       {
        "id": "therm-167",
@@ -2158,7 +2165,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Battery type, warning times, link steps, placement, temperature ranges, compatibility and sensor count checked against Honeywell 69-2459EFS-09."
+       "reviewNote": "Battery type, warning times, link steps, placement, temperature ranges, compatibility and sensor count checked against Honeywell 69-2459EFS-09.",
+       "updated": "2026-11-25"
       }
      ]
     },
@@ -2450,7 +2458,8 @@ window.ACCUTEMP_DATA = {
          "label": "3. Restriction check",
          "text": "A temperature drop across either one means refrigerant is flashing there: that part is the restriction."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       }
      ]
     }
@@ -2587,7 +2596,8 @@ window.ACCUTEMP_DATA = {
          "label": "6. Signature",
          "text": "Customer signature before you leave."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       },
       {
        "id": "svc-178",
@@ -2640,7 +2650,8 @@ window.ACCUTEMP_DATA = {
          "label": "6. As-left status",
          "text": "Write it in the notes: running and in auto, or off and why, and who was told. Equipment that must stay off stays locked or tagged and the customer is told."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       }
      ]
     },
@@ -2726,7 +2737,8 @@ window.ACCUTEMP_DATA = {
          "label": "6. Too cold to check cooling",
          "text": "If the outdoor temperature is below the minimum the IOM allows for the cooling check, do not skip it silently: log it as an open start-up item and book a return visit to finish the cooling start-up."
         }
-       ]
+       ],
+       "updated": "2026-11-25"
       }
      ]
     }
@@ -3015,7 +3027,8 @@ window.ACCUTEMP_DATA = {
       }
      ],
      "reviewed": "2026-11-25",
-     "reviewNote": "Vent position, clearances, vent line size and material, routing and indoor rules checked against Fisher D450133T012 (Feb 2026). NFPA 54/58 sections were not checked."
+     "reviewNote": "Vent position, clearances, vent line size and material, routing and indoor rules checked against Fisher D450133T012 (Feb 2026). NFPA 54/58 sections were not checked.",
+     "updated": "2026-11-25"
     },
     {
      "id": "eq-164",
@@ -3129,7 +3142,8 @@ window.ACCUTEMP_DATA = {
       }
      ],
      "reviewed": "2026-11-25",
-     "reviewNote": "Every value and model number checked against Sporlan 40-10 (Jan 2022, page 3 table and pages 8 to 10), Sporlan 40-109, Copeland AE24-1105 R7 Table 1, the Emerson EK and ADK/BFK documents and Bryant SM01-9 listed below."
+     "reviewNote": "Every value and model number checked against Sporlan 40-10 (Jan 2022, page 3 table and pages 8 to 10), Sporlan 40-109, Copeland AE24-1105 R7 Table 1, the Emerson EK and ADK/BFK documents and Bryant SM01-9 listed below.",
+     "updated": "2026-11-25"
     },
     {
      "id": "eq-61",
@@ -3758,7 +3772,7 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">General process-of-elimination approach for an ECM/X13 motor that isn't running. Most of the best practices and diagnostic tools for these come from Regal/Genteq's Dealer Toolbox resources and their TECInspect diagnostic tool.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">1. Confirm power</div><div class=\"fval\">Proper line voltage and 24V calls to the correct terminals in the equipment</div></div><div class=\"frow\"><div class=\"flabel\">2. Confirm control signal</div><div class=\"fval\">Proper control signal reaching the motor from the 24V field wiring/board. Fan speed selection and programming vary by manufacturer &mdash; a dedicated tool like TECInspect helps verify this input signal is actually correct</div></div><div class=\"frow\"><div class=\"flabel\">3&ndash;4. Mechanical check</div><div class=\"fval\">Power off, remove the blower housing, check for abnormal sounds and side-to-side bearing play. These motors have a permanent-magnet rotor, so they won't spin freely by hand like a standard motor &mdash; expect an \"indexing\" feel as you turn the shaft, not free rotation</div></div><div class=\"frow\"><div class=\"flabel\">5. Visual check</div><div class=\"fval\">Look for signs of overheating, burned spots, or other visible damage</div></div><div class=\"frow\"><div class=\"flabel\">6. Isolate the motor</div><div class=\"fval\">Remove the module from the motor and disconnect the plug connecting the motor to the module</div></div><div class=\"frow\"><div class=\"flabel\">7. Winding-to-winding (phase-to-phase)</div><div class=\"fval\">Measure at the plug feeding the motor. Should read less than 20&Omega; and be nearly equal across all windings</div></div><div class=\"frow\"><div class=\"flabel\">8. Winding-to-ground</div><div class=\"fval\">Measure from each winding to the casing/ground. Should read no less than 100k ohms</div></div><div class=\"frow\"><div class=\"flabel\">9. If motor and signal both check out</div><div class=\"fval\">The module itself is the failed part and needs replacement</div></div><div class=\"frow\"><div class=\"flabel\">Thermal protector found jumped</div><div class=\"fval\">Never leave a motor thermal protector jumped. Remove the jumper and find why it opened: amps vs nameplate FLA, external static and airflow, bearings, blower wheel, ambient. Restore the safety, and write it up as a Rec. Field case ATE4391-1 (ClearChoice Tilton RTU-1, Nov 2026): the jumper was only noted in internal tech notes. LOTO before removing the jumper. Follow Accutemp safety rules.</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip step 2 (confirming the control signal) before condemning the motor &mdash; a motor that tests electrically fine but isn't receiving a proper input signal will never run no matter how good the windings are.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/diagnosing-ecm-x13-motors/\" target=\"_blank\">Diagnosing ECM & X13 Motors &mdash; HVAC School</a></div>"
         }
        ],
-       "updated": "2026-08-21",
+       "updated": "2026-11-25",
        "quickCheck": [
         {
          "label": "Thermal protector found jumped",
@@ -4106,7 +4120,8 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-25",
-       "reviewNote": "Line-side vs load-side comparison, contact voltage drop and the series and parallel fuse checks match Fluke app note 3105934 A-EN-N Rev A. Fluke gives no numeric pass/fail value, so none is listed."
+       "reviewNote": "Line-side vs load-side comparison, contact voltage drop and the series and parallel fuse checks match Fluke app note 3105934 A-EN-N Rev A. Fluke gives no numeric pass/fail value, so none is listed.",
+       "updated": "2026-11-25"
       }
      ]
     },
