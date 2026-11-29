@@ -71,7 +71,7 @@ def main():
             check(opened, f"tab {t + 1}: Expand all opens every card")
             pg.click("text=Collapse all")
             check(pg.evaluate("[...document.querySelectorAll('details.cd')].every(d => !d.open)"), f"tab {t + 1}: Collapse all closes every card")
-        check(total >= 178, f"all cards rendered across tabs ({total})")
+        check(total >= 180, f"all cards rendered across tabs ({total})")
         check(ntabs == 3 and "Tests" not in pg.inner_text("#tabbar"), f"hidden Tests tab is not shown ({ntabs} tabs)")
         small = pg.evaluate("""[...document.querySelectorAll('#tabbar button, .tools button, #filterbtn, #q')].filter(e => e.getBoundingClientRect().height < 44).length""")
         check(small == 0, "main controls are at least 44px tall")
@@ -93,6 +93,7 @@ def main():
             "unit heater": "Gas unit heater", "thermocouple": "Gas unit heater", "modine": "Gas unit heater",
             "filter drier": "Filter Driers: Field Reference", "redlink": "Honeywell RedLINK", "LF24-SR-S": "Damper actuator swap",
             "glycol": "Glycol loop freeze test", "regulator vent": "LP Gas Regulator Vent", "starved box": "VAV boxes low on airflow",
+            "red tag": "RTU gas heat", "replacement checklist": "Compressor replacement checklist",
         }
         for q, want in cases.items():
             head, titles = search(pg, q)
@@ -143,8 +144,20 @@ def main():
         pg.click("#filterbtn"); pg.click("#chips .chip:has-text('Filter Drier')"); pg.wait_for_timeout(200)
         dtags = pg.evaluate("[...document.querySelectorAll('.result > details')].map(d => d.id)")
         print("  chip Filter Drier:", dtags)
-        check("eq-164" in dtags and not any(x.split('-')[0] in ("rtu", "split", "txv", "vrf") for x in dtags), "Filter Drier chip shows the general card and no unit cards")
+        check(dtags == ["eq-164"], "Filter Drier chip shows only the general card (eq-164)")
         pg.click("#clearfilter"); pg.wait_for_timeout(200)
+        pg.click("#filterbtn"); pg.click("#chips .chip:has-text('Gas Heat / Heat Exchanger')"); pg.wait_for_timeout(200)
+        gtags = pg.evaluate("[...document.querySelectorAll('.result > details')].map(d => d.id)")
+        print("  chip Gas Heat:", gtags)
+        check("rtu-179" in gtags and "furn-134" in gtags, "Gas Heat chip shows the new heat exchanger card and furnace cards")
+        pg.click("#clearfilter"); pg.wait_for_timeout(200)
+        pg.goto(base + "#rtu-179"); pg.wait_for_timeout(400)
+        check("Shut gas off to unit, shut gas valve off, remove W1/W2 from board, tape all wires removed and make safe." in pg.inner_text("#rtu-179 .quickcheck"), "rtu-179 Check this first carries the Accutemp red tag wording")
+        pg.goto(base + "#rtu-180"); pg.wait_for_timeout(400)
+        pg.click("#rtu-180 a[href='#rtu-135'] >> nth=0"); pg.wait_for_timeout(400)
+        check(pg.evaluate("document.getElementById('rtu-135').open"), "link inside rtu-180 opens rtu-135")
+        pg.goto(base + "#wire-177"); pg.wait_for_timeout(400)
+        check("fuses" in pg.inner_text("#wire-177 .quickcheck").lower(), "wire-177 Check this first leads with blown fuses")
         # offline
         pg.goto(base); pg.wait_for_timeout(500)
         pg.evaluate("navigator.serviceWorker.ready.then(() => true)")

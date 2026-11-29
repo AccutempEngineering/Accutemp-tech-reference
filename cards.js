@@ -133,6 +133,18 @@ window.ACCUTEMP_DATA = {
   {
    "tag": "startup",
    "label": "Startup / Commissioning"
+  },
+  {
+   "tag": "gas-heat",
+   "label": "Gas Heat / Heat Exchanger"
+  },
+  {
+   "tag": "fundamentals",
+   "label": "Fundamentals"
+  },
+  {
+   "tag": "heat-transfer",
+   "label": "Heat Transfer"
   }
  ],
  "tabs": [
@@ -498,7 +510,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">RGECYB Classic 3 to 6 ton units use a direct-drive constant-torque (CT) blower. There is no VFD and no potentiometer: airflow is set only by programmed motor taps. Model digit 12 tells you the drive: <b>T</b> = standard static, <b>U</b> = high static. Rheem rates the high-static drive for nominal airflow up to 1.5\" ESP.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">LOTO the unit disconnect and verify zero voltage at the blower harness with a proven meter before moving any tap wire. Follow Accutemp safety rules. Close panels before taking static readings.</div></div><div class=\"frow\"><div class=\"flabel\">1. Read the unit</div><div class=\"fval\">Digit 12 of the model (T or U), blower HP and the \"External Static Pressure Range\" on the nameplate. Use the airflow table that matches the exact model, drive (T or U), voltage and sideflow vs downflow. In the Rheem spec sheet (R11-880 Rev 2) the standard-static tables run 0.1 to 0.8\" ESP and the high-static tables run 0.8 to 1.5\" ESP.</div></div><div class=\"frow\"><div class=\"flabel\">2. Selection</div><div class=\"fval\">High static is for duct systems that actually need it (long runs, high-resistance accessories). On existing duct that an older or standard-static unit ran at low ESP, a high-static drive can push static and noise up, worst on zoned duct. Before install, compare the old nameplate (blower HP, ESP rating) to the new one and flag a mismatch to the office.</div></div><div class=\"frow\"><div class=\"flabel\">3. Separate taps</div><div class=\"fval\">Each call energizes its own programmed torque: Fan Only, Low Heat, High Heat, Rated Cool, Max Speed. Rheem notes Tap 4 = factory cooling tap. Moving the cooling tap does <b>not</b> change fan-only or heat airflow. Confirm tap wire colors and the field change procedure on the unit wiring diagram / I&amp;O before moving anything.</div></div><div class=\"frow\"><div class=\"flabel\">4. CT motor behavior</div><div class=\"fval\">Constant torque holds torque, not CFM. Delivered CFM floats with static: lower static = more air, higher static = less air and more noise. The unit does not hold a duct static setpoint.</div></div><div class=\"frow\"><div class=\"flabel\">5. Motor swap</div><div class=\"fval\">HP alone is <b>not</b> an approved swap. The T and U drives use different programmed torque per tap (the 4 ton spec sheet lists 3/4 HP standard static vs 1.5 HP high static, same frame 48). Matching frame, wheel or RPM does not prove compatibility. Any T to U or U to T conversion only with Rheem/supplier confirmation by full model and serial, using the OEM programmed motor part number. Never install a generic CT/ECM motor by HP.</div></div><div class=\"frow\"><div class=\"flabel\">6. Measure TESP</div><div class=\"fval\">Close economizer / OA damper. Run the blower on the call you are checking (usually cooling). Probe supply after the unit and return before the unit at the I&amp;O test locations. TESP = supply + return magnitude (example: +0.50\" and -0.30\" = 0.80\" WC).</div></div><div class=\"frow\"><div class=\"flabel\">7. Compare to the table</div><div class=\"fval\">Is TESP inside the nameplate ESP range? Read CFM at that ESP for the active tap from the correct table and check it is inside the table's Manufacturer Recommended Airflow Range (min/max). Apply the table notes (Rheem lists approx. wet coil 0.09\" and downflow 0.1\" drops for 3 to 5 ton). TESP above the last column = off chart: you cannot read CFM from the table, fix static first.</div></div><div class=\"frow\"><div class=\"flabel\">8. Zoned duct</div><div class=\"fval\">Every zone damper that closes removes airflow path, so ESP climbs and open registers get loud. Take TESP with <b>all zones calling</b> and with the <b>smallest zone calling alone</b>. If minimum-zone TESP is over the nameplate range: check bypass / relief damper setting and operation, zone damper minimum stops, and zone panel fan/staging setup. Airflow must stay at or above the OEM minimum in the recommended range.</div></div><div class=\"frow\"><div class=\"flabel\">9. When taps run out</div><div class=\"fval\">If cooling is already on the lowest available tap and static is still over range, a tap change is not the fix. Write up both TESP readings and escalate to the office for supplier/Rheem review (approved drive conversion or zoning correction). Verify cooling airflow and heating temperature rise after any change.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): RGECYB048ACU (1.5 HP high static, nameplate 0.8 to 1.5\" ESP) replaced a unit rated 0.5\" max ESP on zoned duct. Static was in range with all zones open, but hit 2.32\" TESP (+1.96\" supply, -0.36\" return) with zones satisfied. Problem showed up only after the swap. Always check min-zone static on zoned replacements.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://files.myrheem.com/webpartners/ProductDocuments/FE04146A-56D9-4F9E-AEE1-41EF8C39FD72.pdf\" target=\"_blank\">Rheem RGEC Classic / Classic Plus spec sheet, Form R11-880 Rev 2 (nomenclature, blower data, airflow tables)</a></div><div class=\"reflink\">Related: <a href=\"https://www.hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/\" target=\"_blank\">Total External Static Pressure (TESP): A Basic Review, HVAC School</a></div>"
+         "html": "<p class=\"ptext\">RGECYB Classic 3 to 6 ton units use a direct-drive constant-torque (CT) blower. There is no VFD and no potentiometer: airflow is set only by programmed motor taps. Model digit 12 tells you the drive: <b>T</b> = standard static, <b>U</b> = high static. Rheem rates the high-static drive for nominal airflow up to 1.5\" ESP.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">LOTO the unit disconnect and verify zero voltage at the blower harness with a proven meter before moving any tap wire. Follow Accutemp safety rules. Close panels before taking static readings.</div></div><div class=\"frow\"><div class=\"flabel\">1. Read the unit</div><div class=\"fval\">Digit 12 of the model (T or U), blower HP and the \"External Static Pressure Range\" on the nameplate. Use the airflow table that matches the exact model, drive (T or U), voltage and sideflow vs downflow. In the Rheem spec sheet (R11-880 Rev 2) the standard-static tables run 0.1 to 0.8\" ESP and the high-static tables run 0.8 to 1.5\" ESP.</div></div><div class=\"frow\"><div class=\"flabel\">2. Selection</div><div class=\"fval\">High static is for duct systems that actually need it (long runs, high-resistance accessories). On existing duct that an older or standard-static unit ran at low ESP, a high-static drive can push static and noise up, worst on zoned duct. Before install, compare the old nameplate (blower HP, ESP rating) to the new one and flag a mismatch to the office.</div></div><div class=\"frow\"><div class=\"flabel\">3. Separate taps</div><div class=\"fval\">Each call energizes its own programmed torque: Fan Only, Low Heat, High Heat, Rated Cool, Max Speed. Rheem notes Tap 4 = factory cooling tap. Moving the cooling tap does <b>not</b> change fan-only or heat airflow. Confirm tap wire colors and the field change procedure on the unit wiring diagram / I&amp;O before moving anything.</div></div><div class=\"frow\"><div class=\"flabel\">4. CT motor behavior</div><div class=\"fval\">Constant torque holds torque, not CFM. Delivered CFM floats with static: lower static = more air, higher static = less air and more noise. The unit does not hold a duct static setpoint.</div></div><div class=\"frow\"><div class=\"flabel\">5. Motor swap</div><div class=\"fval\">HP alone is <b>not</b> an approved swap. The T and U drives use different programmed torque per tap (the 4 ton spec sheet lists 3/4 HP standard static vs 1.5 HP high static, same frame 48). Matching frame, wheel or RPM does not prove compatibility. Any T to U or U to T conversion only with Rheem/supplier confirmation by full model and serial, using the OEM programmed motor part number. Never install a generic CT/ECM motor by HP.</div></div><div class=\"frow\"><div class=\"flabel\">6. Measure TESP</div><div class=\"fval\">Close economizer / OA damper. Run the blower on the call you are checking (usually cooling). Probe supply after the unit and return before the unit at the I&amp;O test locations. TESP = supply + return magnitude (example: +0.50\" and -0.30\" = 0.80\" WC).</div></div><div class=\"frow\"><div class=\"flabel\">7. Compare to the table</div><div class=\"fval\">Is TESP inside the nameplate ESP range? Read CFM at that ESP for the active tap from the correct table and check it is inside the table's Manufacturer Recommended Airflow Range (min/max). Apply the table notes (Rheem lists approx. wet coil 0.09\" and downflow 0.1\" drops for 3 to 5 ton). TESP above the last column = off chart: you cannot read CFM from the table, fix static first.</div></div><div class=\"frow\"><div class=\"flabel\">8. Zoned duct</div><div class=\"fval\">Every zone damper that closes removes airflow path, so ESP climbs and open registers get loud. Take TESP with <b>all zones calling</b> and with the <b>smallest zone calling alone</b>. If minimum-zone TESP is over the nameplate range: check bypass / relief damper setting and operation, zone damper minimum stops, and zone panel fan/staging setup. Airflow must stay at or above the OEM minimum in the recommended range.</div></div><div class=\"frow\"><div class=\"flabel\">9. When taps run out</div><div class=\"fval\">If cooling is already on the lowest available tap and static is still over range, a tap change is not the fix. Write up both TESP readings and escalate to the office for supplier/Rheem review (approved drive conversion or zoning correction). Verify cooling airflow and heating temperature rise after any change.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): RGECYB048ACU (1.5 HP high static, nameplate 0.8 to 1.5\" ESP) replaced a unit rated 0.5\" max ESP on zoned duct. Static was in range with all zones open, but hit 2.32\" TESP (+1.96\" supply, -0.36\" return) with zones satisfied. Problem showed up only after the swap. For reference, the R11-880 Rev 2 high-static sideflow table (208-230V / 575V) lists RGECYB048 Rated Cool at 1793 CFM at 0.8\" ESP, falling to 1469 CFM at 1.5\". 2.32\" is off the chart. Always check min-zone static on zoned replacements.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://files.myrheem.com/webpartners/ProductDocuments/FE04146A-56D9-4F9E-AEE1-41EF8C39FD72.pdf\" target=\"_blank\">Rheem RGEC Classic / Classic Plus spec sheet, Form R11-880 Rev 2 (nomenclature, blower data, airflow tables)</a></div><div class=\"reflink\">Related: <a href=\"https://www.hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/\" target=\"_blank\">Total External Static Pressure (TESP): A Basic Review, HVAC School</a></div>"
         }
        ],
        "updated": "2026-11-09",
@@ -580,7 +592,8 @@ window.ACCUTEMP_DATA = {
        "title": "Trane Voyager II/III hot surface ignitor (HSI): specs &amp; checkout",
        "level": "sub",
        "tags": [
-        "combustion"
+        "combustion",
+        "gas-heat"
        ],
        "intro": "On Voyager II/III staged gas heat and modulating gas heat, the hot surface ignitor (HSI, also spelled igniter) does two jobs: it lights the burner and it proves flame. In Sept 2021 Trane changed HSI manufacturers, and the cold resistance range changed with it. Identify the kit before judging ohms or amps: Coorstek <b>KIT03033</b> (x13130447010, up to Sept 2021) or SCP <b>KIT03033USA</b> (x13710056001, Sept 2021 to current).",
        "rows": [
@@ -646,6 +659,108 @@ window.ACCUTEMP_DATA = {
        "updated": "2026-11-09",
        "reviewed": "2026-11-25",
        "reviewNote": "All specs (cold resistance, amp draw, flame signal, TNS2 voltage, tip-to-housing distance, kit and part numbers) match the Trane Help Center article (updated Nov 10, 2026) as checked on Nov 25, 2026."
+      },
+      {
+       "id": "rtu-179",
+       "title": "RTU gas heat: heat exchanger and vestibule inspection, and red tag",
+       "level": "sub",
+       "tags": [
+        "gas-heat",
+        "combustion"
+       ],
+       "intro": "For any gas-fired package unit (Carrier, Rheem, Trane, Lennox and others) at the heating PM, or when you find a rollout trip, soot, scorch marks or a CO complaint. The makers all call for a qualified tech to inspect the burners, flue passages, heat exchanger and flue box before each heating season. Panel removal steps and values come from the IOM for the exact unit.",
+       "rows": [
+        [
+         "Safety",
+         "Before opening the burner section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Let the heat section cool before you touch it (Carrier warns heat section parts stay hot after running). Leak-check every gas joint you opened before you leave. Carry a personal CO monitor. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Look before you fire",
+         "With a flashlight through the burner/vestibule access: dirt, soot, rust or scale on the burners and in the burner area, scorched paint or wiring above the burners, melted wire insulation, a tripped or replaced rollout switch. Carrier 48HJ: if dirt, soot, rust or scale is found, do not operate the heating section."
+        ],
+        [
+         "2. Rollout is a sign, not a fix",
+         "Trane: if flames are not properly drawn into the heat exchanger, the flame rollout control opens and shuts the furnace off, and the cause must be investigated by a qualified service person. Rheem lists rollout switches as protection against obstruction or cracks in the heat exchanger. Never jumper or bypass a rollout switch or limit."
+        ],
+        [
+         "3. Watch the flame",
+         "Through the inspection port with the heat running. Carrier and Trane: bright blue flames extending into the heat exchanger sections. Lennox: basically blue with some clear yellow streaking at the end of the flame. Lifting, lazy or yellow flame, or flame curling out of the tube openings, means open the heat exchanger up."
+        ],
+        [
+         "4. Open it up",
+         "Per the unit IOM, remove the burner assembly / gas controls and the flue (collector) box cover, then look at every heat exchanger tube or cell and the flue box with a light and a mirror or camera: cracks, holes, rust-through, split seams, heavy scale, soot, deposits or blockage. Lennox: inspect the heat exchanger, burners and combustion air inducer for corrosion, deterioration or deposits of debris. Trane: inspect flue product passageways for excessive deposit build up and corrosion."
+        ],
+        [
+         "5. Clean and reseal",
+         "If cleaning is needed, wire-brush the heat exchanger tubes and flue box per the IOM. Lennox: install a new flue box cover gasket and make sure the edges around the cover are tightly sealed. Carrier: the flue collector box cover must be replaced correctly so a proper seal is maintained."
+        ],
+        [
+         "6. Analyzer check",
+         "If you have a combustion analyzer, probe the flue and watch O2 and excess air as the supply blower starts. A substantial change can mean a cracked heat exchanger (Sauermann). See <a href=\"#boil-64\">Combustion troubleshooting matrix</a>."
+        ],
+        [
+         "7. Red tag (Accutemp policy)",
+         "A crack, hole or rust-through in the heat exchanger or flue box, or a rollout you can't clear, means the heat stays off. Shut gas off to unit, shut gas valve off, remove W1/W2 from board, tape all wires removed and make safe."
+        ],
+        [
+         "8. Document and write the Rec",
+         "Photos: the defect (crack, hole, rust-through, soot or scorch marks), the unit nameplate (model and serial), the gas valve off and the taped W1/W2 wires. Tell the site contact the heat is off and why. Write the Rec: unit ID and location, what you found and where, photos attached, red-tagged, and the repair needed (heat exchanger, flue box or unit) quoted from model and serial."
+        ]
+       ],
+       "tip": "A rollout that trips again after a reset is pointing at the heat exchanger or venting. Find the cause before the heat goes back on.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Carrier 48HJ004-014 Single-Package Rooftop User's Information Manual, Form 48HJ-2SO (heat exchanger, combustion area and vent inspection)",
+         "date": "Nov 2000",
+         "url": "https://www.shareddocs.com/hvac/docs/1005/Public/02/48HJ-2SO.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lennox LGH/LCH036-074 Installation Instructions, 507410-07 (burners, flue box, heat exchanger maintenance)",
+         "date": "Mar 2021",
+         "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/507410-07a.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lennox LGH420-600 owner maintenance manual, 506345-03 (burner flame, flue passage and vent inspection)",
+         "date": "Jun 2018",
+         "url": "https://www.lennox.com/dA/8b8eaff357/506345-03a.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Trane Precedent Gas/Electric 3 to 10 Tons Owner Manual, RT-SVU03L-EN (heating system maintenance, flame rollout)",
+         "date": "Jan 2017",
+         "url": "https://www.trane.com/content/dam/Trane/Commercial/global/products-systems/equipment/unitary/rooftop-systems/precedent-3-to-5-tons-eflex/RT-SVU03L-EN_01132017.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Rheem RGEC Classic / Classic Plus spec sheet, Form R11-880 Rev 2 (furnace safety devices)",
+         "url": "https://files.myrheem.com/webpartners/ProductDocuments/FE04146A-56D9-4F9E-AEE1-41EF8C39FD72.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Sauermann typical combustion results and troubleshooting (cracked heat exchanger O2 test)",
+         "date": "2021",
+         "url": "refs/sauermann-combustion-troubleshooting.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "7. Red tag (Accutemp policy)",
+         "text": "Shut gas off to unit, shut gas valve off, remove W1/W2 from board, tape all wires removed and make safe."
+        },
+        {
+         "label": "2. Rollout is a sign, not a fix",
+         "text": "Never jumper or bypass a rollout switch or limit."
+        },
+        {
+         "label": "1. Look before you fire",
+         "text": "Carrier 48HJ: if dirt, soot, rust or scale is found, do not operate the heating section."
+        }
+       ],
+       "reviewed": "2026-11-29",
+       "reviewNote": "Inspection steps, flame appearance, rollout behavior, resealing and the O2 crack test compared to Carrier 48HJ-2SO, Lennox 507410-07 and 506345-03, Trane RT-SVU03L-EN, Rheem R11-880 Rev 2 and Sauermann. Red tag step is Accutemp policy wording. No numeric specs on this card."
       }
      ]
     },
@@ -822,6 +937,16 @@ window.ACCUTEMP_DATA = {
          "name": "Why Discharge Line Temperature is a Useful Reading — HVAC School",
          "url": "https://www.hvacrschool.com/why-discharge-line-temperature-is-a-useful-reading/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "225°F ceiling",
+         "text": "If discharge line temp at the compressor exceeds 225°F, that's a problem"
+        },
+        {
+         "label": "Field tip",
+         "text": "don't add refrigerant chasing a discharge temp reading without confirming suction SH first."
+        }
        ]
       },
       {
@@ -853,6 +978,98 @@ window.ACCUTEMP_DATA = {
          "url": "https://www.hvacrschool.com/common-causes-of-compressor-failure/"
         }
        ]
+      },
+      {
+       "id": "rtu-180",
+       "title": "Compressor replacement checklist (package units and splits)",
+       "level": "sub",
+       "tags": [
+        "compressor",
+        "brazing",
+        "startup"
+       ],
+       "intro": "Packaged RTU or split system. A new compressor in a dirty system, or with the original cause still there, fails again. Values below are from Copeland AE4-1365 R6 (5 to 12 ton ZP*K scrolls) and AE24-1105 R7. For any other compressor, use that maker's bulletin and the unit IOM.",
+       "rows": [
+        [
+         "Safety",
+         "LOTO the unit disconnect and verify zero voltage before touching compressor terminals, and don't disturb the terminals while the system is pressurized. Recover the high and low side before cutting or brazing: a pressurized refrigerant and oil mix can ignite at the torch (Copeland AE4-1365). Burnout oil can burn skin and the fumes can be toxic: rubber gloves, safety glasses, ventilate (Copeland AE24-1105). Nitrogen only through a regulator and relief valve. Follow Accutemp safety rules."
+        ],
+        [
+         "1. Find the cause first",
+         "Before ordering a compressor, prove it failed and why: <a href=\"#rtu-135\">Common causes of compressor failure</a>, <a href=\"#wire-84\">Compressor electrical diagnostics</a>, <a href=\"#split-17\">Single-phase compressor winding resistance test</a>. Copeland: test for a grounded, open or shorted winding and the ability to start, and if the internal overload is open let it cool and reset before condemning it. Fix the cause in the same job."
+        ],
+        [
+         "2. Burnout or mechanical",
+         "Smell and look at the oil, and acid-test it (see <a href=\"#eq-164\">Filter Driers: Field Reference</a>). Copeland AE24-1105: seal an oil sample from the replacement compressor in a small glass bottle so you can compare color after clean-up. Discolored oil, acid odor or an acid test that fails means burnout clean-up (steps 4 and 10)."
+        ],
+        [
+         "3. Recover and remove",
+         "Recover refrigerant from both the high and low side and confirm with gauges that the charge is out. Copeland AE4-1365: cut the compressor out rather than unbrazing it."
+        ],
+        [
+         "4. Driers, accumulator, contactor",
+         "Change the liquid line filter-drier, and after a burnout add a suction line filter-drier (type and sizing: <a href=\"#eq-164\">Filter Driers: Field Reference</a>). Copeland AE4-1365 after a motor burn: a 100% activated alumina suction filter-drier is recommended but must be removed after 72 hours; replace the suction accumulator if the system has one; inspect the contactor for pitted or burnt contacts and replace if needed; replace the run capacitor when a single-phase compressor is replaced."
+        ],
+        [
+         "5. Braze with nitrogen flowing",
+         "Flow dry nitrogen through the system while brazing so copper oxide flakes don't form and later block screens, TXVs and oil return holes. Copeland AE4-1365 field service: Silfos with a minimum 5% silver, or silver braze material with flux."
+        ],
+        [
+         "6. Pressure test",
+         "Dry nitrogen through a regulator and relief valve, to the test pressure on the unit nameplate or IOM. Copeland AE4-1365: never pressurize these 5 to 12 ton ZP*K scrolls above 475 psig for leak checking. Never hipot or megger a compressor while it is in a vacuum."
+        ],
+        [
+         "7. Evacuate",
+         "Copeland AE24-1105: triple evacuation, twice to 1,500 microns and finally to 500 microns, breaking the vacuum each time with dry nitrogen. Connect the pump to both the high and low side through properly sized connections. Never use the compressor to evacuate the system (AE4-1365)."
+        ],
+        [
+         "8. Crankcase heater",
+         "Reinstall or replace it and wire it per the unit diagram (<a href=\"#rtu-97\">Field guide to crankcase heaters</a>). Copeland AE4-1365: required on three-phase compressors when the system charge exceeds the compressor charge limit in the bulletin's Table 3; on single phase it is recommended above that limit and required above 120% of it. Never power a heater in free air or before it is installed on the compressor."
+        ],
+        [
+         "9. Start-up and record",
+         "Charge per the unit charging chart or nameplate. Three phase: if suction doesn't drop and discharge doesn't rise, reverse any two compressor leads (Copeland AE4-1365). Record suction and discharge pressure, superheat, subcooling, outdoor and return air temps, volts, and amps against RLA. SH/SC targets come from the unit charging chart."
+        ],
+        [
+         "10. After a burnout",
+         "Copeland AE24-1105: watch the pressure drop across the filter-driers for at least four hours, run 48 hours, then check oil color, odor and acid; change the driers and repeat until clean. Then go back to a normal size liquid line drier, swap the suction drier for a permanent suction line filter or filter-drier, and recheck in about two weeks."
+        ],
+        [
+         "11. Paperwork",
+         "Photos of the failed and new compressor nameplates and the acid test. Fill out the orange tag from the service compressor box and attach it to the failed compressor if it goes back (Copeland). Notes: cause found, parts replaced (compressor, driers, contactor, capacitor, accumulator), final micron reading, charge, and the readings from step 9."
+        ]
+       ],
+       "tip": "The compressor is usually the victim. If you can't name the cause, you are not done diagnosing.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Copeland AE4-1365 R6, 5 to 12 Ton ZP*K3, ZP*KC and ZP*KW R-410A Scroll Compressors for Air Conditioning",
+         "date": "Jun 2024",
+         "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE4-1365_R6.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Copeland AE24-1105 R7, Principles of Cleaning Refrigeration Systems",
+         "date": "Jun 2025",
+         "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE24-1105_R7.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Find the cause first",
+         "text": "Before ordering a compressor, prove it failed and why"
+        },
+        {
+         "label": "3. Recover and remove",
+         "text": "Recover refrigerant from both the high and low side and confirm with gauges that the charge is out."
+        },
+        {
+         "label": "7. Evacuate",
+         "text": "triple evacuation, twice to 1,500 microns and finally to 500 microns, breaking the vacuum each time with dry nitrogen."
+        }
+       ],
+       "reviewed": "2026-11-29",
+       "reviewNote": "72 hour alumina drier limit, accumulator/contactor/capacitor steps, nitrogen brazing, Silfos 5% silver, 475 psig limit, no evacuation with the compressor, crankcase heater rules (120%) and the lead-reversal check match Copeland AE4-1365 R6; oil sample, triple evacuation (1,500 / 1,500 / 500 microns), 4 hour / 48 hour / two week follow-up match AE24-1105 R7."
       }
      ]
     },
@@ -918,7 +1135,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Checks a single-phase compressor motor for winding-to-winding shorts (partially shorted windings) after the motor has already been checked for grounded, open, or shorted windings.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Rule of thumb</div><div class=\"fval\">Resistance of start winding (C to S) should equal 3 to 6 times the resistance of run winding (C to R)</div></div><div class=\"frow\"><div class=\"flabel\">Example &mdash; good compressor</div><div class=\"fval\">Start = 3.0&Omega;, Run = 0.5&Omega; &rarr; 3.0/0.5 = 6 &rarr; good</div></div><div class=\"frow\"><div class=\"flabel\">Example &mdash; partially shorted</div><div class=\"fval\">Start = 1.25&Omega;, Run = 0.5&Omega; &rarr; 1.25/0.5 = 2.5 &rarr; partially shorted (ratio under 3)</div></div><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">Compressor terminals must not be disturbed while system is pressurized. Do not remove/connect wiring at the compressor unless system pressure is reduced to 0 psig.</div></div></div><div class=\"tip\"><b>Field tip:</b> Use the R&times;1 ohm scale and zero the meter first &mdash; these are extremely low resistance values, and a good compressor can get misjudged as bad with an inaccurate meter setup.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Safety",
+         "text": "Compressor terminals must not be disturbed while system is pressurized."
+        },
+        {
+         "label": "Rule of thumb",
+         "text": "Resistance of start winding (C to S) should equal 3 to 6 times the resistance of run winding (C to R)"
+        }
+       ]
       },
       {
        "id": "split-113",
@@ -1087,7 +1314,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Sequence of operation</div><div class=\"fval\">Call for heat &rarr; safety interlocks prove &rarr; combustion fan pre-purges &rarr; ignition trial &rarr; gas valve opens &rarr; flame proven &rarr; modulates to setpoint</div></div><div class=\"frow\"><div class=\"flabel\">Non-condensing targets</div><div class=\"fval\">O&#8322; 3&ndash;6%, CO&#8322; 7&ndash;9%, CO <100 ppm steady-state, stack temp 325&ndash;500&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Condensing targets</div><div class=\"fval\">O&#8322; 4&ndash;7%, CO&#8322; 8&ndash;10.5%, CO <80 ppm steady-state, stack temp 100&ndash;140&deg;F. Keep return water &le;130&deg;F for max efficiency</div></div><div class=\"frow\"><div class=\"flabel\">Flame signal</div><div class=\"fval\">2&ndash;6&micro;A DC (flame rod) or 3&ndash;5VDC (UV sensor). Weak/unstable = dirty sensor, poor ground, or misaligned burner</div></div><div class=\"frow\"><div class=\"flabel\">Gas pressure &mdash; inlet</div><div class=\"fval\">Natural gas 5&ndash;10\" W.C., propane 10&ndash;14\" W.C.</div></div><div class=\"frow\"><div class=\"flabel\">Gas pressure &mdash; manifold</div><div class=\"fval\">Natural gas ~3.5\" W.C., propane ~10\" W.C.</div></div><div class=\"frow\"><div class=\"flabel\">Efficiency targets</div><div class=\"fval\">Non-condensing 80&ndash;86%, condensing 90&ndash;96%</div></div></div><div class=\"tip\"><b>Field tip:</b> When tuning, verify air intake, gas pressure, and venting first &mdash; combustion issues are usually airflow or vent-related, not gas valve faults. Adjust O&#8322; in 0.1&ndash;0.2% steps and recheck CO after every change.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div><div class=\"reflink\">Full reference (targets by burner type &mdash; oil, gas, atmospheric): <a href=\"refs/sauermann-combustion-troubleshooting.pdf\" target=\"_blank\">Combustion troubleshooting & targets PDF</a></div>"
+         "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Sequence of operation</div><div class=\"fval\">Call for heat &rarr; safety interlocks prove &rarr; combustion fan pre-purges &rarr; ignition trial &rarr; gas valve opens &rarr; flame proven &rarr; modulates to setpoint</div></div><div class=\"frow\"><div class=\"flabel\">Non-condensing targets (gas power burner)</div><div class=\"fval\">O&#8322; 3 to 6%, CO&#8322; 8.0 to 11.0%, CO &lt;100 ppm, stack temp 275 to 500&deg;F (Sauermann typical values)</div></div><div class=\"frow\"><div class=\"flabel\">Atmospheric gas burner targets</div><div class=\"fval\">O&#8322; 7 to 9%, CO&#8322; 6.0 to 8.0%, CO &lt;100 ppm, stack temp 325 to 600&deg;F (Sauermann typical values)</div></div><div class=\"frow\"><div class=\"flabel\">Condensing (90+) targets</div><div class=\"fval\">O&#8322; 5 to 7%, CO&#8322; 7.0 to 9.0%, CO &lt;100 ppm, stack temp less than 125&deg;F (Sauermann typical values for gas fired 90+ power burners)</div></div><div class=\"frow\"><div class=\"flabel\">Flame signal</div><div class=\"fval\">2&ndash;6&micro;A DC (flame rod) or 3&ndash;5VDC (UV sensor). Weak/unstable = dirty sensor, poor ground, or misaligned burner</div></div><div class=\"frow\"><div class=\"flabel\">Gas pressure &mdash; inlet</div><div class=\"fval\">Natural gas 5&ndash;10\" W.C., propane 10&ndash;14\" W.C.</div></div><div class=\"frow\"><div class=\"flabel\">Gas pressure &mdash; manifold</div><div class=\"fval\">Natural gas ~3.5\" W.C., propane ~10\" W.C.</div></div><div class=\"frow\"><div class=\"flabel\">Efficiency targets</div><div class=\"fval\">Non-condensing 80&ndash;86%, condensing 90&ndash;96%</div></div></div><div class=\"tip\"><b>Field tip:</b> When tuning, verify air intake, gas pressure, and venting first &mdash; combustion issues are usually airflow or vent-related, not gas valve faults. Adjust O&#8322; in 0.1&ndash;0.2% steps and recheck CO after every change.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div><div class=\"reflink\">Full reference (targets by burner type &mdash; oil, gas, atmospheric): <a href=\"refs/sauermann-combustion-troubleshooting.pdf\" target=\"_blank\">Combustion troubleshooting & targets PDF</a></div>"
         }
        ],
        "updated": "2026-10-29",
@@ -1125,6 +1352,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Combustion troubleshooting & targets PDF",
          "url": "refs/sauermann-combustion-troubleshooting.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Cracked heat exchanger check",
+         "text": "Place probe in stack, watch O₂ and excess air readings as blower turns on"
+        },
+        {
+         "label": "Field tip",
+         "text": "Run this matrix against actual analyzer readings before touching gas pressure or air band"
         }
        ]
       },
@@ -1524,10 +1761,18 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">Open cooling towers create warm water aerosolized into the air &mdash; exactly the conditions Legionella bacteria need to grow and spread. Water treatment on a tower isn't just about protecting equipment, it's a health and safety issue.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Why it matters</div><div class=\"fval\">Legionnaires' disease spreads through inhaled mist from contaminated water sources &mdash; poorly maintained cooling towers are a documented source of outbreaks. Many states/municipalities require registered testing and maintenance plans for open towers</div></div><div class=\"frow\"><div class=\"flabel\">Biocide</div><div class=\"fval\">Kills bacteria/algae in the water &mdash; needs to be maintained at proper levels continuously, not just shocked occasionally</div></div><div class=\"frow\"><div class=\"flabel\">Cycles of concentration / blowdown</div><div class=\"fval\">As water evaporates, dissolved minerals concentrate in the remaining water. Blowdown (bleeding off some tower water and replacing with fresh makeup) keeps mineral concentration and conductivity from climbing too high and scaling the fill/coils</div></div><div class=\"frow\"><div class=\"flabel\">pH</div><div class=\"fval\">Typically maintained 7.0&ndash;9.0. Out-of-range pH accelerates scaling (high) or corrosion (low)</div></div><div class=\"frow\"><div class=\"flabel\">If a tower has sat idle</div><div class=\"fval\">Towers that have been offline (seasonal shutdown, unoccupied building) need to be disinfected before restart per manufacturer/local requirements &mdash; stagnant warm water is a higher Legionella risk than water in continuous circulation</div></div></div><div class=\"tip\"><b>Field tip:</b> If a building's water treatment program looks neglected (no test records, cloudy/slimy basin water), flag it &mdash; this is a liability issue for the customer, not just a maintenance one.</div>"
+         "html": "<p class=\"ptext\">Open cooling towers create warm water aerosolized into the air &mdash; exactly the conditions Legionella bacteria need to grow and spread. Water treatment on a tower isn't just about protecting equipment, it's a health and safety issue.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Why it matters</div><div class=\"fval\">Legionnaires' disease spreads through inhaled mist from contaminated water sources &mdash; poorly maintained cooling towers are a documented source of outbreaks. Many states/municipalities require registered testing and maintenance plans for open towers</div></div><div class=\"frow\"><div class=\"flabel\">Biocide</div><div class=\"fval\">Kills bacteria/algae in the water &mdash; needs to be maintained at proper levels continuously, not just shocked occasionally. BAC: in normal operation free residual chlorine should not exceed 1 ppm (start-up and shutdown disinfection excepted), or it may accelerate corrosion</div></div><div class=\"frow\"><div class=\"flabel\">Cycles of concentration / blowdown</div><div class=\"fval\">As water evaporates, dissolved minerals concentrate in the remaining water. Blowdown (bleeding off some tower water and replacing with fresh makeup) keeps mineral concentration and conductivity from climbing too high and scaling the fill/coils</div></div><div class=\"frow\"><div class=\"flabel\">pH</div><div class=\"fval\">Use the tower maker's water quality table. BAC Series 3000 (Table 8): galvanized steel 6.5 to 9.0; thermosetting hybrid polymer and Type 304 stainless 6.5 to 9.2; TriArmor or Type 316 stainless 6.5 to 9.5. New galvanized units: hold 6.5 to 8.2 (calcium hardness 50 to 600 ppm as CaCO3) for four to eight weeks after start-up to passivate. When disinfecting with sodium hypochlorite at start-up, BAC says adjust pH to 7.0 to 7.6 first. Out-of-range pH accelerates scaling (high) or corrosion (low)</div></div><div class=\"frow\"><div class=\"flabel\">If a tower has sat idle</div><div class=\"fval\">Towers that have been offline (seasonal shutdown, unoccupied building) need to be disinfected before restart per manufacturer/local requirements &mdash; stagnant warm water is a higher Legionella risk than water in continuous circulation</div></div></div><div class=\"tip\"><b>Field tip:</b> If a building's water treatment program looks neglected (no test records, cloudy/slimy basin water), flag it &mdash; this is a liability issue for the customer, not just a maintenance one.</div>"
         }
        ],
-       "updated": "2026-08-19"
+       "updated": "2026-08-19",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "BAC Series 3000 Cooling Tower Operation & Maintenance Manual, RGOM300E01 R6.0 (Table 8, passivation, start-up disinfection)",
+         "date": "Mar 2023",
+         "url": "https://baltimoreaircoil.com/download_api_endpoint/5765/RGOM300E01_R6.0_20230314_0.pdf"
+        }
+       ]
       },
       {
        "id": "tower-175",
@@ -1675,7 +1920,8 @@ window.ACCUTEMP_DATA = {
        "level": "sub",
        "tags": [
         "gas-valve",
-        "combustion"
+        "combustion",
+        "gas-heat"
        ],
        "intro": "For power-vented gas unit heaters. Modine PDP/BDP use an intermittent pilot lit by spark. Reznor APD, UDAP, UDBP, UDAS and UDBS (discontinued models) use direct spark ignition with no pilot. Standing-pilot units prove the pilot with a thermocouple. For other makes, gravity-vented units or hot surface ignition, use that unit's IOM: these manuals do not cover them.",
        "rows": [
@@ -2260,7 +2506,8 @@ window.ACCUTEMP_DATA = {
        "level": "sub",
        "tags": [
         "combustion",
-        "gas-valve"
+        "gas-valve",
+        "gas-heat"
        ],
        "content": [
         {
@@ -2273,6 +2520,16 @@ window.ACCUTEMP_DATA = {
          "name": "Troubleshooting 90%+ Gas Furnaces — HVAC School",
          "url": "https://www.hvacrschool.com/troubleshooting-90-gas-furnaces/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "First-look troubleshooting",
+         "text": "Loose wires, water buildup, debris in the burner compartment, obstructed intake/exhaust venting, no gas supply."
+        },
+        {
+         "label": "Secondary heat exchanger",
+         "text": "Internally, a clogged exchanger can prevent proper flame draw, leading to flame rollout"
+        }
        ]
       },
       {
@@ -2280,7 +2537,8 @@ window.ACCUTEMP_DATA = {
        "title": "Flame sensing &mdash; the basics",
        "level": "sub",
        "tags": [
-        "combustion"
+        "combustion",
+        "gas-heat"
        ],
        "content": [
         {
@@ -3149,18 +3407,22 @@ window.ACCUTEMP_DATA = {
      "id": "eq-61",
      "title": "Filter Drier Sizing",
      "level": "top",
-     "tags": [
-      "drier"
-     ],
+     "tags": [],
      "content": [
       {
-       "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">0.75–1.5 tons</div><div class=\"fval\">1/4–5/16\" OD line, min. 8 cu-in (small coils/cases)</div></div><div class=\"frow\"><div class=\"flabel\">1.5–2.5 tons</div><div class=\"fval\">3/8\" OD line, 8–16 cu-in (use 16 for dirty systems)</div></div><div class=\"frow\"><div class=\"flabel\">2–5 tons</div><div class=\"fval\">3/8–1/2\" OD line, 16 cu-in (common residential size)</div></div><div class=\"frow\"><div class=\"flabel\">5–7.5 tons</div><div class=\"fval\">1/2–5/8\" OD line, 16–30 cu-in (30 for long lines)</div></div><div class=\"frow\"><div class=\"flabel\">7.5–10 tons</div><div class=\"fval\">5/8–7/8\" OD line, 30 cu-in standard</div></div><div class=\"frow\"><div class=\"flabel\">10–15 tons</div><div class=\"fval\">5/8–7/8\" OD line, 30–45 cu-in (larger on long piping)</div></div><div class=\"frow\"><div class=\"flabel\">15–20 tons</div><div class=\"fval\">7/8–1 1/8\" OD line, 45+ cu-in, check pressure drop carefully</div></div><div class=\"frow\"><div class=\"flabel\">Heat pump / bi-directional</div><div class=\"fval\">Use a bi-flow (heat pump rated) drier when refrigerant flow reverses — check valves allow filtration in both modes</div></div><div class=\"frow\"><div class=\"flabel\">Compressor burnout</div><div class=\"fval\">Install a bi-directional HH drier, or two standard HH driers configured around the reversing valve per OEM — replace after cleanup</div></div></div><div class=\"tip\"><b>Field tip:</b> Oversize when unsure, as long as pressure drop remains acceptable. Never install a single-direction drier on a heat pump liquid line unless it's in a position that never sees flow reversal. Always verify OEM requirements.</div><div class=\"reflink\">Full manufacturer chart (Sporlan/Catch-All model numbers by tonnage, refrigerant, line size): <a href=\"refs/sporlan-catch-all-drier-sizing.pdf\" target=\"_blank\">Sporlan drier sizing PDF</a></div>"
+       "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">How to read this</div><div class=\"fval\">Sporlan 40-10 page 3, field replacement, air conditioning (R-22, R-407C, R-410A), sealed liquid line driers. (-S) = solder version. The first two digits of the type number are the desiccant volume in cubic inches; page 10 lists the exact volume (C-08 series = 9 cu in). R-134a and refrigeration picks differ: use the full chart.</div></div><div class=\"frow\"><div class=\"flabel\">1/4 to 1/3 ton</div><div class=\"fval\">Cap tube: C-032-CAP. 1/4\" line: C-032(-S). 3 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">1/2 to 1 ton</div><div class=\"fval\">1/4\": C-052(-S). 5/16\": C-0525-S. 3/8\": C-053(-S). 5 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">1-1/2 to 2-1/2 tons</div><div class=\"fval\">5/16\": C-0825-S. 3/8\": C-083(-S). 1/2\": C-084(-S). 9 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">3 to 6 tons</div><div class=\"fval\">5/16\": C-1625-S. 3/8\": C-163(-S). 1/2\": C-164(-S). 5/8\": C-165(-S). 16 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">7 to 9 tons</div><div class=\"fval\">1/2\": C-304(-S). 5/8\": C-305(-S). 7/8\": C-307-S. 30 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">10 to 12 tons</div><div class=\"fval\">1/2\": C-414(-S). 5/8\": C-415(-S). 7/8\": C-417-S. 1-1/8\": C-419-S. 41 cu in.</div></div><div class=\"frow\"><div class=\"flabel\">13 to 18 tons</div><div class=\"fval\">5/8\": C-415(-S) (41 cu in). 7/8\": C-607-S. 1-1/8\": C-609-S (60 cu in).</div></div><div class=\"frow\"><div class=\"flabel\">Heat pump / bi-directional</div><div class=\"fval\">Use a bi-flow (heat pump rated) drier when refrigerant flow reverses — check valves allow filtration in both modes. Sporlan HPC reversible heat pump driers: 1 to 5 tons, 3/8\": HPC-103-S or HPC-163-S-HH; 1/2\": HPC-104-S or HPC-164-S-HH; 5/8\": HPC-165-S-HH. 5 to 16 tons (3/8\" to 7/8\"): HPC-303-S-HH, HPC-304-S-HH, HPC-305-S-HH, HPC-307-S-HH</div></div><div class=\"frow\"><div class=\"flabel\">Compressor burnout</div><div class=\"fval\">Install a bi-directional HH drier, or two standard HH driers configured around the reversing valve per OEM — replace after cleanup</div></div></div><div class=\"tip\"><b>Field tip:</b> Oversize when unsure, as long as pressure drop remains acceptable. Never install a single-direction drier on a heat pump liquid line unless it's in a position that never sees flow reversal. Always verify OEM requirements.</div><div class=\"reflink\">Full manufacturer chart (Sporlan/Catch-All model numbers by tonnage, refrigerant, line size): <a href=\"refs/sporlan-catch-all-drier-sizing.pdf\" target=\"_blank\">Sporlan drier sizing PDF</a></div>"
       }
      ],
      "updated": "2026-08-13",
      "sources": [
       {
-       "name": "Sporlan drier sizing PDF",
+       "label": "Manufacturer source",
+       "name": "Sporlan Bulletin 40-10, Catch-All Filter-Driers (page 3 quick selection, page 10 specifications)",
+       "date": "Jan 2022",
+       "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-040/40-10-Catch-All-Filter-Driers.pdf"
+      },
+      {
+       "name": "Sporlan drier sizing PDF (40-10 page 3)",
        "url": "refs/sporlan-catch-all-drier-sizing.pdf"
       }
      ]
@@ -3554,7 +3816,10 @@ window.ACCUTEMP_DATA = {
        "id": "fund-146",
        "title": "Conduction, convection & radiation",
        "level": "sub",
-       "tags": [],
+       "tags": [
+        "fundamentals",
+        "heat-transfer"
+       ],
        "content": [
         {
          "html": "<p class=\"ptext\">The three heat transfer mechanisms behind everything HVAC does &mdash; understanding which one dominates in a given situation explains a lot of \"why\" behind system design and behavior.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Conduction</div><div class=\"fval\">Heat transfer through direct contact &mdash; energized particles of a warmer object transfer heat to an adjacent colder one. This is why insulation works: conductive heat has to physically pass through the insulation material before reaching the room side</div></div><div class=\"frow\"><div class=\"flabel\">R-value</div><div class=\"fval\">Measures a barrier's resistance to conductive heat transfer &mdash; higher R-value means heat takes longer to pass through. Example: adding 1.5\" of fiberglass batt can nearly double an uninsulated 2x4 wall's R-value, roughly 4.6 to 9</div></div><div class=\"frow\"><div class=\"flabel\">Convection</div><div class=\"fval\">Heat transfer via a moving fluid (air or liquid) carrying its heat energy along with it &mdash; no direct contact required. Example: outdoor heat entering through a leaky window via infiltrating air</div></div><div class=\"frow\"><div class=\"flabel\">Why \"heat rises\"</div><div class=\"fval\">Really a density effect &mdash; warmer fluid is less dense and floats above colder, denser fluid. Same reason a swimming pool is cooler at the bottom than the surface</div></div><div class=\"frow\"><div class=\"flabel\">Forced convection (ceiling fans)</div><div class=\"fval\">Clockwise rotation draws cooler air up to mix with warm air pooled near the ceiling, creating a net warming effect. Counterclockwise rotation creates a downdraft with a wind-chill cooling effect</div></div><div class=\"frow\"><div class=\"flabel\">Radiation</div><div class=\"fval\">Heat transfer via electromagnetic waves &mdash; no contact or fluid medium needed, works even through a vacuum. Every object emits some radiation; body heat shows up as infrared, visible on thermal imaging</div></div><div class=\"frow\"><div class=\"flabel\">Emissivity</div><div class=\"fval\">An object's ability to emit thermal radiation, on a scale from 0 (perfect reflector) to 1 (\"perfect black body\" that absorbs/emits at high rates). Shiny surfaces sit closer to 0; darker surfaces sit closer to 1 &mdash; asphalt in direct sun gets far hotter than aluminum foil next to it for exactly this reason</div></div></div><div class=\"tip\"><b>Field tip:</b> When a customer asks why a sunny-side room runs hotter despite good insulation, radiation (through windows) rather than conduction is usually the bigger factor &mdash; window treatments or low-E glass address a different problem than adding wall insulation would.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/conduction-convection-and-radiation/\" target=\"_blank\">Conduction, Convection, and Radiation &mdash; HVAC School</a></div>"
@@ -3585,16 +3850,20 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">Common frame dimensions for standard TEFC general purpose motors. Refer to manufacturer data for exact specs on a given model &mdash; these are reference only.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Frame 143T/145T</div><div class=\"fval\">D 3&frac12;\", 2F 4\", shaft U 7/8\", keyseat 3/16\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 182T/184T</div><div class=\"fval\">D 4&frac12;\", 2F 5&frac12;\"&ndash;5&frac12;\", shaft U 1&#8531;\", keyseat 1/4\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 213T/215T</div><div class=\"fval\">D 5&frac12;\", shaft U 1&#8539;\", keyseat 5/16\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 254T/256T</div><div class=\"fval\">D 6&#188;\", shaft U 1&#8541;\", keyseat 3/8\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 284T/286T</div><div class=\"fval\">D 7\", shaft U 1&#8542;\", keyseat 1/2\"</div></div><div class=\"frow\"><div class=\"flabel\">NEMA C-Face BA dimensions</div><div class=\"fval\">143-5TC = 2&#190;\" &middot; 182-4TC = 3&#189;\" &middot; 213-5TC = 4&#188;\" &middot; 254-6TC = 4&#190;\"</div></div></div><div class=\"tip\"><b>Field tip:</b> Contact the local Baldor office (or equivalent) for exact \"C\" dimensions on face-mount replacements &mdash; the quick chart is for identifying frame size, not for final fitment.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div><div class=\"reflink\">Full reference (complete frame chart): <a href=\"https://www.baldor.com/Shared/pdf/nema_chart_04.pdf\" target=\"_blank\">Baldor NEMA frame chart PDF</a></div>"
+         "html": "<p class=\"ptext\">Common frame dimensions for standard TEFC general purpose motors. Refer to manufacturer data for exact specs on a given model &mdash; these are reference only.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Frame 143T/145T</div><div class=\"fval\">D 3&frac12;\", 2F 4\" (143T) / 5\" (145T), shaft U 7/8\", keyseat 3/16\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 182T/184T</div><div class=\"fval\">D 4&frac12;\", 2F 4&frac12;\" (182T) / 5&frac12;\" (184T), shaft U 1&#8539;\", keyseat 1/4\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 213T/215T</div><div class=\"fval\">D 5&frac14;\", 2F 5&frac12;\" (213T) / 7\" (215T), shaft U 1&#8540;\", keyseat 5/16\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 254T/256T</div><div class=\"fval\">D 6&#188;\", 2F 8&#188;\" (254T) / 10\" (256T), shaft U 1&#8541;\", keyseat 3/8\"</div></div><div class=\"frow\"><div class=\"flabel\">Frame 284T/286T</div><div class=\"fval\">D 7\", 2F 9&frac12;\" (284T) / 11\" (286T), shaft U 1&#8542;\", keyseat 1/2\"</div></div><div class=\"frow\"><div class=\"flabel\">NEMA C-Face BA dimensions</div><div class=\"fval\">143-5TC = 2&#190;\" &middot; 182-4TC = 3&#189;\" &middot; 213-5TC = 4&#188;\" &middot; 254-6TC = 4&#190;\"</div></div></div><div class=\"tip\"><b>Field tip:</b> Contact the local Baldor office (or equivalent) for exact \"C\" dimensions on face-mount replacements &mdash; the quick chart is for identifying frame size, not for final fitment.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div><div class=\"reflink\">Full reference (complete frame chart): <a href=\"https://www.baldor.com/Shared/pdf/nema_chart_04.pdf\" target=\"_blank\">Baldor NEMA frame chart PDF</a></div>"
         }
        ],
        "updated": "2026-08-13",
        "sources": [
         {
-         "name": "Baldor NEMA frame chart PDF",
+         "label": "Manufacturer source",
+         "name": "Baldor NEMA Quick Reference Chart",
+         "date": "Apr 2004",
          "url": "https://www.baldor.com/Shared/pdf/nema_chart_04.pdf"
         }
-       ]
+       ],
+       "reviewed": "2026-11-29",
+       "reviewNote": "Every D, 2F, U, keyseat and C-face BA value compared to the Baldor NEMA Quick Reference Chart (nema_chart_04, Apr 2004). Corrected 182T 2F and U, and 213T D and U; added 2F for each frame."
       },
       {
        "id": "mot-67",
@@ -3917,6 +4186,16 @@ window.ACCUTEMP_DATA = {
          "name": "HVAC Electrical Troubleshooting Guide — HVAC Reaper",
          "url": "https://www.hvacreaper.com/blog/hvac-electrical-troubleshooting-technician-guide"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Safety first",
+         "text": "LOTO whenever working in a commercial setting or out of sight of the disconnect."
+        },
+        {
+         "label": "The schematic is your map",
+         "text": "Trace the circuit mentally before your meter leads touch a terminal."
+        }
        ]
       },
       {
@@ -3928,7 +4207,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">A capacitor can test good cold on the bench and still fail once it's hot and under load &mdash; a bench MFD test alone isn't the full picture.</p><img class=\"cardimg\" src=\"refs/capacitor-load-test-guide.jpg\" alt=\"How to test a run capacitor under load - amp clamp on start winding and voltmeter across capacitor terminals - HVAC School diagram\"><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Capacitor load test</div><div class=\"fval\">With the system running, measure amps on the start wire (common/HERM to compressor S terminal) and voltage across the capacitor (C to HERM)</div></div><div class=\"frow\"><div class=\"flabel\">Formula</div><div class=\"fval\">&micro;F = (Amps &times; 2652) &divide; Voltage. The constant 2652 is specific to 60Hz power</div></div><div class=\"frow\"><div class=\"flabel\">Tolerance</div><div class=\"fval\">If the running result is outside &plusmn;6% or &plusmn;10% of the label rating (check which tolerance applies to that cap), replace it &mdash; even if it looks physically fine</div></div><div class=\"frow\"><div class=\"flabel\">Contactor voltage drop test</div><div class=\"fval\">With the system running (contactor closed), measure voltage across each pole: L1 to T1, then L2 to T2</div></div><div class=\"frow\"><div class=\"flabel\">Contactor pass/fail</div><div class=\"fval\">Good contacts read near 0V, ideally <0.1V. More than 0.5V across closed contacts means that resistance is generating heat and starving the compressor of voltage &mdash; replace it. A visual check alone (ants, light burns) isn't definitive</div></div></div><div class=\"tip\"><b>Field tip:</b> If you find a failed capacitor, don't just swap it and move on &mdash; check condenser coil cleanliness and fan amp draw. Excess heat is a leading cause of capacitor failure, and a fresh cap on a dirty coil just buys time before the next one fails too.</div>"
+         "html": "<p class=\"ptext\">A capacitor can test good cold on the bench and still fail once it's hot and under load &mdash; a bench MFD test alone isn't the full picture.</p><img class=\"cardimg\" src=\"refs/capacitor-load-test-guide.jpg\" alt=\"How to test a run capacitor under load - amp clamp on start winding and voltmeter across capacitor terminals - HVAC School diagram\"><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Capacitor load test</div><div class=\"fval\">With the system running, measure amps on the start wire (common/HERM to compressor S terminal) and voltage across the capacitor (C to HERM)</div></div><div class=\"frow\"><div class=\"flabel\">Formula</div><div class=\"fval\">&micro;F = (Amps &times; 2652) &divide; Voltage. The constant 2652 is specific to 60Hz power</div></div><div class=\"frow\"><div class=\"flabel\">Tolerance</div><div class=\"fval\">If the running result is outside &plusmn;6% or &plusmn;10% of the label rating (check which tolerance applies to that cap), replace it &mdash; even if it looks physically fine</div></div><div class=\"frow\"><div class=\"flabel\">Contactor voltage drop test</div><div class=\"fval\">With the system running (contactor closed), measure voltage across each pole: L1 to T1, then L2 to T2</div></div><div class=\"frow\"><div class=\"flabel\">Contactor pass/fail</div><div class=\"fval\">Fluke: voltage drop across closed contacts should be negligible, and any slight drop should be about the same on every pole. A pole that drops noticeably more than the others has resistance that is generating heat and starving the compressor of voltage: replace the contactor. Fluke gives no fixed volt limit, so none is listed here. A visual check alone (ants, light burns) isn't definitive</div></div></div><div class=\"tip\"><b>Field tip:</b> If you find a failed capacitor, don't just swap it and move on &mdash; check condenser coil cleanliness and fan amp draw. Excess heat is a leading cause of capacitor failure, and a fresh cap on a dirty coil just buys time before the next one fails too.</div>"
         }
        ],
        "updated": "2026-10-29",
@@ -3936,6 +4215,22 @@ window.ACCUTEMP_DATA = {
         {
          "name": "How To Test a Run Capacitor Under Load, HVAC School (capacitor load test diagram)",
          "url": "refs/capacitor-load-test-guide.jpg"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Fluke app note 3105934 A-EN-N Rev A, HVAC applications for electrical testers",
+         "date": "2007",
+         "url": "https://media.fluke.com/b62556c1-b59a-4976-a018-b10600676913_original%20file.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Capacitor load test",
+         "text": "With the system running, measure amps on the start wire (common/HERM to compressor S terminal) and voltage across the capacitor (C to HERM)"
+        },
+        {
+         "label": "Contactor voltage drop test",
+         "text": "With the system running (contactor closed), measure voltage across each pole: L1 to T1, then L2 to T2"
         }
        ]
       },
@@ -3983,7 +4278,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">The hardest calls are the ones that work when you arrive and fail when you leave. These patterns explain a lot of them.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Ghost voltage</div><div class=\"fval\">Reading 40&ndash;80V on a disconnected wire is often induced voltage from adjacent live wires, not a real short. Switch the meter to Low-Z (Low Impedance) mode &mdash; if the voltage drops to zero, it's a ghost. If it holds, it's a live short</div></div><div class=\"frow\"><div class=\"flabel\">The rub-out</div><div class=\"fval\">Check the low-voltage wire bundle where it enters the outdoor unit cabinet. Vibration rubs insulation raw against the refrigerant line or sheet metal, causing a short that only happens when the unit vibrates &mdash; won't show up sitting still</div></div><div class=\"frow\"><div class=\"flabel\">Loose neutrals</div><div class=\"fval\">In the air handler, check the white neutral wire bundle. A loose neutral can cause bizarre voltage readings (like 60V showing on a 120V circuit) and erratic motor behavior that looks unrelated to the actual cause</div></div></div><div class=\"tip\"><b>Field tip:</b> If a fault only shows up under vibration or load, don't just re-torque connections and call it fixed &mdash; flex the harness by hand while metering to try to reproduce the fault before you leave.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Ghost voltage",
+         "text": "Switch the meter to Low-Z (Low Impedance) mode"
+        },
+        {
+         "label": "The rub-out",
+         "text": "Check the low-voltage wire bundle where it enters the outdoor unit cabinet."
+        }
+       ]
       },
       {
        "id": "wire-91",
@@ -4064,6 +4369,16 @@ window.ACCUTEMP_DATA = {
          "name": "Isolation Diagnosis — HVAC School",
          "url": "https://www.hvacrschool.com/isolation-diagnosis/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "First, before isolating",
+         "text": "Don't just replace a blown fuse without looking"
+        },
+        {
+         "label": "Shorted compressor",
+         "text": "Never just reset a tripped breaker on a condensing unit without investigating first."
+        }
        ]
       },
       {
@@ -4092,6 +4407,10 @@ window.ACCUTEMP_DATA = {
          "Series check: probes across one fuse with the rest of the circuit complete; voltage across the fuse means it is open. Parallel check at a fused disconnect: L1-L2, then L1-T2, then T1-L2. If L1-T2 has voltage but T1-L2 does not, the L1 fuse is open."
         ],
         [
+         "6. Fuses found blown",
+         "If both fuses (or more than one) are blown, don't just replace them: fuses don't fail open on their own (<a href=\"#wire-115\">Isolation diagnosis method</a>). LOTO and verify dead. Check the compressor and the condenser and blower motors for a short or ground (<a href=\"#wire-84\">Compressor electrical diagnostics</a>), and check the contactor for pitted or burnt contacts. Replace fuses only with the maximum fuse / maximum overcurrent protection size on the unit nameplate (Lennox and Rheem both point to the nameplate for this). If the fault can't be cleared and the unit stays off, tag it out of service, tell the site contact, and write a Rec with photos. Follow Accutemp safety rules."
+        ],
+        [
          "4. Ohm checks",
          "Only with power off and locked out, and the fuse pulled or the part isolated. Record the value in ohms and the condition it was taken in."
         ],
@@ -4107,9 +4426,25 @@ window.ACCUTEMP_DATA = {
          "name": "Fluke app note 3105934 A-EN-N Rev A, HVAC applications for electrical testers",
          "date": "2007",
          "url": "https://media.fluke.com/b62556c1-b59a-4976-a018-b10600676913_original%20file.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lennox LGH/LCH036-074 Installation Instructions, 507410-07 (burners, flue box, heat exchanger maintenance)",
+         "date": "Mar 2021",
+         "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/507410-07a.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Copeland AE4-1365 R6, 5 to 12 Ton ZP*K3, ZP*KC and ZP*KW R-410A Scroll Compressors for Air Conditioning",
+         "date": "Jun 2024",
+         "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE4-1365_R6.pdf"
         }
        ],
        "quickCheck": [
+        {
+         "label": "6. Fuses found blown",
+         "text": "If both fuses (or more than one) are blown, don't just replace them"
+        },
         {
          "label": "1. Contactor under load",
          "text": "With the load running, measure line to line on the line side and on the load side: L1-L2 should equal T1-T2, L2-L3 should equal T2-T3, L1-L3 should equal T1-T3. Voltage drop across closed contacts should be negligible, and any slight drop should be about the same on every pole."
@@ -4119,8 +4454,8 @@ window.ACCUTEMP_DATA = {
          "text": "Gas and static in in. w.c.; amps with the nameplate FLA / RLA next to them; °F; psig; SH / SC in °F; volts; ohms. Say whether it was running, off, or under load."
         }
        ],
-       "reviewed": "2026-11-25",
-       "reviewNote": "Line-side vs load-side comparison, contact voltage drop and the series and parallel fuse checks match Fluke app note 3105934 A-EN-N Rev A. Fluke gives no numeric pass/fail value, so none is listed.",
+       "reviewed": "2026-11-29",
+       "reviewNote": "Line-side vs load-side comparison, contact voltage drop and the series and parallel fuse checks match Fluke app note 3105934 A-EN-N Rev A (no numeric pass/fail given, so none listed). Nameplate maximum fuse size per Lennox 507410-07; contactor inspection per Copeland AE4-1365 R6.",
        "updated": "2026-11-25"
       }
      ]
