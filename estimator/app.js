@@ -554,17 +554,9 @@
     var rows = P.parts || [];
     var i;
     for (i = 0; i < rows.length; i++) pushPart(parts, book, rows[i]);
-    var truck = newGroup("Truck");
-    var truckCost = dollarsToCents(SETTINGS.truck.cost);
-    var truckSell = dollarsToCents(SETTINGS.truck.repair);
-    pushLine(truck, {
-      label: "Truck charge",
-      costCents: truckCost,
-      sellCents: truckSell,
-      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
-      emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
-    });
-    return finishQuote("repair", book, [laborGroup, parts, truck], labor);
+    var groups = [laborGroup, parts];
+    appendTruck(groups, book, "repair");
+    return finishQuote("repair", book, groups, labor);
   }
 
   function computeReplacement(stateObj) {
@@ -602,21 +594,11 @@
       var dest = type && type.group === "electrician" ? elec : inst;
       pushExtra(dest, extras[i], book);
     }
-    var truck = newGroup("Truck");
-    var truckCost = dollarsToCents(SETTINGS.truck.cost);
-    var truckSell = dollarsToCents(SETTINGS.truck.replacement);
-    pushLine(truck, {
-      label: "Truck charge",
-      costCents: truckCost,
-      sellCents: truckSell,
-      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
-      emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
-    });
     var groups = [];
     if (equip.lines.length) groups.push(equip);
     groups.push(inst);
     if (elec.lines.length) groups.push(elec);
-    groups.push(truck);
+    appendTruck(groups, book, "replacement");
     return finishQuote("replacement", book, groups, labor);
   }
 
@@ -1380,9 +1362,19 @@
     paintList("equipLines", state.replacement.equipment, book, "equip");
     paintExtraPreviews(book);
     paintYn();
+    var repairTruck = dollarsToCents(truckSellDollars(book, "repair"));
+    var quotedTruck = dollarsToCents(truckSellDollars(book, "replacement"));
+    byId("truckRepairHint").hidden = repairTruck <= 0;
+    byId("repairTruckRow").hidden = repairTruck <= 0;
+    byId("truckRepairAmt").textContent = repairTruck > 0 ? formatMoney(repairTruck) : "";
+    byId("repairTruckTotal").textContent = repairTruck > 0 ? formatMoney(repairTruck) : "";
+    var quotedHint = byId("truckReplaceAmt");
+    if (quotedHint) {
+      quotedHint.textContent = formatMoney(quotedTruck);
+      quotedHint.parentElement.hidden = quotedTruck <= 0;
+    }
     byId("repairPartsTotal").textContent = formatMoney(groupByLabel(repairQuote, "Parts").sellCents);
     byId("repairLaborTotal").textContent = formatMoney(groupByLabel(repairQuote, "Labor").sellCents);
-    byId("repairTruckTotal").textContent = formatMoney(groupByLabel(repairQuote, "Truck").sellCents);
     byId("repairCustomerTotal").textContent = formatDollars(repairQuote.customerTotalCents);
     byId("repairMargin").textContent = repairQuote.marginText;
     byId("repairMargin").className = marginClass(repairQuote.flag);
@@ -1762,8 +1754,31 @@
       nodes[i].textContent = formatPercent(pct) + " markup";
     }
     byId("bufferPct").textContent = formatPercent(SETTINGS.laborBufferPercent);
-    byId("truckRepairAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.repair));
-    byId("truckReplaceAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.replacement));
+  }
+
+  function appendTruck(groups, book, mode) {
+    var truckSell = dollarsToCents(truckSellDollars(book, mode));
+    if (truckSell <= 0) return;
+    var truck = newGroup("Truck");
+    var truckCost = dollarsToCents(truckCostDollars());
+    pushLine(truck, {
+      label: "Truck charge",
+      costCents: truckCost,
+      sellCents: truckSell,
+      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
+      emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
+    });
+    groups.push(truck);
+  }
+
+  function truckSellDollars(book, mode) {
+    var table = SETTINGS.truckCharge || {};
+    var row = table[book && book.id] || table.bow || { tm: 65, quoted: 100 };
+    return mode === "replacement" ? row.quoted : row.tm;
+  }
+
+  function truckCostDollars() {
+    return SETTINGS.truckCost != null ? SETTINGS.truckCost : 0;
   }
 
   function buildBookSelect() {
