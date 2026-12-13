@@ -73,4 +73,4 @@ Each card's "Last updated" date is the date of the commit where its current text
 
 * `python3 tools/verify_cards.py --old-ref <commit>` compares every card against an older version of the page (a cards.js commit, or 79ecb71 for the last single-file page). Use `--allow-new` for added card ids and `--allow-diff id=field+field,...` for changes you made on purpose (for example `eq-87=links`). Anything else that changed fails the check.
 * `python3 tools/test_site.py` runs phone layout, search, filter and offline checks in headless Chrome (needs `pip install playwright`).
-* The offline copy is handled by `sw-ref.js`. Bump `VERSION` there when app.js, styles.css or the caching rules change (it is `accutemp-ref-v2` as of Nov 13, 2026); card-only edits do not need it.
+* The offline copy is handled by `sw-ref.js`. Bump `VERSION` there when app.js, styles.css or the caching rules change (it is `accutemp-ref-v3`); card-only edits do not need it.
