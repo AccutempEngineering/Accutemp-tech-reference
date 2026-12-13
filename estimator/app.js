@@ -424,21 +424,88 @@
     });
   }
 
-  function addRefrigerant(group, repl) {
-    var qty = parseQty(repl.refrigerantQty, 0);
-    if (qty <= 0) return;
-    var pct = SETTINGS.replacementLineMarkups.refrigerantPercent;
-    var unit = parseCostCents(repl.refrigerantUnitCost);
-    var unitSell = applyMarkupCents(unit, pct);
-    var cost = extendCents(unit, qty);
-    var sell = extendCents(unitSell, qty);
+  function extraTypeById(id) {
+    var list = SETTINGS.replacementExtras || [];
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function gasById(id) {
+    var list = SETTINGS.refrigerants || [];
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function gasMarkup(gas) {
+    if (gas && gas.markupPercent != null && isFinite(Number(gas.markupPercent))) return Number(gas.markupPercent);
+    if (SETTINGS.refrigerantDefaultMarkupPercent != null) return Number(SETTINGS.refrigerantDefaultMarkupPercent);
+    return 200;
+  }
+
+  function typeMarkup(type) {
+    if (!type) return 0;
+    if (type.markupPercent != null && isFinite(Number(type.markupPercent))) return Number(type.markupPercent);
+    if (type.id === "freight" && SETTINGS.freight && SETTINGS.freight.markupPercent != null) return Number(SETTINGS.freight.markupPercent);
+    return 0;
+  }
+
+  function typeDefaultCost(type) {
+    if (!type) return null;
+    if (type.defaultCost != null && type.defaultCost !== "") return type.defaultCost;
+    if (type.id === "freight" && SETTINGS.freight && SETTINGS.freight.defaultCost != null) return SETTINGS.freight.defaultCost;
+    return null;
+  }
+
+  function gasLabel(item) {
+    var gas = gasById(item.gas);
+    if (gas && gas.id === "other") {
+      var typed = String(item.gasOther || "").trim();
+      return typed || "Other";
+    }
+    return gas ? gas.label : "Refrigerant";
+  }
+
+  function pushExtra(group, item, book) {
+    var type = extraTypeById(item.type);
+    if (!type) return;
+    if (type.kind === "refrigerant") {
+      var qty = parseQty(item.qty, 0);
+      if (qty <= 0 || !String(item.unitCost || "").trim()) return;
+      var gas = gasById(item.gas);
+      var pct = gasMarkup(gas);
+      var unit = parseCostCents(item.unitCost);
+      var unitSell = applyMarkupCents(unit, pct);
+      var cost = extendCents(unit, qty);
+      var sell = extendCents(unitSell, qty);
+      var name = gasLabel(item) + " refrigerant";
+      pushLine(group, {
+        label: name,
+        costCents: cost,
+        sellCents: sell,
+        markupPercent: pct,
+        detail: formatQty(qty) + " lb \u00d7 " + formatMoney(unit) + " \u00b7 Markup " + formatPercent(pct) + " \u00b7 Cost " + formatMoney(cost) + " \u00b7 Sell " + formatMoney(sell),
+        emailLines: ["Qty " + formatQty(qty) + " lb x " + formatMoney(unit) + " cost | markup " + formatPercent(pct) + " | sell " + formatMoney(sell)]
+      });
+      return;
+    }
+    if (type.kind === "material") {
+      pushPart(group, book, item);
+      return;
+    }
+    var pctL = typeMarkup(type);
+    if (!String(item.cost || "").trim()) return;
+    var lump = markedUpLump(item.cost, pctL);
+    if (lump.costCents <= 0 && lump.sellCents <= 0) return;
+    var label = type.kind === "described-lump" ? (String(item.description || "").trim() || type.label) : type.label;
     pushLine(group, {
-      label: "R410A refrigerant",
-      costCents: cost,
-      sellCents: sell,
-      markupPercent: pct,
-      detail: formatQty(qty) + " lb \u00d7 " + formatMoney(unit) + " \u00b7 Markup " + formatPercent(pct) + " \u00b7 Cost " + formatMoney(cost) + " \u00b7 Sell " + formatMoney(sell),
-      emailLines: ["Qty " + formatQty(qty) + " lb x " + formatMoney(unit) + " cost | markup " + formatPercent(pct) + " | sell " + formatMoney(sell)]
+      label: label,
+      costCents: lump.costCents,
+      sellCents: lump.sellCents,
+      markupPercent: pctL,
+      detail: lumpDetail(lump.costCents, lump.sellCents, pctL),
+      emailLines: lumpEmailLines(lump.costCents, lump.sellCents, pctL, !!type.flat)
     });
   }
 
@@ -520,6 +587,7 @@
       });
     }
     var inst = newGroup("Installation");
+    var elec = newGroup("Electrician");
     var labor = computeLabor(book, R.hours, R.otHours, true);
     pushLine(inst, {
       label: "Labor",
@@ -528,18 +596,12 @@
       detail: laborDetailText(labor, book),
       emailLines: laborDetailText(labor, book).split("\n")
     });
-    var materials = R.materials || [];
-    for (i = 0; i < materials.length; i++) pushPart(inst, book, materials[i]);
-    addLump(inst, "Crane", R.craneCost, mark.cranePercent);
-    addLump(inst, "Other subcontractors", R.subCost, mark.subcontractorPercent);
-    addLump(inst, "Freight", R.freightCost, SETTINGS.freight.markupPercent, true);
-    addRefrigerant(inst, R);
-    addLump(inst, "Recovery", R.recoveryCost, mark.recoveryPercent);
-    addLump(inst, "Nitrogen", R.nitrogenCost, mark.nitrogenPercent);
-    addLump(inst, "Acetylene, brazing, solder", R.brazingCost, mark.brazingPercent);
-    addLump(inst, "Refrigerant evacuation", R.evacuationCost, mark.evacuationPercent);
-    var elec = newGroup("Electrician");
-    addLump(elec, "Electrician", R.electricianCost, mark.subcontractorPercent);
+    var extras = R.extras || [];
+    for (i = 0; i < extras.length; i++) {
+      var type = extraTypeById(extras[i].type);
+      var dest = type && type.group === "electrician" ? elec : inst;
+      pushExtra(dest, extras[i], book);
+    }
     var truck = newGroup("Truck");
     var truckCost = dollarsToCents(SETTINGS.truck.cost);
     var truckSell = dollarsToCents(SETTINGS.truck.replacement);
@@ -550,7 +612,12 @@
       detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
       emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
     });
-    return finishQuote("replacement", book, [equip, inst, elec, truck], labor);
+    var groups = [];
+    if (equip.lines.length) groups.push(equip);
+    groups.push(inst);
+    if (elec.lines.length) groups.push(elec);
+    groups.push(truck);
+    return finishQuote("replacement", book, groups, labor);
   }
 
   function quoteFromState(stateObj) {
@@ -692,10 +759,32 @@
     return d + "." + (c < 10 ? "0" : "") + c;
   }
 
+  function blankExtra(typeId) {
+    var type = extraTypeById(typeId) || { id: typeId, kind: "lump" };
+    var firstGas = (SETTINGS.refrigerants || [])[0];
+    var item = {
+      uid: nextUid(),
+      type: type.id,
+      description: "",
+      qty: type.kind === "material" ? "1" : "",
+      unitCost: "",
+      cost: "",
+      gas: firstGas ? firstGas.id : "",
+      gasOther: ""
+    };
+    if (type.kind === "refrigerant" && firstGas && firstGas.defaultUnitCost != null) {
+      item.unitCost = moneyField(firstGas.defaultUnitCost);
+    }
+    if (type.kind === "lump" || type.kind === "described-lump") {
+      var preset = typeDefaultCost(type);
+      if (preset != null) item.cost = moneyField(preset);
+    }
+    return item;
+  }
+
   function blankState() {
-    var defs = SETTINGS.replacementDefaults || {};
     return {
-      v: 1,
+      v: 2,
       jobName: "",
       techName: "",
       notes: "",
@@ -711,17 +800,7 @@
         hours: "",
         otHours: "",
         equipment: [blankEquip()],
-        materials: [blankPart()],
-        craneCost: "",
-        subCost: "",
-        electricianCost: "",
-        freightCost: moneyField(SETTINGS.freight.defaultCost),
-        refrigerantQty: "",
-        refrigerantUnitCost: moneyField(defs.refrigerantUnitCost),
-        recoveryCost: moneyField(defs.recoveryCost),
-        nitrogenCost: moneyField(defs.nitrogenCost),
-        brazingCost: moneyField(defs.brazingCost),
-        evacuationCost: moneyField(defs.evacuationCost)
+        extras: []
       }
     };
   }
@@ -762,7 +841,7 @@
     if (obj.repair) see(obj.repair.parts);
     if (obj.replacement) {
       see(obj.replacement.equipment);
-      see(obj.replacement.materials);
+      see(obj.replacement.extras);
     }
   }
 
@@ -786,13 +865,30 @@
     base.replacement.hours = str(r.hours);
     base.replacement.otHours = str(r.otHours);
     base.replacement.equipment = normRows(r.equipment, "equip");
-    base.replacement.materials = normRows(r.materials, "part");
-    var keys = ["craneCost", "subCost", "electricianCost", "freightCost", "refrigerantQty", "refrigerantUnitCost", "recoveryCost", "nitrogenCost", "brazingCost", "evacuationCost"];
-    var i;
-    for (i = 0; i < keys.length; i++) {
-      if (r[keys[i]] != null) base.replacement[keys[i]] = str(r[keys[i]]);
-    }
+    base.replacement.extras = normExtras(r.extras);
     return base;
+  }
+
+  function normExtras(rows) {
+    if (!Array.isArray(rows)) return [];
+    var out = [];
+    var i, src, type;
+    for (i = 0; i < rows.length; i++) {
+      src = rows[i] || {};
+      type = extraTypeById(src.type);
+      if (!type) continue;
+      out.push({
+        uid: src.uid || nextUid(),
+        type: type.id,
+        description: str(src.description),
+        qty: str(src.qty),
+        unitCost: str(src.unitCost),
+        cost: str(src.cost),
+        gas: str(src.gas) || ((SETTINGS.refrigerants || [])[0] ? SETTINGS.refrigerants[0].id : ""),
+        gasOther: str(src.gasOther)
+      });
+    }
+    return out;
   }
 
   function byId(id) {
@@ -899,6 +995,176 @@
     return el ? el.value : "";
   }
 
+  function fieldOf(card, name) {
+    var input = card.querySelector('[data-field="' + name + '"]');
+    return input ? input.value : "";
+  }
+
+  function readExtras() {
+    var box = byId("extraLines");
+    if (!box) return state && state.replacement ? state.replacement.extras || [] : [];
+    var cards = box.querySelectorAll(".extra");
+    var out = [];
+    var i, card, type;
+    for (i = 0; i < cards.length; i++) {
+      card = cards[i];
+      type = extraTypeById(card.getAttribute("data-type"));
+      if (!type) continue;
+      out.push({
+        uid: card.getAttribute("data-uid"),
+        type: type.id,
+        description: fieldOf(card, "description"),
+        qty: fieldOf(card, "qty"),
+        unitCost: fieldOf(card, "unitCost"),
+        cost: fieldOf(card, "cost"),
+        gas: fieldOf(card, "gas"),
+        gasOther: fieldOf(card, "gasOther")
+      });
+    }
+    return out;
+  }
+
+  function extraPreview(item, book) {
+    var type = extraTypeById(item.type);
+    if (!type) return "";
+    if (type.kind === "refrigerant") {
+      var gas = gasById(item.gas);
+      var pct = gasMarkup(gas);
+      if (!String(item.unitCost || "").trim()) return formatPercent(pct) + " markup \u00b7 enter $/lb";
+      var unit = parseCostCents(item.unitCost);
+      var unitSell = applyMarkupCents(unit, pct);
+      var qty = parseQty(item.qty, 0);
+      if (qty === 0) return formatPercent(pct) + " markup \u00b7 " + formatMoney(unitSell) + "/lb \u00b7 enter pounds";
+      return formatQty(qty) + " lb \u00b7 " + formatPercent(pct) + " markup \u2192 " + formatMoney(extendCents(unitSell, qty));
+    }
+    if (type.kind === "material") return previewPart(book, item);
+    var pctL = typeMarkup(type);
+    if (!String(item.cost || "").trim()) return formatPercent(pctL) + " markup";
+    var lump = markedUpLump(item.cost, pctL);
+    return formatPercent(pctL) + " markup \u2192 " + formatMoney(lump.sellCents);
+  }
+
+  function makeSelect(field, value) {
+    var sel = document.createElement("select");
+    sel.setAttribute("data-field", field);
+    sel.value = value || "";
+    return sel;
+  }
+
+  function renderExtra(item) {
+    var type = extraTypeById(item.type);
+    if (!type) return document.createElement("div");
+    var card = document.createElement("section");
+    card.className = "card extra";
+    card.setAttribute("data-uid", item.uid);
+    card.setAttribute("data-type", type.id);
+    var head = document.createElement("div");
+    head.className = "extra-head";
+    var title = document.createElement("h2");
+    title.textContent = type.label;
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "iconx";
+    rm.setAttribute("data-remove-extra", "1");
+    rm.setAttribute("aria-label", "Remove");
+    rm.textContent = "\u00d7";
+    head.appendChild(title);
+    head.appendChild(rm);
+    card.appendChild(head);
+    if (type.kind === "refrigerant") {
+      var gasLab = document.createElement("label");
+      gasLab.className = "lbl";
+      gasLab.appendChild(document.createTextNode("Gas"));
+      var gasSel = makeSelect("gas", item.gas);
+      var gases = SETTINGS.refrigerants || [];
+      var g, opt;
+      for (g = 0; g < gases.length; g++) {
+        opt = document.createElement("option");
+        opt.value = gases[g].id;
+        opt.textContent = gases[g].label;
+        gasSel.appendChild(opt);
+      }
+      gasSel.value = item.gas || (gases[0] ? gases[0].id : "");
+      gasLab.appendChild(gasSel);
+      card.appendChild(gasLab);
+      var otherLab = document.createElement("label");
+      otherLab.className = "lbl other-gas";
+      otherLab.appendChild(document.createTextNode("Gas name"));
+      var other = fieldInput("gasOther", item.gasOther, null, "Type the gas");
+      otherLab.appendChild(other);
+      if (gasSel.value !== "other") otherLab.hidden = true;
+      card.appendChild(otherLab);
+      var split = document.createElement("div");
+      split.className = "split";
+      split.appendChild(labelWrap("Pounds", fieldInput("qty", item.qty, "decimal", "0")));
+      split.appendChild(labelWrap("Cost $/lb", fieldInput("unitCost", item.unitCost, "decimal", "0.00")));
+      card.appendChild(split);
+    } else if (type.kind === "material") {
+      var desc = fieldInput("description", item.description, null, "Material");
+      desc.spellcheck = true;
+      card.appendChild(labelWrap("Description", desc));
+      var splitM = document.createElement("div");
+      splitM.className = "split";
+      splitM.appendChild(labelWrap("Qty", fieldInput("qty", item.qty || "1", "decimal", "1")));
+      splitM.appendChild(labelWrap("Unit cost", fieldInput("unitCost", item.unitCost, "decimal", "0.00")));
+      card.appendChild(splitM);
+    } else if (type.kind === "described-lump") {
+      var name = fieldInput("description", item.description, null, "Electrician, roofer, ...");
+      name.spellcheck = true;
+      card.appendChild(labelWrap("Name", name));
+      card.appendChild(labelWrap("Cost", fieldInput("cost", item.cost, "decimal", "0.00")));
+    } else {
+      card.appendChild(labelWrap("Cost", fieldInput("cost", item.cost, "decimal", "0.00")));
+    }
+    var hint = document.createElement("p");
+    hint.className = "hint";
+    if (type.kind === "material") hint.textContent = "Uses the price book markup.";
+    else if (type.kind !== "refrigerant") hint.textContent = formatPercent(typeMarkup(type)) + " markup.";
+    card.appendChild(hint);
+    var preview = document.createElement("p");
+    preview.className = "preview";
+    card.appendChild(preview);
+    return card;
+  }
+
+  function renderExtras() {
+    var box = byId("extraLines");
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var rows = state.replacement.extras || [];
+    var i;
+    for (i = 0; i < rows.length; i++) box.appendChild(renderExtra(rows[i]));
+  }
+
+  function paintExtraPreviews(book) {
+    var box = byId("extraLines");
+    if (!box) return;
+    var cards = box.querySelectorAll(".extra");
+    var rows = state.replacement.extras || [];
+    var i, preview, other;
+    for (i = 0; i < cards.length && i < rows.length; i++) {
+      preview = cards[i].querySelector(".preview");
+      if (preview) preview.textContent = extraPreview(rows[i], book);
+      other = cards[i].querySelector(".other-gas");
+      if (other) other.hidden = rows[i].gas !== "other";
+    }
+  }
+
+  function buildExtraMenu() {
+    var menu = byId("extraMenu");
+    if (!menu) return;
+    while (menu.firstChild) menu.removeChild(menu.firstChild);
+    var list = SETTINGS.replacementExtras || [];
+    var i, btn;
+    for (i = 0; i < list.length; i++) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-add-extra", list[i].id);
+      btn.textContent = list[i].label;
+      menu.appendChild(btn);
+    }
+  }
+
   function syncFromDom() {
     state.jobName = val("jobName");
     state.techName = val("techName");
@@ -910,15 +1176,12 @@
     state.replacement.hours = val("replaceHours");
     state.replacement.otHours = val("replaceOt");
     state.replacement.equipment = readLines("equipLines", ["description", "cost"]);
-    state.replacement.materials = readLines("materialLines", ["description", "qty", "unitCost"]);
-    var keys = ["craneCost", "subCost", "electricianCost", "freightCost", "refrigerantQty", "refrigerantUnitCost", "recoveryCost", "nitrogenCost", "brazingCost", "evacuationCost"];
-    var i;
-    for (i = 0; i < keys.length; i++) state.replacement[keys[i]] = val(keys[i]);
+    state.replacement.extras = readExtras();
   }
 
   function persist() {
     try {
-      state.v = 1;
+      state.v = 2;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
   }
@@ -928,8 +1191,11 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return blankState();
       var saved = JSON.parse(raw);
-      if (!saved || saved.v !== 1) return blankState();
-      return normalize(saved);
+      if (!saved || (saved.v !== 1 && saved.v !== 2)) return blankState();
+      var next = normalize(saved);
+      if (saved.v !== 2) next.replacement.extras = [];
+      next.v = 2;
+      return next;
     } catch (e) {
       return blankState();
     }
@@ -944,12 +1210,9 @@
     byId("repairOt").value = state.repair.otHours;
     byId("replaceHours").value = state.replacement.hours;
     byId("replaceOt").value = state.replacement.otHours;
-    var keys = ["craneCost", "subCost", "electricianCost", "freightCost", "refrigerantQty", "refrigerantUnitCost", "recoveryCost", "nitrogenCost", "brazingCost", "evacuationCost"];
-    var i;
-    for (i = 0; i < keys.length; i++) byId(keys[i]).value = state.replacement[keys[i]];
     renderLines("repairParts", state.repair.parts, "part");
     renderLines("equipLines", state.replacement.equipment, "equip");
-    renderLines("materialLines", state.replacement.materials, "part");
+    renderExtras();
   }
 
   function groupByLabel(quote, label) {
@@ -998,25 +1261,6 @@
     }
     var lump = markedUpLump(raw, pct);
     el.textContent = formatPercent(pct) + " markup \u2192 " + formatMoney(lump.sellCents);
-  }
-
-  function paintRefrigerant(repl) {
-    var el = byId("refrigerantSell");
-    var pct = SETTINGS.replacementLineMarkups.refrigerantPercent;
-    var qtyRaw = String(repl.refrigerantQty || "").trim();
-    var unitRaw = String(repl.refrigerantUnitCost || "").trim();
-    if (!qtyRaw && !unitRaw) {
-      el.textContent = "";
-      return;
-    }
-    var unit = parseCostCents(repl.refrigerantUnitCost);
-    var unitSell = applyMarkupCents(unit, pct);
-    var qty = parseQty(repl.refrigerantQty, 0);
-    if (qty === 0) {
-      el.textContent = formatPercent(pct) + " markup \u00b7 " + formatMoney(unitSell) + "/lb \u00b7 enter pounds";
-      return;
-    }
-    el.textContent = formatQty(qty) + " lb \u00b7 " + formatPercent(pct) + " markup \u2192 " + formatMoney(extendCents(unitSell, qty));
   }
 
   function paintYn() {
@@ -1130,22 +1374,11 @@
     var otRows = document.querySelectorAll(".ot-row");
     for (i = 0; i < otRows.length; i++) otRows[i].hidden = !hasOvertime(book);
     byId("repairPartsHint").textContent = partsRuleText(book);
-    byId("materialHint").textContent = partsRuleText(book);
     byId("repairLaborReadout").textContent = laborDetailText(repairQuote.labor, book);
     byId("replaceLaborReadout").textContent = laborDetailText(replaceQuote.labor, book);
     paintList("repairParts", state.repair.parts, book, "part");
     paintList("equipLines", state.replacement.equipment, book, "equip");
-    paintList("materialLines", state.replacement.materials, book, "part");
-    var mark = SETTINGS.replacementLineMarkups;
-    paintLump("craneSell", state.replacement.craneCost, mark.cranePercent);
-    paintLump("subSell", state.replacement.subCost, mark.subcontractorPercent);
-    paintLump("freightSell", state.replacement.freightCost, SETTINGS.freight.markupPercent);
-    paintLump("recoverySell", state.replacement.recoveryCost, mark.recoveryPercent);
-    paintLump("nitrogenSell", state.replacement.nitrogenCost, mark.nitrogenPercent);
-    paintLump("brazingSell", state.replacement.brazingCost, mark.brazingPercent);
-    paintLump("evacuationSell", state.replacement.evacuationCost, mark.evacuationPercent);
-    paintLump("electricianSell", state.replacement.electricianCost, mark.subcontractorPercent);
-    paintRefrigerant(state.replacement);
+    paintExtraPreviews(book);
     paintYn();
     byId("repairPartsTotal").textContent = formatMoney(groupByLabel(repairQuote, "Parts").sellCents);
     byId("repairLaborTotal").textContent = formatMoney(groupByLabel(repairQuote, "Labor").sellCents);
@@ -1460,13 +1693,56 @@
     if (job) job.focus();
   }
 
+  function toggleExtraMenu() {
+    var menu = byId("extraMenu");
+    var opener = byId("extraMenuBtn");
+    if (!menu || !opener) return;
+    var open = menu.hidden;
+    menu.hidden = !open;
+    opener.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function addExtra(typeId) {
+    if (!extraTypeById(typeId)) return;
+    syncFromDom();
+    state.replacement.extras.push(blankExtra(typeId));
+    persist();
+    renderExtras();
+    paint();
+    var menu = byId("extraMenu");
+    if (menu) menu.hidden = true;
+    var opener = byId("extraMenuBtn");
+    if (opener) opener.setAttribute("aria-expanded", "false");
+    var cards = byId("extraLines").querySelectorAll(".extra");
+    var last = cards[cards.length - 1];
+    var focus = last && last.querySelector("select, input");
+    if (focus) focus.focus();
+  }
+
+  function removeExtra(btn) {
+    var card = btn;
+    while (card && card !== document.body) {
+      if (card.getAttribute && card.getAttribute("data-uid") && card.getAttribute("data-type")) break;
+      card = card.parentElement;
+    }
+    if (!card || card === document.body) return;
+    syncFromDom();
+    var uid = card.getAttribute("data-uid");
+    state.replacement.extras = (state.replacement.extras || []).filter(function (r) { return r.uid !== uid; });
+    persist();
+    renderExtras();
+    paint();
+  }
+
   function onClick(e) {
     var btn = e.target;
     while (btn && btn.tagName !== "BUTTON") btn = btn.parentElement;
     if (!btn) return;
     if (btn.id === "addPart") { addRow("repairParts"); return; }
     if (btn.id === "addEquip") { addRow("equipLines"); return; }
-    if (btn.id === "addMaterial") { addRow("materialLines"); return; }
+    if (btn.id === "extraMenuBtn") { toggleExtraMenu(); return; }
+    if (btn.getAttribute("data-add-extra")) { addExtra(btn.getAttribute("data-add-extra")); return; }
+    if (btn.getAttribute("data-remove-extra") != null) { removeExtra(btn); return; }
     if (btn.id === "clearBtn") { clearAll(); return; }
     if (btn.id === "emailBtn") { sendEmail(); return; }
     if (btn.id === "pdfBtn") { savePdf(); return; }
@@ -1511,6 +1787,7 @@
     state = loadState();
     bumpSeq(state);
     buildBookSelect();
+    buildExtraMenu();
     fillStaticLabels();
     fillInputs();
     paint();

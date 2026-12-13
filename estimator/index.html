@@ -144,61 +144,13 @@
         <button type="button" class="add" id="addEquip">Add equipment</button>
       </div>
 
-      <div class="card">
-        <h2>Material</h2>
-        <p class="hint" id="materialHint"></p>
-        <div id="materialLines"></div>
-        <button type="button" class="add" id="addMaterial">Add material</button>
+      <div class="card no-print" id="adder">
+        <h2>Add item</h2>
+        <p class="hint">Refrigerant, freight, crane, and the other extras stay off the quote until you add them.</p>
+        <button type="button" class="add" id="extraMenuBtn" aria-expanded="false" aria-controls="extraMenu">Add item</button>
+        <div id="extraMenu" class="menu" hidden></div>
       </div>
-
-      <div class="card">
-        <h2>Installation costs</h2>
-        <label class="lbl" for="craneCost">Crane <span class="muted" data-markup="cranePercent"></span>
-          <input id="craneCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="craneSell"></p>
-        <label class="lbl" for="subCost">Other subcontractors <span class="muted" data-markup="subcontractorPercent"></span>
-          <input id="subCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="subSell"></p>
-        <label class="lbl" for="freightCost">Freight <span class="muted" data-markup="freight"></span>
-          <input id="freightCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="freightSell"></p>
-        <div class="split">
-          <label class="lbl" for="refrigerantQty">R410A pounds
-            <input id="refrigerantQty" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
-          </label>
-          <label class="lbl" for="refrigerantUnitCost">R410A $/lb <span class="muted" data-markup="refrigerantPercent"></span>
-            <input id="refrigerantUnitCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-          </label>
-        </div>
-        <p class="preview" id="refrigerantSell"></p>
-        <label class="lbl" for="recoveryCost">Recovery <span class="muted" data-markup="recoveryPercent"></span>
-          <input id="recoveryCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="recoverySell"></p>
-        <label class="lbl" for="nitrogenCost">Nitrogen <span class="muted" data-markup="nitrogenPercent"></span>
-          <input id="nitrogenCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="nitrogenSell"></p>
-        <label class="lbl" for="brazingCost">Acetylene, brazing, solder <span class="muted" data-markup="brazingPercent"></span>
-          <input id="brazingCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="brazingSell"></p>
-        <label class="lbl" for="evacuationCost">Refrigerant evacuation <span class="muted" data-markup="evacuationPercent"></span>
-          <input id="evacuationCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="evacuationSell"></p>
-      </div>
-
-      <div class="card">
-        <h2>Electrician</h2>
-        <label class="lbl" for="electricianCost">Electrician <span class="muted" data-markup="subcontractorPercent"></span>
-          <input id="electricianCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="preview" id="electricianSell"></p>
-      </div>
+      <div id="extraLines"></div>
 
       <p class="hint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
 
