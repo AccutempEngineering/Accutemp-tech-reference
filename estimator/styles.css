@@ -115,6 +115,31 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .yn-btns button[aria-pressed="true"] { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 .yn.site .yn-btns button { min-height: 48px; }
 
+.menu { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.menu button {
+  min-height: 44px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #b8b8b8;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+}
+.extra-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.extra-head h2 { margin: 0; }
+.iconx {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #b8b8b8;
+  background: #ffffff;
+  color: #8d1d18;
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
 .add, .textbtn, .quiet, .primary, .secondary { font-weight: 700; }
 .add {
   width: 100%;

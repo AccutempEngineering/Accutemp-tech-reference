@@ -133,8 +133,9 @@ var ESTIMATOR_SETTINGS = {
     cost: 0
   },
 
-  /* Replacement freight. Prefilled on a new quote. 0% markup means
-     the customer pays this amount and Accutemp's cost is the same. */
+  /* Freight is not on a new quote. It is added from replacementExtras.
+     defaultCost prefills the cost when a tech adds Freight. 0% markup
+     means the customer pays that amount and Accutemp's cost is the same. */
   freight: {
     defaultCost: 50,
     markupPercent: 0
@@ -158,38 +159,58 @@ var ESTIMATOR_SETTINGS = {
      the quote is carrying those hours. Repair / T&M does not use this. */
   laborBufferPercent: 25,
 
-  /* Replacement line markups. These are markups on cost, not margins.
-     sell = cost x (1 + percent/100).
-     Equipment at 35% on $3,200 is $4,320, and that line's own margin
-     is 25.93%, not 35%. See the note at the top of this file.
-     Material lines are NOT in this list. Material uses the price book
-     (Bow tiers, or State flat 10%). */
+  /* Equipment line markup. Not a margin. See the note at the top.
+     $3,200 at 35% sells for $4,320, and that line's own margin is 25.93%.
+     Other replacement extras are in replacementExtras below, not here. */
   replacementLineMarkups: {
-    equipmentPercent: 35,
-    cranePercent: 20,
-    subcontractorPercent: 20,
-    refrigerantPercent: 200,
-    recoveryPercent: 0,
-    nitrogenPercent: 0,
-    brazingPercent: 0,
-    evacuationPercent: 0
+    equipmentPercent: 35
   },
 
-  /* Starting values on a new replacement quote.
-     Refrigerant is a price per pound. Pounds start blank, so nothing
-     is charged until someone enters a quantity.
-     Recovery, nitrogen, brazing, and evacuation start blank.
-     The BuildOps sample quote used R410A at $10/lb, recovery $100,
-     nitrogen $100, brazing $50, and evacuation $50. Type those here
-     if a new quote should start with them filled in.
-     Freight's starting amount is freight.defaultCost above, not here. */
-  replacementDefaults: {
-    refrigerantUnitCost: 10,
-    recoveryCost: 0,
-    nitrogenCost: 0,
-    brazingCost: 0,
-    evacuationCost: 0
-  },
+  /* Refrigerant gases. markupPercent is on the $/lb the tech enters.
+     Only R-410A at 200% is confirmed. Every other gas defaults to
+     200% until the branch confirms a different markup. Change one
+     gas here without touching the page.
+     defaultUnitCost prefills $/lb when that gas is chosen. null means
+     the cost box starts blank so the tech enters the actual cost.
+     The old BuildOps example used R-410A at $10/lb. Leave this null
+     unless you want that cost filled in automatically. */
+  refrigerantDefaultMarkupPercent: 200,
+  refrigerants: [
+    { id: "r454b", label: "R-454B", markupPercent: 200, defaultUnitCost: null },
+    { id: "r32", label: "R-32", markupPercent: 200, defaultUnitCost: null },
+    { id: "r410a", label: "R-410A", markupPercent: 200, defaultUnitCost: null },
+    { id: "r22", label: "R-22", markupPercent: 200, defaultUnitCost: null },
+    { id: "r407c", label: "R-407C", markupPercent: 200, defaultUnitCost: null },
+    { id: "r404a", label: "R-404A", markupPercent: 200, defaultUnitCost: null },
+    { id: "r134a", label: "R-134a", markupPercent: 200, defaultUnitCost: null },
+    { id: "r448a", label: "R-448A", markupPercent: 200, defaultUnitCost: null },
+    { id: "r449a", label: "R-449A", markupPercent: 200, defaultUnitCost: null },
+    { id: "other", label: "Other", markupPercent: 200, defaultUnitCost: null }
+  ],
+
+  /* Optional replacement lines. Hidden until a tech adds one.
+     To add a new type, copy a block. kind is:
+       refrigerant     gas, pounds, and $/lb
+       lump            one cost field (recovery, freight, crane, ...)
+       described-lump  a name plus a cost (subcontractors)
+       material        description, qty, unit cost, price-book tiers
+     markupPercent is ignored for material (the price book sets it)
+     and for refrigerant (each gas has its own markup).
+     defaultCost prefills a lump when it is added. null starts blank.
+     group is "installation" or "electrician".
+     repeatable items can be added more than once. */
+  replacementExtras: [
+    { id: "refrigerant", label: "Refrigerant", kind: "refrigerant", repeatable: true, group: "installation" },
+    { id: "recovery", label: "Recovery", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },
+    { id: "nitrogen", label: "Nitrogen", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },
+    { id: "brazing", label: "Acetylene / brazing / solder", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },
+    { id: "evacuation", label: "Refrigerant evacuation", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },
+    /* Cost and markup come from freight above ($50 at 0%). */
+    { id: "freight", label: "Freight", kind: "lump", flat: true, repeatable: true, group: "installation" },
+    { id: "crane", label: "Crane", kind: "lump", markupPercent: 20, defaultCost: null, repeatable: true, group: "installation" },
+    { id: "subcontractor", label: "Subcontractor", kind: "described-lump", markupPercent: 20, defaultCost: null, repeatable: true, group: "electrician" },
+    { id: "material", label: "Other material", kind: "material", repeatable: true, group: "installation" }
+  ],
 
   /* Email Estimate sends a mailto to this mailbox.
      This address must stay in this file only. The page never shows it.
