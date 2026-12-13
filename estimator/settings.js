@@ -39,7 +39,7 @@
       (equipment, material, freight, fees, and labor at the internal
       rate, including the hour buffer). The truck charge is part of
       the line-markup total. Its cost stays $0 unless you set
-      truck.cost below, so the truck does not increase the cost side.
+      truckCost below, so the truck does not increase the cost side.
       The suggestion is a replacement bottom line. It is not an extra
       charge added on top of the lines.
 
@@ -124,14 +124,22 @@ var ESTIMATOR_SETTINGS = {
     { upTo: null, markupPercent: 125 }
   ],
 
-  /* Truck charge sell price. cost is what Accutemp counts in the margin.
-     BuildOps shows the truck charge at $0 cost. Raise cost if the
-     branch wants the truck to reduce margin. */
-  truck: {
-    repair: 65,
-    replacement: 100,
-    cost: 0
+  /* Truck charge by price book and mode.
+     The key is the price book id (bow, state, contract).
+     contract is Contract Commercial.
+     tm is Repair / T&M. quoted is Replacement / Install.
+     Contract Commercial is $100 in both modes.
+     Bow and State are $65 on T&M and $100 on quoted work.
+     Changing the price book on the page updates the truck line. */
+  truckCharge: {
+    bow: { tm: 65, quoted: 100 },
+    state: { tm: 65, quoted: 100 },
+    contract: { tm: 100, quoted: 100 }
   },
+
+  /* What Accutemp counts for the truck in the margin.
+     $0 matches BuildOps. Raise it if the truck should reduce margin. */
+  truckCost: 0,
 
   /* Freight is not on a new quote. It is added from replacementExtras.
      defaultCost prefills the cost when a tech adds Freight. 0% markup

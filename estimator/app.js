@@ -555,8 +555,8 @@
     var i;
     for (i = 0; i < rows.length; i++) pushPart(parts, book, rows[i]);
     var truck = newGroup("Truck");
-    var truckCost = dollarsToCents(SETTINGS.truck.cost);
-    var truckSell = dollarsToCents(SETTINGS.truck.repair);
+    var truckCost = dollarsToCents(truckCostDollars());
+    var truckSell = dollarsToCents(truckSellDollars(book, "repair"));
     pushLine(truck, {
       label: "Truck charge",
       costCents: truckCost,
@@ -603,8 +603,8 @@
       pushExtra(dest, extras[i], book);
     }
     var truck = newGroup("Truck");
-    var truckCost = dollarsToCents(SETTINGS.truck.cost);
-    var truckSell = dollarsToCents(SETTINGS.truck.replacement);
+    var truckCost = dollarsToCents(truckCostDollars());
+    var truckSell = dollarsToCents(truckSellDollars(book, "replacement"));
     pushLine(truck, {
       label: "Truck charge",
       costCents: truckCost,
@@ -1380,6 +1380,8 @@
     paintList("equipLines", state.replacement.equipment, book, "equip");
     paintExtraPreviews(book);
     paintYn();
+    byId("truckRepairAmt").textContent = formatMoney(dollarsToCents(truckSellDollars(book, "repair")));
+    byId("truckReplaceAmt").textContent = formatMoney(dollarsToCents(truckSellDollars(book, "replacement")));
     byId("repairPartsTotal").textContent = formatMoney(groupByLabel(repairQuote, "Parts").sellCents);
     byId("repairLaborTotal").textContent = formatMoney(groupByLabel(repairQuote, "Labor").sellCents);
     byId("repairTruckTotal").textContent = formatMoney(groupByLabel(repairQuote, "Truck").sellCents);
@@ -1762,8 +1764,16 @@
       nodes[i].textContent = formatPercent(pct) + " markup";
     }
     byId("bufferPct").textContent = formatPercent(SETTINGS.laborBufferPercent);
-    byId("truckRepairAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.repair));
-    byId("truckReplaceAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.replacement));
+  }
+
+  function truckSellDollars(book, mode) {
+    var table = SETTINGS.truckCharge || {};
+    var row = table[book && book.id] || table.bow || { tm: 65, quoted: 100 };
+    return mode === "replacement" ? row.quoted : row.tm;
+  }
+
+  function truckCostDollars() {
+    return SETTINGS.truckCost != null ? SETTINGS.truckCost : 0;
   }
 
   function buildBookSelect() {

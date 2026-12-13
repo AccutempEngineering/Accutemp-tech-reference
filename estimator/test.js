@@ -85,7 +85,7 @@ repair.repair.parts = [{ description: "Gasket", qty: "1", unitCost: "495.16" }];
 var rq = E.quoteFromState(repair);
 check(line(rq, "Labor", "Hours").sellCents === 232000, "16 hrs Bow -> $2,320");
 check(line(rq, "Parts", "Gasket").sellCents === 123790, "repair part uses the tier");
-check(line(rq, "Truck", "Truck charge").sellCents === 6500, "repair truck is $65");
+check(line(rq, "Truck", "Truck charge").sellCents === 6500, "Bow T&M truck is $65");
 check(E.formatMoney(rq.sellCents) === "$3,622.90", "repair customer total");
 check(E.formatMoney(rq.costCents) === "$1,855.16", "repair internal cost");
 check(rq.marginText === "48.79%", "repair margin");
@@ -129,7 +129,19 @@ check(line(pq, "Installation", "Labor").sellCents === 290000, "16 hrs with buffe
 check(line(pq, "Installation", "Labor").costCents === 170000, "buffered hours cost Accutemp $1,700");
 check(line(pq, "Installation", "R-410A refrigerant").sellCents === 3000, "R-410A $10 at 200% is $30");
 check(line(pq, "Installation", "Recovery").sellCents === 10000, "recovery at 0% stays $100");
-check(line(pq, "Truck", "Truck charge").sellCents === 10000, "replacement truck is $100");
+check(line(pq, "Truck", "Truck charge").sellCents === 10000, "Bow replacement truck is $100");
+function truckSell(bookId, mode) {
+  var s = E.blankState();
+  s.mode = mode;
+  s.priceBookId = bookId;
+  if (mode === "repair") s.repair.parts = [];
+  else s.replacement.extras = [];
+  return line(E.quoteFromState(s), "Truck", "Truck charge").sellCents;
+}
+check(truckSell("contract", "repair") === 10000, "Contract Commercial T&M truck is $100");
+check(truckSell("bow", "repair") === 6500, "Bow T&M truck is $65");
+check(truckSell("state", "repair") === 6500, "State T&M truck is $65");
+check(truckSell("bow", "replacement") === 10000 && truckSell("state", "replacement") === 10000 && truckSell("contract", "replacement") === 10000, "every replacement truck is $100");
 check(E.formatMoney(pq.sellCents) === "$7,700.00", "replacement line-markup total");
 check(E.formatMoney(pq.costCents) === "$5,260.00", "replacement cost to Accutemp");
 check(pq.marginText === "31.69%", "replacement margin");
