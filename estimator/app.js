@@ -305,12 +305,11 @@
   function laborDetailText(labor, book) {
     var rows = [];
     var rate = formatMoney(dollarsToCents(book.laborRate));
+    rows.push("Price book: " + book.label);
     if (labor.buffer) {
       rows.push("Estimated " + formatHours(labor.estimatedStraight) + " hrs + " + formatPercent(labor.buffer) + " buffer = " + formatHours(labor.billStraight) + " billable hrs");
-      rows.push("Customer labor: " + formatHours(labor.billStraight) + " hrs \u00d7 " + rate + " = " + formatMoney(labor.straightSell));
-    } else {
-      rows.push(formatHours(labor.billStraight) + " hrs \u00d7 " + rate + " = " + formatMoney(labor.straightSell));
     }
+    rows.push(formatHours(labor.billStraight) + " hrs \u00d7 " + rate + " = " + formatMoney(labor.straightSell));
     if (labor.otOn) {
       var otRate = formatMoney(dollarsToCents(book.overtimeRate));
       if (labor.buffer) {
@@ -318,7 +317,6 @@
       }
       rows.push("Overtime: " + formatHours(labor.billOt) + " hrs \u00d7 " + otRate + " = " + formatMoney(labor.otSell));
     }
-    rows.push("Internal cost: " + formatHours(labor.costHours) + " hrs \u00d7 " + formatMoney(dollarsToCents(SETTINGS.internalLaborCostPerHour)) + " = " + formatMoney(labor.costCents));
     return rows.join("\n");
   }
 
@@ -1455,9 +1453,6 @@
       pct = key === "freight" ? SETTINGS.freight.markupPercent : marks[key];
       nodes[i].textContent = formatPercent(pct) + " markup";
     }
-    var rate = formatMoney(dollarsToCents(SETTINGS.internalLaborCostPerHour)) + "/hr";
-    var rates = document.querySelectorAll(".internal-rate");
-    for (i = 0; i < rates.length; i++) rates[i].textContent = rate;
     byId("bufferPct").textContent = formatPercent(SETTINGS.laborBufferPercent);
     byId("truckRepairAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.repair));
     byId("truckReplaceAmt").textContent = formatMoney(dollarsToCents(SETTINGS.truck.replacement));

@@ -46,7 +46,7 @@
     <div class="only-repair">
       <div class="card">
         <h2>Labor</h2>
-        <p class="hint">Billed at the price-book rate. No hour buffer on T&amp;M. Margin counts labor at <span class="internal-rate"></span>.</p>
+        <p class="hint">Billed at the price-book rate. No hour buffer on T&amp;M.</p>
         <label class="lbl" for="repairHours">Labor hours
           <input id="repairHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
         </label>
@@ -126,7 +126,7 @@
 
       <div class="card">
         <h2>Labor</h2>
-        <p class="hint">Estimated hours plus a <span id="bufferPct"></span> buffer. Billable hours use the price-book rate and are counted at <span class="internal-rate"></span>.</p>
+        <p class="hint">Estimated hours plus a <span id="bufferPct"></span> buffer. Billable hours use the price-book rate.</p>
         <label class="lbl" for="replaceHours">Estimated hours
           <input id="replaceHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
         </label>
@@ -215,7 +215,7 @@
           <div class="sumrow grand"><span>Customer total</span><span id="replaceCustomerTotal"></span></div>
           <div class="sumrow"><span>Cost to Accutemp</span><span id="replaceCost"></span></div>
           <div class="sumrow"><span>Margin</span><span id="replaceMargin"></span></div>
-          <p class="hint">Margin = (price - cost) / price. Labor on the cost side uses the internal rate, including buffered hours.</p>
+          <p class="hint">Margin = (price - cost) / price.</p>
           <div id="replaceFlag" hidden></div>
         </div>
       </div>

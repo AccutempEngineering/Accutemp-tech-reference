@@ -223,7 +223,8 @@ check(body.indexOf("Access / rigging: Yes") !== -1, "email has access / rigging"
 check(body.indexOf("Curb adapter needed: No") !== -1, "email has curb adapter");
 check(body.indexOf("1) COMPRESSOR") !== -1 && body.indexOf("$4,320.00") !== -1 && body.indexOf("$3,200.00") !== -1, "email has equipment cost and sell");
 check(body.indexOf("16.00 hrs") !== -1 && body.indexOf("20.00 billable hrs") !== -1, "email has estimated and billable hours");
-check(body.indexOf("$2,900.00") !== -1 && body.indexOf("$1,700.00") !== -1, "email has labor sell and internal cost");
+check(body.indexOf("Price book: Bow") !== -1 && body.indexOf("$145.00") !== -1 && body.indexOf("$2,900.00") !== -1, "email labor shows the price book, billable rate, and sell");
+check(body.indexOf("$85") === -1 && body.indexOf("$1,700.00") === -1, "email does not show the labor cost rate or labor cost dollars");
 check(body.indexOf("TRUCK CHARGE") !== -1 && body.indexOf("$100.00") !== -1, "email has the truck");
 check(body.indexOf("Customer total: $7,700.00") !== -1, "email has the total");
 check(body.indexOf("Cost to Accutemp: $5,260.00") !== -1, "email has Accutemp cost");
@@ -243,6 +244,7 @@ var pdfText = E.pdfBlocks(repl, E.quoteFromState(repl)).map(function (b) { retur
 check(pdfText.indexOf("1) COMPRESSOR") !== -1 && pdfText.indexOf("4) R410A REFRIGERANT") !== -1, "PDF lists numbered item names");
 check(pdfText.indexOf("Site walked: Yes") !== -1 && pdfText.indexOf("Crane needed: No") !== -1 && pdfText.indexOf("Curb adapter needed: No") !== -1, "PDF includes the site-walk checklist");
 check(pdfText.indexOf("RED FLAG. Under the 35% floor. Suggested customer total for 35%: $8,092.31") !== -1, "PDF includes the red flag");
+check(pdfText.indexOf("$85") === -1 && pdfText.indexOf("$1,700.00") === -1 && pdfText.indexOf("$145.00") !== -1, "PDF shows the billable rate and hides labor cost");
 check(pdfText.indexOf(addr) === -1 && pdfText.toLowerCase().indexOf(addr.split("@")[0].toLowerCase()) === -1, "PDF text does not contain the mailbox");
 var pdfYellow = E.pdfBlocks(yellow, yq).map(function (b) { return b.text; }).join("\n");
 check(pdfYellow.indexOf("YELLOW FLAG. Above the 35% floor but below 40%. Suggested customer total for 40%: $5,416.67") !== -1, "PDF includes the yellow flag");
@@ -254,7 +256,11 @@ check(mail.href.indexOf("mailto:" + addr + "?subject=") === 0, "mailto uses the 
 var repairMail = E.emailFromState(repair);
 check(repairMail.body.indexOf("Site walk: not used on Repair / T&M") !== -1, "repair email says site walk is not used");
 check(repairMail.body.indexOf("$2,320.00") !== -1 && repairMail.body.indexOf("$1,237.90") !== -1, "repair email has labor and part sell");
-check(repairMail.body.indexOf("Internal cost: $1,855.16") !== -1, "repair email has internal cost");
+check(repairMail.body.indexOf("Internal cost: $1,855.16") !== -1, "repair email still has the job internal cost total");
+check(repairMail.body.indexOf("$85") === -1 && repairMail.body.indexOf("$1,360.00") === -1, "repair email does not show labor cost");
+check(E.settings.internalLaborCostPerHour === 85, "the labor cost rate stays in settings");
+var laborShown = line(pq, "Installation", "Labor").detail || line(pq, "Installation", "Labor").emailLines.join("\n");
+check(laborShown.indexOf("$85") === -1 && laborShown.indexOf("1,700") === -1, "on-screen labor detail hides labor cost");
 check(repairMail.body.indexOf("At or above the 40% warn margin.") !== -1, "repair email includes the green margin status");
 check(repairMail.body.indexOf("1) HOURS\n") !== -1, "repair email numbers the labor line");
 check(E.emailFromState(low).body.indexOf("RED FLAG. Under the 35% floor. Suggested customer total for 35%: $2,092.31") !== -1, "a low repair margin is a red flag in the email");
