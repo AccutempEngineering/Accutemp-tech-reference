@@ -74,13 +74,14 @@
         <div class="sumrow grand"><span>Customer total</span><span id="repairCustomerTotal"></span></div>
         <div class="sumrow"><span>Internal cost</span><span id="repairInternal"></span></div>
         <div class="sumrow"><span>Margin</span><span id="repairMargin"></span></div>
+        <div id="repairFlag" hidden></div>
       </div>
     </div>
 
     <div class="only-replacement">
       <div id="walkBanner" class="warn" role="alert">
         <strong>Site not walked.</strong>
-        The customer total, Save PDF, and Email Estimate stay off until you mark Site walked as Yes.
+        The customer total, Save PDF, Share PDF, and Email Estimate stay off until you mark Site walked as Yes.
       </div>
 
       <div class="card">
@@ -234,9 +235,11 @@
   <div class="actions-inner">
     <button type="button" class="primary" id="emailBtn">Email Estimate</button>
     <button type="button" class="secondary" id="pdfBtn">Save PDF</button>
+    <button type="button" class="secondary" id="shareBtn">Share PDF</button>
   </div>
 </div>
 
+<script src="jspdf.umd.min.js"></script>
 <script src="settings.js"></script>
 <script src="app.js"></script>
 </body>

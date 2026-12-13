@@ -157,10 +157,39 @@
     return (neg ? "-" : "") + whole + "." + (frac < 10 ? "0" : "") + frac + "%";
   }
 
-  function isUnderTarget(sellCents, costCents) {
+  /* red: under the floor. yellow: at the floor, below the warn margin.
+     green: at or above the warn margin. none: no price and no cost. */
+  function marginStatus(sellCents, costCents) {
     var h = marginHundredths(sellCents, costCents);
-    if (h == null) return costCents > 0;
-    return h < Math.round(Number(SETTINGS.targetMarginPercent) * 100);
+    var floor = Math.round(Number(SETTINGS.targetMarginPercent) * 100);
+    var warnPct = SETTINGS.warnMarginPercent;
+    var warn = warnPct == null ? null : Math.round(Number(warnPct) * 100);
+    if (h == null) {
+      if (costCents > 0) {
+        return {
+          level: "red",
+          marginText: "n/a",
+          suggestedCents: suggestedPriceCents(costCents, SETTINGS.targetMarginPercent)
+        };
+      }
+      return { level: "none", marginText: "n/a", suggestedCents: null };
+    }
+    var text = formatMarginFromHundredths(h);
+    if (h < floor) {
+      return {
+        level: "red",
+        marginText: text,
+        suggestedCents: suggestedPriceCents(costCents, SETTINGS.targetMarginPercent)
+      };
+    }
+    if (warn != null && warn > floor && h < warn) {
+      return {
+        level: "yellow",
+        marginText: text,
+        suggestedCents: suggestedPriceCents(costCents, warnPct)
+      };
+    }
+    return { level: "green", marginText: text, suggestedCents: null };
   }
 
   function bookById(id) {
@@ -297,12 +326,25 @@
     return "Cost " + formatMoney(costCents) + " \u00b7 Markup " + formatPercent(pct) + " \u00b7 Sell " + formatMoney(sellCents);
   }
 
+  function lumpEmailLines(costCents, sellCents, pct, flat) {
+    var head = (flat ? "Flat " : "Cost ") + formatMoney(costCents);
+    return [head + " | markup " + formatPercent(pct) + " | sell " + formatMoney(sellCents)];
+  }
+
   function partDetail(p, row) {
     var qty = parseQty(row.qty, 1);
     if (qty === 1) {
       return "Cost " + formatMoney(p.unitCostCents) + " \u00b7 Markup " + formatPercent(p.markupPercent) + " \u00b7 Sell " + formatMoney(p.sellCents);
     }
     return formatQty(qty) + " \u00d7 " + formatMoney(p.unitCostCents) + " \u00b7 Markup " + formatPercent(p.markupPercent) + " \u00b7 Unit " + formatMoney(p.unitSellCents) + " \u00b7 Cost " + formatMoney(p.costCents) + " \u00b7 Sell " + formatMoney(p.sellCents);
+  }
+
+  function partEmailLines(p, row) {
+    var qty = parseQty(row.qty, 1);
+    if (qty === 1) {
+      return ["Qty 1 x " + formatMoney(p.unitCostCents) + " cost | markup " + formatPercent(p.markupPercent) + " | sell " + formatMoney(p.sellCents)];
+    }
+    return ["Qty " + formatQty(qty) + " x " + formatMoney(p.unitCostCents) + " cost | markup " + formatPercent(p.markupPercent) + " | unit " + formatMoney(p.unitSellCents) + " | sell " + formatMoney(p.sellCents)];
   }
 
   function markedUpLump(raw, pct) {
@@ -324,7 +366,7 @@
     return !String(row.description || "").trim() && !String(row[costField] || "").trim();
   }
 
-  function addLump(group, label, raw, pct) {
+  function addLump(group, label, raw, pct, flat) {
     if (!String(raw == null ? "" : raw).trim()) return;
     var lump = markedUpLump(raw, pct);
     if (lump.costCents <= 0 && lump.sellCents <= 0) return;
@@ -333,7 +375,8 @@
       costCents: lump.costCents,
       sellCents: lump.sellCents,
       markupPercent: pct,
-      detail: lumpDetail(lump.costCents, lump.sellCents, pct)
+      detail: lumpDetail(lump.costCents, lump.sellCents, pct),
+      emailLines: lumpEmailLines(lump.costCents, lump.sellCents, pct, flat)
     });
   }
 
@@ -345,7 +388,8 @@
       costCents: p.costCents,
       sellCents: p.sellCents,
       markupPercent: p.markupPercent,
-      detail: partDetail(p, row)
+      detail: partDetail(p, row),
+      emailLines: partEmailLines(p, row)
     });
   }
 
@@ -358,11 +402,12 @@
     var cost = extendCents(unit, qty);
     var sell = extendCents(unitSell, qty);
     pushLine(group, {
-      label: "R410A",
+      label: "R410A refrigerant",
       costCents: cost,
       sellCents: sell,
       markupPercent: pct,
-      detail: formatQty(qty) + " lb \u00d7 " + formatMoney(unit) + " \u00b7 Markup " + formatPercent(pct) + " \u00b7 Cost " + formatMoney(cost) + " \u00b7 Sell " + formatMoney(sell)
+      detail: formatQty(qty) + " lb \u00d7 " + formatMoney(unit) + " \u00b7 Markup " + formatPercent(pct) + " \u00b7 Cost " + formatMoney(cost) + " \u00b7 Sell " + formatMoney(sell),
+      emailLines: ["Qty " + formatQty(qty) + " lb x " + formatMoney(unit) + " cost | markup " + formatPercent(pct) + " | sell " + formatMoney(sell)]
     });
   }
 
@@ -375,7 +420,7 @@
       cost += groups[i].costCents;
     }
     var replacement = mode === "replacement";
-    var under = replacement ? isUnderTarget(sell, cost) : false;
+    var status = marginStatus(sell, cost);
     return {
       mode: mode,
       modeLabel: replacement ? "Replacement / Install" : "Repair / T&M",
@@ -386,9 +431,9 @@
       groups: groups,
       sellCents: sell,
       costCents: cost,
-      marginText: formatMarginFromHundredths(marginHundredths(sell, cost)),
-      underTarget: under,
-      suggestedCents: under ? suggestedPriceCents(cost, SETTINGS.targetMarginPercent) : null,
+      marginText: status.marginText,
+      flag: status.level,
+      suggestedCents: status.suggestedCents,
       labor: labor
     };
   }
@@ -402,7 +447,8 @@
       label: "Hours",
       costCents: labor.costCents,
       sellCents: labor.sellCents,
-      detail: laborDetailText(labor, book)
+      detail: laborDetailText(labor, book),
+      emailLines: laborDetailText(labor, book).split("\n")
     });
     var parts = newGroup("Parts");
     var rows = P.parts || [];
@@ -415,7 +461,8 @@
       label: "Truck charge",
       costCents: truckCost,
       sellCents: truckSell,
-      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell)
+      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
+      emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
     });
     return finishQuote("repair", book, [laborGroup, parts, truck], labor);
   }
@@ -435,7 +482,8 @@
         costCents: lump.costCents,
         sellCents: lump.sellCents,
         markupPercent: mark.equipmentPercent,
-        detail: lumpDetail(lump.costCents, lump.sellCents, mark.equipmentPercent)
+        detail: lumpDetail(lump.costCents, lump.sellCents, mark.equipmentPercent),
+        emailLines: lumpEmailLines(lump.costCents, lump.sellCents, mark.equipmentPercent, false)
       });
     }
     var inst = newGroup("Installation");
@@ -444,13 +492,14 @@
       label: "Labor",
       costCents: labor.costCents,
       sellCents: labor.sellCents,
-      detail: laborDetailText(labor, book)
+      detail: laborDetailText(labor, book),
+      emailLines: laborDetailText(labor, book).split("\n")
     });
     var materials = R.materials || [];
     for (i = 0; i < materials.length; i++) pushPart(inst, book, materials[i]);
     addLump(inst, "Crane", R.craneCost, mark.cranePercent);
     addLump(inst, "Other subcontractors", R.subCost, mark.subcontractorPercent);
-    addLump(inst, "Freight", R.freightCost, SETTINGS.freight.markupPercent);
+    addLump(inst, "Freight", R.freightCost, SETTINGS.freight.markupPercent, true);
     addRefrigerant(inst, R);
     addLump(inst, "Recovery", R.recoveryCost, mark.recoveryPercent);
     addLump(inst, "Nitrogen", R.nitrogenCost, mark.nitrogenPercent);
@@ -465,7 +514,8 @@
       label: "Truck charge",
       costCents: truckCost,
       sellCents: truckSell,
-      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell)
+      detail: "Cost " + formatMoney(truckCost) + " \u00b7 Sell " + formatMoney(truckSell),
+      emailLines: ["Cost " + formatMoney(truckCost) + " | sell " + formatMoney(truckSell)]
     });
     return finishQuote("replacement", book, [equip, inst, elec, truck], labor);
   }
@@ -511,36 +561,55 @@
       add("Curb adapter needed: " + ynText(R.curb));
     }
     add("");
-    var i, g, li, detailLines, d;
+    var n = 1;
+    var i, g, li, emailLines, d, itemLines;
     for (i = 0; i < quote.groups.length; i++) {
       g = quote.groups[i];
       add(g.label.toUpperCase());
-      if (!g.lines.length) add("  None entered.");
-      for (li = 0; li < g.lines.length; li++) {
-        add("  " + g.lines[li].label);
-        detailLines = String(g.lines[li].detail || "").split("\n");
-        for (d = 0; d < detailLines.length; d++) {
-          if (detailLines[d]) add("    " + detailLines[d]);
-        }
+      add("");
+      if (!g.lines.length) {
+        add("None entered.");
+        add("");
       }
-      add("  " + g.label + " total: " + formatMoney(g.sellCents));
+      for (li = 0; li < g.lines.length; li++) {
+        add(n + ") " + String(g.lines[li].label || "").toUpperCase());
+        itemLines = g.lines[li].emailLines;
+        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        for (d = 0; d < itemLines.length; d++) {
+          if (itemLines[d]) add("   " + itemLines[d]);
+        }
+        add("");
+        n += 1;
+      }
+      add(g.label + " total: " + formatMoney(g.sellCents));
       add("");
     }
     add("Customer total: " + formatMoney(quote.sellCents));
     add((quote.mode === "replacement" ? "Cost to Accutemp: " : "Internal cost: ") + formatMoney(quote.costCents));
-    add("Margin: " + quote.marginText);
-    if (quote.mode === "replacement") {
-      add("Target margin: " + formatPercent(SETTINGS.targetMarginPercent));
-      if (quote.underTarget) {
-        add("UNDER TARGET. Suggested customer total: " + formatMoney(quote.suggestedCents));
-      } else {
-        add("Meets the " + formatPercent(SETTINGS.targetMarginPercent) + " margin target.");
-      }
-    }
+    emailLines = flagEmailLines(quote);
+    for (i = 0; i < emailLines.length; i++) add(emailLines[i]);
     add("");
     add("Notes:");
     add(String(stateObj.notes || "").trim() || "(none)");
     return lines.join("\n");
+  }
+
+  function flagEmailLines(quote) {
+    var floor = formatPercent(SETTINGS.targetMarginPercent);
+    var warn = formatPercent(SETTINGS.warnMarginPercent);
+    var lines = [
+      "Margin: " + quote.marginText,
+      "Target margin: " + floor,
+      "Warn margin: " + warn
+    ];
+    if (quote.flag === "red") {
+      lines.push("RED FLAG. Under the " + floor + " floor. Suggested customer total for " + floor + ": " + formatMoney(quote.suggestedCents));
+    } else if (quote.flag === "yellow") {
+      lines.push("YELLOW FLAG. Above the " + floor + " floor but below " + warn + ". Suggested customer total for " + warn + ": " + formatMoney(quote.suggestedCents));
+    } else if (quote.flag === "green") {
+      lines.push("At or above the " + warn + " warn margin.");
+    }
+    return lines;
   }
 
   function subjectLine(stateObj, quote) {
@@ -971,29 +1040,46 @@
     }
   }
 
-  function paintFlag(quote) {
-    var el = byId("replaceFlag");
+  function marginClass(level) {
+    if (level === "red") return "bad";
+    if (level === "yellow") return "mid";
+    if (level === "green") return "good";
+    return "";
+  }
+
+  function paintFlag(el, quote) {
     while (el.firstChild) el.removeChild(el.firstChild);
-    var target = formatPercent(SETTINGS.targetMarginPercent);
-    if (!quote.underTarget) {
-      if (quote.sellCents > 0) {
-        el.hidden = false;
-        el.className = "oknote";
-        el.textContent = "Margin " + quote.marginText + " meets the " + target + " target.";
-      } else {
-        el.hidden = true;
-        el.textContent = "";
-      }
+    var floor = formatPercent(SETTINGS.targetMarginPercent);
+    var warn = formatPercent(SETTINGS.warnMarginPercent);
+    var title, p;
+    if (quote.flag === "none") {
+      el.hidden = true;
+      el.className = "oknote";
       return;
     }
     el.hidden = false;
-    el.className = "flag";
-    var title = document.createElement("strong");
-    title.textContent = "Under the " + target + " target";
-    var p = document.createElement("p");
-    p.textContent = "Margin is " + quote.marginText + ". Suggested customer total: " + formatMoney(quote.suggestedCents) + ".";
-    el.appendChild(title);
-    el.appendChild(p);
+    if (quote.flag === "red") {
+      el.className = "flag";
+      title = document.createElement("strong");
+      title.textContent = "Under the " + floor + " floor";
+      p = document.createElement("p");
+      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + floor + ": " + formatMoney(quote.suggestedCents) + ".";
+      el.appendChild(title);
+      el.appendChild(p);
+      return;
+    }
+    if (quote.flag === "yellow") {
+      el.className = "flag-yellow";
+      title = document.createElement("strong");
+      title.textContent = "Above the " + floor + " floor, below " + warn;
+      p = document.createElement("p");
+      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + warn + ": " + formatMoney(quote.suggestedCents) + ".";
+      el.appendChild(title);
+      el.appendChild(p);
+      return;
+    }
+    el.className = "oknote";
+    el.textContent = "Margin " + quote.marginText + " is at or above the " + warn + " warn margin.";
   }
 
   function paint() {
@@ -1034,6 +1120,8 @@
     byId("repairCustomerTotal").textContent = formatMoney(repairQuote.sellCents);
     byId("repairInternal").textContent = formatMoney(repairQuote.costCents);
     byId("repairMargin").textContent = repairQuote.marginText;
+    byId("repairMargin").className = marginClass(repairQuote.flag);
+    paintFlag(byId("repairFlag"), repairQuote);
     var walked = state.replacement.siteWalked === "yes";
     byId("walkBanner").hidden = walked;
     byId("replaceLock").hidden = walked;
@@ -1044,12 +1132,13 @@
       byId("replaceCost").textContent = formatMoney(replaceQuote.costCents);
       var marginEl = byId("replaceMargin");
       marginEl.textContent = replaceQuote.marginText;
-      marginEl.className = replaceQuote.underTarget ? "bad" : "good";
-      paintFlag(replaceQuote);
+      marginEl.className = marginClass(replaceQuote.flag);
+      paintFlag(byId("replaceFlag"), replaceQuote);
     }
     var ok = canExport(state);
     byId("emailBtn").disabled = !ok;
     byId("pdfBtn").disabled = !ok;
+    byId("shareBtn").disabled = !ok;
     byId("printHead").textContent = [
       "Accutemp Bow quote estimate",
       "Job / customer: " + (oneLine(state.jobName) || "(not entered)"),
@@ -1111,6 +1200,205 @@
     paint();
   }
 
+  function pdfSafe(s) {
+    return String(s || "")
+      .replace(/\u00d7/g, "x")
+      .replace(/\u00b7/g, "|")
+      .replace(/[\u2013\u2014]/g, "-")
+      .replace(/\u2192/g, "->")
+      .replace(/[^\n\r\t\u0020-\u00FF]/g, "?");
+  }
+
+  function isoDate(d) {
+    var y = d.getFullYear();
+    var m = d.getMonth() + 1;
+    var day = d.getDate();
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return y + "-" + pad(m) + "-" + pad(day);
+  }
+
+  function pdfFileName(stateObj, date) {
+    var job = oneLine(stateObj.jobName) || "Untitled";
+    job = job.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "Untitled";
+    if (job.length > 60) job = job.slice(0, 60).trim();
+    return "Estimate - " + job + " - " + isoDate(date || new Date()) + ".pdf";
+  }
+
+  function pdfBlocks(stateObj, quote) {
+    var blocks = [];
+    function add(kind, text) { blocks.push({ kind: kind, text: pdfSafe(text || "") }); }
+    add("title", "Accutemp Bow quote estimate");
+    add("meta", "Date: " + isoDate(new Date()));
+    add("meta", "Job / customer: " + (oneLine(stateObj.jobName) || "(not entered)"));
+    add("meta", "Tech: " + (oneLine(stateObj.techName) || "(not entered)"));
+    add("meta", "Price book: " + quote.bookLabel);
+    add("meta", "Labor rate: " + formatMoney(quote.laborRateCents) + "/hr");
+    if (quote.overtimeRateCents != null) add("meta", "Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
+    add("meta", "Mode: " + quote.modeLabel);
+    add("gap");
+    add("section", "SITE WALK");
+    if (quote.mode === "repair") {
+      add("meta", "Site walk: not used on Repair / T&M");
+    } else {
+      var R = stateObj.replacement || {};
+      if (R.siteWalked !== "yes") add("meta", "NOT WALKED. Do not treat this as a finished quote.");
+      add("meta", "Site walked: " + ynText(R.siteWalked));
+      add("meta", "Crane needed: " + ynText(R.crane));
+      add("meta", "Electrical needed: " + ynText(R.electrical));
+      add("meta", "Access / rigging: " + ynText(R.access));
+      add("meta", "Curb adapter needed: " + ynText(R.curb));
+    }
+    add("gap");
+    var n = 1;
+    var i, g, li, itemLines, d;
+    for (i = 0; i < quote.groups.length; i++) {
+      g = quote.groups[i];
+      add("section", g.label.toUpperCase());
+      if (!g.lines.length) add("meta", "None entered.");
+      for (li = 0; li < g.lines.length; li++) {
+        add("item", n + ") " + String(g.lines[li].label || "").toUpperCase());
+        itemLines = g.lines[li].emailLines;
+        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        for (d = 0; d < itemLines.length; d++) {
+          if (itemLines[d]) add("detail", itemLines[d]);
+        }
+        add("rule");
+        n += 1;
+      }
+      add("groupTotal", g.label + " total: " + formatMoney(g.sellCents));
+      add("gap");
+    }
+    add("grand", "Customer total: " + formatMoney(quote.sellCents));
+    add("meta", (quote.mode === "replacement" ? "Cost to Accutemp: " : "Internal cost: ") + formatMoney(quote.costCents));
+    var flags = flagEmailLines(quote);
+    for (i = 0; i < flags.length; i++) {
+      add(i === flags.length - 1 && quote.flag !== "none" ? "flag" : "meta", flags[i]);
+    }
+    add("gap");
+    add("section", "NOTES");
+    add("note", String(stateObj.notes || "").trim() || "(none)");
+    return blocks;
+  }
+
+  function drawEstimatePdf(doc, blocks, flag) {
+    var left = 48;
+    var right = 564;
+    var width = right - left;
+    var y = 54;
+    function continued() {
+      doc.addPage();
+      y = 48;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(80, 80, 80);
+      doc.text("Accutemp Bow quote estimate", left, y);
+      y += 18;
+    }
+    function ensure(h) {
+      if (y + h > 740) continued();
+    }
+    var i, b, size, style, color, indent, lines, h, bg;
+    for (i = 0; i < blocks.length; i++) {
+      b = blocks[i];
+      if (b.kind === "gap") { y += 8; continue; }
+      if (b.kind === "rule") {
+        ensure(12);
+        doc.setDrawColor(150);
+        doc.setLineWidth(1);
+        doc.line(left, y, right, y);
+        y += 10;
+        continue;
+      }
+      if (b.kind === "title") { size = 16; style = "bold"; color = [20, 50, 79]; indent = 0; }
+      else if (b.kind === "section") { size = 12; style = "bold"; color = [20, 50, 79]; indent = 0; }
+      else if (b.kind === "item") { size = 11; style = "bold"; color = [17, 17, 17]; indent = 0; }
+      else if (b.kind === "detail") { size = 10; style = "normal"; color = [40, 40, 40]; indent = 18; }
+      else if (b.kind === "grand" || b.kind === "groupTotal") { size = b.kind === "grand" ? 13 : 11; style = "bold"; color = [20, 50, 79]; indent = 0; }
+      else if (b.kind === "flag") {
+        size = 11;
+        style = "bold";
+        indent = 8;
+        if (flag === "red") color = [109, 20, 16];
+        else if (flag === "yellow") color = [92, 67, 0];
+        else color = [20, 70, 28];
+      } else {
+        size = 10;
+        style = "normal";
+        color = [17, 17, 17];
+        indent = 0;
+      }
+      doc.setFont("helvetica", style);
+      doc.setFontSize(size);
+      lines = doc.splitTextToSize(b.text || "", width - indent - (b.kind === "flag" ? 8 : 0));
+      h = lines.length * (size + 3);
+      ensure(h + (b.kind === "flag" ? 10 : 4));
+      if (b.kind === "flag") {
+        if (flag === "red") bg = [253, 236, 234];
+        else if (flag === "yellow") bg = [255, 248, 225];
+        else bg = [234, 244, 234];
+        doc.setFillColor(bg[0], bg[1], bg[2]);
+        doc.rect(left, y - 2, width, h + 8, "F");
+      }
+      doc.setTextColor(color[0], color[1], color[2]);
+      doc.text(lines, left + indent, y + size);
+      y += h + (b.kind === "title" ? 8 : b.kind === "section" ? 6 : b.kind === "item" ? 2 : b.kind === "flag" ? 12 : 3);
+    }
+  }
+
+  function buildEstimatePdf(stateObj, quote) {
+    var lib = typeof window !== "undefined" ? window.jspdf : null;
+    if (!lib || !lib.jsPDF) return null;
+    var doc = new lib.jsPDF({ unit: "pt", format: "letter", compress: false });
+    drawEstimatePdf(doc, pdfBlocks(stateObj, quote), quote.flag);
+    return doc.output("blob");
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function sharePdf() {
+    syncFromDom();
+    persist();
+    if (!canExport(state)) return;
+    var quote = quoteFromState(state);
+    var blob = buildEstimatePdf(state, quote);
+    if (!blob) {
+      window.alert("Share PDF could not build the file. Reload and try again.");
+      return;
+    }
+    var name = pdfFileName(state);
+    var file;
+    try {
+      file = new File([blob], name, { type: "application/pdf" });
+    } catch (e) {
+      downloadBlob(blob, name);
+      return;
+    }
+    var payload = { files: [file], title: name };
+    var can = false;
+    try {
+      can = !!(navigator.canShare && navigator.canShare(payload));
+    } catch (err) {
+      can = false;
+    }
+    if (!can) {
+      downloadBlob(blob, name);
+      return;
+    }
+    navigator.share(payload).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      downloadBlob(blob, name);
+    });
+  }
+
   function sendEmail() {
     syncFromDom();
     persist();
@@ -1152,6 +1440,7 @@
     if (btn.id === "clearBtn") { clearAll(); return; }
     if (btn.id === "emailBtn") { sendEmail(); return; }
     if (btn.id === "pdfBtn") { savePdf(); return; }
+    if (btn.id === "shareBtn") { sharePdf(); return; }
     if (btn.getAttribute("data-remove") != null) { removeRow(btn); return; }
     if (btn.getAttribute("data-mode-btn")) { setMode(btn.getAttribute("data-mode-btn")); return; }
     if (btn.getAttribute("data-val")) { setCheck(btn); return; }
@@ -1229,6 +1518,10 @@
     parseMoneyToCents: parseMoneyToCents,
     hasOvertime: hasOvertime,
     billHours: billHours,
+    marginStatus: marginStatus,
+    pdfBlocks: pdfBlocks,
+    pdfFileName: pdfFileName,
+    buildEstimatePdf: buildEstimatePdf,
     currentEmail: currentEmail
   };
 

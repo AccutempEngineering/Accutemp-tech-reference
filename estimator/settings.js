@@ -40,10 +40,22 @@
       rate, including the hour buffer). The truck charge is part of
       the line-markup total. Its cost stays $0 unless you set
       truck.cost below, so the truck does not increase the cost side.
-      If the line-markup total is under a 35% margin, the page shows
-      a red flag and this suggested customer total. The suggestion
-      is a replacement bottom line. It is not an extra charge added
-      on top of the lines.
+      The suggestion is a replacement bottom line. It is not an extra
+      charge added on top of the lines.
+
+   FLOOR AND WARN MARGIN
+   targetMarginPercent (35) is the floor.
+   warnMarginPercent (40) is the second mark.
+   Both are margins: (price - cost) / price.
+   The customer total that hits a margin M is cost / (1 - M/100).
+
+   Under 35%: red flag, and the customer total that hits 35%.
+   From 35% up to but not including 40%: yellow flag. The quote is
+   above the floor but below 40%, and the page shows the customer
+   total that would hit 40%.
+   40% or more: green. No warning flag.
+   Repair / T&M uses these same two marks. Change either number
+   below and the colors, the email, and the PDF follow it.
 
    OVERTIME
    Leave overtimeRate as null until the branch sets a dollar amount.
@@ -129,9 +141,15 @@ var ESTIMATOR_SETTINGS = {
     markupPercent: 0
   },
 
-  /* Replacement target. See the "TWO DIFFERENT 35% NUMBERS" note above.
-     margin = (price - cost) / price. */
+  /* Floor and warn margin. See "FLOOR AND WARN MARGIN" at the top.
+     margin = (price - cost) / price.
+     Under the floor: red, with the price that hits the floor.
+     From the floor up to but not including the warn margin: yellow,
+     with the price that hits the warn margin.
+     At or above the warn margin: green, no warning flag.
+     Keep the warn margin higher than the floor. */
   targetMarginPercent: 35,
+  warnMarginPercent: 40,
 
   /* Added to estimated replacement hours before billing.
      25 means billable hours = estimated hours x 1.25.
