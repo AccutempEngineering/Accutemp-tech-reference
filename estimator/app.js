@@ -19,6 +19,32 @@
     return typeof n === "number" && isFinite(n);
   }
 
+  /* Customer total and the suggested price round UP to the next whole
+     dollar so the price charged is never below the line total. Exact
+     dollars stay put. Line items keep cents. Margin still uses the
+     line total before this roundup. */
+  function ceilToDollarCents(cents) {
+    var n = Math.round(Number(cents));
+    if (!finite(n) || n <= 0) return n < 0 ? 0 : (finite(n) ? n : 0);
+    var rem = n % 100;
+    if (rem === 0) return n;
+    return n + (100 - rem);
+  }
+
+  function formatDollars(cents) {
+    var n = Math.round(Number(cents));
+    if (!finite(n)) n = 0;
+    var neg = n < 0;
+    var dollars = Math.floor(Math.abs(n) / 100);
+    var s = String(dollars);
+    var out = "";
+    while (s.length > 3) {
+      out = "," + s.slice(-3) + out;
+      s = s.slice(0, -3);
+    }
+    return (neg ? "-$" : "$") + s + out;
+  }
+
   function formatMoney(cents) {
     var n = Math.round(Number(cents));
     if (!finite(n)) n = 0;
@@ -157,8 +183,15 @@
     return (neg ? "-" : "") + whole + "." + (frac < 10 ? "0" : "") + frac + "%";
   }
 
-  /* red: under the floor. yellow: at the floor, below the warn margin.
-     green: at or above the warn margin. none: no price and no cost. */
+  function warnOn() {
+    var w = SETTINGS.warnMarginPercent;
+    var floor = Number(SETTINGS.targetMarginPercent);
+    return w != null && isFinite(Number(w)) && Number(w) > floor;
+  }
+
+  /* red: under the floor. yellow: only when warnMarginPercent is a
+     number above the floor. green: at or above the floor (or the warn
+     margin, when that band is on). none: no price and no cost. */
   function marginStatus(sellCents, costCents) {
     var h = marginHundredths(sellCents, costCents);
     var floor = Math.round(Number(SETTINGS.targetMarginPercent) * 100);
@@ -182,7 +215,7 @@
         suggestedCents: suggestedPriceCents(costCents, SETTINGS.targetMarginPercent)
       };
     }
-    if (warn != null && warn > floor && h < warn) {
+    if (warnOn() && h < warn) {
       return {
         level: "yellow",
         marginText: text,
@@ -419,6 +452,7 @@
     }
     var replacement = mode === "replacement";
     var status = marginStatus(sell, cost);
+    var suggested = status.suggestedCents == null ? null : ceilToDollarCents(status.suggestedCents);
     return {
       mode: mode,
       modeLabel: replacement ? "Replacement / Install" : "Repair / T&M",
@@ -428,10 +462,11 @@
       overtimeRateCents: hasOvertime(book) ? dollarsToCents(book.overtimeRate) : null,
       groups: groups,
       sellCents: sell,
+      customerTotalCents: ceilToDollarCents(sell),
       costCents: cost,
       marginText: status.marginText,
       flag: status.level,
-      suggestedCents: status.suggestedCents,
+      suggestedCents: suggested,
       labor: labor
     };
   }
@@ -582,8 +617,7 @@
       add(g.label + " total: " + formatMoney(g.sellCents));
       add("");
     }
-    add("Customer total: " + formatMoney(quote.sellCents));
-    add((quote.mode === "replacement" ? "Cost to Accutemp: " : "Internal cost: ") + formatMoney(quote.costCents));
+    add("Customer total: " + formatDollars(quote.customerTotalCents));
     emailLines = flagEmailLines(quote);
     for (i = 0; i < emailLines.length; i++) add(emailLines[i]);
     add("");
@@ -594,25 +628,25 @@
 
   function flagEmailLines(quote) {
     var floor = formatPercent(SETTINGS.targetMarginPercent);
-    var warn = formatPercent(SETTINGS.warnMarginPercent);
     var lines = [
       "Margin: " + quote.marginText,
-      "Target margin: " + floor,
-      "Warn margin: " + warn
+      "Target margin: " + floor
     ];
+    if (warnOn()) lines.push("Warn margin: " + formatPercent(SETTINGS.warnMarginPercent));
     if (quote.flag === "red") {
-      lines.push("RED FLAG. Under the " + floor + " floor. Suggested customer total for " + floor + ": " + formatMoney(quote.suggestedCents));
-    } else if (quote.flag === "yellow") {
-      lines.push("YELLOW FLAG. Above the " + floor + " floor but below " + warn + ". Suggested customer total for " + warn + ": " + formatMoney(quote.suggestedCents));
+      lines.push("RED FLAG. Under the " + floor + " floor. Suggested customer total for " + floor + ": " + formatDollars(quote.suggestedCents));
+    } else if (quote.flag === "yellow" && warnOn()) {
+      lines.push("YELLOW FLAG. Above the " + floor + " floor but below " + formatPercent(SETTINGS.warnMarginPercent) + ". Suggested customer total for " + formatPercent(SETTINGS.warnMarginPercent) + ": " + formatDollars(quote.suggestedCents));
     } else if (quote.flag === "green") {
-      lines.push("At or above the " + warn + " warn margin.");
+      if (warnOn()) lines.push("At or above the " + formatPercent(SETTINGS.warnMarginPercent) + " warn margin.");
+      else lines.push("At or above the " + floor + " target.");
     }
     return lines;
   }
 
   function subjectLine(stateObj, quote) {
     var name = oneLine(stateObj.jobName) || "Bow estimate";
-    return name + " \u2014 " + formatMoney(quote.sellCents);
+    return name + " \u2014 " + formatDollars(quote.customerTotalCents);
   }
 
   function emailFromState(stateObj) {
@@ -1048,7 +1082,7 @@
   function paintFlag(el, quote) {
     while (el.firstChild) el.removeChild(el.firstChild);
     var floor = formatPercent(SETTINGS.targetMarginPercent);
-    var warn = formatPercent(SETTINGS.warnMarginPercent);
+    var warn = warnOn() ? formatPercent(SETTINGS.warnMarginPercent) : "";
     var title, p;
     if (quote.flag === "none") {
       el.hidden = true;
@@ -1061,23 +1095,24 @@
       title = document.createElement("strong");
       title.textContent = "Under the " + floor + " floor";
       p = document.createElement("p");
-      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + floor + ": " + formatMoney(quote.suggestedCents) + ".";
+      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + floor + ": " + formatDollars(quote.suggestedCents) + ".";
       el.appendChild(title);
       el.appendChild(p);
       return;
     }
-    if (quote.flag === "yellow") {
+    if (quote.flag === "yellow" && warn) {
       el.className = "flag-yellow";
       title = document.createElement("strong");
       title.textContent = "Above the " + floor + " floor, below " + warn;
       p = document.createElement("p");
-      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + warn + ": " + formatMoney(quote.suggestedCents) + ".";
+      p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + warn + ": " + formatDollars(quote.suggestedCents) + ".";
       el.appendChild(title);
       el.appendChild(p);
       return;
     }
     el.className = "oknote";
-    el.textContent = "Margin " + quote.marginText + " is at or above the " + warn + " warn margin.";
+    if (warn) el.textContent = "Margin " + quote.marginText + " is at or above the " + warn + " warn margin.";
+    else el.textContent = "Margin " + quote.marginText + " is at or above the " + floor + " target.";
   }
 
   function paint() {
@@ -1115,8 +1150,7 @@
     byId("repairPartsTotal").textContent = formatMoney(groupByLabel(repairQuote, "Parts").sellCents);
     byId("repairLaborTotal").textContent = formatMoney(groupByLabel(repairQuote, "Labor").sellCents);
     byId("repairTruckTotal").textContent = formatMoney(groupByLabel(repairQuote, "Truck").sellCents);
-    byId("repairCustomerTotal").textContent = formatMoney(repairQuote.sellCents);
-    byId("repairInternal").textContent = formatMoney(repairQuote.costCents);
+    byId("repairCustomerTotal").textContent = formatDollars(repairQuote.customerTotalCents);
     byId("repairMargin").textContent = repairQuote.marginText;
     byId("repairMargin").className = marginClass(repairQuote.flag);
     paintFlag(byId("repairFlag"), repairQuote);
@@ -1126,8 +1160,7 @@
     byId("replaceOut").hidden = !walked;
     if (walked) {
       renderGroups(byId("replaceDetail"), replaceQuote.groups);
-      byId("replaceCustomerTotal").textContent = formatMoney(replaceQuote.sellCents);
-      byId("replaceCost").textContent = formatMoney(replaceQuote.costCents);
+      byId("replaceCustomerTotal").textContent = formatDollars(replaceQuote.customerTotalCents);
       var marginEl = byId("replaceMargin");
       marginEl.textContent = replaceQuote.marginText;
       marginEl.className = marginClass(replaceQuote.flag);
@@ -1266,8 +1299,7 @@
       add("groupTotal", g.label + " total: " + formatMoney(g.sellCents));
       add("gap");
     }
-    add("grand", "Customer total: " + formatMoney(quote.sellCents));
-    add("meta", (quote.mode === "replacement" ? "Cost to Accutemp: " : "Internal cost: ") + formatMoney(quote.costCents));
+    add("grand", "Customer total: " + formatDollars(quote.customerTotalCents));
     var flags = flagEmailLines(quote);
     for (i = 0; i < flags.length; i++) {
       add(i === flags.length - 1 && quote.flag !== "none" ? "flag" : "meta", flags[i]);
@@ -1500,6 +1532,7 @@
   root.BowEstimator = {
     settings: SETTINGS,
     formatMoney: formatMoney,
+    formatDollars: formatDollars,
     formatPercent: formatPercent,
     formatHours: formatHours,
     blankState: blankState,

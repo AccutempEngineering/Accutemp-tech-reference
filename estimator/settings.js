@@ -45,17 +45,16 @@
 
    FLOOR AND WARN MARGIN
    targetMarginPercent (35) is the floor.
-   warnMarginPercent (40) is the second mark.
-   Both are margins: (price - cost) / price.
+   Margin = (price - cost) / price.
    The customer total that hits a margin M is cost / (1 - M/100).
 
+   With warnMarginPercent set to null, there are two states:
    Under 35%: red flag, and the customer total that hits 35%.
-   From 35% up to but not including 40%: yellow flag. The quote is
-   above the floor but below 40%, and the page shows the customer
-   total that would hit 40%.
-   40% or more: green. No warning flag.
-   Repair / T&M uses these same two marks. Change either number
-   below and the colors, the email, and the PDF follow it.
+   35% and above: green. No warning.
+   The yellow band is off. To turn it back on, set warnMarginPercent
+   to a number above the floor (for example 40). Do not delete the
+   yellow-flag code. While it is null, the page, email, and PDF do
+   not mention that second percent.
 
    OVERTIME
    Leave overtimeRate as null until the branch sets a dollar amount.
@@ -141,15 +140,16 @@ var ESTIMATOR_SETTINGS = {
     markupPercent: 0
   },
 
-  /* Floor and warn margin. See "FLOOR AND WARN MARGIN" at the top.
-     margin = (price - cost) / price.
+  /* Floor margin. margin = (price - cost) / price.
      Under the floor: red, with the price that hits the floor.
-     From the floor up to but not including the warn margin: yellow,
-     with the price that hits the warn margin.
-     At or above the warn margin: green, no warning flag.
-     Keep the warn margin higher than the floor. */
+     At or above the floor: green. No warning.
+     warnMarginPercent is the optional yellow band. It is off while
+     null. To re-enable it, set a number above the floor, for example
+     40. A margin from the floor up to but not including that number
+     then shows a yellow flag and the price that would hit it.
+     Leave the yellow-flag code in place. */
   targetMarginPercent: 35,
-  warnMarginPercent: 40,
+  warnMarginPercent: null,
 
   /* Added to estimated replacement hours before billing.
      25 means billable hours = estimated hours x 1.25.
