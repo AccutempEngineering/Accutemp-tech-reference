@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#14324f">
+<title>Bow Quote Estimator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="repair">
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Accutemp Bow · Commercial Service</p>
+    <h1>Quote Estimator</h1>
+    <p class="tagline">Field estimate for the branch. Not a customer invoice.</p>
+  </div>
+</header>
+<div class="print-only wrap" id="printHead"></div>
+<main class="wrap">
+  <p id="boot-error" class="warn" hidden><strong>The estimator did not load.</strong> Check the signal and reload.</p>
+  <noscript><p class="warn"><strong>JavaScript is off.</strong> Turn it on to build an estimate.</p></noscript>
+
+  <form id="estimator" autocomplete="off" novalidate>
+    <div class="card">
+      <label class="lbl" for="jobName">Job / customer
+        <input id="jobName" type="text" autocapitalize="words" placeholder="Customer or job name">
+      </label>
+      <label class="lbl" for="techName">Tech name
+        <input id="techName" type="text" autocapitalize="words" placeholder="Your name">
+      </label>
+    </div>
+
+    <div class="seg no-print" role="group" aria-label="Quote mode">
+      <button type="button" data-mode-btn="repair" aria-pressed="true">Repair / T&amp;M</button>
+      <button type="button" data-mode-btn="replacement" aria-pressed="false">Replacement / Install</button>
+    </div>
+
+    <div class="card">
+      <label class="lbl" for="priceBook">Price book
+        <select id="priceBook"></select>
+      </label>
+      <p class="note" id="bookNote"></p>
+    </div>
+
+    <div class="only-repair">
+      <div class="card">
+        <h2>Labor</h2>
+        <p class="hint">Billed at the price-book rate. No hour buffer on T&amp;M. Margin counts labor at <span class="internal-rate"></span>.</p>
+        <label class="lbl" for="repairHours">Labor hours
+          <input id="repairHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ot-row" hidden>
+          <label class="lbl" for="repairOt">Overtime hours
+            <input id="repairOt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <p class="readout" id="repairLaborReadout"></p>
+      </div>
+
+      <div class="card">
+        <h2>Parts</h2>
+        <p class="hint" id="repairPartsHint"></p>
+        <div id="repairParts"></div>
+        <button type="button" class="add" id="addPart">Add part</button>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <h2>Totals</h2>
+        <p class="hint">Truck charge is a flat <span id="truckRepairAmt"></span> on Repair / T&amp;M.</p>
+        <div class="sumrow"><span>Parts</span><span id="repairPartsTotal"></span></div>
+        <div class="sumrow"><span>Labor</span><span id="repairLaborTotal"></span></div>
+        <div class="sumrow"><span>Truck</span><span id="repairTruckTotal"></span></div>
+        <div class="sumrow grand"><span>Customer total</span><span id="repairCustomerTotal"></span></div>
+        <div class="sumrow"><span>Internal cost</span><span id="repairInternal"></span></div>
+        <div class="sumrow"><span>Margin</span><span id="repairMargin"></span></div>
+      </div>
+    </div>
+
+    <div class="only-replacement">
+      <div id="walkBanner" class="warn" role="alert">
+        <strong>Site not walked.</strong>
+        The customer total, Save PDF, and Email Estimate stay off until you mark Site walked as Yes.
+      </div>
+
+      <div class="card">
+        <h2>Site walk</h2>
+        <div class="yn site" data-check="siteWalked" role="group" aria-labelledby="q-walk">
+          <span class="q" id="q-walk">Site walked?</span>
+          <div class="yn-btns">
+            <button type="button" data-val="yes">Yes</button>
+            <button type="button" data-val="no">No</button>
+          </div>
+        </div>
+        <div class="yn" data-check="crane" role="group" aria-labelledby="q-crane">
+          <span class="q" id="q-crane">Crane needed?</span>
+          <div class="yn-btns">
+            <button type="button" data-val="yes">Yes</button>
+            <button type="button" data-val="no">No</button>
+          </div>
+        </div>
+        <div class="yn" data-check="electrical" role="group" aria-labelledby="q-elec">
+          <span class="q" id="q-elec">Electrical needed?</span>
+          <div class="yn-btns">
+            <button type="button" data-val="yes">Yes</button>
+            <button type="button" data-val="no">No</button>
+          </div>
+        </div>
+        <div class="yn" data-check="access" role="group" aria-labelledby="q-access">
+          <span class="q" id="q-access">Access / rigging?</span>
+          <div class="yn-btns">
+            <button type="button" data-val="yes">Yes</button>
+            <button type="button" data-val="no">No</button>
+          </div>
+        </div>
+        <div class="yn" data-check="curb" role="group" aria-labelledby="q-curb">
+          <span class="q" id="q-curb">Curb adapter needed?</span>
+          <div class="yn-btns">
+            <button type="button" data-val="yes">Yes</button>
+            <button type="button" data-val="no">No</button>
+          </div>
+        </div>
+        <p class="hint">Checklist answers are included in the email.</p>
+      </div>
+
+      <div class="card">
+        <h2>Labor</h2>
+        <p class="hint">Estimated hours plus a <span id="bufferPct"></span> buffer. Billable hours use the price-book rate and are counted at <span class="internal-rate"></span>.</p>
+        <label class="lbl" for="replaceHours">Estimated hours
+          <input id="replaceHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ot-row" hidden>
+          <label class="lbl" for="replaceOt">Estimated overtime hours
+            <input id="replaceOt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <p class="readout" id="replaceLaborReadout"></p>
+      </div>
+
+      <div class="card">
+        <h2>Equipment</h2>
+        <p class="hint"><span data-markup="equipmentPercent"></span>. Equipment does not use the parts tiers.</p>
+        <div id="equipLines"></div>
+        <button type="button" class="add" id="addEquip">Add equipment</button>
+      </div>
+
+      <div class="card">
+        <h2>Material</h2>
+        <p class="hint" id="materialHint"></p>
+        <div id="materialLines"></div>
+        <button type="button" class="add" id="addMaterial">Add material</button>
+      </div>
+
+      <div class="card">
+        <h2>Installation costs</h2>
+        <label class="lbl" for="craneCost">Crane <span class="muted" data-markup="cranePercent"></span>
+          <input id="craneCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="craneSell"></p>
+        <label class="lbl" for="subCost">Other subcontractors <span class="muted" data-markup="subcontractorPercent"></span>
+          <input id="subCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="subSell"></p>
+        <label class="lbl" for="freightCost">Freight <span class="muted" data-markup="freight"></span>
+          <input id="freightCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="freightSell"></p>
+        <div class="split">
+          <label class="lbl" for="refrigerantQty">R410A pounds
+            <input id="refrigerantQty" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="lbl" for="refrigerantUnitCost">R410A $/lb <span class="muted" data-markup="refrigerantPercent"></span>
+            <input id="refrigerantUnitCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <p class="preview" id="refrigerantSell"></p>
+        <label class="lbl" for="recoveryCost">Recovery <span class="muted" data-markup="recoveryPercent"></span>
+          <input id="recoveryCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="recoverySell"></p>
+        <label class="lbl" for="nitrogenCost">Nitrogen <span class="muted" data-markup="nitrogenPercent"></span>
+          <input id="nitrogenCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="nitrogenSell"></p>
+        <label class="lbl" for="brazingCost">Acetylene, brazing, solder <span class="muted" data-markup="brazingPercent"></span>
+          <input id="brazingCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="brazingSell"></p>
+        <label class="lbl" for="evacuationCost">Refrigerant evacuation <span class="muted" data-markup="evacuationPercent"></span>
+          <input id="evacuationCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="evacuationSell"></p>
+      </div>
+
+      <div class="card">
+        <h2>Electrician</h2>
+        <label class="lbl" for="electricianCost">Electrician <span class="muted" data-markup="subcontractorPercent"></span>
+          <input id="electricianCost" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="preview" id="electricianSell"></p>
+      </div>
+
+      <p class="hint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
+
+      <div id="replaceLock" class="warn">
+        <strong>Total locked.</strong>
+        Walk the site and choose Yes to see the customer total and turn on export.
+      </div>
+
+      <div id="replaceOut" hidden>
+        <h2>Quote</h2>
+        <div id="replaceDetail"></div>
+        <div class="card totalcard" aria-live="polite">
+          <div class="sumrow grand"><span>Customer total</span><span id="replaceCustomerTotal"></span></div>
+          <div class="sumrow"><span>Cost to Accutemp</span><span id="replaceCost"></span></div>
+          <div class="sumrow"><span>Margin</span><span id="replaceMargin"></span></div>
+          <p class="hint">Margin = (price - cost) / price. Labor on the cost side uses the internal rate, including buffered hours.</p>
+          <div id="replaceFlag" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="lbl" for="notes">Notes
+        <textarea id="notes" placeholder="Scope, model, or anything the office should see"></textarea>
+      </label>
+    </div>
+
+    <button type="button" class="quiet no-print" id="clearBtn">Clear/New</button>
+  </form>
+</main>
+
+<div class="actions no-print">
+  <div class="actions-inner">
+    <button type="button" class="primary" id="emailBtn">Email Estimate</button>
+    <button type="button" class="secondary" id="pdfBtn">Save PDF</button>
+  </div>
+</div>
+
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 /* Accutemp Field Reference offline support.
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
-   Bump VERSION when this file's caching rules change. The supplyfinder/ page has its own worker and is left alone. */
-var VERSION = "accutemp-ref-v2";
+   Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
+var VERSION = "accutemp-ref-v3";
 var CORE = ["./", "index.html", "app.js", "styles.css", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg"];
@@ -50,6 +50,8 @@ self.addEventListener("fetch", function (e) {
   var scope = new URL(self.registration.scope);
   if (url.origin !== location.origin || url.pathname.indexOf(scope.pathname) !== 0) return;
   if (url.pathname.indexOf(scope.pathname + "supplyfinder/") === 0) return; // supply finder handles itself
+  var estimatorPath = scope.pathname + "estimator";
+  if (url.pathname === estimatorPath || url.pathname.indexOf(estimatorPath + "/") === 0) return; // quote estimator is a separate page
   var isNav = req.mode === "navigate";
   var isCards = /\/cards\.js$/.test(url.pathname);
   e.respondWith(fromNetwork(req).then(function (res) {

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bow estimator checks</title>
+<style>
+  body { margin: 16px; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #ececec; color: #111; }
+  h1 { font-size: 20px; color: #14324f; }
+  li { margin: 4px 0; }
+  .pass { color: #1b5e20; }
+  .fail { color: #8d1d18; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Bow estimator checks</h1>
+<p>Not part of the quote page. The full check is <code>node estimator/test.js</code>.</p>
+<ul id="out"></ul>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var E = window.BowEstimator;
+  var out = document.getElementById("out");
+  var failed = 0;
+  function check(cond, msg) {
+    var li = document.createElement("li");
+    li.className = cond ? "pass" : "fail";
+    li.textContent = (cond ? "PASS  " : "FAIL  ") + msg;
+    out.appendChild(li);
+    if (!cond) failed++;
+  }
+  function money(cost, book) {
+    return E.formatMoney(E.pricePart(book || "bow", cost, "1").sellCents);
+  }
+  check(money("495.16") === "$1,237.90", "Bow $495.16 -> $1,237.90");
+  check(money("1.63") === "$5.09", "Bow $1.63 -> $5.09");
+  check(money("162.45") === "$460.06", "Bow $162.45 -> $460.06");
+  check(money("216.49") === "$575.86", "Bow $216.49 -> $575.86");
+  check(money("951.92") === "$2,141.82", "Bow $951.92 -> $2,141.82");
+  check(money("216.49", "state") === "$238.14", "State $216.49 -> $238.14");
+  var s = E.blankState();
+  s.mode = "repair";
+  s.priceBookId = "bow";
+  s.repair.hours = "16";
+  s.repair.parts = [];
+  var q = E.quoteFromState(s);
+  var labor = q.groups[0].lines[0];
+  check(E.formatMoney(labor.sellCents) === "$2,320.00", "16 hrs Bow -> $2,320");
+  check(E.formatMoney(E.applyMarkupCents(E.parseMoneyToCents("3200"), 35)) === "$4,320.00", "$3,200 at 35% line markup -> $4,320");
+  check(E.formatMoney(E.suggestedPriceCents(E.parseMoneyToCents("3200"), 35)) === "$4,923.08", "$3,200 at a 35% margin -> $4,923.08");
+  var summary = document.createElement("p");
+  summary.textContent = failed ? failed + " failed" : "All shown checks passed.";
+  document.body.appendChild(summary);
+})();
+</script>
+</body>
+</html>
