@@ -99,7 +99,7 @@ low.repair.hours = "16";
 low.repair.parts = [];
 var lq = E.quoteFromState(low);
 check(line(lq, "Labor", "Hours").sellCents === 158400, "16 hrs State -> $1,584");
-check(lq.flag === "red" && lq.marginText === "17.53%", "a 17.53% repair margin is under the 35% floor");
+check(lq.flag === "red" && lq.marginText === "14.14%", "State T&M with no truck is under the 35% floor");
 check(E.formatDollars(lq.suggestedCents) === "$2,093", "low repair margin suggests the 35% price rounded up");
 
 var repl = E.blankState();
@@ -136,11 +136,19 @@ function truckSell(bookId, mode) {
   s.priceBookId = bookId;
   if (mode === "repair") s.repair.parts = [];
   else s.replacement.extras = [];
-  return line(E.quoteFromState(s), "Truck", "Truck charge").sellCents;
+  var found = line(E.quoteFromState(s), "Truck", "Truck charge");
+  return found ? found.sellCents : 0;
 }
 check(truckSell("contract", "repair") === 10000, "Contract Commercial T&M truck is $100");
 check(truckSell("bow", "repair") === 6500, "Bow T&M truck is $65");
-check(truckSell("state", "repair") === 6500, "State T&M truck is $65");
+check(truckSell("state", "repair") === 0, "State T&M truck charge is $0");
+var stateTm = E.blankState();
+stateTm.mode = "repair";
+stateTm.priceBookId = "state";
+stateTm.repair.parts = [];
+var stateQuote = E.quoteFromState(stateTm);
+var stateText = E.emailFromState(stateTm).body + "\n" + E.pdfBlocks(stateTm, stateQuote).map(function (b) { return b.text; }).join("\n");
+check(line(stateQuote, "Truck", "Truck charge") == null && stateText.indexOf("TRUCK") === -1 && stateText.indexOf("Truck") === -1, "State T&M shows no truck line in the quote, email, or PDF");
 check(truckSell("bow", "replacement") === 10000 && truckSell("state", "replacement") === 10000 && truckSell("contract", "replacement") === 10000, "every replacement truck is $100");
 check(E.formatMoney(pq.sellCents) === "$7,700.00", "replacement line-markup total");
 check(E.formatMoney(pq.costCents) === "$5,260.00", "replacement cost to Accutemp");

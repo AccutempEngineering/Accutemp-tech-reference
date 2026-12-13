@@ -129,11 +129,13 @@ var ESTIMATOR_SETTINGS = {
      contract is Contract Commercial.
      tm is Repair / T&M. quoted is Replacement / Install.
      Contract Commercial is $100 in both modes.
-     Bow and State are $65 on T&M and $100 on quoted work.
+     Bow is $65 on T&M and $100 on quoted work.
+     State is $0 on T&M, so the truck line is left off the quote,
+     and $100 on quoted work. A tm of 0 hides the line. It is not shown as $0.
      Changing the price book on the page updates the truck line. */
   truckCharge: {
     bow: { tm: 65, quoted: 100 },
-    state: { tm: 65, quoted: 100 },
+    state: { tm: 0, quoted: 100 },
     contract: { tm: 100, quoted: 100 }
   },
 
