@@ -296,10 +296,60 @@ check(repairMail.body.indexOf("1) HOURS\n") !== -1, "repair email numbers the la
 check(E.emailFromState(low).body.indexOf("RED FLAG. Under the 35% floor. Suggested customer total for 35%: $2,093") !== -1, "a low repair margin is a red flag in the email");
 check(repairMail.subject === "Salem RTU" + dash + "$3,623", "repair subject uses the rounded-up total");
 
+var vendorOnly = E.blankState();
+vendorOnly.mode = "replacement";
+vendorOnly.priceBookId = "bow";
+vendorOnly.replacement.siteWalked = "yes";
+vendorOnly.replacement.equipment = [];
+vendorOnly.replacement.extras = [{
+  type: "vendorQuote",
+  vendorName: "FW Webb",
+  quoteNumber: "Q-1001",
+  cost: "4488.49"
+}];
+var vo = E.quoteFromState(vendorOnly);
+check(E.formatMoney(vo.costCents) === "$4,488.49", "vendor-only job cost is the vendor total");
+check(vo.vendorTier && vo.vendorTier.targetMarginPercent === 42 && vo.vendorTier.floorMarginPercent === 40, "vendor-only under $5,000 uses the small quoted job tier");
+check(E.formatDollars(vo.customerTotalCents) === "$7,739", "vendor-only $4,488.49 at 42% ceils to $7,739");
+check(line(vo, "Installation", "Materials (per vendor quote)") != null, "vendor quote shows as Materials (per vendor quote)");
+check(line(vo, "Truck", "Truck charge") == null, "vendor-priced jobs drop the $0-cost truck line");
+check(vo.vendorTargetText === "Target 42% (small quoted job)", "vendor tier label shows the target margin");
+check(vo.flag === "green", "vendor-only priced to 42% is above the 40% floor");
+var voMail = E.emailFromState(vendorOnly).body;
+check(voMail.indexOf("Vendor: FW Webb") !== -1 && voMail.indexOf("Quote #: Q-1001") !== -1, "email lists the vendor name and quote number");
+check(voMail.indexOf("Vendor quote total (cost): $4,488.49") !== -1, "email shows Vendor quote total (cost)");
+check((line(vo, "Installation", "Materials (per vendor quote)").detail || "").indexOf("cost") === -1, "on-screen vendor materials detail hides cost");
+check(voMail.indexOf("Target 42% (small quoted job)") !== -1, "email includes the vendor tier target text");
+
+var vendorBig = E.blankState();
+vendorBig.mode = "replacement";
+vendorBig.priceBookId = "bow";
+vendorBig.replacement.siteWalked = "yes";
+vendorBig.replacement.hours = "16";
+vendorBig.replacement.equipment = [];
+vendorBig.replacement.extras = [{
+  type: "vendorQuote",
+  vendorName: "FW Webb",
+  quoteNumber: "Q-2002",
+  cost: "4488.49"
+}];
+var vb = E.quoteFromState(vendorBig);
+check(E.formatMoney(vb.costCents) === "$6,188.49", "combined vendor + buffered labor cost is $6,188.49");
+check(vb.vendorTier && vb.vendorTier.targetMarginPercent === 38, "combined job over $5,000 uses the 38% install tier");
+check(E.formatDollars(vb.customerTotalCents) === "$9,982", "combined vendor job at 38% ceils to $9,982");
+check(line(vb, "Installation", "Labor") != null && line(vb, "Installation", "Materials (per vendor quote)") != null, "combined vendor job keeps labor and materials lines");
+check(vb.flag === "green", "combined vendor job priced to 38% is above the 35% floor");
+
+var boundarySmall = E.pickVendorMarginTier(500000);
+var boundaryLarge = E.pickVendorMarginTier(500001);
+check(boundarySmall.targetMarginPercent === 42 && boundarySmall.label === "Small quoted job", "exactly $5,000 job cost stays in the small tier");
+check(boundaryLarge.targetMarginPercent === 38 && boundaryLarge.label === "Install / large job", "one cent over $5,000 uses the install / large tier");
+
 var settingsSrc = fs.readFileSync(path.join(dir, "settings.js"), "utf8");
 check(settingsSrc.indexOf("$4,320") !== -1 && settingsSrc.indexOf("$4,923.08") !== -1, "settings.js documents line markup vs margin price");
 check(settingsSrc.indexOf("not a 35% margin") !== -1, "settings.js says a 35% line markup is not a 35% margin");
 check(settingsSrc.indexOf("TODO") !== -1, "overtime placeholders are marked TODO");
+check(settingsSrc.indexOf("marginTiers") !== -1 && settingsSrc.indexOf("Small quoted job") !== -1, "settings.js has vendorQuote margin tiers");
 var emails = settingsSrc.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/ig) || [];
 check(emails.length === 1 && emails[0] === addr, "settings.js has one mailbox");
 
@@ -320,11 +370,14 @@ var page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
 check(page.indexOf(">Email Estimate<") !== -1, "button text is Email Estimate");
 check(page.indexOf(">Save PDF<") !== -1, "button text is Save PDF");
 check(page.indexOf(">Share PDF<") !== -1, "button text is Share PDF");
+check(page.indexOf(">Attach vendor quote<") !== -1, "button text is Attach vendor quote");
+check(page.indexOf("To include the vendor quote, use Share PDF and pick email.") !== -1, "email hint points techs to Share PDF for attachments");
 check(page.indexOf("jspdf.umd.min.js") !== -1, "jsPDF is loaded from the estimator folder");
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
 check(!/<a\s/i.test(page), "estimator page has no links out");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
+check(page.indexOf('id="vendorAttachInput"') !== -1 && page.indexOf("accept=") !== -1, "vendor quote file input accepts PDF and images");
 
 ["index.html", "app.js", "styles.css", "cards.js", "README.md", "supplyfinder/index.html"].forEach(function (name) {
   var src = fs.readFileSync(path.join(dir, "..", name), "utf8");

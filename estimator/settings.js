@@ -198,18 +198,40 @@ var ESTIMATOR_SETTINGS = {
     { id: "other", label: "Other", markupPercent: 200, defaultUnitCost: null }
   ],
 
+  /* When a replacement quote has at least one Vendor quote line, the
+     whole job is priced to a margin target on total Accutemp cost
+     (vendor quote totals + labor at the internal rate with the hour
+     buffer + other lines at cost + truck cost). Sell = cost /
+     (1 - targetMarginPercent/100). The tier is picked from job cost
+     in dollars: the first row whose maxJobCost is null or >= job cost
+     wins. targetMarginPercent is the price; floorMarginPercent is the
+     red-flag floor for that quoted job. Per-part markup tiers are not
+     used on those jobs. Edit the rows here to change the bands. */
+  vendorQuote: {
+    marginTiers: [
+      { maxJobCost: 5000, targetMarginPercent: 42, floorMarginPercent: 40, label: "Small quoted job" },
+      { maxJobCost: null, targetMarginPercent: 38, floorMarginPercent: 35, label: "Install / large job" }
+    ]
+  },
+
   /* Optional replacement lines. Hidden until a tech adds one.
      To add a new type, copy a block. kind is:
        refrigerant     gas, pounds, and $/lb
        lump            one cost field (recovery, freight, crane, ...)
        described-lump  a name plus a cost (subcontractors)
        material        description, qty, unit cost, price-book tiers
-     markupPercent is ignored for material (the price book sets it)
-     and for refrigerant (each gas has its own markup).
+       vendor-quote    vendor name, optional quote #, total cost from
+                       the supply-house quote. No per-part markup.
+                       When present, the whole job uses vendorQuote
+                       margin-tier pricing above.
+     markupPercent is ignored for material (the price book sets it),
+     for refrigerant (each gas has its own markup), and for
+     vendor-quote (margin pricing).
      defaultCost prefills a lump when it is added. null starts blank.
      group is "installation" or "electrician".
      repeatable items can be added more than once. */
   replacementExtras: [
+    { id: "vendorQuote", label: "Vendor quote", kind: "vendor-quote", repeatable: true, group: "installation" },
     { id: "refrigerant", label: "Refrigerant", kind: "refrigerant", repeatable: true, group: "installation" },
     { id: "recovery", label: "Recovery", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },
     { id: "nitrogen", label: "Nitrogen", kind: "lump", markupPercent: 0, defaultCost: null, repeatable: true, group: "installation" },

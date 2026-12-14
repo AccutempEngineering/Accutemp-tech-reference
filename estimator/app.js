@@ -14,6 +14,10 @@
   var STORAGE_KEY = "accutemp-bow-quote-v1";
   var seq = 1;
   var state = null;
+  /* Attached vendor-quote files stay in memory for this session only.
+     They are not written to localStorage (size), so a reload clears them. */
+  var vendorAttachments = [];
+  var attachSeq = 1;
 
   function finite(n) {
     return typeof n === "number" && isFinite(n);
@@ -191,10 +195,15 @@
 
   /* red: under the floor. yellow: only when warnMarginPercent is a
      number above the floor. green: at or above the floor (or the warn
-     margin, when that band is on). none: no price and no cost. */
-  function marginStatus(sellCents, costCents) {
+     margin, when that band is on). none: no price and no cost.
+     opts.floorMarginPercent / opts.targetMarginPercent override the
+     settings floor when a vendor-quote tier is in play. */
+  function marginStatus(sellCents, costCents, opts) {
+    opts = opts || {};
+    var floorPct = opts.floorMarginPercent != null ? Number(opts.floorMarginPercent) : Number(SETTINGS.targetMarginPercent);
+    var suggestPct = opts.floorMarginPercent != null ? Number(opts.floorMarginPercent) : Number(SETTINGS.targetMarginPercent);
     var h = marginHundredths(sellCents, costCents);
-    var floor = Math.round(Number(SETTINGS.targetMarginPercent) * 100);
+    var floor = Math.round(floorPct * 100);
     var warnPct = SETTINGS.warnMarginPercent;
     var warn = warnPct == null ? null : Math.round(Number(warnPct) * 100);
     if (h == null) {
@@ -202,7 +211,7 @@
         return {
           level: "red",
           marginText: "n/a",
-          suggestedCents: suggestedPriceCents(costCents, SETTINGS.targetMarginPercent)
+          suggestedCents: suggestedPriceCents(costCents, suggestPct)
         };
       }
       return { level: "none", marginText: "n/a", suggestedCents: null };
@@ -212,7 +221,7 @@
       return {
         level: "red",
         marginText: text,
-        suggestedCents: suggestedPriceCents(costCents, SETTINGS.targetMarginPercent)
+        suggestedCents: suggestedPriceCents(costCents, suggestPct)
       };
     }
     if (warnOn() && h < warn) {
@@ -223,6 +232,54 @@
       };
     }
     return { level: "green", marginText: text, suggestedCents: null };
+  }
+
+  function vendorMarginTiers() {
+    var vq = SETTINGS.vendorQuote || {};
+    return Array.isArray(vq.marginTiers) ? vq.marginTiers : [];
+  }
+
+  /* Job cost is Accutemp dollars. First tier whose maxJobCost is null
+     or >= that cost wins. */
+  function pickVendorMarginTier(jobCostCents) {
+    var tiers = vendorMarginTiers();
+    var dollars = jobCostCents / 100;
+    var i, tier, max;
+    for (i = 0; i < tiers.length; i++) {
+      tier = tiers[i];
+      max = tier.maxJobCost;
+      if (max == null || !isFinite(Number(max)) || dollars <= Number(max)) {
+        return {
+          targetMarginPercent: Number(tier.targetMarginPercent),
+          floorMarginPercent: Number(tier.floorMarginPercent),
+          label: String(tier.label || ""),
+          maxJobCost: max == null ? null : Number(max)
+        };
+      }
+    }
+    if (tiers.length) {
+      tier = tiers[tiers.length - 1];
+      return {
+        targetMarginPercent: Number(tier.targetMarginPercent),
+        floorMarginPercent: Number(tier.floorMarginPercent),
+        label: String(tier.label || ""),
+        maxJobCost: tier.maxJobCost == null ? null : Number(tier.maxJobCost)
+      };
+    }
+    return {
+      targetMarginPercent: Number(SETTINGS.targetMarginPercent),
+      floorMarginPercent: Number(SETTINGS.targetMarginPercent),
+      label: "",
+      maxJobCost: null
+    };
+  }
+
+  function vendorTierTargetText(tier) {
+    if (!tier) return "";
+    var target = formatPercent(tier.targetMarginPercent);
+    var label = String(tier.label || "").trim();
+    if (label) return "Target " + target + " (" + label.toLowerCase() + ")";
+    return "Target " + target;
   }
 
   function bookById(id) {
@@ -467,9 +524,134 @@
     return gas ? gas.label : "Refrigerant";
   }
 
+  function hasPricedVendorQuote(extras) {
+    var i, type;
+    for (i = 0; i < (extras || []).length; i++) {
+      type = extraTypeById(extras[i].type);
+      if (type && type.kind === "vendor-quote" && parseCostCents(extras[i].cost) > 0) return true;
+    }
+    return false;
+  }
+
+  function vendorQuoteEmailLines(meta, sellCents) {
+    var lines = [];
+    var vendor = oneLine(meta && meta.vendorName) || "(not entered)";
+    var qn = oneLine(meta && meta.quoteNumber);
+    lines.push("Vendor: " + vendor);
+    if (qn) lines.push("Quote #: " + qn);
+    lines.push("Vendor quote total (cost): " + formatMoney(meta && meta.costCents != null ? meta.costCents : 0));
+    lines.push("Sell: " + formatMoney(sellCents));
+    return lines;
+  }
+
+  function refreshGroupTotals(groups) {
+    var i, g, li;
+    for (i = 0; i < groups.length; i++) {
+      g = groups[i];
+      g.sellCents = 0;
+      g.costCents = 0;
+      for (li = 0; li < g.lines.length; li++) {
+        g.sellCents += g.lines[li].sellCents;
+        g.costCents += g.lines[li].costCents;
+      }
+    }
+  }
+
+  function laborMarginDetail(labor, book, sellCents) {
+    var rows = [];
+    rows.push("Price book: " + book.label);
+    if (labor.buffer) {
+      rows.push("Estimated " + formatHours(labor.estimatedStraight) + " hrs + " + formatPercent(labor.buffer) + " buffer = " + formatHours(labor.billStraight) + " billable hrs");
+    } else {
+      rows.push(formatHours(labor.billStraight) + " hrs");
+    }
+    if (labor.otOn) {
+      if (labor.buffer) {
+        rows.push("OT estimated " + formatHours(labor.estimatedOt) + " hrs + " + formatPercent(labor.buffer) + " buffer = " + formatHours(labor.billOt) + " billable OT hrs");
+      } else {
+        rows.push("Overtime: " + formatHours(labor.billOt) + " hrs");
+      }
+    }
+    rows.push("Sell " + formatMoney(sellCents));
+    return rows.join("\n");
+  }
+
+  /* Spread the target-margin sell across lines by cost so the total is
+     exact. Zero-cost lines (usually the truck) get $0 sell and drop out. */
+  function applyVendorMarginPricing(groups, labor, book, tier) {
+    var pct = tier.targetMarginPercent;
+    var flat = [];
+    var i, g, li, line, totalCost, targetSell, withCost, assigned, share;
+    for (i = 0; i < groups.length; i++) {
+      for (li = 0; li < groups[i].lines.length; li++) flat.push(groups[i].lines[li]);
+    }
+    totalCost = 0;
+    for (i = 0; i < flat.length; i++) totalCost += flat[i].costCents;
+    targetSell = suggestedPriceCents(totalCost, pct);
+    withCost = [];
+    for (i = 0; i < flat.length; i++) {
+      if (flat[i].costCents > 0) withCost.push(flat[i]);
+      else flat[i].sellCents = 0;
+    }
+    assigned = 0;
+    for (i = 0; i < withCost.length; i++) {
+      if (i === withCost.length - 1) withCost[i].sellCents = targetSell - assigned;
+      else {
+        share = totalCost ? Math.round(targetSell * withCost[i].costCents / totalCost) : 0;
+        withCost[i].sellCents = share;
+        assigned += share;
+      }
+    }
+    for (i = 0; i < flat.length; i++) {
+      line = flat[i];
+      if (line.vendorQuote) {
+        line.label = "Materials (per vendor quote)";
+        line.detail = "Per vendor quote \u00b7 Sell " + formatMoney(line.sellCents);
+        line.emailLines = vendorQuoteEmailLines(line.vendorQuote, line.sellCents);
+      } else if (line.role === "labor") {
+        line.detail = laborMarginDetail(labor, book, line.sellCents);
+        line.emailLines = line.detail.split("\n");
+      } else if (line.costCents > 0) {
+        line.detail = "Sell " + formatMoney(line.sellCents);
+        line.emailLines = ["Sell " + formatMoney(line.sellCents) + " (priced with the job to " + formatPercent(pct) + " margin)"];
+      } else {
+        line.detail = "Sell " + formatMoney(line.sellCents);
+        line.emailLines = ["Sell " + formatMoney(line.sellCents)];
+      }
+    }
+    refreshGroupTotals(groups);
+    for (i = groups.length - 1; i >= 0; i--) {
+      g = groups[i];
+      g.lines = g.lines.filter(function (row) {
+        return row.sellCents > 0 || row.costCents > 0;
+      });
+      if (!g.lines.length) groups.splice(i, 1);
+      else refreshGroupTotals([g]);
+    }
+  }
+
   function pushExtra(group, item, book) {
     var type = extraTypeById(item.type);
     if (!type) return;
+    if (type.kind === "vendor-quote") {
+      if (!String(item.cost || "").trim()) return;
+      var vCost = parseCostCents(item.cost);
+      if (vCost <= 0) return;
+      var vMeta = {
+        vendorName: String(item.vendorName || "").trim(),
+        quoteNumber: String(item.quoteNumber || "").trim(),
+        costCents: vCost
+      };
+      pushLine(group, {
+        label: "Materials (per vendor quote)",
+        costCents: vCost,
+        sellCents: vCost,
+        vendorQuote: vMeta,
+        detail: "Per vendor quote",
+        emailLines: vendorQuoteEmailLines(vMeta, vCost)
+      });
+      return;
+    }
     if (type.kind === "refrigerant") {
       var qty = parseQty(item.qty, 0);
       if (qty <= 0 || !String(item.unitCost || "").trim()) return;
@@ -509,7 +691,8 @@
     });
   }
 
-  function finishQuote(mode, book, groups, labor) {
+  function finishQuote(mode, book, groups, labor, opts) {
+    opts = opts || {};
     var sell = 0;
     var cost = 0;
     var i;
@@ -518,7 +701,7 @@
       cost += groups[i].costCents;
     }
     var replacement = mode === "replacement";
-    var status = marginStatus(sell, cost);
+    var status = marginStatus(sell, cost, opts);
     var suggested = status.suggestedCents == null ? null : ceilToDollarCents(status.suggestedCents);
     return {
       mode: mode,
@@ -534,7 +717,9 @@
       marginText: status.marginText,
       flag: status.level,
       suggestedCents: suggested,
-      labor: labor
+      labor: labor,
+      vendorTier: opts.vendorTier || null,
+      vendorTargetText: opts.vendorTier ? vendorTierTargetText(opts.vendorTier) : ""
     };
   }
 
@@ -583,12 +768,14 @@
     var labor = computeLabor(book, R.hours, R.otHours, true);
     pushLine(inst, {
       label: "Labor",
+      role: "labor",
       costCents: labor.costCents,
       sellCents: labor.sellCents,
       detail: laborDetailText(labor, book),
       emailLines: laborDetailText(labor, book).split("\n")
     });
     var extras = R.extras || [];
+    var vendorMode = hasPricedVendorQuote(extras);
     for (i = 0; i < extras.length; i++) {
       var type = extraTypeById(extras[i].type);
       var dest = type && type.group === "electrician" ? elec : inst;
@@ -599,7 +786,17 @@
     groups.push(inst);
     if (elec.lines.length) groups.push(elec);
     appendTruck(groups, book, "replacement");
-    return finishQuote("replacement", book, groups, labor);
+    var finishOpts = {};
+    if (vendorMode) {
+      var jobCost = 0;
+      for (i = 0; i < groups.length; i++) jobCost += groups[i].costCents;
+      var tier = pickVendorMarginTier(jobCost);
+      applyVendorMarginPricing(groups, labor, book, tier);
+      finishOpts.vendorTier = tier;
+      finishOpts.floorMarginPercent = tier.floorMarginPercent;
+      finishOpts.targetMarginPercent = tier.targetMarginPercent;
+    }
+    return finishQuote("replacement", book, groups, labor, finishOpts);
   }
 
   function quoteFromState(stateObj) {
@@ -630,6 +827,7 @@
       add("Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     }
     add("Mode: " + quote.modeLabel);
+    if (quote.vendorTargetText) add(quote.vendorTargetText);
     add("");
     if (quote.mode === "repair") {
       add("Site walk: not used on Repair / T&M");
@@ -676,18 +874,22 @@
   }
 
   function flagEmailLines(quote) {
-    var floor = formatPercent(SETTINGS.targetMarginPercent);
+    var floorPct = quote.vendorTier ? quote.vendorTier.floorMarginPercent : SETTINGS.targetMarginPercent;
+    var floor = formatPercent(floorPct);
     var lines = [
-      "Margin: " + quote.marginText,
-      "Target margin: " + floor
+      "Margin: " + quote.marginText
     ];
-    if (warnOn()) lines.push("Warn margin: " + formatPercent(SETTINGS.warnMarginPercent));
+    if (quote.vendorTargetText) lines.push(quote.vendorTargetText);
+    else lines.push("Target margin: " + formatPercent(SETTINGS.targetMarginPercent));
+    if (quote.vendorTier) lines.push("Floor margin: " + floor);
+    if (warnOn() && !quote.vendorTier) lines.push("Warn margin: " + formatPercent(SETTINGS.warnMarginPercent));
     if (quote.flag === "red") {
       lines.push("RED FLAG. Under the " + floor + " floor. Suggested customer total for " + floor + ": " + formatDollars(quote.suggestedCents));
     } else if (quote.flag === "yellow" && warnOn()) {
       lines.push("YELLOW FLAG. Above the " + floor + " floor but below " + formatPercent(SETTINGS.warnMarginPercent) + ". Suggested customer total for " + formatPercent(SETTINGS.warnMarginPercent) + ": " + formatDollars(quote.suggestedCents));
     } else if (quote.flag === "green") {
-      if (warnOn()) lines.push("At or above the " + formatPercent(SETTINGS.warnMarginPercent) + " warn margin.");
+      if (warnOn() && !quote.vendorTier) lines.push("At or above the " + formatPercent(SETTINGS.warnMarginPercent) + " warn margin.");
+      else if (quote.vendorTargetText) lines.push("At or above the floor. " + quote.vendorTargetText + ".");
       else lines.push("At or above the " + floor + " target.");
     }
     return lines;
@@ -752,7 +954,9 @@
       unitCost: "",
       cost: "",
       gas: firstGas ? firstGas.id : "",
-      gasOther: ""
+      gasOther: "",
+      vendorName: "",
+      quoteNumber: ""
     };
     if (type.kind === "refrigerant" && firstGas && firstGas.defaultUnitCost != null) {
       item.unitCost = moneyField(firstGas.defaultUnitCost);
@@ -867,7 +1071,9 @@
         unitCost: str(src.unitCost),
         cost: str(src.cost),
         gas: str(src.gas) || ((SETTINGS.refrigerants || [])[0] ? SETTINGS.refrigerants[0].id : ""),
-        gasOther: str(src.gasOther)
+        gasOther: str(src.gasOther),
+        vendorName: str(src.vendorName),
+        quoteNumber: str(src.quoteNumber)
       });
     }
     return out;
@@ -1000,7 +1206,9 @@
         unitCost: fieldOf(card, "unitCost"),
         cost: fieldOf(card, "cost"),
         gas: fieldOf(card, "gas"),
-        gasOther: fieldOf(card, "gasOther")
+        gasOther: fieldOf(card, "gasOther"),
+        vendorName: fieldOf(card, "vendorName"),
+        quoteNumber: fieldOf(card, "quoteNumber")
       });
     }
     return out;
@@ -1009,6 +1217,10 @@
   function extraPreview(item, book) {
     var type = extraTypeById(item.type);
     if (!type) return "";
+    if (type.kind === "vendor-quote") {
+      if (!String(item.cost || "").trim()) return "Enter the vendor total cost";
+      return "Vendor total " + formatMoney(parseCostCents(item.cost)) + " \u00b7 priced with the job to a margin tier";
+    }
     if (type.kind === "refrigerant") {
       var gas = gasById(item.gas);
       var pct = gasMarkup(gas);
@@ -1053,7 +1265,14 @@
     head.appendChild(title);
     head.appendChild(rm);
     card.appendChild(head);
-    if (type.kind === "refrigerant") {
+    if (type.kind === "vendor-quote") {
+      var vendor = fieldInput("vendorName", item.vendorName, null, "FW Webb");
+      vendor.spellcheck = true;
+      vendor.setAttribute("autocapitalize", "words");
+      card.appendChild(labelWrap("Vendor name", vendor));
+      card.appendChild(labelWrap("Quote number (optional)", fieldInput("quoteNumber", item.quoteNumber, null, "Optional")));
+      card.appendChild(labelWrap("Total cost", fieldInput("cost", item.cost, "decimal", "0.00")));
+    } else if (type.kind === "refrigerant") {
       var gasLab = document.createElement("label");
       gasLab.className = "lbl";
       gasLab.appendChild(document.createTextNode("Gas"));
@@ -1100,8 +1319,13 @@
     }
     var hint = document.createElement("p");
     hint.className = "hint";
-    if (type.kind === "material") hint.textContent = "Uses the price book markup.";
-    else if (type.kind !== "refrigerant") hint.textContent = formatPercent(typeMarkup(type)) + " markup.";
+    if (type.kind === "vendor-quote") {
+      hint.textContent = "No per-part markup. The whole job is priced to a margin target by job size.";
+    } else if (type.kind === "material") {
+      hint.textContent = "Uses the price book markup.";
+    } else if (type.kind !== "refrigerant") {
+      hint.textContent = formatPercent(typeMarkup(type)) + " markup.";
+    }
     card.appendChild(hint);
     var preview = document.createElement("p");
     preview.className = "preview";
@@ -1307,9 +1531,10 @@
 
   function paintFlag(el, quote) {
     while (el.firstChild) el.removeChild(el.firstChild);
-    var floor = formatPercent(SETTINGS.targetMarginPercent);
-    var warn = warnOn() ? formatPercent(SETTINGS.warnMarginPercent) : "";
-    var title, p;
+    var floorPct = quote.vendorTier ? quote.vendorTier.floorMarginPercent : SETTINGS.targetMarginPercent;
+    var floor = formatPercent(floorPct);
+    var warn = warnOn() && !quote.vendorTier ? formatPercent(SETTINGS.warnMarginPercent) : "";
+    var title, p, target;
     if (quote.flag === "none") {
       el.hidden = true;
       el.className = "oknote";
@@ -1324,6 +1549,11 @@
       p.textContent = "Margin is " + quote.marginText + ". Suggested customer total for " + floor + ": " + formatDollars(quote.suggestedCents) + ".";
       el.appendChild(title);
       el.appendChild(p);
+      if (quote.vendorTargetText) {
+        target = document.createElement("p");
+        target.textContent = quote.vendorTargetText + ".";
+        el.appendChild(target);
+      }
       return;
     }
     if (quote.flag === "yellow" && warn) {
@@ -1337,8 +1567,13 @@
       return;
     }
     el.className = "oknote";
-    if (warn) el.textContent = "Margin " + quote.marginText + " is at or above the " + warn + " warn margin.";
-    else el.textContent = "Margin " + quote.marginText + " is at or above the " + floor + " target.";
+    if (quote.vendorTargetText) {
+      el.textContent = "Margin " + quote.marginText + " is at or above the " + floor + " floor. " + quote.vendorTargetText + ".";
+    } else if (warn) {
+      el.textContent = "Margin " + quote.marginText + " is at or above the " + warn + " warn margin.";
+    } else {
+      el.textContent = "Margin " + quote.marginText + " is at or above the " + floor + " target.";
+    }
   }
 
   function paint() {
@@ -1389,6 +1624,16 @@
       var marginEl = byId("replaceMargin");
       marginEl.textContent = replaceQuote.marginText;
       marginEl.className = marginClass(replaceQuote.flag);
+      var tierEl = byId("vendorTierNote");
+      if (tierEl) {
+        if (replaceQuote.vendorTargetText) {
+          tierEl.hidden = false;
+          tierEl.textContent = replaceQuote.vendorTargetText + ".";
+        } else {
+          tierEl.hidden = true;
+          tierEl.textContent = "";
+        }
+      }
       paintFlag(byId("replaceFlag"), replaceQuote);
     }
     var ok = canExport(state);
@@ -1491,6 +1736,7 @@
     add("meta", "Labor rate: " + formatMoney(quote.laborRateCents) + "/hr");
     if (quote.overtimeRateCents != null) add("meta", "Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     add("meta", "Mode: " + quote.modeLabel);
+    if (quote.vendorTargetText) add("meta", quote.vendorTargetText);
     add("gap");
     add("section", "SITE WALK");
     if (quote.mode === "repair") {
@@ -1619,6 +1865,11 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
   }
 
+  function downloadFiles(files) {
+    var i;
+    for (i = 0; i < files.length; i++) downloadBlob(files[i], files[i].name);
+  }
+
   function sharePdf() {
     syncFromDom();
     persist();
@@ -1630,14 +1881,19 @@
       return;
     }
     var name = pdfFileName(state);
-    var file;
+    var files = [];
+    var estimateFile;
     try {
-      file = new File([blob], name, { type: "application/pdf" });
+      estimateFile = new File([blob], name, { type: "application/pdf" });
+      files.push(estimateFile);
     } catch (e) {
       downloadBlob(blob, name);
+      downloadFiles(vendorAttachments.map(function (a) { return a.file; }));
       return;
     }
-    var payload = { files: [file], title: name };
+    var i;
+    for (i = 0; i < vendorAttachments.length; i++) files.push(vendorAttachments[i].file);
+    var payload = { files: files, title: name };
     var can = false;
     try {
       can = !!(navigator.canShare && navigator.canShare(payload));
@@ -1645,13 +1901,60 @@
       can = false;
     }
     if (!can) {
-      downloadBlob(blob, name);
+      downloadFiles(files);
       return;
     }
     navigator.share(payload).catch(function (err) {
       if (err && err.name === "AbortError") return;
-      downloadBlob(blob, name);
+      downloadFiles(files);
     });
+  }
+
+  function paintAttachList() {
+    var box = byId("vendorAttachList");
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var i, row, name, rm;
+    for (i = 0; i < vendorAttachments.length; i++) {
+      row = document.createElement("div");
+      row.className = "attach-row";
+      row.setAttribute("data-attach-id", vendorAttachments[i].id);
+      name = document.createElement("span");
+      name.className = "attach-name";
+      name.textContent = vendorAttachments[i].name;
+      rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "textbtn";
+      rm.setAttribute("data-remove-attach", vendorAttachments[i].id);
+      rm.textContent = "Remove";
+      row.appendChild(name);
+      row.appendChild(rm);
+      box.appendChild(row);
+    }
+  }
+
+  function addVendorAttachments(fileList) {
+    var i, file, id;
+    for (i = 0; i < fileList.length; i++) {
+      file = fileList[i];
+      if (!file) continue;
+      attachSeq += 1;
+      id = "A" + attachSeq;
+      vendorAttachments.push({ id: id, name: file.name || ("attachment-" + id), file: file });
+    }
+    paintAttachList();
+  }
+
+  function removeVendorAttachment(id) {
+    vendorAttachments = vendorAttachments.filter(function (a) { return a.id !== id; });
+    paintAttachList();
+  }
+
+  function clearVendorAttachments() {
+    vendorAttachments = [];
+    paintAttachList();
+    var input = byId("vendorAttachInput");
+    if (input) input.value = "";
   }
 
   function sendEmail() {
@@ -1678,6 +1981,7 @@
     if (!window.confirm("Clear this estimate and start a new one?")) return;
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     state = blankState();
+    clearVendorAttachments();
     persist();
     fillInputs();
     paint();
@@ -1735,6 +2039,15 @@
     if (btn.id === "extraMenuBtn") { toggleExtraMenu(); return; }
     if (btn.getAttribute("data-add-extra")) { addExtra(btn.getAttribute("data-add-extra")); return; }
     if (btn.getAttribute("data-remove-extra") != null) { removeExtra(btn); return; }
+    if (btn.id === "vendorAttachBtn") {
+      var input = byId("vendorAttachInput");
+      if (input) input.click();
+      return;
+    }
+    if (btn.getAttribute("data-remove-attach")) {
+      removeVendorAttachment(btn.getAttribute("data-remove-attach"));
+      return;
+    }
     if (btn.id === "clearBtn") { clearAll(); return; }
     if (btn.id === "emailBtn") { sendEmail(); return; }
     if (btn.id === "pdfBtn") { savePdf(); return; }
@@ -1805,6 +2118,7 @@
     buildExtraMenu();
     fillStaticLabels();
     fillInputs();
+    paintAttachList();
     paint();
     var form = byId("estimator");
     form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -1818,6 +2132,15 @@
       persist();
       paint();
     });
+    var attachInput = byId("vendorAttachInput");
+    if (attachInput) {
+      attachInput.addEventListener("change", function () {
+        if (attachInput.files && attachInput.files.length) {
+          addVendorAttachments(attachInput.files);
+          attachInput.value = "";
+        }
+      });
+    }
     document.addEventListener("click", onClick);
   }
 
@@ -1839,6 +2162,7 @@
     hasOvertime: hasOvertime,
     billHours: billHours,
     marginStatus: marginStatus,
+    pickVendorMarginTier: pickVendorMarginTier,
     pdfBlocks: pdfBlocks,
     pdfFileName: pdfFileName,
     buildEstimatePdf: buildEstimatePdf,

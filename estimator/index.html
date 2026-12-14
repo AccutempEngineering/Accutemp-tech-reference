@@ -152,6 +152,14 @@
       </div>
       <div id="extraLines"></div>
 
+      <div class="card no-print" id="vendorAttachCard">
+        <h2>Attach vendor quote</h2>
+        <p class="hint">Attach the supply-house PDF or a photo. Share PDF sends the estimate and these files together. Attachments are not saved after a reload.</p>
+        <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" capture="environment" multiple hidden>
+        <button type="button" class="add" id="vendorAttachBtn">Attach vendor quote</button>
+        <div id="vendorAttachList"></div>
+      </div>
+
       <p class="hint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
 
       <div id="replaceLock" class="warn">
@@ -165,6 +173,7 @@
         <div class="card totalcard" aria-live="polite">
           <div class="sumrow grand"><span>Customer total</span><span id="replaceCustomerTotal"></span></div>
           <div class="sumrow"><span>Margin</span><span id="replaceMargin"></span></div>
+          <p class="hint" id="vendorTierNote" hidden></p>
           <p class="hint">Margin = (price - cost) / price.</p>
           <div id="replaceFlag" hidden></div>
         </div>
@@ -183,6 +192,7 @@
 
 <div class="actions no-print">
   <div class="actions-inner">
+    <p class="hint email-hint">To include the vendor quote, use Share PDF and pick email.</p>
     <button type="button" class="primary" id="emailBtn">Email Estimate</button>
     <button type="button" class="secondary" id="pdfBtn">Save PDF</button>
     <button type="button" class="secondary" id="shareBtn">Share PDF</button>
