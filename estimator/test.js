@@ -371,13 +371,28 @@ check(page.indexOf(">Email Estimate<") !== -1, "button text is Email Estimate");
 check(page.indexOf(">Save PDF<") !== -1, "button text is Save PDF");
 check(page.indexOf(">Share PDF<") !== -1, "button text is Share PDF");
 check(page.indexOf(">Attach vendor quote<") !== -1, "button text is Attach vendor quote");
-check(page.indexOf("To include the vendor quote, use Share PDF and pick email.") !== -1, "email hint points techs to Share PDF for attachments");
+check(page.indexOf("Pick Mail and send to the office estimate mailbox.") !== -1, "email hint tells techs to pick Mail without showing the mailbox");
+check(page.indexOf("To include the vendor quote, use Share PDF and pick email.") === -1, "old Share PDF email hint is gone");
 check(page.indexOf("jspdf.umd.min.js") !== -1, "jsPDF is loaded from the estimator folder");
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
 check(!/<a\s/i.test(page), "estimator page has no links out");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
-check(page.indexOf('id="vendorAttachInput"') !== -1 && page.indexOf("accept=") !== -1, "vendor quote file input accepts PDF and images");
+var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
+check(!!attachInputMatch, "vendor quote file input is on the page");
+if (attachInputMatch) {
+  var attachTag = attachInputMatch[0];
+  check(attachTag.indexOf("capture") === -1, "vendor quote file input has no capture attribute");
+  check(/accept="application\/pdf,image\/\*,\.pdf"/.test(attachTag), "vendor quote file input accepts PDF and images");
+  check(/\smultiple\b/.test(attachTag), "vendor quote file input allows multiple files");
+}
+var appSrc = fs.readFileSync(path.join(dir, "app.js"), "utf8");
+check(appSrc.indexOf("Office email copied, paste it in the To line.") !== -1, "Email Estimate copies the office mailbox with a toast");
+check(appSrc.indexOf("Your phone can't attach files here. Use Share PDF, or send the vendor quote separately.") !== -1, "Email Estimate has a no-share fallback message");
+check(appSrc.indexOf("navigator.clipboard.writeText") !== -1, "Email Estimate copies the mailbox with clipboard.writeText");
+var titled = E.blankState();
+titled.jobName = "Salem RTU";
+check(E.estimateShareTitle(titled) === "Estimate - Salem RTU", "share title is Estimate - customer/site");
 
 ["index.html", "app.js", "styles.css", "cards.js", "README.md", "supplyfinder/index.html"].forEach(function (name) {
   var src = fs.readFileSync(path.join(dir, "..", name), "utf8");

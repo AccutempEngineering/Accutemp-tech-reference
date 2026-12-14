@@ -154,8 +154,8 @@
 
       <div class="card no-print" id="vendorAttachCard">
         <h2>Attach vendor quote</h2>
-        <p class="hint">Attach the supply-house PDF or a photo. Share PDF sends the estimate and these files together. Attachments are not saved after a reload.</p>
-        <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" capture="environment" multiple hidden>
+        <p class="hint">Attach the supply-house PDF or a photo from Files or Photos. Email Estimate and Share PDF can send these with the estimate. Attachments are not saved after a reload.</p>
+        <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" multiple hidden>
         <button type="button" class="add" id="vendorAttachBtn">Attach vendor quote</button>
         <div id="vendorAttachList"></div>
       </div>
@@ -192,12 +192,13 @@
 
 <div class="actions no-print">
   <div class="actions-inner">
-    <p class="hint email-hint">To include the vendor quote, use Share PDF and pick email.</p>
+    <p class="hint email-hint" id="emailAttachHint">Pick Mail and send to the office estimate mailbox.</p>
     <button type="button" class="primary" id="emailBtn">Email Estimate</button>
     <button type="button" class="secondary" id="pdfBtn">Save PDF</button>
     <button type="button" class="secondary" id="shareBtn">Share PDF</button>
   </div>
 </div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
 <script src="jspdf.umd.min.js"></script>
 <script src="settings.js"></script>
