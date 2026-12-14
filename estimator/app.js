@@ -1870,43 +1870,95 @@
     for (i = 0; i < files.length; i++) downloadBlob(files[i], files[i].name);
   }
 
-  function sharePdf() {
-    syncFromDom();
-    persist();
-    if (!canExport(state)) return;
-    var quote = quoteFromState(state);
-    var blob = buildEstimatePdf(state, quote);
-    if (!blob) {
-      window.alert("Share PDF could not build the file. Reload and try again.");
-      return;
+  function estimateShareTitle(stateObj) {
+    var job = oneLine(stateObj.jobName) || "Untitled";
+    return "Estimate - " + job;
+  }
+
+  function canShareFiles(files) {
+    if (!navigator.canShare || !files || !files.length) return false;
+    try {
+      return !!navigator.canShare({ files: files });
+    } catch (err) {
+      return false;
     }
-    var name = pdfFileName(state);
+  }
+
+  function buildShareFiles(stateObj, quote) {
+    var blob = buildEstimatePdf(stateObj, quote);
+    if (!blob) return null;
+    var name = pdfFileName(stateObj);
     var files = [];
     var estimateFile;
     try {
       estimateFile = new File([blob], name, { type: "application/pdf" });
       files.push(estimateFile);
     } catch (e) {
-      downloadBlob(blob, name);
-      downloadFiles(vendorAttachments.map(function (a) { return a.file; }));
-      return;
+      return { blob: blob, name: name, files: null };
     }
     var i;
     for (i = 0; i < vendorAttachments.length; i++) files.push(vendorAttachments[i].file);
-    var payload = { files: files, title: name };
-    var can = false;
-    try {
-      can = !!(navigator.canShare && navigator.canShare(payload));
-    } catch (err) {
-      can = false;
+    return { blob: blob, name: name, files: files };
+  }
+
+  var toastTimer = null;
+  function showToast(message) {
+    var el = byId("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.hidden = true;
+      el.textContent = "";
+      toastTimer = null;
+    }, 4500);
+  }
+
+  function copyMailboxQuietly(address) {
+    if (!address || !navigator.clipboard || !navigator.clipboard.writeText) return Promise.resolve(false);
+    return navigator.clipboard.writeText(address).then(function () {
+      return true;
+    }).catch(function () {
+      return false;
+    });
+  }
+
+  function paintEmailHint() {
+    var hint = byId("emailAttachHint");
+    if (!hint) return;
+    if (vendorAttachments.length) {
+      hint.hidden = false;
+      hint.textContent = "Pick Mail and send to the office estimate mailbox.";
+    } else {
+      hint.hidden = true;
+      hint.textContent = "";
     }
-    if (!can) {
-      downloadFiles(files);
+  }
+
+  function sharePdf() {
+    syncFromDom();
+    persist();
+    if (!canExport(state)) return;
+    var quote = quoteFromState(state);
+    var pack = buildShareFiles(state, quote);
+    if (!pack) {
+      window.alert("Share PDF could not build the file. Reload and try again.");
+      return;
+    }
+    if (!pack.files) {
+      downloadBlob(pack.blob, pack.name);
+      downloadFiles(vendorAttachments.map(function (a) { return a.file; }));
+      return;
+    }
+    var payload = { files: pack.files, title: estimateShareTitle(state) };
+    if (!canShareFiles(pack.files)) {
+      downloadFiles(pack.files);
       return;
     }
     navigator.share(payload).catch(function (err) {
       if (err && err.name === "AbortError") return;
-      downloadFiles(files);
+      downloadFiles(pack.files);
     });
   }
 
@@ -1931,6 +1983,7 @@
       row.appendChild(rm);
       box.appendChild(row);
     }
+    paintEmailHint();
   }
 
   function addVendorAttachments(fileList) {
@@ -1957,6 +2010,16 @@
     if (input) input.value = "";
   }
 
+  function openMailto() {
+    var to = SETTINGS.exportEmail;
+    if (!to) {
+      window.alert("The export mailbox is blank in settings.js.");
+      return;
+    }
+    var mail = emailFromState(state);
+    window.location.href = mail.href;
+  }
+
   function sendEmail() {
     syncFromDom();
     persist();
@@ -1966,8 +2029,34 @@
       window.alert("The export mailbox is blank in settings.js.");
       return;
     }
+    var hasAttach = vendorAttachments.length > 0;
+    if (!hasAttach) {
+      openMailto();
+      return;
+    }
+    var quote = quoteFromState(state);
     var mail = emailFromState(state);
-    window.location.href = mail.href;
+    var pack = buildShareFiles(state, quote);
+    if (!pack || !pack.files) {
+      window.alert("Your phone can't attach files here. Use Share PDF, or send the vendor quote separately.");
+      return;
+    }
+    var payload = {
+      files: pack.files,
+      title: estimateShareTitle(state),
+      text: mail.body
+    };
+    if (!canShareFiles(pack.files)) {
+      window.alert("Your phone can't attach files here. Use Share PDF, or send the vendor quote separately.");
+      return;
+    }
+    copyMailboxQuietly(to).then(function (copied) {
+      if (copied) showToast("Office email copied, paste it in the To line.");
+      return navigator.share(payload);
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      window.alert("Your phone can't attach files here. Use Share PDF, or send the vendor quote separately.");
+    });
   }
 
   function savePdf() {
@@ -2119,6 +2208,7 @@
     fillStaticLabels();
     fillInputs();
     paintAttachList();
+    paintEmailHint();
     paint();
     var form = byId("estimator");
     form.addEventListener("submit", function (e) { e.preventDefault(); });
@@ -2163,6 +2253,7 @@
     billHours: billHours,
     marginStatus: marginStatus,
     pickVendorMarginTier: pickVendorMarginTier,
+    estimateShareTitle: estimateShareTitle,
     pdfBlocks: pdfBlocks,
     pdfFileName: pdfFileName,
     buildEstimatePdf: buildEstimatePdf,

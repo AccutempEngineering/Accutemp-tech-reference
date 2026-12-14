@@ -244,8 +244,11 @@ var ESTIMATOR_SETTINGS = {
     { id: "material", label: "Other material", kind: "material", repeatable: true, group: "installation" }
   ],
 
-  /* Email Estimate sends a mailto to this mailbox.
-     This address must stay in this file only. The page never shows it.
+  /* Email Estimate uses this mailbox.
+     With vendor-quote attachments, the page opens the share sheet and
+     copies this address to the clipboard (never shown on screen).
+     Without attachments, or when file sharing is unavailable, it falls
+     back to mailto. This address must stay in this file only.
      The button text stays "Email Estimate". */
   exportEmail: "jpasters@accutemp-eng.com"
 };
