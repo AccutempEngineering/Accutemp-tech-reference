@@ -37,9 +37,9 @@
       That is $603.08 higher than the $4,320 line-markup price.
       On a real quote the suggested total uses every Accutemp cost
       (equipment, material, freight, fees, and labor at the internal
-      rate, including the hour buffer). The truck charge is part of
-      the line-markup total. Its cost stays $0 unless you set
-      truckCost below, so the truck does not increase the cost side.
+      rate). The truck charge is part of the line-markup total. Its
+      cost stays $0 unless you set truckCost below, so the truck does
+      not increase the cost side.
       The suggestion is a replacement bottom line. It is not an extra
       charge added on top of the lines.
 
@@ -162,12 +162,11 @@ var ESTIMATOR_SETTINGS = {
   targetMarginPercent: 35,
   warnMarginPercent: null,
 
-  /* Added to estimated replacement hours before billing.
-     25 means billable hours = estimated hours x 1.25.
-     Those billable hours are what the customer is charged (price-book
-     rate) and what Accutemp's labor cost uses (internal rate), because
-     the quote is carrying those hours. Repair / T&M does not use this. */
-  laborBufferPercent: 25,
+  /* Quoted (replacement) labor buffer. 0 means billable hours equal
+     the hours the tech enters, for both the customer price-book charge
+     and Accutemp's internal labor cost. Repair / T&M never uses this.
+     Leave at 0 unless the branch turns a buffer back on. */
+  laborBufferPercent: 0,
 
   /* Equipment line markup. Not a margin. See the note at the top.
      $3,200 at 35% sells for $4,320, and that line's own margin is 25.93%.
@@ -200,8 +199,8 @@ var ESTIMATOR_SETTINGS = {
 
   /* When a replacement quote has at least one Vendor quote line, the
      whole job is priced to a margin target on total Accutemp cost
-     (vendor quote totals + labor at the internal rate with the hour
-     buffer + other lines at cost + truck cost). Sell = cost /
+     (vendor quote totals + labor at the internal rate + other lines
+     at cost + truck cost). Sell = cost /
      (1 - targetMarginPercent/100). The tier is picked from job cost
      in dollars: the first row whose maxJobCost is null or >= job cost
      wins. targetMarginPercent is the price; floorMarginPercent is the
