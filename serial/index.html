@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#14324f">
+<title>Serial Number Age Decoder</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.swrap { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
+.shead { background: #14324f; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.shead a { color: #fff; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.6); border-radius: 14px; padding: 4px 12px; font-size: 13px; }
+.sbox { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 12px; margin: 12px 0; }
+.sbox label { display: block; font-weight: 600; margin: 8px 0 4px; }
+.sbox select, .sbox input { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid #9aa7b3; border-radius: 8px; background: #fff; }
+.sbox button { margin-top: 12px; width: 100%; font: inherit; font-size: 16px; font-weight: 700; padding: 11px; border: 0; border-radius: 8px; background: #14324f; color: #fff; }
+.sout { margin-top: 12px; }
+.sout .big { font-size: 20px; font-weight: 700; color: #14324f; }
+.sout .warn { background: #fff6d8; border: 1px solid #e0c35a; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+.sout .bad { background: #fdecea; border: 1px solid #e0a09a; border-radius: 8px; padding: 8px 10px; }
+.brand { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.brand h3 { margin: 0 0 6px; font-size: 16px; color: #14324f; }
+.brand p, .brand li { font-size: 14px; }
+.brand ul { margin: 4px 0 4px 18px; padding: 0; }
+.small { font-size: 13px; color: #444; }
+</style>
+</head>
+<body>
+<div class="shead"><span style="font-weight:600">Serial Number Age Decoder</span></div>
+<nav class="toollinks" aria-label="Other Accutemp tools" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:#f4f6f8;border-bottom:1px solid #dde3e8;font-size:13px">
+  <a href="../" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Tech Reference</a>
+  <a href="../supplyfinder/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Supply Finder</a>
+  <a href="../estimator/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Pricebook</a>
+</nav>
+<div class="swrap">
+  <p class="small">Pick the brand and type the serial number from the rating plate to get the month and year the unit was built. The build date is not the install date. Only formats from the sources listed below are decoded.</p>
+  <form class="sbox" id="sform" autocomplete="off">
+    <label for="brand">Brand</label>
+    <select id="brand"></select>
+    <label for="serial">Serial number</label>
+    <input id="serial" type="text" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="As printed on the rating plate">
+    <button type="submit">Find build date</button>
+    <div class="sout" id="sout" role="status" aria-live="polite"></div>
+  </form>
+  <h2 style="font-size:18px;color:#14324f">Formats and sources</h2>
+  <div id="brands"></div>
+  <div class="brand">
+    <h3>Not decoded</h3>
+    <ul>
+      <li><b>York / Johnson Controls:</b> no manufacturer document for the serial formats was found, and third-party charts disagree, so it is left out.</li>
+      <li><b>AAON:</b> no manufacturer document for the serial format could be read, and other references list several styles, so it is left out.</li>
+      <li><b>American Standard:</b> Trane's light commercial date code article does not mention American Standard, so it is left out.</li>
+    </ul>
+    <p class="small">If the serial will not decode, look for a manufacture date printed on the rating plate, or check the start-up report or warranty registration.</p>
+  </div>
+</div>
+<script src="serial.js"></script>
+<script>
+(function () {
+  var S = window.AccutempSerial;
+  var brand = document.getElementById("brand");
+  var serial = document.getElementById("serial");
+  var out = document.getElementById("sout");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  brand.innerHTML = '<option value="">Choose brand</option>' + S.BRANDS.map(function (b) {
+    return '<option value="' + b.id + '">' + esc(b.label) + "</option>";
+  }).join("");
+  document.getElementById("brands").innerHTML = S.BRANDS.map(function (b) {
+    return '<div class="brand"><h3>' + esc(b.label) + "</h3><p>" + esc(b.format) + "</p>" +
+      (b.notes && b.notes.length ? "<ul>" + b.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") +
+      b.sources.map(function (s) { return '<p class="small">Source: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></p>"; }).join("") +
+      "</div>";
+  }).join("");
+  document.getElementById("sform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = S.decode(brand.value, serial.value, new Date());
+    if (!r.ok) { out.innerHTML = '<div class="bad">' + esc(r.message) + "</div>"; return; }
+    var h = "";
+    if (r.ambiguous) {
+      h += '<div class="big">More than one possible date</div><ul>' + r.readings.map(function (x) {
+        return "<li><b>" + esc(x.text) + "</b>" + (x.age ? ", about " + esc(x.age) + " old" : "") + "</li>";
+      }).join("") + "</ul>";
+      h += '<div class="warn">The serial gives only two year digits, so it does not show the century. Check a manufacture date on the rating plate, the install records or the building history to pick the right one.</div>';
+    } else {
+      var x = r.readings[0];
+      h += '<div class="big">Built ' + esc(x.text) + "</div>" + (x.age ? "<p>About " + esc(x.age) + " old.</p>" : "");
+    }
+    if (x0week(r)) h += '<p class="small">The month is approximate because the serial gives a week, not a month.</p>';
+    if (r.note) h += '<p class="small">' + esc(r.note) + "</p>";
+    out.innerHTML = h;
+  });
+  function x0week(r) { return r.readings.length && r.readings[0].week; }
+})();
+</script>
+</body>
+</html>

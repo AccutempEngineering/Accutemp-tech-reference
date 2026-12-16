@@ -101,10 +101,13 @@
     return mark.equipmentPercent != null ? Number(mark.equipmentPercent) : 35;
   }
 
-  /* Refrigerant default markup uses the parts sheet on $/lb unit cost. */
+  /* Refrigerant default markup: State flat 10%, Bow and Contract
+     Commercial 212.5% (BuildOps refrigerant markup) at any $/lb. */
   function refrigerantDefaultMarkup(book, unitCostRaw) {
     if (!String(unitCostRaw == null ? "" : unitCostRaw).trim()) return null;
-    return partsMarkup(bookById(book && book.id ? book.id : book), parseCostCents(unitCostRaw));
+    var b = bookById(book && book.id ? book.id : book);
+    if (b.partsMarkup === "flat") return b.flatPartsMarkupPercent;
+    return SETTINGS.refrigerantMarkupPercent != null ? Number(SETTINGS.refrigerantMarkupPercent) : 212.5;
   }
 
   function refrigerantMarkupPercent(item, book) {
@@ -571,6 +574,7 @@
       costCents: p.costCents,
       sellCents: p.sellCents,
       markupPercent: p.markupPercent,
+      sellQty: parseQty(row.qty, 1),
       detail: partDetail(p, row),
       emailLines: partEmailLines(p, row)
     });
@@ -683,6 +687,7 @@
     var flat = [];
     var truckLines = [];
     var i, g, li, line, totalCost, targetSell, laborSell, pool, withCost, assigned, share, effPct;
+    var fixedSell = 0;
     for (i = 0; i < groups.length; i++) {
       for (li = 0; li < groups[i].lines.length; li++) {
         line = groups[i].lines[li];
@@ -697,14 +702,21 @@
       if (flat[i].role === "labor") laborSell += flat[i].sellCents;
     }
     targetSell = suggestedPriceCents(totalCost, pct);
-    pool = Math.max(0, targetSell - laborSell);
     withCost = [];
     for (i = 0; i < flat.length; i++) {
       if (flat[i].role === "labor") continue;
       flat[i]._markupSellCents = flat[i].sellCents;
+      if (flat[i].role === "refrigerant") {
+        /* Count refrigerant at its own sell (price book, or the tech's
+           override), so the other lines still bring labor + everything
+           toward the target margin. */
+        fixedSell += flat[i].sellCents;
+        continue;
+      }
       if (flat[i].costCents > 0) withCost.push(flat[i]);
       else if (!flat[i].markupOverride) flat[i].sellCents = 0;
     }
+    pool = Math.max(0, targetSell - laborSell - fixedSell);
     var costBase = 0;
     for (i = 0; i < withCost.length; i++) costBase += withCost[i].costCents;
     assigned = 0;
@@ -723,7 +735,9 @@
         line.emailLines = line.detail.split("\n");
         continue;
       }
-      if (line.markupOverride) {
+      if (line.markupOverride || line.role === "refrigerant") {
+        /* Refrigerant keeps its price book sell (cost x 3.125, or State
+           x 1.10). It is not repriced with the job margin. */
         line.sellCents = line._markupSellCents;
       } else if (line._defaultSellCents != null) {
         line.sellCents = line._defaultSellCents;
@@ -738,10 +752,10 @@
         effPct = line.costCents ? Math.round(((line.sellCents / line.costCents) - 1) * 1000) / 10 : 0;
         line.markupPercent = effPct;
         line.detail = "Cost " + formatMoney(line.costCents) + " \u00b7 " + formatMultiplier(effPct) + " \u00b7 Sell " + formatMoney(line.sellCents) +
-          (line.markupOverride ? "" : " \u00b7 priced with the job to " + formatPercent(pct) + " margin");
+          (line.markupOverride ? "" : line.role === "refrigerant" ? " \u00b7 price book refrigerant markup" : " \u00b7 priced with the job to " + formatPercent(pct) + " margin");
         line.emailLines = [
           "Cost " + formatMoney(line.costCents) + " | " + formatMultiplier(effPct) + " | sell " + formatMoney(line.sellCents) +
-            (line.markupOverride ? "" : " (priced with the job to " + formatPercent(pct) + " margin)")
+            (line.markupOverride ? "" : line.role === "refrigerant" ? " (price book refrigerant markup)" : " (priced with the job to " + formatPercent(pct) + " margin)")
         ];
       } else {
         line.detail = "Sell " + formatMoney(line.sellCents);
@@ -807,6 +821,8 @@
         label: name,
         uid: item.uid,
         role: "refrigerant",
+        sellQty: qty,
+        sellUnit: "lb",
         costCents: cost,
         sellCents: sell,
         markupPercent: pct,
@@ -988,6 +1004,7 @@
       sellCents: sell,
       markupPercent: pct,
       markupOverride: overridden,
+      sellQty: qty,
       detail: overridden && pct != null
         ? partDetail({ unitCostCents: unit, unitSellCents: applyMarkupCents(unit, pct), costCents: cost, sellCents: sell, markupPercent: pct }, row)
         : "Cost " + formatMoney(cost),
@@ -1099,6 +1116,30 @@
     return "Not answered";
   }
 
+
+  /* Lines that can leave the device (PDF, share text, print) show sell
+     only: no cost, multiplier, markup or margin wording. */
+  function sellOnlyLines(line) {
+    var out = [];
+    var qty = line.sellQty;
+    if (qty != null && qty > 0) line = Object.assign({}, line, { unitSellCents: Math.round(line.sellCents / qty) });
+    if (line.role === "labor") {
+      return String(line.detail || "").split("\n").filter(function (t) { return !/^Price book:/.test(t); });
+    }
+    if (line.sellQty != null) {
+      out.push("Qty " + formatQty(line.sellQty) + (line.sellUnit ? " " + line.sellUnit : "") +
+        (line.sellQty !== 1 && line.unitSellCents != null ? " x " + formatMoney(line.unitSellCents) + (line.sellUnit ? "/lb" : " each") : ""));
+    }
+    if (line.vendorQuote) {
+      var vendor = oneLine(line.vendorQuote.vendorName);
+      var qn = oneLine(line.vendorQuote.quoteNumber);
+      if (vendor) out.push("Vendor: " + vendor);
+      if (qn) out.push("Quote #: " + qn);
+    }
+    out.push("Sell " + formatMoney(line.sellCents));
+    return out;
+  }
+
   function bodyText(stateObj, quote) {
     var lines = [];
     function add(s) { lines.push(s); }
@@ -1112,7 +1153,6 @@
       add("Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     }
     add("Mode: " + quote.modeLabel);
-    if (quote.vendorTargetText) add(quote.vendorTargetText);
     add("");
     if (quote.mode === "repair") {
       add("Site walk: not used on Repair / T&M");
@@ -1138,8 +1178,7 @@
       }
       for (li = 0; li < g.lines.length; li++) {
         add(n + ") " + String(g.lines[li].label || "").toUpperCase());
-        itemLines = g.lines[li].emailLines;
-        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        itemLines = sellOnlyLines(g.lines[li]);
         for (d = 0; d < itemLines.length; d++) {
           if (itemLines[d]) add("   " + itemLines[d]);
         }
@@ -1150,8 +1189,6 @@
       add("");
     }
     add("Customer total: " + formatDollars(quote.customerTotalCents));
-    emailLines = flagEmailLines(quote);
-    for (i = 0; i < emailLines.length; i++) add(emailLines[i]);
     add("");
     add("Notes:");
     add(String(stateObj.notes || "").trim() || "(none)");
@@ -1177,7 +1214,7 @@
 
   function subjectLine(stateObj, quote) {
     var name = oneLine(stateObj.jobName) || "Estimate";
-    return name + " \u2014 " + formatDollars(quote.customerTotalCents);
+    return name + ": " + formatDollars(quote.customerTotalCents);
   }
 
   function emailFromState(stateObj) {
@@ -1690,11 +1727,10 @@
         if (qty === 0) return formatMultiplier(pct) + " \u00b7 " + formatMoney(unitSell) + "/lb \u00b7 enter pounds";
         return formatQty(qty) + " lb \u00b7 " + formatMultiplier(pct) + " \u2192 " + formatMoney(extendCents(unitSell, qty));
       }
-      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 priced with job to " + replPctText() + " margin";
-      if (priced && priced.costCents > 0 && !priced.markupOverride) {
-        return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 " + formatMultiplier(lineMarkupPercent(priced)) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + replPctText() + " margin";
-      }
-      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 priced with job to " + replPctText() + " margin";
+      var bookPct = refrigerantDefaultMarkup(book, item.unitCost);
+      var bookSell = applyMarkupCents(unit, bookPct);
+      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 " + formatMultiplier(bookPct) + " \u00b7 " + formatMoney(bookSell) + "/lb \u00b7 enter pounds";
+      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 " + formatMultiplier(bookPct) + " \u2192 " + formatMoney(priced && priced.sellCents > 0 ? priced.sellCents : extendCents(bookSell, qty)) + " \u00b7 price book refrigerant markup";
     }
     if (type.kind === "material") {
       if (!String(item.unitCost || "").trim()) return "";
@@ -1848,6 +1884,28 @@
       if (preview) preview.textContent = extraPreview(rows[i], book, extraPriced[rows[i].uid]);
       other = cards[i].querySelector(".other-gas");
       if (other) other.hidden = rows[i].gas !== "other";
+    }
+  }
+
+  /* Gas changed on a refrigerant line: put that gas's price book $/lb in
+     the cost box. "Other" or a gas with no price clears a cost that came
+     from another gas's default; a cost the tech typed stays. */
+  function fillGasDefaultCost(target) {
+    if (!target || target.getAttribute("data-field") !== "gas") return;
+    var card = target.closest ? target.closest(".extra") : null;
+    if (!card) return;
+    var costInput = card.querySelector('[data-field="unitCost"]');
+    if (!costInput) return;
+    var gas = gasById(target.value);
+    var cur = String(costInput.value || "").trim();
+    var curCents = cur ? parseCostCents(cur) : null;
+    var fromDefault = (SETTINGS.refrigerants || []).some(function (g) {
+      return g.defaultUnitCost != null && Math.round(g.defaultUnitCost * 100) === curCents;
+    });
+    if (gas && gas.defaultUnitCost != null) {
+      if (!cur || fromDefault) costInput.value = moneyField(gas.defaultUnitCost);
+    } else if (fromDefault) {
+      costInput.value = "";
     }
   }
 
@@ -2195,6 +2253,29 @@
     paintFlag(byId("replaceFlag"), quote);
   }
 
+
+  /* Bottom of the estimate, screen only: total sell, total cost and the
+     job margin (truck not counted), using the priced lines, so
+     refrigerant counts at its price book sell. Not added to the PDF or
+     the share text. */
+  function paintJobMargin(quote) {
+    var card = byId("jobMarginCard");
+    if (!card) return;
+    var locked = isQuotedWork(state.mode) && (activeWalkBranch(state) || {}).siteWalked !== "yes";
+    byId("jobMarginLocked").hidden = !locked;
+    byId("jobMarginBody").hidden = locked;
+    if (locked) return;
+    var sell = quote.marginSellCents, cost = quote.marginCostCents;
+    byId("jobMarginSell").textContent = formatMoney(sell);
+    byId("jobMarginCost").textContent = formatMoney(cost);
+    byId("jobMarginPct").textContent = quote.marginText;
+    byId("jobMarginPct").className = marginClass(quote.flag);
+    var truck = quote.truckSellCents || 0;
+    byId("jobMarginTruck").textContent = "Margin = (sell - cost) / sell." +
+      (truck > 0 ? " Truck charge " + formatMoney(truck) + " is not counted." : "") +
+      " Customer total " + formatDollars(quote.customerTotalCents) + (truck > 0 ? " includes the truck." : ".");
+  }
+
   function paint() {
     var book = bookById(state.priceBookId);
     var repairQuote = computeRepair(state);
@@ -2248,6 +2329,9 @@
     byId("walkBanner").hidden = !isQuotedWork(state.mode) || walked;
     paintQuotedTotals(quotedQuote);
     paintReplaceTotals(replaceQuote);
+    paintJobMargin(active);
+    var printQuote = byId("printQuote");
+    if (printQuote) printQuote.textContent = canExport(state) ? bodyText(state, active) : "";
     var ok = canExport(state);
     byId("pdfBtn").disabled = !ok;
     byId("shareBtn").disabled = !ok;
@@ -2380,7 +2464,6 @@
     add("meta", "Labor rate: " + formatMoney(quote.laborRateCents) + "/hr");
     if (quote.overtimeRateCents != null) add("meta", "Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     add("meta", "Mode: " + quote.modeLabel);
-    if (quote.vendorTargetText) add("meta", quote.vendorTargetText);
     add("gap");
     add("section", "SITE WALK");
     if (quote.mode === "repair") {
@@ -2403,8 +2486,7 @@
       if (!g.lines.length) add("meta", "None entered.");
       for (li = 0; li < g.lines.length; li++) {
         add("item", n + ") " + String(g.lines[li].label || "").toUpperCase());
-        itemLines = g.lines[li].emailLines;
-        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        itemLines = sellOnlyLines(g.lines[li]);
         for (d = 0; d < itemLines.length; d++) {
           if (itemLines[d]) add("detail", itemLines[d]);
         }
@@ -2415,10 +2497,6 @@
       add("gap");
     }
     add("grand", "Customer total: " + formatDollars(quote.customerTotalCents));
-    var flags = flagEmailLines(quote);
-    for (i = 0; i < flags.length; i++) {
-      add(i === flags.length - 1 && quote.flag !== "none" ? "flag" : "meta", flags[i]);
-    }
     add("gap");
     add("section", "NOTES");
     add("note", String(stateObj.notes || "").trim() || "(none)");
@@ -2874,6 +2952,7 @@
     });
     form.addEventListener("change", function (e) {
       markMultiplierOverride(e && e.target);
+      fillGasDefaultCost(e && e.target);
       syncFromDom();
       persist();
       paint();

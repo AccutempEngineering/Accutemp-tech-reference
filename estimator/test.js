@@ -128,15 +128,15 @@ repl.replacement.extras = [
   { type: "evacuation", cost: "50" }
 ];
 var pq = E.quoteFromState(repl);
-check(line(pq, "Equipment", "Compressor").sellCents === 504762, "replacement equipment line takes the 38% job margin after labor");
+check(line(pq, "Equipment", "Compressor").sellCents === 503367, "replacement equipment line takes the 38% job margin after labor");
 check(line(pq, "Installation", "Labor").sellCents === 232000, "16 replacement hrs bill at 16 x $145 = $2,320 (labor is not spread)");
 check((line(pq, "Installation", "Labor").detail || "").indexOf("16.00 hrs \u00d7 $145.00 = $2,320.00") !== -1, "replacement labor readout matches hours x rate");
 check(line(pq, "Installation", "Labor").costCents === 136000, "16 quoted hrs cost Accutemp $1,360 (was $1,700 with 25% buffer)");
 check((line(pq, "Installation", "Labor").detail || "").indexOf("buffer") === -1, "replacement labor detail does not mention a buffer");
-check(line(pq, "Installation", "R-410A refrigerant").sellCents === 1577, "R-410A $10/lb is priced with the 38% job margin");
-check((line(pq, "Installation", "R-410A refrigerant").detail || "").indexOf("1.58x") !== -1, "R-410A detail shows the job-margin multiplier");
-check((line(pq, "Installation", "R-410A refrigerant").detail || "").indexOf("38%") !== -1, "R-410A detail notes the 38% job margin");
-check(line(pq, "Installation", "Recovery").sellCents === 15774, "recovery is priced with the 38% job margin");
+check(line(pq, "Installation", "R-410A refrigerant").sellCents === 3125, "R-410A $10/lb sells at the price book 3.125x = $31.25");
+check((line(pq, "Installation", "R-410A refrigerant").detail || "").indexOf("3.13x") !== -1, "R-410A detail shows the 3.13x price book multiplier");
+check((line(pq, "Installation", "R-410A refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "R-410A detail notes the price book refrigerant markup");
+check(line(pq, "Installation", "Recovery").sellCents === 15730, "recovery is priced with the 38% job margin");
 check(line(pq, "Truck", "Truck charge").sellCents === 10000, "Bow replacement truck is $100");
 function truckSell(bookId, mode) {
   var s = E.blankState();
@@ -175,7 +175,7 @@ check(truckSell("bow", "replacement") === 10000 && truckSell("contract", "replac
 check(E.formatMoney(pq.sellCents) === "$8,035.48", "replacement total = 38% margin sell without truck + $100 truck");
 check(pq.marginSellCents === 793548 && pq.truckSellCents === 10000, "replacement margin uses sell without the truck");
 check(E.formatMoney(pq.costCents) === "$4,920.00", "replacement cost to Accutemp without buffer");
-check(pq.marginText === "38.00%", "replacement defaults to a 38% margin (truck excluded)");
+check(pq.marginText === "38.00%", "replacement still lands at 38% (truck excluded): refrigerant keeps its price book markup and the other lines make up the difference");
 check(pq.flag === "green" && pq.floorMarginPercent === 30, "default replacement at 38% is green; floor is 30%");
 check(E.formatDollars(pq.customerTotalCents) === "$8,036", "customer total rounds up to a whole dollar");
 check(pq.customerTotalCents === 803600, "pennies round up to the next dollar");
@@ -254,7 +254,7 @@ check((line(otq, "Installation", "Labor").detail || "").indexOf("Overtime: 4.00 
 bow.overtimeRate = null;
 
 var mail = E.emailFromState(repl);
-var dash = " \u2014 ";
+var dash = ": ";
 check(mail.subject === "Unit parts replacement" + dash + "$8,036", "email subject is job name + whole-dollar total");
 var body = mail.body;
 check(body.indexOf("Accutemp quote estimate") !== -1 && body.indexOf("Accutemp Bow quote estimate") === -1, "email title is Accutemp quote estimate");
@@ -265,7 +265,7 @@ check(body.indexOf("Crane needed: No") !== -1, "email has crane");
 check(body.indexOf("Electrical needed: Yes") !== -1, "email has electrical");
 check(body.indexOf("Access / rigging: Yes") !== -1, "email has access / rigging");
 check(body.indexOf("Curb adapter needed: No") !== -1, "email has curb adapter");
-check(body.indexOf("1) COMPRESSOR") !== -1 && body.indexOf("$5,047.62") !== -1 && body.indexOf("$3,200.00") !== -1, "email has equipment cost and sell");
+check(body.indexOf("1) COMPRESSOR") !== -1 && body.indexOf("Sell $5,033.67") !== -1 && body.indexOf("$3,200.00") === -1, "email has equipment sell and no equipment cost");
 check(body.indexOf("16.00 hrs") !== -1 && body.indexOf("20.00 billable hrs") === -1 && body.indexOf("buffer") === -1, "email bills entered hours with no buffer line");
 check(body.indexOf("Price book: Bow") !== -1 && body.indexOf("16.00 hrs \u00d7 $145.00 = $2,320.00") !== -1, "email labor shows hours x the price book rate");
 check(body.indexOf("$85") === -1 && body.indexOf("$1,360.00") === -1, "email does not show the labor cost rate or labor cost dollars");
@@ -274,8 +274,8 @@ check(body.indexOf("Customer total: $8,036") !== -1 && body.indexOf("Customer to
 check(body.indexOf("Cost to Accutemp") === -1 && body.indexOf("Internal cost") === -1, "email hides the cost total");
 check(body.indexOf("Margin:") === -1 && body.indexOf("RED FLAG") === -1, "green replacement email hides the margin");
 check(body.indexOf("Warn margin") === -1 && body.indexOf("YELLOW") === -1, "email does not mention the disabled warn margin");
-check(body.indexOf("1) COMPRESSOR\n   Cost $3,200.00 | 1.58x | sell $5,047.62 (priced with the job to 38% margin)\n") !== -1, "email numbers the equipment line with the job-margin multiplier");
-check(body.indexOf("3) FREIGHT\n   Cost $50.00 | 1.58x | sell $78.87 (priced with the job to 38% margin)\n\n4) R-410A REFRIGERANT\n   Cost $10.00 | 1.58x | sell $15.77 (priced with the job to 38% margin)\n") !== -1, "freight and R-410A use the job-margin multiplier");
+check(body.indexOf("1) COMPRESSOR\n   Sell $5,033.67\n") !== -1, "email numbers the equipment line with its sell only");
+check(body.indexOf("3) FREIGHT\n   Sell $78.65\n\n4) R-410A REFRIGERANT\n   Qty 1 lb\n   Sell $31.25\n") !== -1, "freight and R-410A show sell only in the email");
 var yellowMail = E.emailFromState(yellow);
 check(yellowMail.body.indexOf("Margin:") === -1 && yellowMail.body.indexOf("RED FLAG") === -1 && yellowMail.body.indexOf("YELLOW") === -1, "a green quote email hides the margin");
 check(body.indexOf("Tech: Field tech") !== -1, "email has the tech name");
@@ -310,44 +310,44 @@ var gases = E.settings.refrigerants;
 var r410 = null;
 var gi;
 for (gi = 0; gi < gases.length; gi++) if (gases[gi].id === "r410a") r410 = gases[gi];
-check(r410 && r410.markupPercent == null && r410.defaultUnitCost == null, "R-410A has no flat gas markup and no prefilled cost");
+check(r410 && r410.markupPercent == null && r410.defaultUnitCost === 12.20, "R-410A prefills the BuildOps $/lb cost 12.20");
 check(gases.length >= 9, "refrigerant list includes the named gases");
 check(E.refrigerantDefaultMarkup("bow", "10") === 212.5, "Bow refrigerant $/lb under $99.99 defaults to 212.5% (3.13x)");
-check(E.refrigerantDefaultMarkup("bow", "162.45") === 183.2, "Bow refrigerant higher $/lb steps down to 183.2% (2.83x)");
+check(E.refrigerantDefaultMarkup("bow", "162.45") === 212.5, "Bow refrigerant keeps 212.5% (3.13x) at a higher $/lb");
 check(E.refrigerantDefaultMarkup("contract", "10") === 212.5, "Contract Commercial uses the same refrigerant parts tiers");
 check(E.refrigerantDefaultMarkup("state", "10") === 10, "State refrigerant stays flat 10% (1.10x) at any cost");
 check(E.refrigerantDefaultMarkup("state", "500") === 10, "State refrigerant stays 1.10x on a high $/lb");
 check(E.formatMultiplier(E.refrigerantDefaultMarkup("bow", "10")) === "3.13x", "low $/lb displays as 3.13x");
-check(E.formatMultiplier(E.refrigerantDefaultMarkup("bow", "162.45")) === "2.83x", "mid $/lb displays as 2.83x");
+check(E.formatMultiplier(E.refrigerantDefaultMarkup("bow", "162.45")) === "3.13x", "higher $/lb still displays as 3.13x");
 check(E.formatMultiplier(E.refrigerantDefaultMarkup("state", "10")) === "1.1x", "State refrigerant displays as 1.1x");
 var r454 = E.blankState();
 r454.mode = "replacement";
 r454.replacement.extras = [{ type: "refrigerant", gas: "r454b", qty: "2", unitCost: "12" }];
 var gq = E.quoteFromState(r454);
 check(line(gq, "Installation", "R-454B refrigerant").costCents === 2400, "R-454B $12/lb x 2 keeps a $24 cost");
-check((line(gq, "Installation", "R-454B refrigerant").detail || "").indexOf("38%") !== -1, "R-454B without override is priced with the 38% job margin");
+check((line(gq, "Installation", "R-454B refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "R-454B without override uses the price book refrigerant markup");
 var rHigh = E.blankState();
 rHigh.mode = "replacement";
 rHigh.priceBookId = "bow";
 rHigh.replacement.extras = [{ type: "refrigerant", gas: "r410a", qty: "1", unitCost: "162.45" }];
 var hq = E.quoteFromState(rHigh);
 check(line(hq, "Installation", "R-410A refrigerant").costCents === 16245, "higher $/lb keeps its Accutemp cost");
-check((line(hq, "Installation", "R-410A refrigerant").detail || "").indexOf("38%") !== -1, "higher $/lb without override still uses the 38% job margin");
+check((line(hq, "Installation", "R-410A refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "higher $/lb without override still uses the price book refrigerant markup");
 var rState = E.blankState();
 rState.mode = "replacement";
 rState.priceBookId = "state";
 rState.replacement.extras = [{ type: "refrigerant", gas: "r410a", qty: "1", unitCost: "10" }];
 var stq = E.quoteFromState(rState);
 check(line(stq, "Installation", "R-410A refrigerant").costCents === 1000, "State refrigerant keeps $/lb cost");
-check((line(stq, "Installation", "R-410A refrigerant").detail || "").indexOf("38%") !== -1, "State refrigerant without override uses the 38% job margin");
+check((line(stq, "Installation", "R-410A refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "State refrigerant without override uses its own flat markup");
 var rBookChange = E.blankState();
 rBookChange.mode = "replacement";
 rBookChange.priceBookId = "bow";
 rBookChange.replacement.extras = [{ type: "refrigerant", gas: "r410a", qty: "1", unitCost: "10" }];
 check(line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").costCents === 1000, "draft without override keeps refrigerant cost");
-check((line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").detail || "").indexOf("38%") !== -1, "draft without override stays on the 38% job margin");
+check((line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "draft without override stays on the price book refrigerant markup");
 rBookChange.priceBookId = "state";
-check((line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").detail || "").indexOf("38%") !== -1, "saved draft without override stays on job margin when the price book changes");
+check((line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").detail || "").indexOf("price book refrigerant markup") !== -1, "saved draft without override follows the price book refrigerant markup when the price book changes");
 rBookChange.replacement.extras[0].unitCost = "162.45";
 rBookChange.priceBookId = "bow";
 check(line(E.quoteFromState(rBookChange), "Installation", "R-410A refrigerant").costCents === 16245, "saved draft without override updates cost when $/lb changes");
@@ -355,7 +355,7 @@ var laborShown = line(pq, "Installation", "Labor").detail || line(pq, "Installat
 check(laborShown.indexOf("$85") === -1 && laborShown.indexOf("1,360") === -1 && laborShown.indexOf("buffer") === -1, "on-screen labor detail hides labor cost and buffer");
 check(repairMail.body.indexOf("Margin:") === -1 && repairMail.body.indexOf("RED FLAG") === -1, "green repair email hides the margin");
 check(repairMail.body.indexOf("1) HOURS\n") !== -1, "repair email numbers the labor line");
-check(E.emailFromState(low).body.indexOf("RED FLAG. Under the 40% floor. Suggested customer total for 40%: $2,267") !== -1, "a low repair margin is a red flag at the 40% floor");
+check(E.quoteFromState(low).flag === "red" && E.emailFromState(low).body.indexOf("RED FLAG") === -1 && E.emailFromState(low).body.indexOf("$2,267") === -1, "a low repair margin is a red flag at the 40% floor on screen, and the email leaves out the red flag and suggested total");
 check(repairMail.subject === "Salem RTU" + dash + "$3,658", "repair subject uses the rounded-up total");
 var blankJob = E.blankState();
 blankJob.mode = "repair";
@@ -383,7 +383,7 @@ check(line(vo, "Truck", "Truck charge") != null && line(vo, "Truck", "Truck char
 check(vo.flag === "green", "vendor-only priced to 38% is green");
 var voMail = E.emailFromState(vendorOnly).body;
 check(voMail.indexOf("Vendor: FW Webb") !== -1 && voMail.indexOf("Quote #: Q-1001") !== -1, "email lists the vendor name and quote number");
-check(voMail.indexOf("Vendor quote total (cost): $4,488.49") !== -1, "email shows Vendor quote total (cost)");
+check(voMail.indexOf("Vendor quote total (cost)") === -1 && voMail.indexOf("$4,488.49") === -1, "email leaves out the vendor quote cost");
 check((line(vo, "Installation", "Materials (per vendor quote)").detail || "").indexOf("cost") === -1, "on-screen vendor materials detail hides cost");
 check(voMail.indexOf("42%") === -1 && voMail.indexOf("35%") === -1, "vendor replacement email does not use the old 35%/42% numbers");
 
@@ -453,7 +453,7 @@ check(cssSrc.indexOf("background-image:") !== -1 && cssSrc.indexOf("background-s
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
 var pageLinks = (page.match(/<a\s[^>]*href="([^"]*)"/gi) || []).map(function (a) { return a.match(/href="([^"]*)"/i)[1]; });
-check(pageLinks.length === 2 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1, "estimator page links only to the tech reference and the supply finder");
+check(pageLinks.length === 3 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1 && pageLinks.indexOf("../serial/") !== -1, "estimator page links only to the tech reference, the supply finder and the serial decoder");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
 var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
 check(!!attachInputMatch, "vendor quote file input is on the page");
@@ -620,11 +620,37 @@ mb2.replacement.hours = "8";
 mb2.replacement.equipment = [{ uid: "L902", description: "RTU", cost: "3200" }];
 mb2.replacement.extras = [{ uid: "L903", type: "refrigerant", gas: "r410a", qty: "2", unitCost: "10" }];
 var mb2q = E.quoteFromState(mb2);
-check(E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent) === "1.59x", "replacement $3,200 equipment + 8 hrs is priced at 1.59x (box shows 1.59)");
+check(E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent) === "1.58x", "replacement $3,200 equipment + 8 hrs with 2 lb refrigerant is priced at 1.58x (box shows 1.58)");
 check(line(mb2q, "Installation", "R-410A refrigerant").uid === "L903", "refrigerant line keeps its row id so its box can match it");
-check(E.formatMultiplier(line(mb2q, "Installation", "R-410A refrigerant").markupPercent) === E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent), "refrigerant gets the same job multiplier as equipment");
+check(E.formatMultiplier(line(mb2q, "Installation", "R-410A refrigerant").markupPercent) === "3.13x", "refrigerant keeps 3.13x instead of the equipment job multiplier");
+
+// Refrigerant keeps its price book sell on every price book, including vendor-quote jobs.
+["bow", "contract", "state"].forEach(function (bk) {
+  var vq = E.blankState();
+  vq.mode = "replacement";
+  vq.priceBookId = bk;
+  vq.replacement.siteWalked = "yes";
+  vq.replacement.hours = "8";
+  vq.replacement.equipment = [{ description: "RTU", cost: "3200" }];
+  vq.replacement.extras = [
+    { type: "vendorQuote", vendorName: "Supply house", cost: "1000" },
+    { type: "refrigerant", gas: "r454b", qty: "2", unitCost: "40.97" }
+  ];
+  var vqq = E.quoteFromState(vq);
+  var rl = null;
+  vqq.groups.forEach(function (g) { g.lines.forEach(function (l) { if (l.role === "refrigerant") rl = l; }); });
+  var want = bk === "state" ? 9014 : Math.round(8194 * 3.125);
+  check(!!rl && rl.sellCents === want, bk + " vendor-quote replacement: R-454B 2 lb keeps price book sell $" + (want / 100).toFixed(2));
+  var pdf = E.pdfBlocks(vq, vqq).map(function (b) { return b.text; }).join("\n");
+  var mail2 = E.emailFromState(vq).body;
+  check(pdf.indexOf("Job margin") === -1 && mail2.indexOf("Job margin") === -1, bk + " PDF and share text do not carry the internal job margin box");
+});
+check(fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="jobMarginCard"') !== -1 && fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('class="card no-print jobmargin"') !== -1, "job margin box is at the bottom of the estimate and marked no-print");
+check(fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="jobMarginCard"') > fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="notes"'), "job margin box comes after the notes, at the bottom");
+var jm = E.quoteFromState(repl);
+check(jm.marginSellCents === 793548 && jm.marginCostCents === 492000 && jm.marginText === "38.00%", "job margin totals count R-410A at its price book sell (sell $7,935.48, cost $4,920.00, 38.00%)");
+
 var htmlSrc = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-check(appSrc.indexOf("pricedMultiplierBox") !== -1 && appSrc.indexOf('qMult = formatMultiplier(marginToMarkupPercent(quotedTargetMarginPercent()))') === -1, "multiplier boxes are filled from the priced line, not a fixed default");
 check(appSrc.indexOf('"Default " + formatMultiplier') === -1 && htmlSrc.indexOf("before labor is counted") === -1, "hints no longer claim a fixed default multiplier");
 check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0, "quoted repairs use the quoted truck rules");
 
@@ -695,5 +721,116 @@ if (csvPath) {
   console.log("NOTE  CSV unit prices: " + (priced - priceOff) + " match nearest-cent, " + priceOff + " differ (BuildOps pennies)");
 }
 
+
+/* BuildOps refrigerant price book: $/lb cost, 212.5% markup, sell = cost x 3.125 */
+var bookCosts = {
+  r454b: [40.97, 12803], r502: [18.30, 5719], r507: [10.00, 3125], r448a: [12.00, 3750],
+  r500: [20.58, 6431], r513a: [20.00, 6250], r449a: [13.35, 4172], r414b: [9.80, 3063],
+  r416a: [10.24, 3200], r438a: [29.52, 9225], r417c: [20.00, 6250], r417a: [22.76, 7113],
+  r410a: [12.20, 3813], r407c: [20.00, 6250], mo99: [21.58, 6744], r134a: [14.66, 4581],
+  r404a: [19.00, 5938], r22: [39.00, 12188]
+};
+var gasIds = E.settings.refrigerants.map(function (g) { return g.id; });
+Object.keys(bookCosts).forEach(function (id) {
+  var g = E.settings.refrigerants.filter(function (x) { return x.id === id; })[0];
+  check(!!g && g.defaultUnitCost === bookCosts[id][0], id + " is in the gas list with BuildOps cost " + bookCosts[id][0]);
+  ["bow", "contract"].forEach(function (bk) {
+    ["replacement"].forEach(function (mode) {
+      var st = E.blankState();
+      st.mode = mode;
+      st.priceBookId = bk;
+      st.replacement.siteWalked = "yes";
+      st.replacement.hours = "4";
+      st.replacement.equipment = [{ description: "RTU", cost: "3200" }];
+      st.quoted.parts = [{ description: "Part", qty: "1", unitCost: "50" }];
+      st.replacement.extras = [{ type: "refrigerant", gas: id, qty: "1", unitCost: String(bookCosts[id][0]) }];
+      var q = E.quoteFromState(st);
+      var ln = null;
+      q.groups.forEach(function (gr) { gr.lines.forEach(function (l) { if (l.role === "refrigerant") ln = l; }); });
+      check(ln && ln.sellCents === bookCosts[id][1], bk + " " + mode + " " + id + " 1 lb sells at $" + (bookCosts[id][1] / 100).toFixed(2));
+    });
+  });
+  var ss = E.blankState();
+  ss.mode = "replacement";
+  ss.priceBookId = "state";
+  ss.replacement.extras = [{ type: "refrigerant", gas: id, qty: "1", unitCost: String(bookCosts[id][0]) }];
+  var sq = E.quoteFromState(ss);
+  var sl = null;
+  sq.groups.forEach(function (gr) { gr.lines.forEach(function (l) { if (l.role === "refrigerant") sl = l; }); });
+  check(sl && sl.sellCents === Math.round(bookCosts[id][0] * 100 * 1.10), "state replacement " + id + " keeps flat 10% markup");
+});
+check(gasIds.indexOf("r32") !== -1 && gasIds.indexOf("other") !== -1, "R-32 and Other stay in the gas list");
+check(gasIds.length === 20, "gas list has the 18 price book gases plus R-32 and Other (" + gasIds.length + ")");
+check(!E.settings.refrigerants.some(function (g) { return /drop-in|25/i.test(g.label); }), "Refrigerant Drop-In and R507 Refrigerant 25 are not added");
+check(E.settings.refrigerants.filter(function (g) { return g.id === "r32" || g.id === "other"; }).every(function (g) { return g.defaultUnitCost == null; }), "R-32 and Other have no price book cost");
+
+// Nothing that leaves the device may reveal cost, markup, multiplier, margin or floor.
+(function () {
+  var bad = [
+    [/cost/i, "cost"], [/\b\d+(\.\d+)?x\b/, "multiplier"], [/markup/i, "markup"], [/margin/i, "margin"],
+    [/floor/i, "floor"], [/red flag/i, "red flag"], [/suggested/i, "suggested total"], [/target/i, "target margin"],
+    [/\$85\.00/, "internal labor cost"], [/priced with/i, "internal pricing note"], [/price book refrigerant/i, "internal pricing note"]
+  ];
+  var redSeen = 0;
+  function leaks(text) {
+    return bad.filter(function (b) { return b[0].test(text); }).map(function (b) { return b[1]; });
+  }
+  function pdfTextOf(st) { return E.pdfBlocks(st, E.quoteFromState(st)).map(function (b) { return b.text; }).join("\n"); }
+  ["bow", "contract", "state"].forEach(function (bk) {
+    ["repair", "quoted", "replacement"].forEach(function (mode) {
+      [false, true].forEach(function (red) {
+        var st = E.blankState();
+        st.mode = mode;
+        st.priceBookId = bk;
+        st.jobName = "Leak check";
+        st.notes = "Replace compressor.";
+        if (mode === "repair") {
+          st.repair.hours = red ? "16" : "4";
+          st.repair.parts = [{ description: "Contactor", qty: "2", unitCost: "45" }, { description: "Capacitor", qty: "1", unitCost: "18" }];
+        } else if (mode === "quoted") {
+          st.quoted.siteWalked = "yes";
+          st.quoted.hours = "6";
+          st.quoted.parts = red
+            ? [{ description: "Fan motor", qty: "1", unitCost: "310", markupOverride: true, markupPercent: 0, multiplier: "1" }]
+            : [{ description: "Fan motor", qty: "1", unitCost: "310" }, { description: "Belt", qty: "3", unitCost: "22" }];
+        } else {
+          st.replacement.siteWalked = "yes";
+          st.replacement.hours = "16";
+          st.replacement.equipment = [red
+            ? { description: "RTU", cost: "6200", markupOverride: true, markupPercent: 0 }
+            : { description: "RTU", cost: "6200" }];
+          st.replacement.extras = [
+            { type: "refrigerant", gas: "r454b", qty: "4", unitCost: "40.97" },
+            { type: "refrigerant", gas: "r22", qty: "2.5", unitCost: "39" },
+            { type: "recovery", cost: "100" },
+            { type: "freight", cost: "50" },
+            { type: "vendorQuote", vendorName: "Supply house", quoteNumber: "Q-12", cost: "800" }
+          ];
+        }
+        var q = E.quoteFromState(st);
+        var mail = E.emailFromState(st);
+        var pdf = pdfTextOf(st);
+        var share = mail.subject + "\n" + mail.body;
+        var tag = bk + " " + mode + (red ? " red flag" : "");
+        // Bow and Contract Repair / T&M cannot drop under the floor: parts markup is at least 125% and labor sells above cost.
+        if (red && !(mode === "repair" && bk !== "state")) {
+          check(q.flag === "red", tag + ": job is a red flag on screen");
+          redSeen++;
+        }
+        check(leaks(pdf).length === 0, tag + ": PDF text has no cost, markup, multiplier, margin, floor or red flag (" + leaks(pdf).join(", ") + ")");
+        check(leaks(share).length === 0, tag + ": share text has no cost, markup, multiplier, margin, floor or red flag (" + leaks(share).join(", ") + ")");
+        check(pdf.indexOf("Customer total: " + E.formatDollars(q.customerTotalCents)) !== -1 && share.indexOf("Customer total: " + E.formatDollars(q.customerTotalCents)) !== -1, tag + ": PDF and share text keep the customer total");
+      });
+    });
+  });
+  check(redSeen === 7, "red flag jobs covered: State repair, and quoted and replacement on all three books (" + redSeen + ")");
+  var pageHtml = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  var css = fs.readFileSync(path.join(dir, "styles.css"), "utf8");
+  check(pageHtml.indexOf('id="printQuote"') !== -1, "page has a print-only sell estimate");
+  check(/@media print \{\s*main, \.print-only#printHead \{ display: none !important; \}/.test(css), "printing hides the form (costs, markups, margin) and shows only the sell estimate");
+  check(appSrc.indexOf('printQuote.textContent = canExport(state) ? bodyText(state, active) : "";') !== -1, "print estimate is filled from the sell-only share text");
+})();
+
 console.log(fails.length ? fails.length + " FAILED" : "ALL PASSED");
 process.exit(fails.length ? 1 : 0);
+

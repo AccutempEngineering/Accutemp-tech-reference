@@ -145,6 +145,10 @@ window.ACCUTEMP_DATA = {
   {
    "tag": "heat-transfer",
    "label": "Heat Transfer"
+  },
+  {
+   "tag": "serial-decoder",
+   "label": "Serial Decoder"
   }
  ],
  "tabs": [
@@ -762,6 +766,97 @@ window.ACCUTEMP_DATA = {
        "reviewed": "2026-11-29",
        "reviewNote": "Inspection steps, flame appearance, rollout behavior, resealing and the O2 crack test compared to Carrier 48HJ-2SO, Lennox 507410-07 and 506345-03, Trane RT-SVU03L-EN, Rheem R11-880 Rev 2 and Sauermann. Red tag step is Accutemp policy wording. No numeric specs on this card.",
        "updated": "2026-11-29"
+      },
+      {
+       "id": "rtu-181",
+       "title": "RTU gas valve setup: pressures, two-stage adjustment, LP, temp rise and safeties",
+       "level": "sub",
+       "tags": [
+        "gas-heat",
+        "gas-valve",
+        "combustion"
+       ],
+       "intro": "Gas heat start-up or heating PM on a package RTU with a White-Rodgers 36H or Honeywell VR82/VR83 (VR9205) gas valve. Every pressure and temperature rise value is model-specific: use the unit rating plate and the IOM for the exact model. The valve maker's adjustment ranges are not the unit's settings.",
+       "rows": [
+        [
+         "Safety",
+         "Before opening the burner or control section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Before lighting, smell all around the unit for gas, including near the floor. If you smell gas, stop and follow the gas supplier's instructions. No matches, candles or open flame to look for a leak. Leak-check every gas joint and pressure tap plug you opened with leak detection solution before you leave. Carry a personal CO monitor. Follow Accutemp safety rules."
+        ],
+        [
+         "Stop if unsure",
+         "If a reading will not come into the rating plate or IOM range, a safety does not trip, or you are not sure the unit is set up for the gas on site, stop and call the office before going further. Never jumper or bypass a rollout, limit or pressure switch."
+        ],
+        [
+         "1. Know the gas and the targets",
+         "Read the rating plate: fuel type (natural or LP), inlet (supply) pressure range, manifold pressure (high and low fire on two-stage), input and temperature rise range. Lennox: the input rate and temperature rise must be set per the unit rating plate. Carrier: gas supply pressure at the gas valve inlet must be within the specified range for the fuel type and unit size."
+        ],
+        [
+         "2. Tap locations",
+         "White-Rodgers 36H: 1/8 in. inlet pressure tap and 1/8 in. outlet (manifold) pressure tap on the valve. Honeywell VR8105/VR8205/VR8305: inlet pressure tap and outlet pressure tap, both accessible from the top of the control; on two-stage (Q) models the HI-LO adjustment screws are under a cap. Lennox LGH/LCH shows the inlet pressure tap and manifold pressure tap on the Honeywell VR9205 valve. On some units the manifold tap is a plug on the burner manifold instead (Carrier 48TC: remove the manifold pressure tap plug and connect the manometer)."
+        ],
+        [
+         "3. Inlet pressure",
+         "With the unit off, connect the manometer to the inlet tap (or the supply test port the IOM names). Turn the gas on and read static inlet pressure, then fire the unit and read it again with all gas appliances on the same line running. Compare with the inlet range on the rating plate or IOM. Low inlet pressure means check the supply piping, meter and regulators before touching the valve."
+        ],
+        [
+         "4. Manifold pressure",
+         "Connect the manometer to the outlet or manifold tap with the gas off, then fire the unit. White-Rodgers: turn off electrical power, remove the plug, install the hose barb and manometer on the outlet tap, then restore power and call for heat. Honeywell: check pressure with a manometer on the outlet pressure tap. Compare with the manifold pressure on the rating plate."
+        ],
+        [
+         "5. Two-stage: high and low fire",
+         "Set high fire first, then low fire. Carrier 48TC: verify high-stage operation before adjusting, adjust high-stage to the specified setting (clockwise to increase, counter-clockwise to decrease), then call for low-stage heat and adjust low-stage to the specified setting. White-Rodgers 36H two-stage: call for low stage and adjust the low regulator tower, then call for high stage and adjust the high regulator tower, always to the rating plate. Honeywell two-stage (Q): check and adjust high first, then low; follow the appliance maker's instructions for how to keep the unit in low stage while checking low pressure. Replace the regulator cover screws when done."
+        ],
+        [
+         "6. Natural gas vs LP",
+         "Confirm the gas on site matches the rating plate fuel type. Carrier 48TC ships set for natural gas; LP needs the accessory conversion kit, and LP manifold pressure must be adjusted to the LP range. The Carrier LP kit includes a supply line low pressure switch. Honeywell and White-Rodgers sell natural-to-LP conversion kits for their valves; orifices are changed as well. Only convert with the kit and instructions for that unit. If the plate says natural and the site is LP (or the reverse), or the conversion parts or labels are missing, stop and call the office."
+        ],
+        [
+         "7. Temperature rise",
+         "Run the heat at the normal heating airflow with filters and panels in place. Measure supply air and return air temperature and subtract. Carrier 48TC: adjust airflow to obtain a temperature rise within the range specified on the unit nameplate. The rise range is on the rating plate and differs by model and heat size. Rise above the range points at low airflow (filters, blower, belt, duct); rise below the range points at high airflow or low gas input."
+        ],
+        [
+         "8. Safeties: rollout",
+         "Find the rollout switch (Carrier 48TC: at the top of the burner compartment). With the heat running, watch the flame: it should stay in the burners and heat exchanger. If a rollout has tripped, find the cause (blocked flue or heat exchanger, cracked heat exchanger) before resetting. See <a href=\"#rtu-179\">RTU gas heat inspection and red tag</a>."
+        ],
+        [
+         "9. Safeties: high limit",
+         "Find the limit (Carrier 48TC: on the fan deck, over the tubes; Lennox: primary limit by the combustion air inducer). Limits are factory-set and not adjustable (Lennox). Confirm the limit is closed and not tripped before the heat call. If the unit trips on limit, the supply air is getting too hot: check airflow (filters, blower, belt, ducts) and gas input, and check temperature rise. A limit that has tripped shows as a fault code on units with a control board (Carrier 48TC: limit switch fault)."
+        ],
+        [
+         "10. Safeties: pressure switch",
+         "Find the combustion air proving switch if the unit has one. Some units prove the inducer another way (Carrier 48TC uses an inducer motor speed sensor). Start a heat call and confirm the inducer starts and proving happens before ignition, following the unit IOM sequence. If proving fails, the burners must not light. A proving fault points at the inducer, flue, sensing tubing or the switch."
+        ],
+        [
+         "11. Finish and record",
+         "Replace every tap plug and regulator cover and leak-check them. Record fuel type, inlet pressure, manifold pressure (high and low), temperature rise, and that rollout, limit and pressure switch (or inducer proving) worked. Photos of the rating plate and the manometer readings."
+        ]
+       ],
+       "tip": "Set pressures to the unit rating plate, not to a typical number. If the plate is missing or unreadable, get the IOM for the model and serial.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "White-Rodgers 36H Series Combination Gas Valve Installation Instructions, 37-6632 (inlet and outlet pressure taps, outlet pressure adjustment, two-stage low and high regulator)",
+         "url": "https://www.manualslib.com/manual/2078142/Emerson-White-Rodgers-36h-Series.html"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Honeywell VR8105, VR8205, and VR8305 Direct Ignition Combination Gas Controls Installation Instructions, 69-1226-06 (pressure taps, two-stage check and adjustment, conversion kits)",
+         "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1226.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Carrier 48TC 3 to 15 ton Service and Maintenance Instructions, 48TC-4-16-01SM (gas pressures, manifold adjustment, LP conversion, temperature rise, rollout and limit switches, inducer proving)",
+         "date": "May 2014",
+         "url": "https://climaproyectos.com.mx/wp-content/uploads/2024/12/48TC-4-16-service-maintenance-CP.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lennox LGH/LCH036-074 Installation Instructions, 507410-07 (rating plate input and rise, gas valve taps, limit controls, lighting warnings)",
+         "date": "Mar 2021",
+         "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/507410-07a.pdf"
+        }
+       ],
+       "updated": "2026-12-16"
       }
      ]
     },
@@ -3009,6 +3104,34 @@ window.ACCUTEMP_DATA = {
    "label": "Reference",
    "icon": "&#128202;",
    "content": [
+    {
+     "id": "ref-182",
+     "title": "Serial number age decoder: how old is this unit",
+     "level": "top",
+     "tags": [
+      "serial-decoder"
+     ],
+     "intro": "Use the serial number on the rating plate to find the month and year a unit was built. Why look: unit age supports repair vs replacement recommendations and replacement recs, helps with warranty checks, and points to the refrigerant era (R-22 vs R-410A vs R-454B). Pick the brand, type the serial, and the decoder gives the build date.",
+     "rows": [
+      [
+       "Open the decoder",
+       "<a href=\"serial/\">Open the Serial Decoder</a>. It is also the Serial Decoder pill at the top of every page."
+      ],
+      [
+       "Brands covered",
+       "Carrier / Bryant, ICP (Heil, Tempstar, Comfortmaker, Keeprite, Day &amp; Night, Arcoaire), Trane light commercial (2010 on), Lennox, Rheem / Ruud commercial package units, Goodman / Daikin / Amana."
+      ],
+      [
+       "Not covered",
+       "York / Johnson Controls, AAON and American Standard are not decoded yet. Look for a manufacture date printed on the rating plate."
+      ],
+      [
+       "Check the date",
+       "The build date is not the install date. If the serial does not match the listed format, check every character or look for a date printed on the plate. Each brand's format and source are shown on the decoder page."
+      ]
+     ],
+     "tip": "Snap the rating plate so the model and serial are readable, then decode it before you write the rec."
+    },
     {
      "html": "<div class=\"disclaimer\"><b>Note:</b> Specific target values, sensor readings, combination ratios, and model cross-references are taken from manufacturer service literature for the indicated platforms. Always verify against the current service manual and exact unit model/serial before using for diagnosis or adjustment.</div>"
     },
