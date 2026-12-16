@@ -2,10 +2,14 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v3";
+var VERSION = "accutemp-ref-v4";
 var CORE = ["./", "index.html", "app.js", "styles.css", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
-  "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg"];
+  "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
+  "serial/", "serial/index.html", "serial/serial.js",
+  "recwriter/", "recwriter/index.html", "recwriter/recwriter.js"];
+/* Tool pages under this scope that are saved by their own address, so they open offline. */
+var TOOL_PAGES = ["serial", "recwriter"];
 var TIMEOUT_MS = 5000;
 
 self.addEventListener("install", function (e) {
@@ -34,10 +38,19 @@ function fromNetwork(req) {
   });
 }
 
-function cached(req, isNav) {
+function toolPage(url, scope) {
+  for (var i = 0; i < TOOL_PAGES.length; i++) {
+    var p = scope.pathname + TOOL_PAGES[i];
+    if (url.pathname === p || url.pathname === p + "/" || url.pathname === p + "/index.html") return TOOL_PAGES[i] + "/";
+  }
+  return null;
+}
+
+function cached(req, isNav, tool) {
   return caches.open(VERSION).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (m) {
       if (m || !isNav) return m;
+      if (tool) return c.match(tool).then(function (x) { return x || c.match(tool + "index.html"); });
       return c.match("index.html").then(function (x) { return x || c.match("./"); });
     });
   });
@@ -53,6 +66,7 @@ self.addEventListener("fetch", function (e) {
   var estimatorPath = scope.pathname + "estimator";
   if (url.pathname === estimatorPath || url.pathname.indexOf(estimatorPath + "/") === 0) return; // quote estimator is a separate page
   var isNav = req.mode === "navigate";
+  var tool = isNav ? toolPage(url, scope) : null;
   var isCards = /\/cards\.js$/.test(url.pathname);
   e.respondWith(fromNetwork(req).then(function (res) {
     if (!res || !res.ok || res.type === "opaque") return res;
@@ -66,10 +80,10 @@ self.addEventListener("fetch", function (e) {
       });
     }
     var copy = res.clone();
-    caches.open(VERSION).then(function (c) { c.put(isNav ? "index.html" : req, copy); });
+    caches.open(VERSION).then(function (c) { c.put(tool ? tool : (isNav ? "index.html" : req), copy); });
     return res;
   }).catch(function () {
-    return cached(req, isNav).then(function (m) {
+    return cached(req, isNav, tool).then(function (m) {
       return m || new Response("Offline and this item was not saved yet.", { status: 503, headers: { "Content-Type": "text/plain" } });
     });
   }));
