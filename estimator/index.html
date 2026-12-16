@@ -37,10 +37,22 @@
     </div>
 
     <div class="card">
-      <label class="lbl" for="priceBook">Price book
-        <select id="priceBook"></select>
+      <label class="lbl book-lbl" for="priceBook">Price book
+        <select id="priceBook" class="book-select"></select>
       </label>
       <p class="note" id="bookNote"></p>
+    </div>
+
+    <div class="card no-print" id="truckToggleCard" hidden>
+      <h2>Truck charge</h2>
+      <div class="yn" id="truckToggle" role="group" aria-labelledby="q-truck">
+        <span class="q" id="q-truck">Include truck charge (<span id="truckToggleAmt"></span>)?</span>
+        <div class="yn-btns">
+          <button type="button" data-truck="yes">Yes</button>
+          <button type="button" data-truck="no">No</button>
+        </div>
+      </div>
+      <p class="hint">Off leaves the truck off the customer total.</p>
     </div>
 
     <div class="only-repair">
@@ -72,7 +84,7 @@
         <div class="sumrow"><span>Labor</span><span id="repairLaborTotal"></span></div>
         <div class="sumrow" id="repairTruckRow"><span>Truck</span><span id="repairTruckTotal"></span></div>
         <div class="sumrow grand"><span>Customer total</span><span id="repairCustomerTotal"></span></div>
-        <div class="sumrow"><span>Margin</span><span id="repairMargin"></span></div>
+        <div class="sumrow" id="repairMarginRow" hidden><span>Margin</span><span id="repairMargin"></span></div>
         <div id="repairFlag" hidden></div>
       </div>
     </div>
@@ -80,7 +92,7 @@
     <div class="only-replacement">
       <div id="walkBanner" class="warn" role="alert">
         <strong>Site not walked.</strong>
-        The customer total, Save PDF, Share PDF, and Email Estimate stay off until you mark Site walked as Yes.
+        The customer total, Save PDF, and Share PDF stay off until you mark Site walked as Yes.
       </div>
 
       <div class="card">
@@ -120,7 +132,7 @@
             <button type="button" data-val="no">No</button>
           </div>
         </div>
-        <p class="hint">Checklist answers are included in the email.</p>
+        <p class="hint">Checklist answers are included when you share the estimate.</p>
       </div>
 
       <div class="card">
@@ -139,7 +151,7 @@
 
       <div class="card">
         <h2>Equipment</h2>
-        <p class="hint"><span data-markup="equipmentPercent"></span>. Equipment does not use the parts tiers.</p>
+        <p class="hint">Default cost multiplier is <span data-markup="equipmentPercent"></span>. Change it per line. Equipment does not use the parts tiers.</p>
         <div id="equipLines"></div>
         <button type="button" class="add" id="addEquip">Add equipment</button>
       </div>
@@ -154,13 +166,13 @@
 
       <div class="card no-print" id="vendorAttachCard">
         <h2>Attach vendor quote</h2>
-        <p class="hint">Attach the supply-house PDF or a photo from Files or Photos. Email Estimate and Share PDF can send these with the estimate. Attachments are not saved after a reload.</p>
+        <p class="hint">Attach the supply-house PDF or a photo from Files or Photos. Share PDF sends these as real attachments with the estimate. Attachments are not saved after a reload.</p>
         <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" multiple hidden>
         <button type="button" class="add" id="vendorAttachBtn">Attach vendor quote</button>
         <div id="vendorAttachList"></div>
       </div>
 
-      <p class="hint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
+      <p class="hint" id="truckReplaceHint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
 
       <div id="replaceLock" class="warn">
         <strong>Total locked.</strong>
@@ -172,9 +184,9 @@
         <div id="replaceDetail"></div>
         <div class="card totalcard" aria-live="polite">
           <div class="sumrow grand"><span>Customer total</span><span id="replaceCustomerTotal"></span></div>
-          <div class="sumrow"><span>Margin</span><span id="replaceMargin"></span></div>
+          <div class="sumrow" id="replaceMarginRow" hidden><span>Margin</span><span id="replaceMargin"></span></div>
           <p class="hint" id="vendorTierNote" hidden></p>
-          <p class="hint">Margin = (price - cost) / price.</p>
+          <p class="hint" id="marginExplain" hidden>Margin = (price - cost) / price.</p>
           <div id="replaceFlag" hidden></div>
         </div>
       </div>
@@ -192,10 +204,8 @@
 
 <div class="actions no-print">
   <div class="actions-inner">
-    <p class="hint email-hint" id="emailAttachHint">Pick Mail and send to the office estimate mailbox.</p>
-    <button type="button" class="primary" id="emailBtn">Email Estimate</button>
+    <button type="button" class="primary" id="shareBtn">Share PDF</button>
     <button type="button" class="secondary" id="pdfBtn">Save PDF</button>
-    <button type="button" class="secondary" id="shareBtn">Share PDF</button>
   </div>
 </div>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>

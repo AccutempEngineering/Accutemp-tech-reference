@@ -126,17 +126,16 @@ var ESTIMATOR_SETTINGS = {
 
   /* Truck charge by price book and mode.
      The key is the price book id (bow, state, contract).
-     contract is Contract Commercial.
+     contract is Contract Commercial / MA.
      tm is Repair / T&M. quoted is Replacement / Install.
-     Contract Commercial is $100 in both modes.
-     Bow is $65 on T&M and $100 on quoted work.
-     State is $0 on T&M, so the truck line is left off the quote,
-     and $100 on quoted work. A tm of 0 hides the line. It is not shown as $0.
-     Changing the price book on the page updates the truck line. */
+     Amount is $100 when the truck is on. There is no $65 option.
+     State has no truck charge and no on/off control (both modes 0).
+     Bow and Contract Commercial are optional: default on, matching
+     today's charged behavior. Off leaves the truck off the total. */
   truckCharge: {
-    bow: { tm: 65, quoted: 100 },
-    state: { tm: 0, quoted: 100 },
-    contract: { tm: 100, quoted: 100 }
+    bow: { tm: 100, quoted: 100, optional: true },
+    state: { tm: 0, quoted: 0, optional: false },
+    contract: { tm: 100, quoted: 100, optional: true }
   },
 
   /* What Accutemp counts for the truck in the margin.
@@ -152,13 +151,14 @@ var ESTIMATOR_SETTINGS = {
   },
 
   /* Floor margin. margin = (price - cost) / price.
-     Under the floor: red, with the price that hits the floor.
-     At or above the floor: green. No warning.
+     Repair / T&M uses repairFloorMarginPercent (40).
+     Replacement / Install (including vendor-quote jobs) uses
+     targetMarginPercent (35). Under the floor: red flag only, with
+     the price that hits the floor and bullets pointing at lines that
+     pull the margin down. At or above the floor: margin is hidden.
      warnMarginPercent is the optional yellow band. It is off while
-     null. To re-enable it, set a number above the floor, for example
-     40. A margin from the floor up to but not including that number
-     then shows a yellow flag and the price that would hit it.
-     Leave the yellow-flag code in place. */
+     null. Leave the yellow-flag code in place. */
+  repairFloorMarginPercent: 40,
   targetMarginPercent: 35,
   warnMarginPercent: null,
 
@@ -168,8 +168,10 @@ var ESTIMATOR_SETTINGS = {
      Leave at 0 unless the branch turns a buffer back on. */
   laborBufferPercent: 0,
 
-  /* Equipment line markup. Not a margin. See the note at the top.
-     $3,200 at 35% sells for $4,320, and that line's own margin is 25.93%.
+  /* Default equipment cost multiplier as markup percent.
+     35 means 1.35x (sell = cost x 1.35). Techs can change the
+     multiplier per equipment line. Not a margin. See the note at the top.
+     $3,200 at 1.35x sells for $4,320, and that line's own margin is 25.93%.
      Other replacement extras are in replacementExtras below, not here. */
   replacementLineMarkups: {
     equipmentPercent: 35
@@ -243,11 +245,8 @@ var ESTIMATOR_SETTINGS = {
     { id: "material", label: "Other material", kind: "material", repeatable: true, group: "installation" }
   ],
 
-  /* Email Estimate uses this mailbox.
-     With vendor-quote attachments, the page opens the share sheet and
-     copies this address to the clipboard (never shown on screen).
-     Without attachments, or when file sharing is unavailable, it falls
-     back to mailto. This address must stay in this file only.
-     The button text stays "Email Estimate". */
+  /* Office mailbox for internal use only. The page never shows it.
+     Share opens the native share sheet; the tech picks the recipient.
+     Kept here so older mailto helpers and tests can still read it. */
   exportEmail: "jpasters@accutemp-eng.com"
 };
