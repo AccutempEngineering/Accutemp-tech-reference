@@ -145,6 +145,10 @@ window.ACCUTEMP_DATA = {
   {
    "tag": "heat-transfer",
    "label": "Heat Transfer"
+  },
+  {
+   "tag": "serial-decoder",
+   "label": "Serial Decoder"
   }
  ],
  "tabs": [
@@ -851,7 +855,8 @@ window.ACCUTEMP_DATA = {
          "date": "Mar 2021",
          "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/507410-07a.pdf"
         }
-       ]
+       ],
+       "updated": "2026-12-16"
       }
      ]
     },
@@ -3099,6 +3104,34 @@ window.ACCUTEMP_DATA = {
    "label": "Reference",
    "icon": "&#128202;",
    "content": [
+    {
+     "id": "ref-182",
+     "title": "Serial number age decoder: how old is this unit",
+     "level": "top",
+     "tags": [
+      "serial-decoder"
+     ],
+     "intro": "Use the serial number on the rating plate to find the month and year a unit was built. Why look: unit age supports repair vs replacement recommendations and replacement recs, helps with warranty checks, and points to the refrigerant era (R-22 vs R-410A vs R-454B). Pick the brand, type the serial, and the decoder gives the build date.",
+     "rows": [
+      [
+       "Open the decoder",
+       "<a href=\"serial/\">Open the Serial Decoder</a>. It is also the Serial Decoder pill at the top of every page."
+      ],
+      [
+       "Brands covered",
+       "Carrier / Bryant, ICP (Heil, Tempstar, Comfortmaker, Keeprite, Day &amp; Night, Arcoaire), Trane light commercial (2010 on), Lennox, Rheem / Ruud commercial package units, Goodman / Daikin / Amana."
+      ],
+      [
+       "Not covered",
+       "York / Johnson Controls, AAON and American Standard are not decoded yet. Look for a manufacture date printed on the rating plate."
+      ],
+      [
+       "Check the date",
+       "The build date is not the install date. If the serial does not match the listed format, check every character or look for a date printed on the plate. Each brand's format and source are shown on the decoder page."
+      ]
+     ],
+     "tip": "Snap the rating plate so the model and serial are readable, then decode it before you write the rec."
+    },
     {
      "html": "<div class=\"disclaimer\"><b>Note:</b> Specific target values, sensor readings, combination ratios, and model cross-references are taken from manufacturer service literature for the indicated platforms. Always verify against the current service manual and exact unit model/serial before using for diagnosis or adjustment.</div>"
     },

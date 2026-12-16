@@ -54,5 +54,19 @@ check(ids.indexOf("york") === -1 && ids.indexOf("aaon") === -1, "York and AAON a
 S.BRANDS.forEach(function (b) { check(b.sources.length > 0 && b.sources.every(function (s) { return /^https:\/\//.test(s.url); }), b.label + " lists its source"); });
 check(JSON.stringify(S.BRANDS).indexOf("\u2014") === -1, "no em dashes in decoder text");
 
+
+// Easy to find: pills on all pages, chip and card on the reference.
+var fs = require("fs"), path = require("path");
+var root = path.join(__dirname, "..");
+function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
+check(/href="serial\/"[^>]*>Serial Decoder<\/a>/.test(rd("index.html")), "reference has the Serial Decoder pill");
+check(/href="\.\.\/serial\/"[^>]*>Serial Decoder<\/a>/.test(rd("supplyfinder/index.html")), "supply finder has the Serial Decoder pill");
+check(/href="\.\.\/serial\/"[^>]*>Serial Decoder<\/a>/.test(rd("estimator/index.html")), "Pricebook has the Serial Decoder pill");
+var sp = rd("serial/index.html");
+check(sp.indexOf('href="../"') !== -1 && sp.indexOf('href="../supplyfinder/"') !== -1 && sp.indexOf('href="../estimator/"') !== -1, "decoder page links back to the reference, supply finder and Pricebook");
+var cards = rd("cards.js");
+check(cards.indexOf('"tag": "serial-decoder"') !== -1 && cards.indexOf('"label": "Serial Decoder"') !== -1, "reference has the Serial Decoder chip");
+check(cards.indexOf('"id": "ref-182"') !== -1 && cards.indexOf('href=\\\"serial/\\\"') !== -1, "reference card ref-182 links to the decoder");
+
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);

@@ -332,3 +332,8 @@ body[data-mode="replacement"] .only-quoted-work { display: block; }
   .flag, .flag-yellow, .warn, .oknote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { margin: 0.5in; }
 }
+
+/* Internal job margin at the bottom of the estimate (screen only). */
+.jobmargin { border: 2px solid var(--navy); }
+.jobmargin h2 { color: var(--navy); }
+.jobmargin .grand span:last-child { font-size: 30px; }

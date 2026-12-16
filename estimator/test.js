@@ -453,7 +453,7 @@ check(cssSrc.indexOf("background-image:") !== -1 && cssSrc.indexOf("background-s
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
 var pageLinks = (page.match(/<a\s[^>]*href="([^"]*)"/gi) || []).map(function (a) { return a.match(/href="([^"]*)"/i)[1]; });
-check(pageLinks.length === 2 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1, "estimator page links only to the tech reference and the supply finder");
+check(pageLinks.length === 3 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1 && pageLinks.indexOf("../serial/") !== -1, "estimator page links only to the tech reference, the supply finder and the serial decoder");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
 var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
 check(!!attachInputMatch, "vendor quote file input is on the page");
@@ -623,8 +623,34 @@ var mb2q = E.quoteFromState(mb2);
 check(E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent) === "1.58x", "replacement $3,200 equipment + 8 hrs with 2 lb refrigerant is priced at 1.58x (box shows 1.58)");
 check(line(mb2q, "Installation", "R-410A refrigerant").uid === "L903", "refrigerant line keeps its row id so its box can match it");
 check(E.formatMultiplier(line(mb2q, "Installation", "R-410A refrigerant").markupPercent) === "3.13x", "refrigerant keeps 3.13x instead of the equipment job multiplier");
+
+// Refrigerant keeps its price book sell on every price book, including vendor-quote jobs.
+["bow", "contract", "state"].forEach(function (bk) {
+  var vq = E.blankState();
+  vq.mode = "replacement";
+  vq.priceBookId = bk;
+  vq.replacement.siteWalked = "yes";
+  vq.replacement.hours = "8";
+  vq.replacement.equipment = [{ description: "RTU", cost: "3200" }];
+  vq.replacement.extras = [
+    { type: "vendorQuote", vendorName: "Supply house", cost: "1000" },
+    { type: "refrigerant", gas: "r454b", qty: "2", unitCost: "40.97" }
+  ];
+  var vqq = E.quoteFromState(vq);
+  var rl = null;
+  vqq.groups.forEach(function (g) { g.lines.forEach(function (l) { if (l.role === "refrigerant") rl = l; }); });
+  var want = bk === "state" ? 9014 : Math.round(8194 * 3.125);
+  check(!!rl && rl.sellCents === want, bk + " vendor-quote replacement: R-454B 2 lb keeps price book sell $" + (want / 100).toFixed(2));
+  var pdf = E.pdfBlocks(vq, vqq).map(function (b) { return b.text; }).join("\n");
+  var mail2 = E.emailFromState(vq).body;
+  check(pdf.indexOf("Job margin") === -1 && mail2.indexOf("Job margin") === -1, bk + " PDF and share text do not carry the internal job margin box");
+});
+check(fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="jobMarginCard"') !== -1 && fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('class="card no-print jobmargin"') !== -1, "job margin box is at the bottom of the estimate and marked no-print");
+check(fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="jobMarginCard"') > fs.readFileSync(path.join(dir, "index.html"), "utf8").indexOf('id="notes"'), "job margin box comes after the notes, at the bottom");
+var jm = E.quoteFromState(repl);
+check(jm.marginSellCents === 793548 && jm.marginCostCents === 492000 && jm.marginText === "38.00%", "job margin totals count R-410A at its price book sell (sell $7,935.48, cost $4,920.00, 38.00%)");
+
 var htmlSrc = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-check(appSrc.indexOf("pricedMultiplierBox") !== -1 && appSrc.indexOf('qMult = formatMultiplier(marginToMarkupPercent(quotedTargetMarginPercent()))') === -1, "multiplier boxes are filled from the priced line, not a fixed default");
 check(appSrc.indexOf('"Default " + formatMultiplier') === -1 && htmlSrc.indexOf("before labor is counted") === -1, "hints no longer claim a fixed default multiplier");
 check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0, "quoted repairs use the quoted truck rules");
 

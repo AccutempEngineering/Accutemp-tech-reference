@@ -2229,6 +2229,29 @@
     paintFlag(byId("replaceFlag"), quote);
   }
 
+
+  /* Bottom of the estimate, screen only: total sell, total cost and the
+     job margin (truck not counted), using the priced lines, so
+     refrigerant counts at its price book sell. Not added to the PDF or
+     the share text. */
+  function paintJobMargin(quote) {
+    var card = byId("jobMarginCard");
+    if (!card) return;
+    var locked = isQuotedWork(state.mode) && (activeWalkBranch(state) || {}).siteWalked !== "yes";
+    byId("jobMarginLocked").hidden = !locked;
+    byId("jobMarginBody").hidden = locked;
+    if (locked) return;
+    var sell = quote.marginSellCents, cost = quote.marginCostCents;
+    byId("jobMarginSell").textContent = formatMoney(sell);
+    byId("jobMarginCost").textContent = formatMoney(cost);
+    byId("jobMarginPct").textContent = quote.marginText;
+    byId("jobMarginPct").className = marginClass(quote.flag);
+    var truck = quote.truckSellCents || 0;
+    byId("jobMarginTruck").textContent = "Margin = (sell - cost) / sell." +
+      (truck > 0 ? " Truck charge " + formatMoney(truck) + " is not counted." : "") +
+      " Customer total " + formatDollars(quote.customerTotalCents) + (truck > 0 ? " includes the truck." : ".");
+  }
+
   function paint() {
     var book = bookById(state.priceBookId);
     var repairQuote = computeRepair(state);
@@ -2282,6 +2305,7 @@
     byId("walkBanner").hidden = !isQuotedWork(state.mode) || walked;
     paintQuotedTotals(quotedQuote);
     paintReplaceTotals(replaceQuote);
+    paintJobMargin(active);
     var ok = canExport(state);
     byId("pdfBtn").disabled = !ok;
     byId("shareBtn").disabled = !ok;

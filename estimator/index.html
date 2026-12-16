@@ -25,6 +25,7 @@
 <nav class="toollinks no-print" aria-label="Other Accutemp tools" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:#f4f6f8;border-bottom:1px solid #c8c8c8;font-size:13px">
   <a href="../" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b7c2cc;border-radius:14px;padding:4px 12px;background:#fff">Tech Reference</a>
   <a href="../supplyfinder/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b7c2cc;border-radius:14px;padding:4px 12px;background:#fff">Supply Finder</a>
+  <a href="../serial/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b7c2cc;border-radius:14px;padding:4px 12px;background:#fff">Serial Decoder</a>
 </nav>
 </header>
 <div class="print-only wrap" id="printHead"></div>
@@ -253,6 +254,16 @@
       </label>
     </div>
 
+    <div class="card no-print jobmargin" id="jobMarginCard" aria-live="polite">
+      <h2>Job margin (internal, not on the PDF)</h2>
+      <p class="hint" id="jobMarginLocked" hidden>Walk the site and choose Yes to see the job margin.</p>
+      <div id="jobMarginBody">
+        <div class="sumrow"><span>Total sell</span><span id="jobMarginSell"></span></div>
+        <div class="sumrow"><span>Total cost</span><span id="jobMarginCost"></span></div>
+        <div class="sumrow grand"><span>Margin</span><span id="jobMarginPct"></span></div>
+        <p class="hint" id="jobMarginTruck"></p>
+      </div>
+    </div>
     <button type="button" class="quiet no-print" id="clearBtn">Clear/New</button>
   </form>
 </main>
