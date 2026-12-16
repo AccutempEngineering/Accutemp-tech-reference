@@ -579,6 +579,30 @@ stSec.quoted.parts = [];
 stSec.truckBySection.quoted = true;
 check(line(E.quoteFromState(stSec), "Truck", "Truck charge") == null, "State still has no truck charge even when the section is Yes");
 check(appSrc.indexOf('"accutemp-bow-quote-v1"') !== -1, "storage key stays accutemp-bow-quote-v1");
+
+/* Multiplier boxes show the multiplier actually used on the priced line. */
+var mb = E.blankState();
+mb.mode = "quoted";
+mb.priceBookId = "bow";
+mb.quoted.siteWalked = "yes";
+mb.quoted.hours = "2";
+mb.quoted.parts = [{ uid: "L901", description: "Part", qty: "1", unitCost: "200" }];
+var mbq = E.quoteFromState(mb);
+check(E.formatMultiplier(line(mbq, "Parts", "Part").markupPercent) === "2.25x" && mbq.customerTotalCents === 84000, "quoted 2 hrs + $200 part is priced at 2.25x, total $840 (box shows 2.25)");
+var mb2 = E.blankState();
+mb2.mode = "replacement";
+mb2.priceBookId = "bow";
+mb2.replacement.siteWalked = "yes";
+mb2.replacement.hours = "8";
+mb2.replacement.equipment = [{ uid: "L902", description: "RTU", cost: "3200" }];
+mb2.replacement.extras = [{ uid: "L903", type: "refrigerant", gas: "r410a", qty: "2", unitCost: "10" }];
+var mb2q = E.quoteFromState(mb2);
+check(E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent) === "1.59x", "replacement $3,200 equipment + 8 hrs is priced at 1.59x (box shows 1.59)");
+check(line(mb2q, "Installation", "R-410A refrigerant").uid === "L903", "refrigerant line keeps its row id so its box can match it");
+check(E.formatMultiplier(line(mb2q, "Installation", "R-410A refrigerant").markupPercent) === E.formatMultiplier(line(mb2q, "Equipment", "RTU").markupPercent), "refrigerant gets the same job multiplier as equipment");
+var htmlSrc = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+check(appSrc.indexOf("pricedMultiplierBox") !== -1 && appSrc.indexOf('qMult = formatMultiplier(marginToMarkupPercent(quotedTargetMarginPercent()))') === -1, "multiplier boxes are filled from the priced line, not a fixed default");
+check(appSrc.indexOf('"Default " + formatMultiplier') === -1 && htmlSrc.indexOf("before labor is counted") === -1, "hints no longer claim a fixed default multiplier");
 check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0, "quoted repairs use the quoted truck rules");
 
 ["index.html", "app.js", "styles.css", "cards.js", "README.md", "supplyfinder/index.html"].forEach(function (name) {

@@ -784,6 +784,7 @@
       };
       pushLine(group, {
         label: "Materials (per vendor quote)",
+        uid: item.uid,
         costCents: vCost,
         sellCents: vCost,
         vendorQuote: vMeta,
@@ -804,6 +805,7 @@
       var name = gasLabel(item) + " refrigerant";
       pushLine(group, {
         label: name,
+        uid: item.uid,
         role: "refrigerant",
         costCents: cost,
         sellCents: sell,
@@ -816,7 +818,9 @@
       return;
     }
     if (type.kind === "material") {
+      var matBefore = group.lines.length;
       pushPart(group, book, item);
+      if (group.lines.length > matBefore) group.lines[group.lines.length - 1].uid = item.uid;
       return;
     }
     var pctL = typeMarkup(type);
@@ -1544,7 +1548,8 @@
       } else if (row.markupOverride && row.markupPercent != null && row.markupPercent !== "" && isFinite(Number(row.markupPercent))) {
         qMult = formatMultiplier(Number(row.markupPercent)).replace(/x$/, "");
       } else {
-        qMult = formatMultiplier(marginToMarkupPercent(quotedTargetMarginPercent())).replace(/x$/, "");
+        /* Not overridden: paintList fills in the multiplier actually used. */
+        qMult = "";
       }
       div.appendChild(labelWrap("Cost multiplier", fieldInput("multiplier", qMult, "decimal", "1.72")));
     }
@@ -1562,8 +1567,10 @@
     var split = document.createElement("div");
     split.className = "split";
     split.appendChild(labelWrap("Cost", fieldInput("cost", row.cost, "decimal", "0.00")));
-    var multVal = row.multiplier;
-    if (!multVal) {
+    /* Overridden: what the tech entered. Otherwise paintList fills in
+       the multiplier actually used on the priced line. */
+    var multVal = row.markupOverride ? row.multiplier : "";
+    if (row.markupOverride && !multVal) {
       var pct0 = row.markupPercent != null && row.markupPercent !== "" ? Number(row.markupPercent) : defaultEquipmentMarkup();
       multVal = formatMultiplier(pct0).replace(/x$/, "");
     }
@@ -1665,12 +1672,12 @@
     return out;
   }
 
-  function extraPreview(item, book) {
+  function extraPreview(item, book, priced) {
     var type = extraTypeById(item.type);
     if (!type) return "";
     if (type.kind === "vendor-quote") {
       if (!String(item.cost || "").trim()) return "Enter the vendor total cost";
-      return "Vendor total " + formatMoney(parseCostCents(item.cost)) + " \u00b7 priced with the job to " + replPctText() + " margin";
+      return jobPricedText(parseCostCents(item.cost), priced, replPctText()).replace(/^Cost /, "Vendor total ");
     }
     if (type.kind === "refrigerant") {
       if (!String(item.unitCost || "").trim()) return "Enter $/lb";
@@ -1684,12 +1691,14 @@
         return formatQty(qty) + " lb \u00b7 " + formatMultiplier(pct) + " \u2192 " + formatMoney(extendCents(unitSell, qty));
       }
       if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 priced with job to " + replPctText() + " margin";
+      if (priced && priced.costCents > 0 && !priced.markupOverride) {
+        return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 " + formatMultiplier(lineMarkupPercent(priced)) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + replPctText() + " margin";
+      }
       return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 priced with job to " + replPctText() + " margin";
     }
     if (type.kind === "material") {
       if (!String(item.unitCost || "").trim()) return "";
-      return "Cost " + formatMoney(extendCents(parseCostCents(item.unitCost), parseQty(item.qty, 1))) +
-        " \u00b7 priced with job to " + replPctText() + " margin";
+      return jobPricedText(extendCents(parseCostCents(item.unitCost), parseQty(item.qty, 1)), priced, replPctText());
     }
     var pctL = typeMarkup(type);
     if (!String(item.cost || "").trim()) return "Priced with job to " + replPctText() + " margin";
@@ -1761,13 +1770,14 @@
       split.appendChild(labelWrap("Pounds", fieldInput("qty", item.qty, "decimal", "0")));
       split.appendChild(labelWrap("Cost $/lb", fieldInput("unitCost", item.unitCost, "decimal", "0.00")));
       card.appendChild(split);
-      var jobDef = marginToMarkupPercent(SETTINGS.targetMarginPercent);
-      var showPct = item.markupOverride && item.markupPercent != null && item.markupPercent !== "" && isFinite(Number(item.markupPercent))
-        ? Number(item.markupPercent)
-        : jobDef;
-      var multRef = item.markupOverride && String(item.multiplier || "").trim()
-        ? String(item.multiplier).replace(/x$/i, "")
-        : formatMultiplier(showPct).replace(/x$/, "");
+      /* Overridden: what the tech entered. Otherwise paintExtraPreviews
+         fills in the multiplier actually used on the priced line. */
+      var multRef = "";
+      if (item.markupOverride) {
+        multRef = String(item.multiplier || "").trim()
+          ? String(item.multiplier).replace(/x$/i, "")
+          : (item.markupPercent != null && item.markupPercent !== "" && isFinite(Number(item.markupPercent)) ? formatMultiplier(Number(item.markupPercent)).replace(/x$/, "") : "");
+      }
       card.appendChild(labelWrap("Cost multiplier", fieldInput("multiplier", multRef, "decimal", "1.54")));
     } else if (type.kind === "material") {
       var desc = fieldInput("description", item.description, null, "Material");
@@ -1791,13 +1801,11 @@
     if (type.kind === "vendor-quote") {
       hint.textContent = "No per-part markup. The whole job is priced to the replacement " + replPctText() + " margin.";
     } else if (type.kind === "refrigerant") {
-      hint.textContent = "Default " + formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) +
-        " from the " + replPctText() + " job margin. Change it for this line.";
+      hint.textContent = "The box shows the multiplier this line is priced at. Change it for this line.";
     } else if (type.kind === "material") {
       hint.textContent = "Priced with the job to the " + replPctText() + " margin unless you override a line elsewhere.";
     } else {
-      hint.textContent = "Priced with the job to the " + replPctText() + " margin (default " +
-        formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) + ").";
+      hint.textContent = "Priced with the job to the " + replPctText() + " margin.";
     }
     card.appendChild(hint);
     var preview = document.createElement("p");
@@ -1815,7 +1823,8 @@
     for (i = 0; i < rows.length; i++) box.appendChild(renderExtra(rows[i]));
   }
 
-  function paintExtraPreviews(book) {
+  function paintExtraPreviews(book, extraPriced) {
+    extraPriced = extraPriced || {};
     var box = byId("extraLines");
     if (!box) return;
     var cards = box.querySelectorAll(".extra");
@@ -1826,21 +1835,17 @@
       if (type && type.kind === "refrigerant") {
         cards[i].setAttribute("data-markup-override", rows[i].markupOverride ? "1" : "0");
         if (!rows[i].markupOverride) {
-          defPct = marginToMarkupPercent(SETTINGS.targetMarginPercent);
           multInput = cards[i].querySelector('[data-field="multiplier"]');
-          multStr = formatMultiplier(defPct).replace(/x$/, "");
-          rows[i].markupPercent = defPct;
-          rows[i].multiplier = multStr;
+          multStr = pricedMultiplierBox(extraPriced[rows[i].uid]);
           if (multInput) multInput.value = multStr;
         }
         hint = cards[i].querySelector(".hint");
         if (hint) {
-          hint.textContent = "Default " + formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) +
-            " from the " + replPctText() + " job margin. Change it for this line.";
+          hint.textContent = "The box shows the multiplier this line is priced at. Change it for this line.";
         }
       }
       preview = cards[i].querySelector(".preview");
-      if (preview) preview.textContent = extraPreview(rows[i], book);
+      if (preview) preview.textContent = extraPreview(rows[i], book, extraPriced[rows[i].uid]);
       other = cards[i].querySelector(".other-gas");
       if (other) other.hidden = rows[i].gas !== "other";
     }
@@ -1962,9 +1967,15 @@
     return out;
   }
 
+  function lineMarkupPercent(line) {
+    if (!line || !(line.costCents > 0)) return null;
+    if (line.markupPercent != null && line.markupPercent !== "" && isFinite(Number(line.markupPercent))) return Number(line.markupPercent);
+    return Math.round(((line.sellCents / line.costCents) - 1) * 1000) / 10;
+  }
+
   function jobPricedText(costCents, priced, pctText) {
     if (priced && priced.costCents > 0 && !priced.markupOverride) {
-      return "Cost " + formatMoney(costCents) + " \u00b7 " + formatMultiplier(priced.markupPercent) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + pctText + " margin";
+      return "Cost " + formatMoney(costCents) + " \u00b7 " + formatMultiplier(lineMarkupPercent(priced)) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + pctText + " margin";
     }
     return "Cost " + formatMoney(costCents) + " \u00b7 priced with job to " + pctText + " margin";
   }
@@ -2016,7 +2027,19 @@
         text = previewPart(book, rows[i]);
       }
       span.textContent = text;
+      if ((kind === "equip" || kind === "quoted-part") && !rows[i].markupOverride) {
+        var multBox = nodes[i].querySelector('[data-field="multiplier"]');
+        if (multBox) multBox.value = pricedMultiplierBox(priced[rows[i].uid]);
+      }
     }
+  }
+
+  /* Multiplier actually used on a priced line, as the line shows it
+     (2.25x -> "2.25"). Blank when the line is not priced yet. */
+  function pricedMultiplierBox(line) {
+    var pct = lineMarkupPercent(line);
+    if (pct == null) return "";
+    return formatMultiplier(pct).replace(/x$/, "");
   }
 
   function paintLump(id, raw, pct) {
@@ -2194,7 +2217,7 @@
     paintList("repairParts", state.repair.parts, book, "part");
     paintList("quotedParts", state.quoted.parts, book, "quoted-part", linesByUid(quotedQuote));
     paintList("equipLines", state.replacement.equipment, book, "equip", linesByUid(replaceQuote));
-    paintExtraPreviews(book);
+    paintExtraPreviews(book, linesByUid(replaceQuote));
     paintYn();
     paintTruckControls(book);
     var repairTruck = dollarsToCents(truckSellDollars(book, "repair", state));
