@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 11, "11 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 14, "14 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -128,7 +128,31 @@ check(one("mitsubishi-citymulti-y", "6607").length === 7, "Y 6607 shows all 7 er
 [["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
   var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
-check(L.matchModel("PUMY-P48NKMU").status === "none", "PUMY is not matched to City Multi Y or R2");
+// More Mitsubishi lists (Dec 16, 2026): PUMY OCH733, water-source PQHY/PQRY HWE1414C, PUHY-HP HWE1824B
+e = has("mitsubishi-pumy", "0403", "0403", null, "Serial communication error", 50);
+check(e && e.pageLabel === "50", "PUMY 0403 printed page is 50");
+has("mitsubishi-pumy", "U2", "1102", null, "Compressor temperature trouble", 51);
+check(L.families().filter(function (x) { return x.id === "mitsubishi-pumy"; })[0].entries.length === 43, "PUMY has 43 entries");
+e = has("mitsubishi-pqhy-pqry", "2000", "2000", "Error", "Pump interlock error", 287);
+has("mitsubishi-pqhy-pqry", "4220-108", "4220 detail 108", "Error, TLMU-A1/-A2 models", "Abnormal bus voltage drop", 303);
+check(one("mitsubishi-pqhy-pqry", "6607").length === 14, "PQ 6607 shows all 14 error source sections");
+check(L.families().filter(function (x) { return x.id === "mitsubishi-pqhy-pqry"; })[0].entries.length === 108, "PQHY/PQRY has 108 entries");
+has("mitsubishi-puhy-hp", "4109", "4109", "Error", "Indoor unit fan operation error", 147);
+check(one("mitsubishi-puhy-hp", "5120") === null, "PUHY-HP has no 5120, as in HWE1824B");
+check(L.families().filter(function (x) { return x.id === "mitsubishi-puhy-hp"; })[0].entries.length === 91, "PUHY-HP has 91 entries");
+["mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp"].forEach(function (id) {
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(f.entries.every(function (x) { return x.pageLabel && String(x.pageLabel).length > 0; }), id + " every entry cites the printed page");
+  check(f.entries.every(function (x) { return (x.checks.length || x.causes.length || x.note); }), id + " every entry has causes, checks or a note");
+  check(f.refrigerant === true && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url), id + " has the refrigerant safety line and the MyLinkDrive source link");
+  check(!/trane/i.test(JSON.stringify(f)), id + " does not cite a Trane document");
+});
+[["PUMY-P48NKMU3", "mitsubishi-pumy"], ["PUMY-HP48NKMU1", "mitsubishi-pumy"], ["PQHY-P96TLMU-A2", "mitsubishi-pqhy-pqry"], ["PQRY-P144YLMU-A1", "mitsubishi-pqhy-pqry"],
+ ["PUHY-HP96TNU-A", "mitsubishi-puhy-hp"], ["PUHY-HP144TSNU-A", "mitsubishi-puhy-hp"], ["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PUHY-EP96YNU-A", "mitsubishi-citymulti-y"],
+ ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"], ["PURY-EP96TNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
+  var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
+check(L.matchModel("PURY-HP96TNU-A").status === "none", "PURY-HP is not matched to the R2 list (its own list is not loaded yet)");
 check(L.brands().indexOf("Mitsubishi Electric") !== -1, "Mitsubishi Electric is a brand choice");
 
 // Carrier SystemVu 48/50LC: S-VU-LC-4-26-06T, Table 19 (PDF pages 39-41)

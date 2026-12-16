@@ -6,9 +6,10 @@
  "family": "City Multi R2 heat recovery VRF (PURY outdoor, BC controller, indoor)",
  "label": "Mitsubishi City Multi R2 (PURY)",
  "modelPrefixes": [
-  "PURY"
+  "PURY-P",
+  "PURY-EP"
  ],
- "modelNote": "R2 outdoor models start with PURY. Written for PURY-(E)P T(S)NU-A and Y(S)NU-A (US). Other City Multi generations can use different checks; use that model's service handbook on MyLinkDrive or call the office.",
+ "modelNote": "R2 outdoor models start with PURY-P or PURY-EP. Written for PURY-(E)P T(S)NU-A and Y(S)NU-A (US). Other City Multi generations can use different checks; use that model's service handbook on MyLinkDrive or call the office.",
  "source": {
   "name": "Mitsubishi Electric CITY MULTI PURY-(E)P T(S)NU-A / Y(S)NU-A Service Handbook, HWE1821E (MyLinkDrive)",
   "url": "https://www.mylinkdrive.com/viewPdf?srcUrl=http://docs.mylinkdrive.com/DAMRoot/Original/10006%5CM_PURY-TNU_TSNU_YNU_YSNU-A_SERVICE_.pdf",
