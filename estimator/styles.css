@@ -337,3 +337,10 @@ body[data-mode="replacement"] .only-quoted-work { display: block; }
 .jobmargin { border: 2px solid var(--navy); }
 .jobmargin h2 { color: var(--navy); }
 .jobmargin .grand span:last-child { font-size: 30px; }
+
+/* Printing (Save PDF uses window.print, and the browser print menu) shows
+   only the sell-only estimate text, never the form with costs and markups. */
+@media print {
+  main, .print-only#printHead { display: none !important; }
+  .print-only#printQuote { display: block !important; white-space: pre-line; font-size: 12px; line-height: 1.4; }
+}

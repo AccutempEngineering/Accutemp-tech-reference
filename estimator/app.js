@@ -574,6 +574,7 @@
       costCents: p.costCents,
       sellCents: p.sellCents,
       markupPercent: p.markupPercent,
+      sellQty: parseQty(row.qty, 1),
       detail: partDetail(p, row),
       emailLines: partEmailLines(p, row)
     });
@@ -820,6 +821,8 @@
         label: name,
         uid: item.uid,
         role: "refrigerant",
+        sellQty: qty,
+        sellUnit: "lb",
         costCents: cost,
         sellCents: sell,
         markupPercent: pct,
@@ -1001,6 +1004,7 @@
       sellCents: sell,
       markupPercent: pct,
       markupOverride: overridden,
+      sellQty: qty,
       detail: overridden && pct != null
         ? partDetail({ unitCostCents: unit, unitSellCents: applyMarkupCents(unit, pct), costCents: cost, sellCents: sell, markupPercent: pct }, row)
         : "Cost " + formatMoney(cost),
@@ -1112,6 +1116,30 @@
     return "Not answered";
   }
 
+
+  /* Lines that can leave the device (PDF, share text, print) show sell
+     only: no cost, multiplier, markup or margin wording. */
+  function sellOnlyLines(line) {
+    var out = [];
+    var qty = line.sellQty;
+    if (qty != null && qty > 0) line = Object.assign({}, line, { unitSellCents: Math.round(line.sellCents / qty) });
+    if (line.role === "labor") {
+      return String(line.detail || "").split("\n").filter(function (t) { return !/^Price book:/.test(t); });
+    }
+    if (line.sellQty != null) {
+      out.push("Qty " + formatQty(line.sellQty) + (line.sellUnit ? " " + line.sellUnit : "") +
+        (line.sellQty !== 1 && line.unitSellCents != null ? " x " + formatMoney(line.unitSellCents) + (line.sellUnit ? "/lb" : " each") : ""));
+    }
+    if (line.vendorQuote) {
+      var vendor = oneLine(line.vendorQuote.vendorName);
+      var qn = oneLine(line.vendorQuote.quoteNumber);
+      if (vendor) out.push("Vendor: " + vendor);
+      if (qn) out.push("Quote #: " + qn);
+    }
+    out.push("Sell " + formatMoney(line.sellCents));
+    return out;
+  }
+
   function bodyText(stateObj, quote) {
     var lines = [];
     function add(s) { lines.push(s); }
@@ -1125,7 +1153,6 @@
       add("Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     }
     add("Mode: " + quote.modeLabel);
-    if (quote.vendorTargetText) add(quote.vendorTargetText);
     add("");
     if (quote.mode === "repair") {
       add("Site walk: not used on Repair / T&M");
@@ -1151,8 +1178,7 @@
       }
       for (li = 0; li < g.lines.length; li++) {
         add(n + ") " + String(g.lines[li].label || "").toUpperCase());
-        itemLines = g.lines[li].emailLines;
-        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        itemLines = sellOnlyLines(g.lines[li]);
         for (d = 0; d < itemLines.length; d++) {
           if (itemLines[d]) add("   " + itemLines[d]);
         }
@@ -1163,8 +1189,6 @@
       add("");
     }
     add("Customer total: " + formatDollars(quote.customerTotalCents));
-    emailLines = flagEmailLines(quote);
-    for (i = 0; i < emailLines.length; i++) add(emailLines[i]);
     add("");
     add("Notes:");
     add(String(stateObj.notes || "").trim() || "(none)");
@@ -2306,6 +2330,8 @@
     paintQuotedTotals(quotedQuote);
     paintReplaceTotals(replaceQuote);
     paintJobMargin(active);
+    var printQuote = byId("printQuote");
+    if (printQuote) printQuote.textContent = canExport(state) ? bodyText(state, active) : "";
     var ok = canExport(state);
     byId("pdfBtn").disabled = !ok;
     byId("shareBtn").disabled = !ok;
@@ -2438,7 +2464,6 @@
     add("meta", "Labor rate: " + formatMoney(quote.laborRateCents) + "/hr");
     if (quote.overtimeRateCents != null) add("meta", "Overtime rate: " + formatMoney(quote.overtimeRateCents) + "/hr");
     add("meta", "Mode: " + quote.modeLabel);
-    if (quote.vendorTargetText) add("meta", quote.vendorTargetText);
     add("gap");
     add("section", "SITE WALK");
     if (quote.mode === "repair") {
@@ -2461,8 +2486,7 @@
       if (!g.lines.length) add("meta", "None entered.");
       for (li = 0; li < g.lines.length; li++) {
         add("item", n + ") " + String(g.lines[li].label || "").toUpperCase());
-        itemLines = g.lines[li].emailLines;
-        if (!itemLines || !itemLines.length) itemLines = String(g.lines[li].detail || "").split("\n");
+        itemLines = sellOnlyLines(g.lines[li]);
         for (d = 0; d < itemLines.length; d++) {
           if (itemLines[d]) add("detail", itemLines[d]);
         }
@@ -2473,10 +2497,6 @@
       add("gap");
     }
     add("grand", "Customer total: " + formatDollars(quote.customerTotalCents));
-    var flags = flagEmailLines(quote);
-    for (i = 0; i < flags.length; i++) {
-      add(i === flags.length - 1 && quote.flag !== "none" ? "flag" : "meta", flags[i]);
-    }
     add("gap");
     add("section", "NOTES");
     add("note", String(stateObj.notes || "").trim() || "(none)");
