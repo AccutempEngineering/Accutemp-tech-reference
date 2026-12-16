@@ -103,7 +103,7 @@ check(one("honeywell-s9200u", "heartbeat").length === 2, "S9200U heartbeat shows
 // Mitsubishi City Multi, phase 2 (Dec 16, 2026). Sources: MyLinkDrive (USA) service handbooks. Pages are PDF pages.
 // R2: PURY-(E)P T(S)NU-A / Y(S)NU-A Service Handbook HWE1821E
 e = has("mitsubishi-citymulti-r2", "1102", "1102", "Error", "Discharge temperature fault", 227);
-check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]" && e.causes[0] === "Gas leak, gas shortage" && e.pageLabel === "chapter 7 - 10", "R2 1102 first cause and check match chapter 7 - 10");
+check(e && e.checks[0] === "(1) Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]" && e.causes[0] === "(1) Gas leak, gas shortage" && e.pageLabel === "chapter 7 - 10", "R2 1102 first cause and check match chapter 7 - 10");
 e = has("mitsubishi-citymulti-r2", "0404", "0404", "Error", "Indoor unit control-related errors", 226);
 check(e && e.checks[0] === "Replace indoor controller board.", "R2 0404 check matches p226");
 has("mitsubishi-citymulti-r2", "404", "0404", "Error", "Indoor unit control-related errors", 226);
@@ -113,7 +113,7 @@ has("mitsubishi-citymulti-r2", "1301", "1301", "Error", "Low pressure fault", 22
 check(one("mitsubishi-citymulti-r2", "6607").length === 8, "R2 6607 shows all 8 error source sections");
 // Y: PUHY-P / PUHY-EP T(S)NU-A / Y(S)NU-A Service Handbook HWE1823D
 e = has("mitsubishi-citymulti-y", "1102", "1102", "Error", "Discharge temperature fault", 184);
-check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]", "Y 1102 first check matches p184");
+check(e && e.checks[0] === "(1) Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]", "Y 1102 first check matches p184");
 has("mitsubishi-citymulti-y", "0404", "0404", "Error", "Indoor unit control-related errors", 183);
 has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, YNU models", "Abnormal bus voltage drop", 201);
 has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, TNU models", "Abnormal bus voltage drop", 202);
