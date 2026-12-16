@@ -1214,7 +1214,7 @@
 
   function subjectLine(stateObj, quote) {
     var name = oneLine(stateObj.jobName) || "Estimate";
-    return name + " \u2014 " + formatDollars(quote.customerTotalCents);
+    return name + ": " + formatDollars(quote.customerTotalCents);
   }
 
   function emailFromState(stateObj) {

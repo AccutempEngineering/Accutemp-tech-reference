@@ -254,7 +254,7 @@ check((line(otq, "Installation", "Labor").detail || "").indexOf("Overtime: 4.00 
 bow.overtimeRate = null;
 
 var mail = E.emailFromState(repl);
-var dash = " \u2014 ";
+var dash = ": ";
 check(mail.subject === "Unit parts replacement" + dash + "$8,036", "email subject is job name + whole-dollar total");
 var body = mail.body;
 check(body.indexOf("Accutemp quote estimate") !== -1 && body.indexOf("Accutemp Bow quote estimate") === -1, "email title is Accutemp quote estimate");
