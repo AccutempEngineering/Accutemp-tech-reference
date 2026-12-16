@@ -1,6 +1,7 @@
 /* Accutemp serial number age decoder.
-   Only serial formats documented by the manufacturer, or by the Energy Trust of
-   Oregon age guide, are decoded. Where the serial does not show the century, or
+   Only serial formats documented by the manufacturer, by the Energy Trust of
+   Oregon age guide, or by Accutemp
+   field-verified rating plates, are decoded. Where the serial does not show the century, or
    the format could fit more than one era, every possible reading is listed and
    the tech is told to confirm it. Nothing is guessed. */
 (function (root) {
@@ -77,18 +78,20 @@
     },
     {
       id: "trane",
-      label: "Trane (light commercial)",
-      format: "10 characters starting with 4 digits: digits 1-2 are the year, digits 3-4 the week. Used 2010 and later.",
+      label: "Trane",
+      format: "2010 and later: 10 characters starting with 4 digits, digits 1-2 are the year, digits 3-4 the week. 2002 to 2009: 9 characters starting with a digit, digit 1 is the last digit of the year, digits 2-3 the week.",
       sources: [
         { name: "Trane Commercial HVAC Help Center, How to read a Light Commercial Unit Serial Number Date Code (updated Mar 23, 2026)", url: "https://support.trane.com/hc/en-us/articles/44514808922893-How-to-read-a-Light-Commercial-Unit-Serial-Number-Date-Code" }
       ],
       notes: [
-        "Trane lists year codes for older units: a one-digit year for 2002 to 2009 and a year letter for 1980 to 2001. The article does not say where those sit in the older serials, so only the 10-character format is decoded here.",
+        "Trane's article lists a one-digit year code for 2002 to 2009 but does not show where it sits. The 9-character layout (digit 1 year, digits 2-3 week) is taken from an Accutemp field-verified American Standard plate: serial starting 6372, plate 9/2006.",
+        "Trane used a year letter for 1980 to 2001. Those serials are not decoded here.",
         "Trane's year table prints 2019 as \"10\" and 2025 as \"23\". Those look like typing errors, so a 10-character serial starting 19 is read as 2019 and 25 as 2025.",
-        "American Standard is not decoded: Trane's article is for Trane light commercial products and does not mention American Standard.",
         "The month is approximate because the serial gives a week."
       ],
       decode: function (s, now) {
+        var m9 = /^(\d)(\d{2})[0-9A-Z]{6}$/.exec(s);
+        if (m9) return singleDigitYear(parseInt(m9[1], 10), parseInt(m9[2], 10), now);
         var m = /^(\d{2})(\d{2})[0-9A-Z]{5}[A-Z]$/.exec(s) || /^(\d{2})(\d{2})[0-9A-Z]{6}$/.exec(s);
         if (!m) return null;
         var yy = parseInt(m[1], 10), week = parseInt(m[2], 10);
@@ -149,6 +152,50 @@
       }
     },
     {
+      id: "americanstandard",
+      label: "American Standard",
+      format: "Same rules as Trane. 2010 and later: 10 characters, digits 1-2 are the year, digits 3-4 the week. 2002 to 2009: 9 characters starting with a digit, digit 1 is the year, digits 2-3 the week.",
+      sources: [
+        { name: "Accutemp field-verified rating plates: American Standard 4A7A3060D1000PA serial 182347BT5F, plate MFR DATE 6/2018; air handler TWE040E13FB2 serial starting 6372, plate 9/2006", url: "" },
+        { name: "Trane Commercial HVAC Help Center, How to read a Light Commercial Unit Serial Number Date Code (year and week codes; Trane and American Standard are both Trane Technologies)", url: "https://support.trane.com/hc/en-us/articles/44514808922893-How-to-read-a-Light-Commercial-Unit-Serial-Number-Date-Code" }
+      ],
+      notes: [
+        "Many American Standard plates print the manufacture date (MFR DATE). Use that when it is there.",
+        "Serials from 2001 and earlier that start with a year letter are not decoded here.",
+        "The month is approximate because the serial gives a week."
+      ],
+      decode: function (s, now) {
+        var m9 = /^(\d)(\d{2})[0-9A-Z]{6}$/.exec(s);
+        if (m9) return singleDigitYear(parseInt(m9[1], 10), parseInt(m9[2], 10), now);
+        var m = /^(\d{2})(\d{2})[0-9A-Z]{6}$/.exec(s);
+        if (!m) return null;
+        var yy = parseInt(m[1], 10), week = parseInt(m[2], 10);
+        if (yy < 10 || 2000 + yy > now.getFullYear()) return { error: "A 10-character serial from 2010 on starts with a year from 10 up to this year." };
+        if (week < 1 || week > 53) return { error: "Digits 3-4 should be a week from 01 to 53." };
+        return { readings: [{ year: 2000 + yy, month: weekToMonth(2000 + yy, week), week: week }] };
+      }
+    },
+    {
+      id: "aaon",
+      label: "AAON (including AAON Coil Products)",
+      format: "YYYYMM followed by a dash or letters and the sequence: the first 4 digits are the year, digits 5-6 the month.",
+      sources: [
+        { name: "Accutemp field-verified rating plates: 201811-BWHL0001054 (plate: 5 year warranty from date of manufacture 11/27/18), 202205-ANGJ98497 (RN DOAS), 202005-CJGC00150 (AAON Coil Products H3)", url: "" },
+        { name: "Building Intelligence Center, AAON HVAC age (Style 1, example 200108AKG26241: digits 1-4 year, digits 5-6 month)", url: "https://www.building-center.org/aaon-hvac-age/" }
+      ],
+      notes: [
+        "Older AAON serials in other styles (for example starting with a 2-digit year) are not decoded here."
+      ],
+      decode: function (s, now) {
+        var m = /^(\d{4})(\d{2})[0-9A-Z]+$/.exec(s);
+        if (!m) return null;
+        var year = parseInt(m[1], 10), mo = parseInt(m[2], 10);
+        if (mo < 1 || mo > 12) return { error: "Digits 5-6 should be a month from 01 to 12." };
+        if (year < 1988 || year > now.getFullYear()) return { error: "The first 4 digits should be a year from 1988 up to this year." };
+        return { readings: [{ year: year, month: mo - 1 }] };
+      }
+    },
+    {
       id: "goodman",
       label: "Goodman / Daikin / Amana (US built)",
       format: "First 4 digits: 2-digit year, then 2-digit month.",
@@ -169,6 +216,24 @@
       }
     }
   ];
+
+
+  /* 2002-2009 style: one digit for the year, then the week. The digit alone
+     cannot tell 2006 from 2016, so both are listed when the later one is not
+     in the future. */
+  function singleDigitYear(d, week, now) {
+    if (week < 1 || week > 53) return { error: "Digits 2-3 should be a week from 01 to 53." };
+    var readings = [];
+    [2000 + d, 2010 + d, 2020 + d].forEach(function (y) {
+      if (y >= 2002 && new Date(y, weekToMonth(y, week), 1) <= now) readings.push({ year: y, month: weekToMonth(y, week), week: week });
+    });
+    if (!readings.length) return { error: "The year digit does not fit this format." };
+    return {
+      readings: readings,
+      note: readings.length > 1 ? "" : "9-character serial: one digit for the year (2002 to 2009 style).",
+      ambiguousText: "9-character serial: one digit for the year, so the decade is not shown. Check the manufacture date on the plate (MFR DATE on many American Standard and Trane plates), the install records or the building history to pick the right one."
+    };
+  }
 
   function weekYear(week, yy, now, minYear) {
     if (week < 1 || week > 53) return { error: "The week digits should be from 01 to 53." };
@@ -194,7 +259,7 @@
         age: ageText(x.year, x.month, now)
       };
     });
-    return { ok: true, brand: brand, serial: s, readings: readings, ambiguous: readings.length > 1, note: r.note || "" };
+    return { ok: true, brand: brand, serial: s, readings: readings, ambiguous: readings.length > 1, note: r.note || "", ambiguousText: r.ambiguousText || "" };
   }
 
   var api = { BRANDS: BRANDS, decode: decode, clean: clean, MONTHS: MONTHS };

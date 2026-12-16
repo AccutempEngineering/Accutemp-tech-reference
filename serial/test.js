@@ -50,8 +50,24 @@ check(r.ok && !r.ambiguous, "Carrier 2012 has one reading");
 
 // Brands left out are not offered
 var ids = S.BRANDS.map(function (b) { return b.id; });
-check(ids.indexOf("york") === -1 && ids.indexOf("aaon") === -1, "York and AAON are not offered");
-S.BRANDS.forEach(function (b) { check(b.sources.length > 0 && b.sources.every(function (s) { return /^https:\/\//.test(s.url); }), b.label + " lists its source"); });
+check(ids.indexOf("york") === -1, "York is not offered");
+check(ids.indexOf("aaon") !== -1 && ids.indexOf("americanstandard") !== -1, "AAON and American Standard are offered");
+S.BRANDS.forEach(function (b) { check(b.sources.length > 0 && b.sources.every(function (s) { return /^https:\/\//.test(s.url) || s.name.indexOf("Accutemp field-verified rating plates") === 0; }), b.label + " lists its source"); });
+
+// AAON: Accutemp field-verified rating plates, first 4 digits year, digits 5-6 month
+check(eq(texts("aaon", "201811-BWHL0001054"), ["November 2018"]), "AAON 201811-BWHL0001054 is November 2018 (plate warranty from 11/27/18)");
+check(eq(texts("aaon", "202205-ANGJ98497"), ["May 2022"]), "AAON 202205-ANGJ98497 is May 2022");
+check(eq(texts("aaon", "202005-CJGC00150"), ["May 2020"]), "AAON Coil Products 202005-CJGC00150 is May 2020");
+check(texts("aaon", "202013-ANGJ98497")[0].indexOf("month") !== -1, "AAON month 13 is rejected");
+check(texts("aaon", "97JKGK153")[0].indexOf("ERROR") === 0, "older AAON style is not decoded");
+
+// American Standard: plate MFR DATE 6/2018 on serial 182347BT5F; plate 9/2006 on air handler serial starting 6372
+check(eq(texts("americanstandard", "182347BT5F"), ["June 2018"]), "American Standard 182347BT5F is June 2018 (week 23)");
+check(eq(texts("americanstandard", "63720ABCD"), ["September 2006", "September 2016", "September 2026"]), "American Standard 9-character serial starting 6372 lists September 2006, 2016 and 2026 (plate is 9/2006)");
+check(S.decode("americanstandard", "63720ABCD", new Date(2026, 11, 16)).ambiguousText.indexOf("Check the manufacture date on the plate") !== -1, "single-digit year tells the tech to check the plate");
+check(eq(texts("trane", "63720ABCD"), ["September 2006", "September 2016", "September 2026"]), "Trane 9-character 2002-2009 serial uses the same year digit and week");
+check(eq(texts("trane", "63720ABCD", new Date(2016, 0, 10)), ["September 2006"]), "future decades are not listed");
+
 check(JSON.stringify(S.BRANDS).indexOf("\u2014") === -1, "no em dashes in decoder text");
 
 
