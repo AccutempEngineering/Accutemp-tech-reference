@@ -268,5 +268,10 @@
 <script src="jspdf.umd.min.js"></script>
 <script src="settings.js"></script>
 <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("sw-pricebook.js", { scope: "./" }).catch(function () {});
+}
+</script>
 </body>
 </html>

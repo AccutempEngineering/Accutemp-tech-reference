@@ -101,10 +101,13 @@
     return mark.equipmentPercent != null ? Number(mark.equipmentPercent) : 35;
   }
 
-  /* Refrigerant default markup uses the parts sheet on $/lb unit cost. */
+  /* Refrigerant default markup: State flat 10%, Bow and Contract
+     Commercial 212.5% (BuildOps refrigerant markup) at any $/lb. */
   function refrigerantDefaultMarkup(book, unitCostRaw) {
     if (!String(unitCostRaw == null ? "" : unitCostRaw).trim()) return null;
-    return partsMarkup(bookById(book && book.id ? book.id : book), parseCostCents(unitCostRaw));
+    var b = bookById(book && book.id ? book.id : book);
+    if (b.partsMarkup === "flat") return b.flatPartsMarkupPercent;
+    return SETTINGS.refrigerantMarkupPercent != null ? Number(SETTINGS.refrigerantMarkupPercent) : 212.5;
   }
 
   function refrigerantMarkupPercent(item, book) {
@@ -683,6 +686,7 @@
     var flat = [];
     var truckLines = [];
     var i, g, li, line, totalCost, targetSell, laborSell, pool, withCost, assigned, share, effPct;
+    var fixedSell = 0;
     for (i = 0; i < groups.length; i++) {
       for (li = 0; li < groups[i].lines.length; li++) {
         line = groups[i].lines[li];
@@ -697,14 +701,21 @@
       if (flat[i].role === "labor") laborSell += flat[i].sellCents;
     }
     targetSell = suggestedPriceCents(totalCost, pct);
-    pool = Math.max(0, targetSell - laborSell);
     withCost = [];
     for (i = 0; i < flat.length; i++) {
       if (flat[i].role === "labor") continue;
       flat[i]._markupSellCents = flat[i].sellCents;
+      if (flat[i].role === "refrigerant") {
+        /* Count refrigerant at its own sell (price book, or the tech's
+           override), so the other lines still bring labor + everything
+           toward the target margin. */
+        fixedSell += flat[i].sellCents;
+        continue;
+      }
       if (flat[i].costCents > 0) withCost.push(flat[i]);
       else if (!flat[i].markupOverride) flat[i].sellCents = 0;
     }
+    pool = Math.max(0, targetSell - laborSell - fixedSell);
     var costBase = 0;
     for (i = 0; i < withCost.length; i++) costBase += withCost[i].costCents;
     assigned = 0;
@@ -723,7 +734,9 @@
         line.emailLines = line.detail.split("\n");
         continue;
       }
-      if (line.markupOverride) {
+      if (line.markupOverride || line.role === "refrigerant") {
+        /* Refrigerant keeps its price book sell (cost x 3.125, or State
+           x 1.10). It is not repriced with the job margin. */
         line.sellCents = line._markupSellCents;
       } else if (line._defaultSellCents != null) {
         line.sellCents = line._defaultSellCents;
@@ -738,10 +751,10 @@
         effPct = line.costCents ? Math.round(((line.sellCents / line.costCents) - 1) * 1000) / 10 : 0;
         line.markupPercent = effPct;
         line.detail = "Cost " + formatMoney(line.costCents) + " \u00b7 " + formatMultiplier(effPct) + " \u00b7 Sell " + formatMoney(line.sellCents) +
-          (line.markupOverride ? "" : " \u00b7 priced with the job to " + formatPercent(pct) + " margin");
+          (line.markupOverride ? "" : line.role === "refrigerant" ? " \u00b7 price book refrigerant markup" : " \u00b7 priced with the job to " + formatPercent(pct) + " margin");
         line.emailLines = [
           "Cost " + formatMoney(line.costCents) + " | " + formatMultiplier(effPct) + " | sell " + formatMoney(line.sellCents) +
-            (line.markupOverride ? "" : " (priced with the job to " + formatPercent(pct) + " margin)")
+            (line.markupOverride ? "" : line.role === "refrigerant" ? " (price book refrigerant markup)" : " (priced with the job to " + formatPercent(pct) + " margin)")
         ];
       } else {
         line.detail = "Sell " + formatMoney(line.sellCents);
@@ -1690,11 +1703,10 @@
         if (qty === 0) return formatMultiplier(pct) + " \u00b7 " + formatMoney(unitSell) + "/lb \u00b7 enter pounds";
         return formatQty(qty) + " lb \u00b7 " + formatMultiplier(pct) + " \u2192 " + formatMoney(extendCents(unitSell, qty));
       }
-      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 priced with job to " + replPctText() + " margin";
-      if (priced && priced.costCents > 0 && !priced.markupOverride) {
-        return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 " + formatMultiplier(lineMarkupPercent(priced)) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + replPctText() + " margin";
-      }
-      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 priced with job to " + replPctText() + " margin";
+      var bookPct = refrigerantDefaultMarkup(book, item.unitCost);
+      var bookSell = applyMarkupCents(unit, bookPct);
+      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 " + formatMultiplier(bookPct) + " \u00b7 " + formatMoney(bookSell) + "/lb \u00b7 enter pounds";
+      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 " + formatMultiplier(bookPct) + " \u2192 " + formatMoney(priced && priced.sellCents > 0 ? priced.sellCents : extendCents(bookSell, qty)) + " \u00b7 price book refrigerant markup";
     }
     if (type.kind === "material") {
       if (!String(item.unitCost || "").trim()) return "";
@@ -1848,6 +1860,28 @@
       if (preview) preview.textContent = extraPreview(rows[i], book, extraPriced[rows[i].uid]);
       other = cards[i].querySelector(".other-gas");
       if (other) other.hidden = rows[i].gas !== "other";
+    }
+  }
+
+  /* Gas changed on a refrigerant line: put that gas's price book $/lb in
+     the cost box. "Other" or a gas with no price clears a cost that came
+     from another gas's default; a cost the tech typed stays. */
+  function fillGasDefaultCost(target) {
+    if (!target || target.getAttribute("data-field") !== "gas") return;
+    var card = target.closest ? target.closest(".extra") : null;
+    if (!card) return;
+    var costInput = card.querySelector('[data-field="unitCost"]');
+    if (!costInput) return;
+    var gas = gasById(target.value);
+    var cur = String(costInput.value || "").trim();
+    var curCents = cur ? parseCostCents(cur) : null;
+    var fromDefault = (SETTINGS.refrigerants || []).some(function (g) {
+      return g.defaultUnitCost != null && Math.round(g.defaultUnitCost * 100) === curCents;
+    });
+    if (gas && gas.defaultUnitCost != null) {
+      if (!cur || fromDefault) costInput.value = moneyField(gas.defaultUnitCost);
+    } else if (fromDefault) {
+      costInput.value = "";
     }
   }
 
@@ -2874,6 +2908,7 @@
     });
     form.addEventListener("change", function (e) {
       markMultiplierOverride(e && e.target);
+      fillGasDefaultCost(e && e.target);
       syncFromDom();
       persist();
       paint();

@@ -213,22 +213,36 @@ var ESTIMATOR_SETTINGS = {
     equipmentPercent: 61.3
   },
 
-  /* Refrigerant gases. The default cost multiplier follows the selected
-     price book's parts markup sheet, using COST PER POUND as the unit
-     cost (same tiers as parts). Gas markupPercent below is unused for
-     the default; the tech can still override the multiplier per line.
-     defaultUnitCost prefills $/lb when that gas is chosen. null means
-     the cost box starts blank so the tech enters the actual cost. */
+  /* Refrigerant gases. Each gas has a BuildOps price book unit cost per
+     pound (defaultUnitCost). null means the cost box starts blank so the
+     tech enters the actual cost.
+     Markup on a refrigerant line, in every quote section:
+       Bow and Contract Commercial: 212.5% (cost x 3.125), the BuildOps
+         refrigerant markup, at any $/lb.
+       State: flat 10% (cost x 1.10).
+     Refrigerant is not repriced with the job margin. The tech can still
+     override the multiplier on a line. */
+  refrigerantMarkupPercent: 212.5,
   refrigerants: [
-    { id: "r454b", label: "R-454B", defaultUnitCost: null },
+    { id: "r454b", label: "R-454B", defaultUnitCost: 40.97 },
     { id: "r32", label: "R-32", defaultUnitCost: null },
-    { id: "r410a", label: "R-410A", defaultUnitCost: null },
-    { id: "r22", label: "R-22", defaultUnitCost: null },
-    { id: "r407c", label: "R-407C", defaultUnitCost: null },
-    { id: "r404a", label: "R-404A", defaultUnitCost: null },
-    { id: "r134a", label: "R-134a", defaultUnitCost: null },
-    { id: "r448a", label: "R-448A", defaultUnitCost: null },
-    { id: "r449a", label: "R-449A", defaultUnitCost: null },
+    { id: "r410a", label: "R-410A", defaultUnitCost: 12.20 },
+    { id: "r22", label: "R-22", defaultUnitCost: 39.00 },
+    { id: "r407c", label: "R-407C", defaultUnitCost: 20.00 },
+    { id: "r404a", label: "R-404A", defaultUnitCost: 19.00 },
+    { id: "r134a", label: "R-134a", defaultUnitCost: 14.66 },
+    { id: "r448a", label: "R-448A", defaultUnitCost: 12.00 },
+    { id: "r449a", label: "R-449A", defaultUnitCost: 13.35 },
+    { id: "r502", label: "R-502", defaultUnitCost: 18.30 },
+    { id: "r507", label: "R-507", defaultUnitCost: 10.00 },
+    { id: "r500", label: "R-500", defaultUnitCost: 20.58 },
+    { id: "r513a", label: "R-513A", defaultUnitCost: 20.00 },
+    { id: "r414b", label: "R-414B", defaultUnitCost: 9.80 },
+    { id: "r416a", label: "R-416A", defaultUnitCost: 10.24 },
+    { id: "r438a", label: "R-438A", defaultUnitCost: 29.52 },
+    { id: "r417c", label: "R-417C", defaultUnitCost: 20.00 },
+    { id: "r417a", label: "R-417A", defaultUnitCost: 22.76 },
+    { id: "mo99", label: "MO99", defaultUnitCost: 21.58 },
     { id: "other", label: "Other", defaultUnitCost: null }
   ],
 
