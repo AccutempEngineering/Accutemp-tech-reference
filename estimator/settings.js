@@ -44,17 +44,18 @@
       charge added on top of the lines.
 
    FLOOR AND WARN MARGIN
-   targetMarginPercent (35) is the floor.
+   Replacement / Install uses targetMarginPercent (35) as the floor
+   and the default whole-job price: sell = cost / (1 - 0.35).
+   Quoted repairs use quotedTargetMarginPercent (42) for the whole
+   job, with quotedFloorMarginPercent (40) as the red-flag floor.
+   Repair / T&M uses repairFloorMarginPercent (40).
    Margin = (price - cost) / price.
-   The customer total that hits a margin M is cost / (1 - M/100).
 
-   With warnMarginPercent set to null, there are two states:
-   Under 35%: red flag, and the customer total that hits 35%.
-   35% and above: green. No warning.
-   The yellow band is off. To turn it back on, set warnMarginPercent
-   to a number above the floor (for example 40). Do not delete the
-   yellow-flag code. While it is null, the page, email, and PDF do
-   not mention that second percent.
+   With warnMarginPercent set to null on replacement: under 35% red,
+   35% and above green. The yellow band is off. To turn it back on,
+   set warnMarginPercent to a number above the floor (for example 40).
+   Do not delete the yellow-flag code. While it is null, the page,
+   email, and PDF do not mention that second percent.
 
    OVERTIME
    Leave overtimeRate as null until the branch sets a dollar amount.
@@ -152,13 +153,18 @@ var ESTIMATOR_SETTINGS = {
 
   /* Floor margin. margin = (price - cost) / price.
      Repair / T&M uses repairFloorMarginPercent (40).
-     Replacement / Install (including vendor-quote jobs) uses
-     targetMarginPercent (35). Under the floor: red flag only, with
-     the price that hits the floor and bullets pointing at lines that
-     pull the margin down. At or above the floor: margin is hidden.
-     warnMarginPercent is the optional yellow band. It is off while
-     null. Leave the yellow-flag code in place. */
+     Quoted repairs price the whole job to quotedTargetMarginPercent
+     (42) and red-flag under quotedFloorMarginPercent (40).
+     Replacement / Install (including vendor-quote jobs) defaults the
+     whole job to targetMarginPercent (35) and red-flags under that.
+     Under the floor: red flag only, with the price that hits the floor
+     and bullets pointing at lines that pull the margin down. At or
+     above the floor: margin is hidden. warnMarginPercent is the
+     optional yellow band. It is off while null. Leave the yellow-flag
+     code in place. */
   repairFloorMarginPercent: 40,
+  quotedTargetMarginPercent: 42,
+  quotedFloorMarginPercent: 40,
   targetMarginPercent: 35,
   warnMarginPercent: null,
 
@@ -168,13 +174,16 @@ var ESTIMATOR_SETTINGS = {
      Leave at 0 unless the branch turns a buffer back on. */
   laborBufferPercent: 0,
 
-  /* Default equipment cost multiplier as markup percent.
-     35 means 1.35x (sell = cost x 1.35). Techs can change the
-     multiplier per equipment line. Not a margin. See the note at the top.
-     $3,200 at 1.35x sells for $4,320, and that line's own margin is 25.93%.
-     Other replacement extras are in replacementExtras below, not here. */
+  /* Default equipment cost multiplier shown before a tech overrides.
+     Replacement / Install prices the WHOLE job to targetMarginPercent
+     (35% margin ≈ 53.85% markup, about 1.54x). This stores that
+     margin-equivalent markup so the multiplier box matches the default
+     total. A tech can still change a line; that override changes that
+     line and the total (no padding on other lines).
+     The old 35% LINE markup (1.35x, ~25.9% margin) is not the default
+     total anymore — see the note at the top. */
   replacementLineMarkups: {
-    equipmentPercent: 35
+    equipmentPercent: 53.8
   },
 
   /* Refrigerant gases. The default cost multiplier follows the selected
@@ -196,19 +205,14 @@ var ESTIMATOR_SETTINGS = {
     { id: "other", label: "Other", defaultUnitCost: null }
   ],
 
-  /* When a replacement quote has at least one Vendor quote line, the
-     whole job is priced to a margin target on total Accutemp cost
-     (vendor quote totals + labor at the internal rate + other lines
-     at cost + truck cost). Sell = cost /
-     (1 - targetMarginPercent/100). The tier is picked from job cost
-     in dollars: the first row whose maxJobCost is null or >= job cost
-     wins. targetMarginPercent is the price; floorMarginPercent is the
-     red-flag floor for that quoted job. Per-part markup tiers are not
-     used on those jobs. Edit the rows here to change the bands. */
+  /* Vendor-quote lines on Replacement / Install join the same whole-job
+     35% margin pricing as the rest of that category (no separate 38%/42%
+     vendor bands). These rows remain for older helpers and tests; the
+     live replacement path uses targetMarginPercent (35) for every job. */
   vendorQuote: {
     marginTiers: [
-      { maxJobCost: 5000, targetMarginPercent: 42, floorMarginPercent: 40, label: "Small quoted job" },
-      { maxJobCost: null, targetMarginPercent: 38, floorMarginPercent: 35, label: "Install / large job" }
+      { maxJobCost: 5000, targetMarginPercent: 35, floorMarginPercent: 35, label: "Vendor quote job" },
+      { maxJobCost: null, targetMarginPercent: 35, floorMarginPercent: 35, label: "Vendor quote job" }
     ]
   },
 
