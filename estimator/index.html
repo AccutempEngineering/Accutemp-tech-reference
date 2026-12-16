@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#14324f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estimator">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Quote Estimator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-mode="repair">
@@ -15,6 +22,10 @@
     <h1>Quote Estimator</h1>
     <p class="tagline">Field estimate for the branch. Not a customer invoice.</p>
   </div>
+<nav class="toollinks no-print" aria-label="Other Accutemp tools" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:#f4f6f8;border-bottom:1px solid #c8c8c8;font-size:13px">
+  <a href="../" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b7c2cc;border-radius:14px;padding:4px 12px;background:#fff">Tech Reference</a>
+  <a href="../supplyfinder/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b7c2cc;border-radius:14px;padding:4px 12px;background:#fff">Supply Finder</a>
+</nav>
 </header>
 <div class="print-only wrap" id="printHead"></div>
 <main class="wrap">

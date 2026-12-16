@@ -450,7 +450,8 @@ check(cssSrc.indexOf(".lbl select.book-select") !== -1, "dropdown styles beat .l
 check(cssSrc.indexOf("background-image:") !== -1 && cssSrc.indexOf("background-size: 18px 18px") !== -1, "dropdown arrow is large enough for a phone");
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
-check(!/<a\s/i.test(page), "estimator page has no links out");
+var pageLinks = (page.match(/<a\s[^>]*href="([^"]*)"/gi) || []).map(function (a) { return a.match(/href="([^"]*)"/i)[1]; });
+check(pageLinks.length === 2 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1, "estimator page links only to the tech reference and the supply finder");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
 var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
 check(!!attachInputMatch, "vendor quote file input is on the page");
@@ -627,7 +628,20 @@ check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0
 
 ["index.html", "app.js", "styles.css", "cards.js", "README.md", "supplyfinder/index.html"].forEach(function (name) {
   var src = fs.readFileSync(path.join(dir, "..", name), "utf8");
+  if (name === "index.html" || name === "supplyfinder/index.html") {
+    // Justin approved a navigation link to the estimator on these two pages. Their code must still stay separate.
+    var rest = src.replace(/<a href="(\.\.\/)?estimator\/"[^>]*>Quote Estimator<\/a>/g, "");
+    check(rest.toLowerCase().indexOf("estimator") === -1, "existing " + name + " mentions the estimator only in its navigation link");
+    check(/estimator\/(app|settings|styles)\./.test(src) === false && src.indexOf("estimator/jspdf") === -1, "existing " + name + " does not load estimator files");
+    return;
+  }
   check(src.toLowerCase().indexOf("estimator") === -1, "existing " + name + " does not mention the estimator");
+});
+var estManifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.webmanifest"), "utf8"));
+check(estManifest.start_url === "./" && estManifest.scope === "./" && estManifest.short_name === "Estimator", "estimator manifest starts at the estimator with its own name");
+check(page.indexOf('rel="manifest" href="manifest.webmanifest"') !== -1 && page.indexOf('rel="apple-touch-icon" href="icon-180.png"') !== -1, "estimator page links its manifest and apple touch icon");
+["icon-180.png", "icon-192.png", "icon-512.png"].forEach(function (n) {
+  check(fs.existsSync(path.join(dir, n)), "estimator home screen icon " + n + " exists");
 });
 
 var sw = fs.readFileSync(path.join(dir, "..", "sw-ref.js"), "utf8");
