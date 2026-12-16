@@ -208,14 +208,6 @@
       </div>
       <div id="extraLines"></div>
 
-      <div class="card no-print" id="vendorAttachCard">
-        <h2>Attach vendor quote</h2>
-        <p class="hint">Attach the supply-house PDF or a photo from Files or Photos. Share PDF sends these as real attachments with the estimate. Attachments are not saved after a reload.</p>
-        <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" multiple hidden>
-        <button type="button" class="add" id="vendorAttachBtn">Attach vendor quote</button>
-        <div id="vendorAttachList"></div>
-      </div>
-
       <p class="hint" id="truckReplaceHint">Truck charge: <strong id="truckReplaceAmt"></strong>. It is added to the customer total and is not counted in the margin.</p>
 
       <div id="replaceLock" class="warn">
@@ -234,6 +226,14 @@
           <div id="replaceFlag" hidden></div>
         </div>
       </div>
+    </div>
+
+    <div class="card no-print" id="vendorAttachCard">
+      <h2>Attach vendor quote</h2>
+      <p class="hint">Attach the supply-house PDF or a photo from Files or Photos. Share PDF sends these as real attachments with the estimate. Attachments are not saved after a reload.</p>
+      <input id="vendorAttachInput" type="file" accept="application/pdf,image/*,.pdf" multiple hidden>
+      <button type="button" class="add" id="vendorAttachBtn">Attach vendor quote</button>
+      <div id="vendorAttachList"></div>
     </div>
 
     <div class="card">

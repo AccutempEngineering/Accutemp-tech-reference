@@ -454,6 +454,26 @@ check(!/<a\s/i.test(page), "estimator page has no links out");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
 var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
 check(!!attachInputMatch, "vendor quote file input is on the page");
+(function () {
+  var cardAt = page.indexOf('id="vendorAttachCard"');
+  var replStart = page.indexOf('<div class="only-replacement">');
+  var notesAt = page.indexOf('id="notes"');
+  var before = page.slice(0, cardAt);
+  var opens = (before.match(/<div\b/g) || []).length;
+  var closes = (before.match(/<\/div>/g) || []).length;
+  check(cardAt !== -1 && notesAt !== -1 && cardAt < notesAt, "attach vendor quote card sits just before Notes");
+  check(page.split('id="vendorAttachCard"').length === 2, "attach vendor quote card appears once");
+  var replEnd = page.indexOf('id="vendorAttachCard"') > replStart ? null : null;
+  var depthOutside = true;
+  var stack = [];
+  var re = /<div\b([^>]*)>|<\/div>/g, m;
+  while ((m = re.exec(page)) && m.index < cardAt) {
+    if (m[0] === "</div>") stack.pop();
+    else stack.push(m[1] || "");
+  }
+  depthOutside = !stack.some(function (attrs) { return /only-(repair|quoted|replacement|quoted-work)/.test(attrs); });
+  check(depthOutside, "attach vendor quote card is outside the section-only blocks, so all three sections show it");
+})();
 if (attachInputMatch) {
   var attachTag = attachInputMatch[0];
   check(attachTag.indexOf("capture") === -1, "vendor quote file input has no capture attribute");
