@@ -817,7 +817,7 @@
   function bodyText(stateObj, quote) {
     var lines = [];
     function add(s) { lines.push(s); }
-    add("Accutemp Bow quote estimate");
+    add("Accutemp quote estimate");
     add("");
     add("Job / customer: " + (oneLine(stateObj.jobName) || "(not entered)"));
     add("Tech: " + (oneLine(stateObj.techName) || "(not entered)"));
@@ -896,7 +896,7 @@
   }
 
   function subjectLine(stateObj, quote) {
-    var name = oneLine(stateObj.jobName) || "Bow estimate";
+    var name = oneLine(stateObj.jobName) || "Estimate";
     return name + " \u2014 " + formatDollars(quote.customerTotalCents);
   }
 
@@ -1641,7 +1641,7 @@
     byId("pdfBtn").disabled = !ok;
     byId("shareBtn").disabled = !ok;
     byId("printHead").textContent = [
-      "Accutemp Bow quote estimate",
+      "Accutemp quote estimate",
       "Job / customer: " + (oneLine(state.jobName) || "(not entered)"),
       "Tech: " + (oneLine(state.techName) || "(not entered)"),
       "Price book: " + active.bookLabel,
@@ -1728,7 +1728,7 @@
   function pdfBlocks(stateObj, quote) {
     var blocks = [];
     function add(kind, text) { blocks.push({ kind: kind, text: pdfSafe(text || "") }); }
-    add("title", "Accutemp Bow quote estimate");
+    add("title", "Accutemp quote estimate");
     add("meta", "Date: " + isoDate(new Date()));
     add("meta", "Job / customer: " + (oneLine(stateObj.jobName) || "(not entered)"));
     add("meta", "Tech: " + (oneLine(stateObj.techName) || "(not entered)"));
@@ -1792,7 +1792,7 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
       doc.setTextColor(80, 80, 80);
-      doc.text("Accutemp Bow quote estimate", left, y);
+      doc.text("Accutemp quote estimate", left, y);
       y += 18;
     }
     function ensure(h) {
@@ -2155,7 +2155,8 @@
       pct = key === "freight" ? SETTINGS.freight.markupPercent : marks[key];
       nodes[i].textContent = formatPercent(pct) + " markup";
     }
-    byId("bufferPct").textContent = formatPercent(SETTINGS.laborBufferPercent);
+    var bufferPct = byId("bufferPct");
+    if (bufferPct) bufferPct.textContent = formatPercent(SETTINGS.laborBufferPercent);
   }
 
   function appendTruck(groups, book, mode) {
