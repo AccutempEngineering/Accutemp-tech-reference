@@ -33,7 +33,8 @@
 
     <div class="seg no-print" role="group" aria-label="Quote mode">
       <button type="button" data-mode-btn="repair" aria-pressed="true">Repair / T&amp;M</button>
-      <button type="button" data-mode-btn="replacement" aria-pressed="false">Replacement / Install</button>
+      <button type="button" data-mode-btn="quoted" aria-pressed="false">Quoted repairs</button>
+      <button type="button" data-mode-btn="replacement" aria-pressed="false">Replace / Install</button>
     </div>
 
     <div class="card">
@@ -89,7 +90,7 @@
       </div>
     </div>
 
-    <div class="only-replacement">
+    <div class="only-quoted-work">
       <div id="walkBanner" class="warn" role="alert">
         <strong>Site not walked.</strong>
         The customer total, Save PDF, and Share PDF stay off until you mark Site walked as Yes.
@@ -134,10 +135,53 @@
         </div>
         <p class="hint">Checklist answers are included when you share the estimate.</p>
       </div>
+    </div>
 
+    <div class="only-quoted">
       <div class="card">
         <h2>Labor</h2>
-        <p class="hint">Billable hours use the price-book rate. Entered hours are billed as entered.</p>
+        <p class="hint">Hours are part of the job cost. The whole job is priced to a 42% margin.</p>
+        <label class="lbl" for="quotedHours">Labor hours
+          <input id="quotedHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="ot-row" hidden>
+          <label class="lbl" for="quotedOt">Overtime hours
+            <input id="quotedOt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <p class="readout" id="quotedLaborReadout"></p>
+      </div>
+
+      <div class="card">
+        <h2>Parts / materials</h2>
+        <p class="hint" id="quotedPartsHint">Enter Accutemp cost. The whole job is priced to a 42% margin — not the T&amp;M parts sheet.</p>
+        <div id="quotedParts"></div>
+        <button type="button" class="add" id="addQuotedPart">Add part</button>
+      </div>
+
+      <p class="hint" id="truckQuotedHint">Truck charge on quoted work: <strong id="truckQuotedAmt"></strong>. It is included in the customer total.</p>
+
+      <div id="quotedLock" class="warn">
+        <strong>Total locked.</strong>
+        Walk the site and choose Yes to see the customer total and turn on export.
+      </div>
+
+      <div id="quotedOut" hidden>
+        <h2>Quote</h2>
+        <div id="quotedDetail"></div>
+        <div class="card totalcard" aria-live="polite">
+          <div class="sumrow grand"><span>Customer total</span><span id="quotedCustomerTotal"></span></div>
+          <div class="sumrow" id="quotedMarginRow" hidden><span>Margin</span><span id="quotedMargin"></span></div>
+          <p class="hint" id="quotedMarginExplain" hidden>Margin = (price - cost) / price.</p>
+          <div id="quotedFlag" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="only-replacement">
+      <div class="card">
+        <h2>Labor</h2>
+        <p class="hint">Entered hours are billed as entered. The whole job defaults to a 35% margin.</p>
         <label class="lbl" for="replaceHours">Estimated hours
           <input id="replaceHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
         </label>
@@ -151,7 +195,7 @@
 
       <div class="card">
         <h2>Equipment</h2>
-        <p class="hint">Default cost multiplier is <span data-markup="equipmentPercent"></span>. Change it per line. Equipment does not use the parts tiers.</p>
+        <p class="hint">The whole job defaults to a 35% margin (about <span data-markup="equipmentPercent"></span>). Change a line multiplier to override that line.</p>
         <div id="equipLines"></div>
         <button type="button" class="add" id="addEquip">Add equipment</button>
       </div>
