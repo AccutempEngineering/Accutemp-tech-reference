@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 7, "7 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 11, "11 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -100,6 +100,65 @@ has("honeywell-s9200u", "4+1", "4+1 (red)", null, "Rollout circuit open", 22);
 has("honeywell-s9200u", "5", "5 (red)", null, "Limit switch open", 21);
 check(one("honeywell-s9200u", "heartbeat").length === 2, "S9200U heartbeat shows both the red and amber LED meanings");
 
+// Mitsubishi City Multi, phase 2 (Dec 16, 2026). Sources: MyLinkDrive (USA) service handbooks. Pages are PDF pages.
+// R2: PURY-(E)P T(S)NU-A / Y(S)NU-A Service Handbook HWE1821E
+e = has("mitsubishi-citymulti-r2", "1102", "1102", "Error", "Discharge temperature fault", 227);
+check(e && e.checks[0] === "(1) Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]" && e.causes[0] === "(1) Gas leak, gas shortage" && e.pageLabel === "chapter 7 - 10", "R2 1102 first cause and check match chapter 7 - 10");
+e = has("mitsubishi-citymulti-r2", "0404", "0404", "Error", "Indoor unit control-related errors", 226);
+check(e && e.checks[0] === "Replace indoor controller board.", "R2 0404 check matches p226");
+has("mitsubishi-citymulti-r2", "404", "0404", "Error", "Indoor unit control-related errors", 226);
+has("mitsubishi-citymulti-r2", "4220-108", "4220 detail 108", "Error, YNU models", "Abnormal bus voltage drop", 244);
+has("mitsubishi-citymulti-r2", "4226 108", "4220 detail 108", "Error, TNU models", "Abnormal bus voltage drop", 245);
+has("mitsubishi-citymulti-r2", "1301", "1301", "Error", "Low pressure fault", 228);
+check(one("mitsubishi-citymulti-r2", "6607").length === 8, "R2 6607 shows all 8 error source sections");
+// Y: PUHY-P / PUHY-EP T(S)NU-A / Y(S)NU-A Service Handbook HWE1823D
+e = has("mitsubishi-citymulti-y", "1102", "1102", "Error", "Discharge temperature fault", 184);
+check(e && e.checks[0] === "(1) Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]", "Y 1102 first check matches p184");
+has("mitsubishi-citymulti-y", "0404", "0404", "Error", "Indoor unit control-related errors", 183);
+has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, YNU models", "Abnormal bus voltage drop", 201);
+has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, TNU models", "Abnormal bus voltage drop", 202);
+check(one("mitsubishi-citymulti-y", "6607").length === 7, "Y 6607 shows all 7 error source sections");
+["mitsubishi-citymulti-y", "mitsubishi-citymulti-r2"].forEach(function (id) {
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(f.entries.every(function (x) { return /^chapter 7 - \d+$/.test(x.pageLabel) && /^7-\d+-\d+$/.test(x.section); }), id + " every entry cites the printed page and section");
+  check(f.entries.every(function (x) { return (x.checks.length || x.note); }), id + " every entry has checks or a note to open the page");
+  check(f.refrigerant === true && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url) && /HWE18/.test(f.source.name), id + " has the refrigerant safety line and the official source link");
+  var r = L.lookup(id, "9999"); check(!r.ok && r.message === NL, id + " '9999' says not in the library");
+});
+[["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
+  var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
+check(L.matchModel("PUMY-P48NKMU").status === "none", "PUMY is not matched to City Multi Y or R2");
+check(L.brands().indexOf("Mitsubishi Electric") !== -1, "Mitsubishi Electric is a brand choice");
+
+// Carrier SystemVu 48/50LC: S-VU-LC-4-26-06T, Table 19 (PDF pages 39-41)
+e = has("carrier-systemvu-lc", "F311", "F311", "Fault", "CIR.A LOW CHARGE", 40);
+check(e && e.causes[0] === "Low refrigerant or faulty pressure transducer." && /Reset: Manual\./.test(e.meaning), "SystemVu F311 cause and manual reset match Table 19");
+e = has("carrier-systemvu-lc", "a316", "A316", "Alert", "CIR.A LOW SUCTION", 40);
+e = has("carrier-systemvu-lc", "F010", "F010", "Fault", "MBB LOW VOLTAGE", 39);
+check(e && /falls below 17 volts AC/.test(e.meaning), "SystemVu F010 description matches the manual");
+e = has("carrier-systemvu-lc", "A190", "A190", "Alert", "TSTAT HEAT/COOL CALL", 40);
+check(e && e.checks[0] === "Verify thermostat and thermostat wiring.", "SystemVu A190 check matches the manual");
+e = has("carrier-systemvu-lc", "F612", "F612", "Fault", "IDF VFD CTL WORD LOSS", 41);
+check(e && e.checks[0] === "See fault F601." && e.checks.length > 1, "SystemVu F612 points to F601 and carries its checks");
+has("carrier-systemvu-lc", "F602", "F602", "Fault", "IDF VFD LOCKOUT", 41);
+has("carrier-systemvu-lc", "A603", "A603", "Alert", "IDF VFD IN HAND", 41);
+check(L.families().filter(function (x) { return x.id === "carrier-systemvu-lc"; })[0].entries.length === 107, "SystemVu has all 107 Table 19 codes");
+var r9 = L.lookup("carrier-systemvu-lc", "F999"); check(!r9.ok && r9.message === NL, "SystemVu 'F999' says not in the library");
+[["48LC*06A2A5", "carrier-systemvu-lc"], ["50LCQM07", "carrier-systemvu-lc"]].forEach(function (t) {
+  var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
+
+// Lennox Prodigy 2.0 (M3): Setup Guide 507241-07, Table 15 (PDF pages 38-47)
+e = has("lennox-prodigy-m3", "5", "5", "Alarm", "BLOWER S52", 38);
+check(e && e.checks.indexOf("Check blower operation.") !== -1 && /service relay/.test(e.note), "Prodigy 5 check and service relay mark match p38");
+e = has("lennox-prodigy-m3", "12", "12", "Alarm", "COMP 1 HIGH PRESS S4 OR HI TEMP S5", 38);
+check(e && e.checks[0] === "Check charge, fans and coil.", "Prodigy 12 first check matches p38");
+has("lennox-prodigy-m3", "140", "140", "Alarm", "ADVANCED AIRFLOW CFM UNATTAINABLE TARGET TOO LOW", 44);
+has("lennox-prodigy-m3", "80", "80", "Alarm", "ADD ON BOARD COMMUNICATION PROBLEM", 42);
+check(L.families().filter(function (x) { return x.id === "lennox-prodigy-m3"; })[0].entries.length === 131, "Prodigy has all 131 Table 15 codes");
+var r10 = L.lookup("lennox-prodigy-m3", "2"); check(!r10.ok && r10.message === NL, "Prodigy reserved code 2 says not in the library");
+
 // Not loaded: never guess
 [["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {
   var r = L.lookup(t[0], t[1]);
@@ -114,7 +173,7 @@ check(L.NOT_LOADED === NL, "not loaded message is the required wording");
   var r = L.matchModel(t[0]);
   check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
-["GA800", "ACH550", "SV9501", "Carrier 48TC", ""].forEach(function (m) {
+["GA800", "ACH550", "SV9501", "Carrier 48TC", "48TC", ""].forEach(function (m) {
   var r = L.matchModel(m);
   check(m === "" ? r.status === "empty" : r.status === "none" && r.message === NL, "model '" + m + "' is not matched to a loaded product");
 });
@@ -125,7 +184,7 @@ var files = fs.readdirSync(dir).filter(function (f) { return /\.(html|js)$/.test
   .concat(fs.readdirSync(path.join(dir, "data")).map(function (f) { return path.join(dir, "data", f); }));
 var all = files.map(function (f) { return fs.readFileSync(f, "utf8"); }).join("\n");
 check(all.indexOf("\u2014") === -1, "no em dashes in faultcodes text");
-check(!/justin|@accutemp/i.test(all), "no names or emails in faultcodes");
+check(!/\bjustin\b|@accutemp/i.test(all), "no names or emails in faultcodes");
 
 // Pills: Fault Codes only on the root reference page (Justin, Dec 16)
 var root = path.join(dir, "..");
@@ -150,6 +209,7 @@ check(fp.indexOf('register("../sw-ref.js"') !== -1, "fault codes page registers 
 
 // Data files are registered for the browser
 check(rd("faultcodes/index.html").indexOf("lookup.js") !== -1, "page loads lookup.js");
+fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(fp.indexOf('<script src="data/' + f + '"></script>') !== -1, "page loads data/" + f); });
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);

@@ -44,21 +44,21 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   <p class="small">Pick the brand and product, then type the code on the display or the number of LED flashes. Every answer comes from the manufacturer document listed with it. Codes that are not loaded are never guessed.</p>
   <form class="sbox" id="fform" autocomplete="off">
     <label for="model">Model number (optional)</label>
-    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. CIMR-ZU, ACH580, FC-102">
+    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. CIMR-ZU, ACH580, FC-102, PUHY, PURY, 48LC">
     <div class="small" id="modelmsg" role="status" aria-live="polite"></div>
     <label for="brand">Brand</label>
     <select id="brand"></select>
     <label for="family">Product</label>
     <select id="family"></select>
     <label for="code">Fault code or LED flashes</label>
-    <input id="code" type="text" list="codelist" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="e.g. oV, GF, 2310, F0007, 7, 6+1">
+    <input id="code" type="text" list="codelist" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="e.g. oV, GF, 2310, F0007, 6+1, 6607, 4250-104">
     <datalist id="codelist"></datalist>
     <button type="submit">Look up code</button>
     <div class="sout" id="sout" role="status" aria-live="polite"></div>
   </form>
   <h2 style="font-size:18px;color:#14324f">Loaded products and sources</h2>
   <div id="families"></div>
-  <p class="small">Phase 1 covers Yaskawa, ABB and Danfoss HVAC drives and common Honeywell ignition controls. More brands will be added later. If a code is not here, check the unit's wiring diagram or label, or call the office.</p>
+  <p class="small">Loaded: Yaskawa, ABB and Danfoss HVAC drives, common Honeywell ignition controls, Mitsubishi City Multi VRF (Y and R2), Carrier SystemVu rooftop alarms (48/50LC) and Lennox Prodigy 2.0 (M3) alarms. More brands will be added later. If a code is not here, check the unit's wiring diagram or label, or call the office.</p>
 </div>
 <script src="data/yaskawa-z1000.js"></script>
 <script src="data/abb-ach580.js"></script>
@@ -67,6 +67,10 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 <script src="data/honeywell-s8600.js"></script>
 <script src="data/honeywell-sv9510.js"></script>
 <script src="data/honeywell-s9200u.js"></script>
+<script src="data/mitsubishi-citymulti-y.js"></script>
+<script src="data/mitsubishi-citymulti-r2.js"></script>
+<script src="data/carrier-systemvu-lc.js"></script>
+<script src="data/lennox-prodigy-m3.js"></script>
 <script src="lookup.js"></script>
 <script>
 (function () {
@@ -115,11 +119,17 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   model.addEventListener("input", function () { if (!model.value) modelmsg.textContent = ""; });
 
   function srcLine(f, e) {
-    return '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a>, page " + esc(e.page) + ".</p>";
+    return '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a>, page " + esc(e.page) + (e.pageLabel ? " (printed " + esc(e.pageLabel) + ")" : "") + (e.section ? ", section " + esc(e.section) : "") + ".</p>";
   }
   function renderEntry(f, e) {
     var h = '<div class="res"><span class="kind">' + esc(e.kind) + "</span><h3>" + esc(e.code) + ": " + esc(e.name) + "</h3>";
     if (e.meaning && e.meaning !== e.name) h += "<p>" + esc(e.meaning) + "</p>";
+    if (e.causes && e.causes.length) {
+      h += "<h4>Possible causes (from the manual)</h4><ol>" + e.causes.slice(0, 3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol>";
+      if (e.causes.length > 3) {
+        h += "<details><summary>More causes from the manual (" + (e.causes.length - 3) + ")</summary><ol start=\"4\">" + e.causes.slice(3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol></details>";
+      }
+    }
     if (e.checks && e.checks.length) {
       h += "<h4>First checks (from the manual)</h4><ol>" + e.checks.slice(0, 3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol>";
       if (e.checks.length > 3) {
@@ -130,7 +140,9 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     }
     if (e.note) h += '<p class="small">' + esc(e.note) + "</p>";
     h += srcLine(f, e);
-    h += '<p class="small">Follow lockout/tagout and Accutemp safety rules before opening the unit.</p></div>';
+    h += '<p class="small">Follow lockout/tagout and Accutemp safety rules before opening the unit.</p>';
+    if (f.refrigerant) h += '<p class="small">Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.</p>';
+    h += "</div>";
     return h;
   }
 
