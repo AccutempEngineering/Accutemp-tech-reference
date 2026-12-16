@@ -1,0 +1,99 @@
+/* Tool buttons: the links between the Accutemp tool pages (Field Reference, Supply Finder, Pricebook, Serial Decoder, Fault Codes, Rec Writer).
+   Solid navy buttons with a raised edge, a small arrow and a 44px tap height, so they clearly read as tappable. */
+nav.toollinks {
+  align-items: stretch;
+  gap: 8px 8px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+nav.toollinks::before {
+  content: "Tools:";
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #14324f;
+  margin-right: 2px;
+}
+nav.toollinks > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 10px !important;
+  border: 1px solid #0b2036 !important;
+  border-radius: 10px !important;
+  background: #14324f !important;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700 !important;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, .25);
+  box-shadow: 0 3px 0 #0b2036, 0 4px 8px rgba(0, 0, 0, .18) !important;
+  transition: background .12s, transform .06s, box-shadow .06s;
+}
+nav.toollinks > a::after {
+  content: "\203A";
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: .85;
+  margin-top: -1px;
+}
+@media (hover: hover) {
+  nav.toollinks > a:hover {
+    background: #1f4670 !important;
+  }
+}
+nav.toollinks > a:active {
+  transform: translateY(2px);
+  background: #0b2036 !important;
+  box-shadow: 0 1px 0 #0b2036, inset 0 2px 4px rgba(0, 0, 0, .35) !important;
+}
+nav.toollinks > a:focus-visible {
+  outline: 3px solid #f2a33a;
+  outline-offset: 2px;
+}
+/* Phones: even columns so the buttons line up in neat rows. */
+@media (max-width: 560px) {
+  nav.toollinks {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  nav.toollinks::before { grid-column: 1 / -1; }
+  nav.toollinks > a {
+    white-space: normal;
+    padding: 6px 6px !important;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav.toollinks > a { transition: none; }
+}
+/* Pricebook: the tool row sits inside the navy header, so the buttons flip to white. */
+header nav.toollinks {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+header nav.toollinks::before { color: #ffffff; }
+header nav.toollinks > a {
+  background: #ffffff !important;
+  color: #14324f !important;
+  border-color: #b9c6d3 !important;
+  box-shadow: 0 3px 0 #8fa3b8, 0 4px 8px rgba(0, 0, 0, .3) !important;
+  -webkit-tap-highlight-color: rgba(20, 50, 79, .2);
+}
+@media (hover: hover) {
+  header nav.toollinks > a:hover { background: #e6edf4 !important; }
+}
+header nav.toollinks > a:active {
+  background: #d5e0ea !important;
+  box-shadow: 0 1px 0 #8fa3b8, inset 0 2px 4px rgba(0, 0, 0, .2) !important;
+}
