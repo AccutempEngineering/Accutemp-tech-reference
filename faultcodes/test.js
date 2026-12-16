@@ -100,32 +100,32 @@ has("honeywell-s9200u", "4+1", "4+1 (red)", null, "Rollout circuit open", 22);
 has("honeywell-s9200u", "5", "5 (red)", null, "Limit switch open", 21);
 check(one("honeywell-s9200u", "heartbeat").length === 2, "S9200U heartbeat shows both the red and amber LED meanings");
 
-// Mitsubishi City Multi, phase 2 (Dec 16, 2026)
-// R2: Service Handbook PURY-(E)P200-1100Y(S)NW-A, HWE1610A. Pages are PDF pages.
-e = has("mitsubishi-citymulti-r2", "1102", "1102", "Error", "Discharge temperature fault", 186);
-check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]" && e.causes[0] === "Gas leak, gas shortage" && e.pageLabel === "chapter 7 - 7", "R2 1102 first cause and check match chapter 7 - 7");
-e = has("mitsubishi-citymulti-r2", "0404", "0404", "Error", "Indoor unit control-related errors", 185);
-check(e && e.checks[0] === "Replace indoor controller board.", "R2 0404 check matches p185");
-has("mitsubishi-citymulti-r2", "404", "0404", "Error", "Indoor unit control-related errors", 185);
-has("mitsubishi-citymulti-r2", "4220-108", "4220 detail 108", "Error", "Abnormal bus voltage drop", 203);
-has("mitsubishi-citymulti-r2", "4226 108", "4220 detail 108", "Error", "Abnormal bus voltage drop", 203);
-has("mitsubishi-citymulti-r2", "1301", "1301", "Error", "Low pressure fault", 187);
+// Mitsubishi City Multi, phase 2 (Dec 16, 2026). Sources: MyLinkDrive (USA) service handbooks. Pages are PDF pages.
+// R2: PURY-(E)P T(S)NU-A / Y(S)NU-A Service Handbook HWE1821E
+e = has("mitsubishi-citymulti-r2", "1102", "1102", "Error", "Discharge temperature fault", 227);
+check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]" && e.causes[0] === "Gas leak, gas shortage" && e.pageLabel === "chapter 7 - 10", "R2 1102 first cause and check match chapter 7 - 10");
+e = has("mitsubishi-citymulti-r2", "0404", "0404", "Error", "Indoor unit control-related errors", 226);
+check(e && e.checks[0] === "Replace indoor controller board.", "R2 0404 check matches p226");
+has("mitsubishi-citymulti-r2", "404", "0404", "Error", "Indoor unit control-related errors", 226);
+has("mitsubishi-citymulti-r2", "4220-108", "4220 detail 108", "Error, YNU models", "Abnormal bus voltage drop", 244);
+has("mitsubishi-citymulti-r2", "4226 108", "4220 detail 108", "Error, TNU models", "Abnormal bus voltage drop", 245);
+has("mitsubishi-citymulti-r2", "1301", "1301", "Error", "Low pressure fault", 228);
 check(one("mitsubishi-citymulti-r2", "6607").length === 8, "R2 6607 shows all 8 error source sections");
-check(one("mitsubishi-citymulti-r2", "4250").length === 5, "R2 4250 shows each detail code section");
-// Y: Service Handbook PUHY-P200-1350Y(S)NW-A, HWE16090.
-e = has("mitsubishi-citymulti-y", "1102", "1102", "Error", "Discharge temperature fault", 146);
-check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]", "Y 1102 first check matches p146");
-has("mitsubishi-citymulti-y", "0404", "0404", "Error", "Indoor unit control-related errors", 145);
-has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error", "Abnormal bus voltage drop", 163);
+// Y: PUHY-P / PUHY-EP T(S)NU-A / Y(S)NU-A Service Handbook HWE1823D
+e = has("mitsubishi-citymulti-y", "1102", "1102", "Error", "Discharge temperature fault", 184);
+check(e && e.checks[0] === "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]", "Y 1102 first check matches p184");
+has("mitsubishi-citymulti-y", "0404", "0404", "Error", "Indoor unit control-related errors", 183);
+has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, YNU models", "Abnormal bus voltage drop", 201);
+has("mitsubishi-citymulti-y", "4220-108", "4220 detail 108", "Error, TNU models", "Abnormal bus voltage drop", 202);
 check(one("mitsubishi-citymulti-y", "6607").length === 7, "Y 6607 shows all 7 error source sections");
 ["mitsubishi-citymulti-y", "mitsubishi-citymulti-r2"].forEach(function (id) {
   var f = L.families().filter(function (x) { return x.id === id; })[0];
   check(f.entries.every(function (x) { return /^chapter 7 - \d+$/.test(x.pageLabel) && /^7-\d+-\d+$/.test(x.section); }), id + " every entry cites the printed page and section");
   check(f.entries.every(function (x) { return (x.checks.length || x.note); }), id + " every entry has checks or a note to open the page");
-  check(f.refrigerant === true && /library\.mitsubishielectric\.co\.uk/.test(f.source.url), id + " has the refrigerant safety line and the official source link");
+  check(f.refrigerant === true && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url) && /HWE18/.test(f.source.name), id + " has the refrigerant safety line and the official source link");
   var r = L.lookup(id, "9999"); check(!r.ok && r.message === NL, id + " '9999' says not in the library");
 });
-[["PUHY-P200YNW-A", "mitsubishi-citymulti-y"], ["PURY-P200YNW-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
+[["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
   var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
 check(L.matchModel("PUMY-P48NKMU").status === "none", "PUMY is not matched to City Multi Y or R2");
@@ -209,6 +209,7 @@ check(fp.indexOf('register("../sw-ref.js"') !== -1, "fault codes page registers 
 
 // Data files are registered for the browser
 check(rd("faultcodes/index.html").indexOf("lookup.js") !== -1, "page loads lookup.js");
+fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(fp.indexOf('<script src="data/' + f + '"></script>') !== -1, "page loads data/" + f); });
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);

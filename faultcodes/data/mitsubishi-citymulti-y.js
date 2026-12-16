@@ -8,11 +8,11 @@
  "modelPrefixes": [
   "PUHY"
  ],
- "modelNote": "Y series outdoor models start with PUHY. Written for PUHY-P200-1350Y(S)NW-A. Other City Multi generations can use different checks; use that model's service handbook or call the office.",
+ "modelNote": "Y series outdoor models start with PUHY. Written for PUHY-P and PUHY-EP T(S)NU-A and Y(S)NU-A (US). Other City Multi generations can use different checks; use that model's service handbook on MyLinkDrive or call the office.",
  "source": {
-  "name": "Mitsubishi Electric CITY MULTI PUHY-P200-1350Y(S)NW-A Service Handbook, HWE16090",
-  "url": "https://library.mitsubishielectric.co.uk/pdf/book/PUHY-P200-1350Y_S_NW-A_Service_Manual__HWE16090_",
-  "note": "Official Mitsubishi Electric document library (UK). Page numbers are PDF pages; the printed page is shown as chapter 7 - N."
+  "name": "Mitsubishi Electric CITY MULTI PUHY-P / PUHY-EP T(S)NU-A / Y(S)NU-A Service Handbook, HWE1823D (MyLinkDrive)",
+  "url": "https://www.mylinkdrive.com/viewPdf?srcUrl=http://docs.mylinkdrive.com/DAMRoot/Original/10006%5CM_PUHY-P_PUHY-EP_SERVICE_.pdf",
+  "note": "Mitsubishi Electric MyLinkDrive (USA), the official Mitsubishi Electric Trane HVAC US document library. Page numbers are PDF pages; the printed page is shown as chapter 7 - N."
  },
  "refrigerant": true,
  "codeNote": "City Multi shows a 4-digit error code on the remote or centralized controller and on the outdoor unit LED. Inverter and sensor errors also show a detail code. Type the 4-digit code, or the code and detail code like 4250-104.",
@@ -28,16 +28,19 @@
    "causes": [],
    "checks": [
     "(1) Faulty wiring Check the following wiring connections.",
-    "1) Between Control board and Fan board Control board FAN board CN4A CN80 CN4B CN80 Power supply FAN board CNFAN1 CN81 CNFAN2 CN81",
+    "1) Between Control board and Fan board Control board FAN board CN4A CN80 CN4B CN80",
     "2) Between control board and INV board Control board INV board CN4 CN2",
-    "3) Between power-supply board and INV board Power-supply INV board board CNINV CN19V",
+    "3) Between power-supply board and INV board Power-supply board INV board CNINV CN19V",
+    "4) Between power-supply board and Fan board Power-supply board FAN board CNFAN1 CN81 CNFAN2 CN81",
     "(2) PS board failure Replace the PS board if the LED on the INV board, Fan board, or control board is not lit.",
-    "(3) INV board failure, Fan board failure and Control board failure If the problem persists after a power reset, replace the INV board, FAN board, or control board.",
-    "(4) Incorrect setting of the medium pressure sensor kit See the medium pressure sensor installation manual for how to reset the setting."
+    "Using the detail codes, check the status of the LEDs on the circuit boards below.",
+    "Detail code 1: LED on the INV board Detail code 5: LED on the right Fan board Detail code 6: LED on the left Fan board *When the power-supply board is normal, all LEDs will be lit.",
+    "(3) INV board failure, Fan board failure and Control board failure If the problem persists after a power reset, replace the INV board, FAN board, or control board."
    ],
-   "page": 145,
-   "pageLabel": "chapter 7 - 6",
-   "section": "7-2-1"
+   "page": 182,
+   "pageLabel": "chapter 7 - 7",
+   "section": "7-2-1",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "0404",
@@ -51,8 +54,8 @@
    "checks": [
     "Replace indoor controller board."
    ],
-   "page": 145,
-   "pageLabel": "chapter 7 - 6",
+   "page": 183,
+   "pageLabel": "chapter 7 - 8",
    "section": "7-2-2"
   },
   {
@@ -62,14 +65,14 @@
    ],
    "kind": "Error",
    "name": "Discharge temperature fault",
-   "meaning": "1) If the discharge temperature of 120 °C [248°F] or more is detected during the above operation (the first detection), the outdoor unit stops once, turns to anti-restart mode for 3 minutes, and restarts after 3 minutes automatically.",
+   "meaning": "1) If the discharge temperature of 120 °C [248°F] or more is detected during the operation (the first detection), the outdoor unit stops once, turns to anti-restart mode for 3 minutes, and restarts after 3 minutes automatically.",
    "causes": [
     "Gas leak, gas shortage",
     "Overload operation",
     "LEV failure on the indoor unit",
-    "Outdoor unit LEV1 actuation failure Outdoor unit LEV2 actuation failure",
+    "Outdoor unit LEV1 actuation failure Outdoor unit LEV2 actuation failure Outdoor unit LEV4 actuation failure",
     "Closed refrigerant service valve",
-    "Outdoor fan (including fan parts) failure, motor failure, or fan controller malfunction Rise in discharge temp. by low pressure drawing for (3) - (6).",
+    "Outdoor fan (including fan parts) failure, motor failure, or fan controller malfunction Rise in discharge temp.",
     "Gas leak between low and high pressures (4-way valve failure, Compressor failure, Solenoid valve (SV1a) failure)",
     "Thermistor failure (TH4)",
     "Input circuit failure on the controller board thermistor"
@@ -78,16 +81,16 @@
     "Refer to the following page(s). [6-3 Evaluating and Adjusting Refrigerant Charge]",
     "Check operating conditions and operation status of indoor/ outdoor units.",
     "Perform a cooling or heating operation to check the operation.",
-    "Cooling: Indoor unit LEV, LEV1, LEV2 Heating: Indoor unit LEV, LEV2 Refer to the following page(s). [8-8 Troubleshooting LEV Problems]",
+    "Cooling: Indoor unit LEV, LEV1, LEV2, LEV4 Heating: Indoor unit LEV, LEV2, LEV4 Refer to the following page(s). [8-8 Troubleshooting LEV Problems]",
     "Confirm that the refrigerant service valve is fully open.",
     "Check the fan on the outdoor unit.",
     "Refer to the following page(s). [8-7 Troubleshooting Outdoor Unit Fan Problems]",
     "Perform a cooling or heating operation and check the operation.",
-    "Refer to the following page(s). [7-7-2 Error Codes [5102,5103,5104,5105,5106,5107,5109,5111]]",
+    "Refer to the following page(s). [7-7-2 Error Code [5102,5103,5104,5105,5106,5107,5115]]",
     "Check the inlet air temperature on the LED monitor."
    ],
-   "page": 146,
-   "pageLabel": "chapter 7 - 7",
+   "page": 184,
+   "pageLabel": "chapter 7 - 9",
    "section": "7-3-1",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -105,14 +108,15 @@
     "Short-circuited pressure sensor cable due to torn outer rubber",
     "A pin on the male connector is missing.",
     "Disconnected wire",
-    "Failure of the low pressure input circuit on the controller board"
+    "Failure of the low pressure input circuit on controller board hen a shut-off valve is installed as a safety measure,"
    ],
    "checks": [
     "Refer to the following page(s). [8-5-3 Comparing the LowPressure Sensor Measurement and Gauge Pressure]"
    ],
-   "page": 147,
-   "pageLabel": "chapter 7 - 8",
-   "section": "7-3-2"
+   "page": 185,
+   "pageLabel": "chapter 7 - 10",
+   "section": "7-3-2",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "1302",
@@ -132,32 +136,35 @@
     "Indoor fan (including fan parts) failure or motor failure Rise in high pressure caused by lowered condensing capacity in heating operation for (2) - (7).",
     "Short cycle on the outdoor unit",
     "Dirty heat exchanger of the outdoor unit",
-    "Outdoor fan (including fan parts) failure, motor failure, or fan controller malfunction Rise in discharge temp. by low pressure drawing for (8) - (10).",
+    "Outdoor fan (including fan parts) failure, motor failure, or fan controller malfunction Rise in discharge temp.",
+    "- (10).",
     "Solenoid valve (SV1a) malfunction (The by-pass valve (SV1a) can not control rise in high pressure).",
     "Thermistor failure (TH3, TH7)",
     "Pressure sensor failure",
     "Failure of the thermistor input circuit and pressure sensor input circuit on the controller board",
     "Thermistor mounting problem (TH3, TH7)",
     "Disconnected male connector on the pressure switch (63H1) or disconnected wire",
-    "Voltage drop caused by unstable power supply voltage"
+    "Voltage drop caused by unstable power supply voltage",
+    "Open phase in the power-supply due to improper power-supply wiring"
    ],
    "checks": [
     "Perform a cooling or heating operation to check the operation.",
     "Cooling: Indoor unit LEV2 Heating: Indoor unit LEV Refer to the following page(s). [8-8 Troubleshooting LEV Problems]",
     "Confirm that the refrigerant service valve is fully open.",
-    "Check the indoor units for problems and correct them, if",
-    "Check the outdoor units for problems and correct them, if",
+    "Check the indoor units for problems and correct them, if any.",
+    "Check the outdoor units for problems and correct them, if any.",
     "Check the fan on the outdoor unit.",
     "Refer to the following page(s). [8-7 Troubleshooting Outdoor Unit Fan Problems]",
     "Refer to the following page(s). [8-6 Troubleshooting Solenoid Valve Problems]",
-    "Refer to the following page(s). [7-7-2 Error Codes [5102,5103,5104,5105,5106,5107,5109,5111]]",
+    "Refer to the following page(s). [7-7-2 Error Code [5102,5103,5104,5105,5106,5107,5115]]",
     "Refer to the following page(s). [8-5-1 Comparing the HighPressure Sensor Measurement and Gauge Pressure]",
     "Check the temperature and the pressure of the sensor with LED monitor.",
     "Check the temperature and the pressure of the sensor with LED monitor.",
-    "Check the input voltage at the power supply terminal block (TB1)."
+    "Check the input voltage at the power supply terminal block (TB1).",
+    "Refer to item (5) in section [6-1 Read before Test Run]."
    ],
-   "page": 148,
-   "pageLabel": "chapter 7 - 9",
+   "page": 186,
+   "pageLabel": "chapter 7 - 11",
    "section": "7-3-3",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -175,13 +182,15 @@
     "Shorted-circuited pressure sensor cable due to torn outer rubber",
     "A pin on the male connector on the pressure sensor is missing or contact failure",
     "Disconnected pressure sensor cable",
-    "Failure of the pressure sensor input circuit on the controller board"
+    "Failure of the pressure sensor input circuit on the controller board",
+    "Open phase in the power-supply due to improper power-supply wiring"
    ],
    "checks": [
-    "Refer to the following page(s). [8-5-1 Comparing the High-Pressure Sensor Measurement and Gauge"
+    "Refer to the following page(s). [8-5-1 Comparing the High-Pressure Sensor Measurement and Gauge",
+    "Refer to item (5) in section [6-1 Read before Test Run]."
    ],
-   "page": 149,
-   "pageLabel": "chapter 7 - 10",
+   "page": 187,
+   "pageLabel": "chapter 7 - 12",
    "section": "7-3-4",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -205,8 +214,8 @@
     "Check the temperature and pressure readings on the thermistor that are displayed on the LED monitor.",
     "Refer to the following page(s). [8-8 Troubleshooting LEV Problems]"
    ],
-   "page": 149,
-   "pageLabel": "chapter 7 - 10",
+   "page": 187,
+   "pageLabel": "chapter 7 - 12",
    "section": "7-3-5",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -231,8 +240,8 @@
     "Replace the relay.",
     "If the above item checks out OK, replace the indoor unit control board."
    ],
-   "page": 150,
-   "pageLabel": "chapter 7 - 11",
+   "page": 188,
+   "pageLabel": "chapter 7 - 13",
    "section": "7-4-1",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -254,8 +263,8 @@
     "Check for normal operation of the float switch.",
     "Check the resistance with the float switch turned on and turned off. vel sensor 6 minutes 15 15 15 seconds seconds seconds Submergence of Sensor in the air Submergence of the sensor the sensor Water leakage Within 1-hour period"
    ],
-   "page": 151,
-   "pageLabel": "chapter 7 - 12",
+   "page": 189,
+   "pageLabel": "chapter 7 - 14",
    "section": "7-4-2",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -272,7 +281,7 @@
     "Drain water drainage problem Clogged drain pump Clogged drain piping",
     "Adhesion of water drops to the drain sensor Trickling of water along the lead wire Rippling of drain water caused by filter clogging",
     "Indoor unit control board failure Drain pump drive circuit failure Drain heater output circuit failure",
-    "Items (1) through (4) above and an indoor unit electronic valve closure failure (leaky valve) occurred simultaneously."
+    "Wrong dipswitch setting on the indoor unit controller board Dipswitch for the new indoor unit controller board was wrongly set to \"unit model without drain pump\" instead of \"unit model with drain pump\" when the board was replaced."
    ],
    "checks": [
     "Check for proper functioning of the drain pump.",
@@ -280,10 +289,10 @@
     "1) Check for proper lead wire installation.",
     "2) Check for clogged filter.",
     "If the above item checks out OK, replace the indoor unit control board.",
-    "Check the solenoid valves on the indoor unit for leaks."
+    "Check for proper dipswitch model setting on the indoor unit controller board."
    ],
-   "page": 152,
-   "pageLabel": "chapter 7 - 13",
+   "page": 190,
+   "pageLabel": "chapter 7 - 15",
    "section": "7-4-3",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -301,7 +310,7 @@
     "Stuck float switch Check for slime in the moving parts of the float switch.",
     "Float switch failure",
     "Indoor unit control board failure Drain pump drive circuit failure Float switch input circuit failure",
-    "Items (1) through (5) above and an indoor unit electronic valve closure failure (leaky valve) occurred simultaneously."
+    "Wrong dipswitch setting on the indoor unit controller board Dipswitch for the new indoor unit controller board was wrongly set to \"unit model without drain pump\" instead of \"unit model with drain pump\" when the board was replaced."
    ],
    "checks": [
     "Check for proper functioning of the drain pump mechanism",
@@ -309,10 +318,10 @@
     "Check for normal operation of the float switch.",
     "Check the resistance with the float switch turned on and turned off.",
     "Replace indoor unit control board.",
-    "Check the solenoid valves on the indoor unit for leaks."
+    "Check for proper dipswitch model setting on the indoor unit controller board."
    ],
-   "page": 153,
-   "pageLabel": "chapter 7 - 14",
+   "page": 191,
+   "pageLabel": "chapter 7 - 16",
    "section": "7-4-4",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -323,7 +332,7 @@
    ],
    "kind": "Error",
    "name": "Drain sensor (Thd) fault",
-   "meaning": "If the open or short circuit of the thermistor has been detected for 30 seconds, this condition is considered to be a preliminary error, and the unit goes into the 3-minute restart delay mode. If another episode of the above condition is detected during the preliminary error, this is considered a drain sensor error.(If the short or open circuit of the thermistor is no longer detected, normal operation will be restored in 3 minutes.) This error is detected when one of the following conditions are met. During Cool/Dry operation Liquid pipe temperature minus inlet temperature is equal to or smaller than -10°C [14°F] (except during the defrost cycle) When the liquid temperature thermistor or suction temperature thermistor or short or open circuited. Drain pump is in operation. One hour has elapsed since the drain sensor went off.",
+   "meaning": "If the open or short circuit of the thermistor has been detected for 30 seconds, this condition is considered to be a preliminary error, and the unit goes into the 3-minute restart delay mode. If another episode of the above condition is detected during the preliminary error, this is considered a drain sensor error.(If the short or open circuit of the thermistor is no longer detected, normal operation will be restored in 3 minutes.) This error is detected when one of the following conditions are met. ∗During Cool/Dry operation ∗Liquid pipe temperature minus inlet temperature is equal to or smaller than -10°C [-18°F] (except during the defrost cycle) ∗When the liquid temperature thermistor or suction temperature thermistor or short or open circuited. ∗Drain pump is in operation. ∗One hour has elapsed since the drain sensor went off.",
    "causes": [
     "Faulty connector (CN31) insertion.",
     "Broken or semi-broken thermistor wire",
@@ -334,13 +343,13 @@
     "1) Check for connector connection failure.",
     "Reinsert the connector, restart the operation, and check for proper operation.",
     "2) Check for a broken thermistor wire.",
-    "3) Check the resistance of the thermistor. 0°C[32 °F]:6.0 kΩ 10°C[50 °F]:3.9 kΩ 20°C[68°F]:2.6 kΩ 30°C[86°F]:1.8 kΩ 40°C[104 °F]:1.3 kΩ",
+    "3) Check the resistance of the thermistor. 0°C[32 °F]:6.0 kΩ 10°C[50 °F]:3.9 kΩ 20°C[68°F]:2.6 kΩ 30°C[86°F]:1.8 kΩ 40°C[104 °F]:1.3 kΩ",
     "4) Replace the indoor unit control board if the problem recurs when the unit is operated with the No.-1 and No.-2 pins on the drain sensor connector (CN31) being short-circuited.",
     "If the above item checks out OK, there are no problems with the drain sensor.",
     "Turn off the power and turn it back on."
    ],
-   "page": 154,
-   "pageLabel": "chapter 7 - 15",
+   "page": 192,
+   "pageLabel": "chapter 7 - 17",
    "section": "7-4-5",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -356,8 +365,8 @@
    "checks": [
     "Check that water does not leak from the pipes in such as the humidifier."
    ],
-   "page": 155,
-   "pageLabel": "chapter 7 - 16",
+   "page": 193,
+   "pageLabel": "chapter 7 - 18",
    "section": "7-4-6"
   },
   {
@@ -383,8 +392,8 @@
     "Check for the float switch.",
     "Turn off the power source of the water tank to defrost, and turn it on again."
    ],
-   "page": 155,
-   "pageLabel": "chapter 7 - 16",
+   "page": 193,
+   "pageLabel": "chapter 7 - 18",
    "section": "7-4-7"
   },
   {
@@ -394,7 +403,7 @@
    ],
    "kind": "Error",
    "name": "Out-of-range outside air temperature",
-   "meaning": "When the thermistor temperature of -28°C[-18°F] or below has continuously been detected for 3 minutes during heating operation (during compressor operation), the unit makes an error stop and \"3121\" appears on the display. (Use the OC thermistor temperature to determine when two outdoor units are in operation.) The compressor restarts when the thermistor temperature is -26°C[-15°F] or above (both OC and OS) during error stop. (The error display needs to be canceled by setting the remote controller.) Outdoor temperature error is canceled if the units stop during error stop. (The error display needs to be canceled by setting the remote controller.)",
+   "meaning": "When the thermistor temperature of -33°C[-27°F] or below has continuously been detected for 3 minutes during heating operation (during compressor operation), the unit makes an error stop and \"3121\" appears on the display. (Use the OC thermistor temperature to determine when two outdoor units are in operation.) The compressor restarts when the thermistor temperature is -31°C[-24°F] or above (both OC and OS) during error stop. (The error display needs to be canceled by setting the remote controller.) Outdoor temperature error is canceled if the units stop during error stop. (The error display needs to be canceled by setting the remote controller.)",
    "causes": [
     "Thermistor failure",
     "Pinched lead wire",
@@ -411,10 +420,10 @@
     "Check for wire.",
     "Check the intake temperature of the sensor with the LED monitor.",
     "When the temperature is far different from the actual temperature, replace the control board.",
-    "Open detection (0.4 k ) -40 C [ -40 F ] and below (130 k )"
+    "Open detection k and below) -50 C [ -58 F ] and below (241 k and above)"
    ],
-   "page": 156,
-   "pageLabel": "chapter 7 - 17",
+   "page": 194,
+   "pageLabel": "chapter 7 - 19",
    "section": "7-5-1",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -440,8 +449,8 @@
     "Resistance value of the thermistor",
     "Refer to [8-5 Pressure Sensor Circuit Configuration and Troubleshooting Pressure Sensor Problems]"
    ],
-   "page": 157,
-   "pageLabel": "chapter 7 - 18",
+   "page": 195,
+   "pageLabel": "chapter 7 - 20",
    "section": "7-5-2",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -463,15 +472,15 @@
     "Check the fan blades for objects obstructing the rotation of the cooling fan.",
     "Disconnect the wiring from the cooling fan motor, and check the insulation resistance and the coil resistance of the motor.",
     "Replace the motor if problems are found.",
-    "Criteria for insulation failure: Insulation failure if below 1 MΩ Wire disconnection: Normal if coil resistance is between 56 and 65 Ω",
+    "Criteria for insulation failure: Insulation failure if below 1 MΩ Wire disconnection: Normal if coil resistance is between 56 and 65 Ω",
     "Check the wiring between CN101 and CN63PW.",
     "Check the wiring between CN24V and RY24V.",
     "Check the RY24V terminal block for problems.",
     "If no problems are found with the items above, replace the control board and the PS board.",
     "Error Code Definitions and Solutions: Codes [4000 - 4999]"
    ],
-   "page": 158,
-   "pageLabel": "chapter 7 - 19",
+   "page": 196,
+   "pageLabel": "chapter 7 - 21",
    "section": "7-5-3"
   },
   {
@@ -481,7 +490,7 @@
    ],
    "kind": "Error",
    "name": "Open phase",
-   "meaning": "An open phase of the power supply (L1 phase, N phase) was detected at power on. The L3 phase current is outside of the specified range. When an open phase is detected (L3-phase or N-phase in the power supply) is detected at the start of operation. The open phase of the power supply may not always be detected if a power voltage from another circuit is applied.",
+   "meaning": "An open phase of the power supply was detected at power on. The open phase of the power supply may not always be detected if a power voltage from another circuit is applied.",
    "causes": [
     "Power supply problem Open phase voltage of the power supply Power supply voltage drop",
     "Noise filter problem Coil problem Circuit board failure",
@@ -490,16 +499,24 @@
     "Control board failure"
    ],
    "checks": [
-    "Check the input voltage to the power supply terminal block TB1.",
+    "Check the input voltage to the power supply terminal block TB1. Possible open phase in the power-supply due to improper power-supply wiring. (Refer to item (5) in section [6-1 Read before Test Run].)",
     "Check the coil connections. Check for coil burnout.",
-    "Check the wiring between CN5 on the noise filter and CNAC on the control board.",
-    "Check the wiring between CN3 on the noise filter and CN110 on the control board.",
-    "Check for a blown fuse (F001) on the control board. →If a blown fuse is found, check for a short-circuiting or earth fault of the actuator.",
-    "Check for a blown fuse (F3) on the noise filter. →If a blown fuse is found, check for a short-circuiting or earth fault of the actuator.",
+    "[TNU models]",
+    "Check the wiring between CN13 on the noise filter and CNAC on the control board.",
+    "Check the wiring between CN11 on the noise filter and CN110 on the control board.",
+    "[YNU models]",
+    "Confirm that the voltage at the control board connector CNAC is 190 V or above.",
+    "If the voltage is below 190, check the wiring between each of the following.",
+    "TB21/TB22/TB23 of the noise filter - CN2 of the noise filter Transformer Box - CNAC of the control board.",
+    "[TNU models]",
+    "Check that F001 on the control board is not blown. →If a blown fuse is found, check for a short-circuiting or earth fault of the actuator.",
+    "Check noise filter fuses F001 and F002. →If a blown fuse is found, check for a short-circuiting or earth fault of the actuator.",
+    "[YNU models]",
+    "Check the fuse F001 on the control board and the fuses F4 and F5 next to the power-supply terminal block for a blown fuse. →If a blown fuse is found, check for a short-circuiting or earth fault of the actuator.",
     "Replace the control board if none of the above is causing the problem."
    ],
-   "page": 159,
-   "pageLabel": "chapter 7 - 20",
+   "page": 197,
+   "pageLabel": "chapter 7 - 22",
    "section": "7-6-1"
   },
   {
@@ -512,10 +529,10 @@
    "meaning": "Transmission power output failure",
    "causes": [],
    "checks": [
-    "Check the transmission power supply circuit on all outdoor units in a given refrigerant circuit for problems. [8-10-2 Troubleshooting Problems with Outdoor Unit Transmission Power Supply Circuit] . Error code definition Transmission power supply fault other than error detail code FF (Outdoor unit)> .Error definition and error detection method Transmission power reception failure .Cause One of the outdoor units stopped supplying power, but no other outdoor units start supplying power. .Check method and remedy Check the transmission power supply circuit on all outdoor units in a given refrigerant circuit for problems. [8-10-2 Troubleshooting Problems with Outdoor Unit Transmission Power Supply Circuit]"
+    "Check the transmission power supply circuit on all outdoor units in a given refrigerant circuit for problems. [8-10-2 Troubleshooting Problems with Outdoor Unit Transmission Power Supply Circuit] . Error code definition Transmission power supply fault other than error detail code FF (Outdoor unit)> . Error definition and error detection method Transmission power reception failure . Cause One of the outdoor units stopped supplying power, but no other outdoor units start supplying power. . Check method and remedy Check the transmission power supply circuit on all outdoor units in a given refrigerant circuit for problems. [8-10-2 Troubleshooting Problems with Outdoor Unit Transmission Power Supply Circuit]"
    ],
-   "page": 160,
-   "pageLabel": "chapter 7 - 21",
+   "page": 198,
+   "pageLabel": "chapter 7 - 23",
    "section": "7-6-2"
   },
   {
@@ -539,9 +556,36 @@
     "Check the unit fan for proper operation in the test run mode.",
     "If no problems are found with items 1 through 3 above and the fan does not operate, replace the motor."
    ],
-   "page": 160,
-   "pageLabel": "chapter 7 - 21",
+   "page": 198,
+   "pageLabel": "chapter 7 - 23",
    "section": "7-6-3"
+  },
+  {
+   "code": "4114",
+   "codes": [
+    "4114"
+   ],
+   "kind": "Error",
+   "name": "Indoor unit fan motor error",
+   "meaning": "When the fan motor output from the indoor unit circuit board is ON and when the rotation speed input from the fan motor cannot be detected for 30 seconds or more",
+   "causes": [
+    "Fan motor connector contact failure",
+    "Contact failure of the relay connector for the fan motor",
+    "Indoor unit circuit board failure",
+    "Fan motor fault"
+   ],
+   "checks": [
+    "Check the fan motor connector CNMF for proper connection.",
+    "Check the relay connector for the fan motor for proper connection.",
+    "Remove the fan motor connector CNMF and check the voltage at the indoor unit circuit board.",
+    "Testing point 1. 280 VDC (Between CNMF1 (+) and CNMF4 (-)) 2. 15 VDC (Between CNMF5 (+) and CNMF4 (-)) Replace the indoor unit circuit board if the voltage is abnormal.",
+    "If the 4114 error persists after the indoor unit circuit board is replaced, replace the fan motor as well.",
+    "Replace the fan motor if the voltage is normal in step (3) above.",
+    "If the 4114 error persists after the fan motor is replaced, replace the indoor unit circuit board as well."
+   ],
+   "page": 199,
+   "pageLabel": "chapter 7 - 24",
+   "section": "7-6-4"
   },
   {
    "code": "4116",
@@ -550,7 +594,7 @@
    ],
    "kind": "Error",
    "name": "RPM error/Motor error",
-   "meaning": "LOSSNAY The motor keep running even if the power is OFF. The thermal overload relay is ON. (Only for the three-phase model) Indoor unit If detected less than 180rpm or more than 2000rpm, the indoor unit will restart and keep running for 3 minutes.If detected again, the display will appear.",
+   "meaning": "LOSSNAY ∗The motor keep running even if the power is OFF. ∗The thermal overload relay is ON. (Only for the three-phase model) Indoor unit If detected less than 180rpm or more than 2000rpm, the indoor unit will restart and keep running for 3 minutes.If detected again, the display will appear.",
    "causes": [
     "Board failure",
     "Motor malfunction",
@@ -560,9 +604,9 @@
     "Replace the board.",
     "Check for the motor and the solenoid switch."
    ],
-   "page": 161,
-   "pageLabel": "chapter 7 - 22",
-   "section": "7-6-4"
+   "page": 199,
+   "pageLabel": "chapter 7 - 24",
+   "section": "7-6-5"
   },
   {
    "code": "4121",
@@ -582,9 +626,9 @@
     "Check that nothing is connected to the connector CNAF on the control board.",
     "Replace the control board if no problems are found with the two items above."
    ],
-   "page": 161,
-   "pageLabel": "chapter 7 - 22",
-   "section": "7-6-5"
+   "page": 199,
+   "pageLabel": "chapter 7 - 24",
+   "section": "7-6-6"
   },
   {
    "code": "4124",
@@ -599,7 +643,7 @@
     "When the damper is not located at the designated position.",
     "1) Check there is something that interferes the opening or closing movement of the damper.",
     "2) If damper does not open or close, turn OFF the power supply and measure the resistance of the damper lock motors (ML1, ML2) and the damper motor (MV2).",
-    "The resistance value is normal each. →Replace the indoor electronic control P.C. board.",
+    "The resistance value is normal each. →Replace the indoor electronic control P.C.",
     "The resistance value is not normal each. →Replace the motor that indicates the abnormal value.",
     "Part name Check method and criteria Figure Damper lock motor Measure the resistance between the terminals with a tester.",
     "Right(ML1) (Part temperature: 10°C ~ 30°C) Damper lock motor Color of the lead wire Normal RED Left(ML2) BRN-other one 235Ω~255Ω ROTOR YLW Measure the resistance between the terminals with a tester.",
@@ -607,12 +651,13 @@
     "3) If damper opens or closes, measure the voltage between CN1X1 (+) and (-) and the voltage between CN1Y1 (+) and (-) during the damper open by pressing VANE CONTROL button.",
     "There is not 0V DC between CN1X1 (+) and (-). →Replace the damper limit switch (open) There is not 5V DC between CN1X1 (+) and (-). →Replace the damper limit switch (close)",
     "4) If damper opens or closes and voltages in 3) are normal, measure the voltage between CN1X1 (+) and (-) and the voltage between CN1Y1 (+) and (-) during the damper close by pressing VANE CONTROL button.",
-    "There is not 5V DC between CN1X1 (+) and (-). →Replace the damper limit switch (open) There is not 0V DC between CN1X1 (+) and (-). →Replace the damper limit switch (close) There is 5V DC between CN1X1 (+) and (-) and 0V DC between CN1X1 (+) and (-). →Replace the indoor electronic control P.C. board.",
+    "There is not 5V DC between CN1X1 (+) and (-). →Replace the damper limit switch (open) There is not 0V DC between CN1X1 (+) and (-). →Replace the damper limit switch (close) There is 5V DC between CN1X1 (+) and (-) and 0V DC between CN1X1 (+) and (-). →Replace the indoor electronic control P.C.",
     "Indoor electronic control P.C. Board Fuse(F11) JR05 JR06 VARISTOR(NR11) IC101 CN1X1 CN1Y1 CN151 R111 C111 T11 CN152 CN211 CN212 Note: Refer also to the Service Handbook for the indoor units."
    ],
-   "page": 162,
-   "pageLabel": "chapter 7 - 23",
-   "section": "7-6-6"
+   "page": 200,
+   "pageLabel": "chapter 7 - 25",
+   "section": "7-6-7",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "4220 detail 108",
@@ -624,14 +669,15 @@
     "4226",
     "4226-108"
    ],
-   "kind": "Error",
-   "name": "Abnormal bus voltage drop (Detail code 108)",
+   "kind": "Error, YNU models",
+   "name": "Abnormal bus voltage drop (Detail code 108) (YNU)",
    "meaning": "If Vdc 289V or less is detected during Inverter operation. (S/W detection)",
    "causes": [],
    "checks": [
-    "(1) Power supply environment Find out if there was a (momentary) power failure.",
-    "Check whether the power voltage (Between L1 and L2, L2 and L3, and L1 and L3) is 342V or less across all phases.",
-    "(2) Voltage drop detected 4220 INV35Y and INV37YC Check the voltage at relay connector RYPN while the inverter is stopped.",
+    "(1) Power supply environment Check the power-supply wiring for an open phase. Refer to item (5) in section [6-1 Read before Test Run].",
+    "Find out if there was a (momentary) power failure.",
+    "Check whether the power voltage (Between L1 and L2, L2 and L3, and L1 and L3) is 414 V or less across all phases.",
+    "(2) Voltage drop detected 4220 INV35Y, INV42Y, and INV37YC Check the voltage at relay connector RYPN while the inverter is stopped.",
     "If the voltage is 420 V or above, check the following items.",
     "1) Check the LED monitor to see if the bus voltage is above 289 V, and replace the inverter board if it is 289 V or below.",
     "2) Check the coil (L) connections and for broken wiring.",
@@ -640,17 +686,6 @@
     "If the voltage is below 420 V, check the following items.",
     "1) Check the coil (L) connections and for broken wiring.",
     "2) Check the wiring connections between noise filter board and INV board and between INV board and R1 through R5.",
-    "3) Check the in-rush current resistor. Refer to the following page(s). [8-9-14 Simple Check on Inverter Circuit Components]",
-    "4) If the problem persists after reboot, replace the INV board.",
-    "INV36Y Check the voltage at relay connector RYPN while the inverter is stopped.",
-    "If the voltage is 420 V or above, check the following items.",
-    "1) Check the LED monitor to see if the bus voltage is above 289 V, and replace the inverter board if it is 289 V or below.",
-    "2) Check the coil (L) connections and for broken wiring.",
-    "3) Check the wiring connections between noise filter board and INV board and between INV board and capacitor board.",
-    "4) If the problem persists after reboot, replace the INV board.",
-    "If the voltage is below 420 V, check the following items.",
-    "1) Check the coil (L) connections and for broken wiring.",
-    "2) Check the wiring connections between noise filter board and INV board, between INV board and capacitor board, and between INV board and R1 through R5.",
     "3) Check the in-rush current resistor. Refer to the following page(s). [8-9-14 Simple Check on Inverter Circuit Components]",
     "4) If the problem persists after reboot, replace the INV board.",
     "4225, 4226 Check the voltage at relay connector RYPN while the inverter is stopped. If the voltage is below 420 V, check the following items.",
@@ -662,9 +697,62 @@
     "(3) Control board failure Check that 12VDC is applied to connector CN72 on the control board while the inverter is operating. If voltage is absent or the wrong voltage is applied, check the fuse F01. Replace the control board if no problems are found with the fuse.",
     "For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 163,
-   "pageLabel": "chapter 7 - 24",
-   "section": "7-6-7"
+   "page": 201,
+   "pageLabel": "chapter 7 - 26",
+   "section": "7-6-8"
+  },
+  {
+   "code": "4220 detail 108",
+   "codes": [
+    "4220",
+    "4220-108",
+    "4225",
+    "4225-108",
+    "4226",
+    "4226-108"
+   ],
+   "kind": "Error, TNU models",
+   "name": "Abnormal bus voltage drop (Detail code 108) (TNU)",
+   "meaning": "If Vdc 160V or less is detected during Inverter operation. (S/W detection)",
+   "causes": [],
+   "checks": [
+    "(1) Power supply environment Check the power-supply wiring for an open phase. Refer to item (5) in section [6-1 Read before Test Run].",
+    "Find out if there was a (momentary) power failure.",
+    "Check whether the power voltage (Between L1 and L2, L2 and L3, and L1 and L3) is 188 V or less across all phases.",
+    "(2) Voltage drop detected 4220 INV39C Check the voltage at relay connector RYPN while the inverter is stopped.",
+    "If the voltage is 253 V or above, check the following items.",
+    "1) Check the LED monitor to see if the bus voltage is above 160 V, and replace the inverter board if it is 160 V or below.",
+    "2) Check the coil (L) connections and for broken wiring.",
+    "3) Check the wiring connections between noise filter board and INV board.",
+    "4) If the problem persists after reboot, replace the INV board.",
+    "If the voltage is below 253 V, check the following items.",
+    "1) Check the coil (L) connections and for broken wiring.",
+    "2) Check the wiring connections between noise filter board and INV board and between INV board and R1.",
+    "3) Check the in-rush current resistor. Refer to the following page(s). [8-9-14 Simple Check on Inverter Circuit Components]",
+    "4) If the problem persists after reboot, replace the INV board.",
+    "INV38 Check the voltage at relay connector RYPN while the inverter is stopped.",
+    "If the voltage is 253 V or above, check the following items.",
+    "1) Check the LED monitor to see if the bus voltage is above 160 V, and replace the inverter board if it is 160 V or below.",
+    "2) Check the coil (L) connections and for broken wiring.",
+    "3) Check the wiring connections between noise filter board and INV board and between INV board and capacitor board.",
+    "4) If the problem persists after reboot, replace the INV board.",
+    "If the voltage is below 253 V, check the following items.",
+    "1) Check the coil (L) connections and for broken wiring.",
+    "2) Check the wiring connections between noise filter board and INV board, between INV board and capacitor board, and between INV board and R1.",
+    "3) Check the in-rush current resistor. Refer to the following page(s). [8-9-14 Simple Check on Inverter Circuit Components]",
+    "4) If the problem persists after reboot, replace the INV board.",
+    "4225, 4226 Check the voltage at relay connector RYPN while the inverter is stopped. If the voltage is below 420 V, check the following items.",
+    "1) Check for proper connections of noise filter coil and DC reactor, and for broken wiring.",
+    "2) Check the wiring connections between INV board and FAN board.",
+    "3) Check item for 4220 Replace the FAN board if no problems are found. Check the voltage at connector RYPN while the inverter is stopped. If the voltage is 420 V or above, check the following items.",
+    "1) Check the state of the wiring connections between the INV board and the Fan board.",
+    "2) Check contents 4220 Replace the Fan board if no problems are found.",
+    "(3) Control board failure Check that 12VDC is applied to connector CN72 on the control board while the inverter is operating. If voltage is absent or the wrong voltage is applied, check the fuse F01. Replace the control board if no problems are found with the fuse.",
+    "For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+   ],
+   "page": 202,
+   "pageLabel": "chapter 7 - 27",
+   "section": "7-6-9"
   },
   {
    "code": "4220 detail 109",
@@ -678,16 +766,16 @@
    ],
    "kind": "Error",
    "name": "Abnormal bus voltage rise (Detail code 109)",
-   "meaning": "If Vdc 830V is detected during inverter operation.",
+   "meaning": "If Vdc 830V is detected during inverter operation. (YNU) If Vdc 400V is detected during inverter operation. (TNU)",
    "causes": [],
    "checks": [
     "(1) Different voltage connection Check the power supply voltage on the power supply terminal block (TB1).",
     "(2) INV board failure If the problem recurs, replace the INV board or fan board.",
     "In the case of 4220: INV board In the case of 4225 and 4226: Fan board For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 164,
-   "pageLabel": "chapter 7 - 25",
-   "section": "7-6-8"
+   "page": 203,
+   "pageLabel": "chapter 7 - 28",
+   "section": "7-6-10"
   },
   {
    "code": "4220 detail 110",
@@ -697,16 +785,16 @@
    ],
    "kind": "Error",
    "name": "VDC error (Detail code 110)",
-   "meaning": "BUS voltage error When Vdc is equal to or greater than 814 volts (hardware detection)",
+   "meaning": "BUS voltage error When Vdc is equal to or greater than 814 volts (hardware detection) (YNU) BUS voltage error When Vdc is equal to or greater than 407 volts (hardware detection) (TNU)",
    "causes": [],
    "checks": [
     "Details of 4220 error: See No. 108 and 109.",
-    "Also see error details No. 124 of 4220 error (applicable to INV37YC only).",
+    "Also see error details No. 129 of 4220 error (applicable to INV37YC and INV39C only).",
     "For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 164,
-   "pageLabel": "chapter 7 - 25",
-   "section": "7-6-9"
+   "page": 203,
+   "pageLabel": "chapter 7 - 28",
+   "section": "7-6-11"
   },
   {
    "code": "4220 detail 111/112",
@@ -737,9 +825,9 @@
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
     "[8-9-10 Checking the Fan Board for Damage with Load] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 165,
-   "pageLabel": "chapter 7 - 26",
-   "section": "7-6-10",
+   "page": 204,
+   "pageLabel": "chapter 7 - 29",
+   "section": "7-6-12",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
@@ -752,18 +840,18 @@
    "name": "Voltage boost control error (Detail code 123)(outdoor unit)",
    "meaning": "When a drop in power supply voltage or a malfunction in the booster circuit is detected",
    "causes": [
-    "Inverter-output-related items or inverter-related error codes, refer"
+    "Inverter-output-related items or inverter-related error codes,"
    ],
    "checks": [
     "Refer to the following page(s). [8-9-2 Checking the Inverter Board Error Detection Circuit]",
     "Refer to the following page(s). [8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
     "Refer to the following page(s). [8-9-4 Checking the Inverter for Damage at No-Load]",
     "Refer to the following page(s). [8-9-5 Checking the Inverter for Damage during Compressor Operation]",
-    "Refer to the following page(s). [8-9-11 Checking the Installation Conditions] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "Refer to the following page(s). [8-9-11 Checking the Installation Conditions] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 165,
-   "pageLabel": "chapter 7 - 26",
-   "section": "7-6-11"
+   "page": 204,
+   "pageLabel": "chapter 7 - 29",
+   "section": "7-6-13"
   },
   {
    "code": "4220 detail 129",
@@ -773,22 +861,23 @@
    ],
    "kind": "Error",
    "name": "Control power supply error (Detail code 129)(outdoor unit)",
-   "meaning": "INV35Y and INV37YC Detection of insufficient drive voltage for relays on INV board INV37YC Detection of insufficient drive voltage for relays on INV board or for IGBT",
+   "meaning": "INV35Y, INV42Y, and INV38 Detection of insufficient drive voltage for relays on INV board INV37YC and INV39C Detection of insufficient drive voltage for relays on INV board or for IGBT",
    "causes": [
     "Contact failure",
     "Voltage check",
-    "Inverter board failure or inverter-related error codes,"
+    "Inverter board failure or inverter-related error codes, refer to"
    ],
    "checks": [
-    "<INV35Y and INV36Y> Check the connectors CNRY on INV board and CNRYA on MAIN board for proper connections.",
+    "<INV35Y, INV42Y, and INV38> Check the connectors CNRY on INV board and CNRYA on MAIN board for proper connections.",
     "<INV37YC> Check the connectors CNRY on INV board and CNRYA on MAIN board for proper connections.",
     "Check the connectors CN200 on INV board and CN300 on PS board for proper connections.",
+    "<INV39C> Check the connectors CNRY and CNRY2 on INV board and CNRYA on MAIN board for proper connections.",
     "Disconnect the connector CNRYA from the control board and check the voltage at the connector CNRYA. If a voltage of 13 V is not output, replace the control board and the PS board.",
-    "If the problem persists after reboot, replace the INV board. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "If the problem persists after reboot, replace the INV board. the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 166,
-   "pageLabel": "chapter 7 - 27",
-   "section": "7-6-12"
+   "page": 205,
+   "pageLabel": "chapter 7 - 30",
+   "section": "7-6-14"
   },
   {
    "code": "4220 detail 131",
@@ -800,16 +889,37 @@
     "4226",
     "4226-131"
    ],
-   "kind": "Error",
-   "name": "Low bus voltage at startup (Detail code 131)",
-   "meaning": "When Vdc 289 V is detected just before the inverter operation.",
+   "kind": "Error, YNU models",
+   "name": "Low bus voltage at startup (Detail code 131) (YNU)",
+   "meaning": "When Vdc 289 V is detected just before the inverter operation. (YNU)",
    "causes": [],
    "checks": [
     "(1) Inverter main circuit failure Same as detail code 108 of 4220 error For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 166,
-   "pageLabel": "chapter 7 - 27",
-   "section": "7-6-13"
+   "page": 205,
+   "pageLabel": "chapter 7 - 30",
+   "section": "7-6-15"
+  },
+  {
+   "code": "4220 detail 131",
+   "codes": [
+    "4220",
+    "4220-131",
+    "4225",
+    "4225-131",
+    "4226",
+    "4226-131"
+   ],
+   "kind": "Error, TNU models",
+   "name": "Low bus voltage at startup (Detail code 131) (TNU)",
+   "meaning": "When Vdc 160 V is detected just before the inverter operation. (TNU)",
+   "causes": [],
+   "checks": [
+    "(1) Inverter main circuit failure Same as detail code 108 of 4220 error For inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+   ],
+   "page": 206,
+   "pageLabel": "chapter 7 - 31",
+   "section": "7-6-16"
   },
   {
    "code": "4230 detail 125",
@@ -819,7 +929,7 @@
    ],
    "kind": "Error",
    "name": "Heatsink overheat protection (Detail code 125)",
-   "meaning": "When the heat sink temperature (THHS) remains at or above TOH is detected. models TOH INV35Y, 36Y 100°C INV37YC 94°C",
+   "meaning": "When the heat sink temperature (THHS) remains at or above TOH is detected. models TOH INV35Y, INV42Y, INV38 100°C INV37YC 94°C INV39C 98°C",
    "causes": [
     "Fan board failure",
     "THHS failure",
@@ -837,9 +947,9 @@
     "LEV9 Refer to the following page(s). [8-8 Troubleshooting LEV Problems]",
     "Refer to the following page(s). [8-5 Pressure Sensor Circuit Configuration and Troubleshooting Pressure Sensor Problems] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 167,
-   "pageLabel": "chapter 7 - 28",
-   "section": "7-6-14"
+   "page": 206,
+   "pageLabel": "chapter 7 - 31",
+   "section": "7-6-17"
   },
   {
    "code": "4235 detail 125",
@@ -871,9 +981,9 @@
     "1) Check the IGBT heatsink for proper mounting.",
     "2) Check the THHS sensor reading on the LED. → Replace the INV board if the THHS value is abnormal. to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 168,
-   "pageLabel": "chapter 7 - 29",
-   "section": "7-6-15"
+   "page": 207,
+   "pageLabel": "chapter 7 - 32",
+   "section": "7-6-18"
   },
   {
    "code": "4230 detail 126",
@@ -883,7 +993,7 @@
    ],
    "kind": "Error",
    "name": "DCL temperature fault (Detail code 126)(outdoor unit)",
-   "meaning": "When DCL temperature that equals or exceeds 150˚C is detected (applicable to INV37YC only)",
+   "meaning": "When DCL temperature that equals or exceeds 150˚C is detected (applicable to INV37YC and INV39C)",
    "causes": [
     "Contact failure",
     "DCL temperature sensor fault",
@@ -894,9 +1004,9 @@
     "Disconnect the connector (CNTH), and measure the resistance of the DCL temperature sensor. Replace the DCL temperature sensor if the value is abnormal. Refer to [3-3 Functions of the Major Components of Outdoor Unit].",
     "Replace the INV board if the problem persists after the operation is resumed. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 168,
-   "pageLabel": "chapter 7 - 29",
-   "section": "7-6-16"
+   "page": 207,
+   "pageLabel": "chapter 7 - 32",
+   "section": "7-6-19"
   },
   {
    "code": "4240",
@@ -905,8 +1015,8 @@
     "4245",
     "4246"
    ],
-   "kind": "Error",
-   "name": "Overload protection",
+   "kind": "Error, YNU models",
+   "name": "Overload protection (YNU)",
    "meaning": "If the output current of \"(Iac) >Imax (Arms)\" or \"THHS > TOL\" is continuously detected for 10 minutes during inverter operation. Refer to the following page(s). [7-1 Error Code and Preliminary Error Code Lists]",
    "causes": [
     "IPM contact failure",
@@ -914,21 +1024,55 @@
     "Power supply environment",
     "Inverter, FAN board failure",
     "Compressor failure",
-    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly. or inverter-related error codes, refer"
+    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly."
    ],
    "checks": [
     "Check the IPM and cooling plate for proper contact. (Remove the inverter board, and check the IPM heatsink grease.)",
     "Check that the heat sink cooling air passage is not blocked",
-    "Power supply voltage is 342 V or above.",
+    "Power supply voltage is 414 V or above.",
     "Refer to the following page(s). [8-9 Troubleshooting Inverter Problems]",
     "Check that the compressor has not overheated during operation. → Check the refrigerant circuit (oil return section).",
     "Refer to the following page(s). [8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
     "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board).",
     "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 169,
-   "pageLabel": "chapter 7 - 30",
-   "section": "7-6-17"
+   "page": 208,
+   "pageLabel": "chapter 7 - 33",
+   "section": "7-6-20",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
+  },
+  {
+   "code": "4240",
+   "codes": [
+    "4240",
+    "4245",
+    "4246"
+   ],
+   "kind": "Error, TNU models",
+   "name": "Overload protection (TNU)",
+   "meaning": "If the output current of \"(Iac) >Imax (Arms)\" or \"THHS > TOL\" is continuously detected for 10 minutes during inverter operation. Refer to the following page(s). [7-1 Error Code and Preliminary Error Code Lists]",
+   "causes": [
+    "IPM contact failure",
+    "Air passage blockage",
+    "Power supply environment",
+    "Inverter, FAN board failure",
+    "Compressor failure",
+    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly."
+   ],
+   "checks": [
+    "Check the IPM and cooling plate for proper contact. (Remove the inverter board, and check the IPM heatsink grease.)",
+    "Check that the heat sink cooling air passage is not blocked",
+    "Power supply voltage is 188 V or above.",
+    "Refer to the following page(s). [8-9 Troubleshooting Inverter Problems]",
+    "Check that the compressor has not overheated during operation. → Check the refrigerant circuit (oil return section).",
+    "Refer to the following page(s). [8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
+    "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board).",
+    "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+   ],
+   "page": 208,
+   "pageLabel": "chapter 7 - 33",
+   "section": "7-6-21",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "4250 detail 101",
@@ -942,10 +1086,11 @@
    ],
    "kind": "Error",
    "name": "IPM error (Detail code 101)",
-   "meaning": "In the case of 4250 If an overcurrent is detected by the overcurrent detection circuit CT003 (R127 when INV37YC) on the INV board. In the case of 4255 and 4256 IPM error signal is detected.",
+   "meaning": "In the case of 4250 If an overcurrent is detected by the overcurrent detection circuit (INV35Y: CT003, INV42Y: R100, INV37YC: R127, INV38 (CT001), INV39C(CT-3)) on the INV board. In the case of 4255 and 4256 IPM error signal is detected.",
    "causes": [
     "Inverter output related",
-    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly. n the case of 4255 and 4256 Cause",
+    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly.",
+    "Open phase in the powersupply due to improper power-supply wiring.",
     "Fan motor abnormality",
     "Fan board failure or inverter-related error codes, refer to"
    ],
@@ -960,15 +1105,16 @@
     "[8-9-15 Troubleshooting Problems with IGBT Module]",
     "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board).",
     "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]]",
+    "Refer to item (5) in section [6-1 Read before Test Run].",
     "Refer to the following page(s). [8-9-7 Checking the Fan Motor for Ground Fault and Coil Resistance Problems]",
     "Refer to the following page(s).",
     "[8-9-8 Checking the Fan Board Error Detection Circuit at No Load]",
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
     "[8-9-10 Checking the Fan Board for Damage with Load] the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 170,
-   "pageLabel": "chapter 7 - 31",
-   "section": "7-6-18",
+   "page": 209,
+   "pageLabel": "chapter 7 - 34",
+   "section": "7-6-22",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
@@ -986,7 +1132,8 @@
    "meaning": "When IPM/IGBT short damage or grounding on the load side is detected just before starting the inverter.",
    "causes": [
     "Grounding fault compressor",
-    "Inverter output related n the case of 4255 and 4256 Cause",
+    "Inverter output related",
+    "Open phase in the power-supply due to improper power-supply wiring n the case of 4255 and 4256 Cause",
     "Grounding fault of fan motor",
     "Fan board failure or inverter-related error codes, refer to the follo"
    ],
@@ -999,6 +1146,7 @@
     "[8-9-4 Checking the Inverter for Damage at No-Load]",
     "[8-9-5 Checking the Inverter for Damage during Compressor Operation]",
     "[8-9-11 Checking the Installation Conditions]",
+    "Refer to item (5) in section [6-1 Read before Test Run]",
     "Refer to the following page(s).",
     "[8-9-7 Checking the Fan Motor for Ground Fault and Coil Resistance Problems]",
     "Refer to the following page(s).",
@@ -1006,9 +1154,9 @@
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
     "[8-9-10 Checking the Fan Board for Damage with Load] wing page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 171,
-   "pageLabel": "chapter 7 - 32",
-   "section": "7-6-19",
+   "page": 210,
+   "pageLabel": "chapter 7 - 35",
+   "section": "7-6-23",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
@@ -1038,9 +1186,9 @@
     "[8-9-7 Checking the Fan Motor for Ground Fault and Coil Resistance Problems]",
     "Check for a short circuit. to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 172,
-   "pageLabel": "chapter 7 - 33",
-   "section": "7-6-20",
+   "page": 211,
+   "pageLabel": "chapter 7 - 36",
+   "section": "7-6-24",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
@@ -1061,7 +1209,11 @@
    "meaning": "When a current above the specified value is detected by the electric current sensor. Refer to the relevant pages for the details of model names and the specified values.",
    "causes": [
     "Inverter output related",
-    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly. I F"
+    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly.",
+    "Fan board failure",
+    "Outdoor unit fan failure",
+    "Air passage blockage",
+    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly."
    ],
    "checks": [
     "Refer to the following page(s).",
@@ -1073,20 +1225,22 @@
     "Check the IGBT module resistance value of the INV board, if no problems are found.",
     "[8-9-15 Troubleshooting Problems with IGBT Module]",
     "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board).",
-    "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]] n the case of 4255 and 4256 Cause Check method and remedy",
-    "(1) Fan board failure Refer to the following page(s).",
+    "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]]",
+    "Refer to the following page(s).",
     "[8-9-8 Checking the Fan Board Error Detection Circuit at No Load]",
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
     "[8-9-10 Checking the Fan Board for Damage with Load]",
-    "(2) Outdoor unit fan failure Check the outdoor unit fan for proper operation.",
+    "Check the outdoor unit fan for proper operation.",
     "Check the fan motor if problems are found with the operation of the fan.",
     "Refer to the following page(s). [8-9-7 Checking the Fan Motor for Ground Fault and Coil Resistance Problems]",
-    "(3) Air passage blockage Check that the heat sink cooling air passage is not blocked",
-    "(4) The model selection Check the setting for the model selection switch on the outdoor unit (Dipswitches switches (SW5-3 - 5-8) on SW5-3 - 5-8 on the outdoor unit control board). the outdoor unit are set in- For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]] correctly. or inverter-related error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "Check that the heat sink cooling air passage is not blocked",
+    "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board).",
+    "For switch settings, refer to the following page(s). [7-9-2 Error Code [7101]] the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 172,
-   "pageLabel": "chapter 7 - 33",
-   "section": "7-6-21"
+   "page": 212,
+   "pageLabel": "chapter 7 - 37",
+   "section": "7-6-25",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "4250 detail 121/128/122",
@@ -1100,18 +1254,18 @@
    "name": "DCL overcurrent error (H/W) (Detail code 121 and 128)(outdoor unit) DCL overcurrent error (S/W) (Detail code 122) (outdoor unit)",
    "meaning": "When a DCL overcurrent is detected by the electric current sensor",
    "causes": [
-    "Inverter-output-related items or inverter-related error codes,"
+    "Inverter-output-related items or inverter-related error codes, refer"
    ],
    "checks": [
     "Refer to the following page(s). [8-9-2 Checking the Inverter Board Error Detection Circuit]",
     "Refer to the following page(s). [8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
     "Refer to the following page(s). [8-9-4 Checking the Inverter for Damage at No-Load]",
     "Refer to the following page(s). [8-9-5 Checking the Inverter for Damage during Compressor Operation]",
-    "Refer to the following page(s). [8-9-11 Checking the Installation Conditions] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "Refer to the following page(s). [8-9-11 Checking the Installation Conditions] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 174,
-   "pageLabel": "chapter 7 - 35",
-   "section": "7-6-22"
+   "page": 213,
+   "pageLabel": "chapter 7 - 38",
+   "section": "7-6-26"
   },
   {
    "code": "4255 detail 137",
@@ -1127,7 +1281,7 @@
    "causes": [
     "Fan motor locking",
     "Fan motor failure",
-    "Fan board failure or inverter-related error"
+    "Fan board failure or inverter-related error codes,"
    ],
    "checks": [
     "Check the fan blades for objects obstructing fan rotation.",
@@ -1136,11 +1290,11 @@
     "Refer to the following page(s).",
     "[8-9-8 Checking the Fan Board Error Detection Circuit at No Load]",
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
-    "[8-9-10 Checking the Fan Board for Damage with Load] codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-10 Checking the Fan Board for Damage with Load] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 174,
-   "pageLabel": "chapter 7 - 35",
-   "section": "7-6-23"
+   "page": 213,
+   "pageLabel": "chapter 7 - 38",
+   "section": "7-6-27"
   },
   {
    "code": "4260",
@@ -1149,14 +1303,14 @@
    ],
    "kind": "Error",
    "name": "Heatsink overheat protection at startup",
-   "meaning": "When heatsink temperature (THHS) remains at or above TOH for 10 minutes or longer after inverter startup models TOH INV35Y, 36Y 100˚C INV37YC 94˚C",
+   "meaning": "When heatsink temperature (THHS) remains at or above TOH for 10 minutes or longer after inverter startup models TOH INV35Y, INV42Y, INV38 100˚C INV37YC 94˚C INV39C 98˚C",
    "causes": [],
    "checks": [
     "Same as 4230 error 7-7 Error Code Definitions and Solutions: Codes [5000 - 5999]"
    ],
-   "page": 175,
-   "pageLabel": "chapter 7 - 36",
-   "section": "7-6-24"
+   "page": 214,
+   "pageLabel": "chapter 7 - 39",
+   "section": "7-6-28"
   },
   {
    "code": "5101",
@@ -1177,14 +1331,14 @@
     "Indoor board (detection circuit) failure"
    ],
    "checks": [
-    "Check the thermistor resistor. 0°C [32°F]: 15 kΩ",
-    "10°C [50°F]: 9.7 kΩ",
-    "20°C [68°F] : 6.4 kΩ 30°C [86°F] : 4.3 kΩ 40°C [104°F] : 3.1 kΩ",
+    "Check the thermistor resistor. 0°C [32°F]: 15 kΩ",
+    "10°C [50°F]: 9.7 kΩ",
+    "20°C [68°F] : 6.4 kΩ 30°C [86°F] : 4.3 kΩ 40°C [104°F] : 3.1 kΩ",
     "Check the connector contact.",
     "When no fault is found, the indoor board is a failure."
    ],
-   "page": 176,
-   "pageLabel": "chapter 7 - 37",
+   "page": 215,
+   "pageLabel": "chapter 7 - 40",
    "section": "7-7-1",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1197,8 +1351,7 @@
     "5105",
     "5106",
     "5107",
-    "5109",
-    "5111"
+    "5115"
    ],
    "kind": "Error",
    "name": "5102 HIC bypass circuit outlet temperature sensor (TH2) fault (Outdoor unit) 5103 Heat exchanger outlet temperature sensor (TH3) ...",
@@ -1220,15 +1373,16 @@
     "Check the intake temperature of the sensor with the LED monitor.",
     "When the temperature is far different from the actual temperature, replace the control board.",
     "Open detection",
-    "-40°C [-40°F] and below (130kΩ)",
-    "-40°C [-40°F] and below (130kΩ) 0°C [32°F] and below (698kΩ)",
-    "-40°C [-40°F] and below (130kΩ)",
-    "-40°C [-40°F] and below (130kΩ)",
-    "-40°C [-40°F] and below (130kΩ)",
-    "-40°C [-40°F] and below (130kΩ)"
+    "-50°C [-58°F] and below (241kΩ and above)",
+    "-50°C [-58°F] and below (241kΩ and above)",
+    "-20°C [-4°F] and below (40kΩ and above)",
+    "-50°C [-58°F] and below (241kΩ and above)",
+    "-50°C [-58°F] and below (241kΩ and above)",
+    "-50°C [-58°F] and below (241kΩ and above)",
+    "-50°C [-58°F] and below (241kΩ and above)"
    ],
-   "page": 177,
-   "pageLabel": "chapter 7 - 38",
+   "page": 216,
+   "pageLabel": "chapter 7 - 41",
    "section": "7-7-2",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1238,17 +1392,16 @@
     "5110"
    ],
    "kind": "Error",
-   "name": "Heatsink temperature sensor (THHS) fault (Detail code 01)",
+   "name": "Heatsink temperature sensor (THHS) fault (Detail code 01, 05, 06)",
    "meaning": "When a short or an open of THHS is detected just before or during the inverter operation.",
    "causes": [
-    "INV board failure or inverter-related error"
+    "INV board ure or inverter-related"
    ],
-   "checks": [
-    "If the problem recurs when the unit is put into operation, replace the INV board. codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
-   ],
-   "page": 178,
-   "pageLabel": "chapter 7 - 39",
-   "section": "7-7-3"
+   "checks": [],
+   "page": 217,
+   "pageLabel": "chapter 7 - 42",
+   "section": "7-7-3",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "5120",
@@ -1257,20 +1410,20 @@
    ],
    "kind": "Error",
    "name": "DCL temperature sensor circuit fault (Detail code 01)(outdoor unit)",
-   "meaning": "When an open phase or a short circuit of the temperature sensor is detected immediately before inverter startup or during operation (applicable to INV37YC only)",
+   "meaning": "When an open phase or a short circuit of the temperature sensor is detected immediately before inverter startup or during operation (applicable to INV37YC and INV39C)",
    "causes": [
     "Contact failure",
     "DCL temperature sensor",
-    "INV board failure or inverter-related error codes,"
+    "INV board failure or inverter-related error codes, refer"
    ],
    "checks": [
     "Check the connector (CNTH) on the inverter board for proper connection.",
     "Disconnect the connector (CNTH), check the resistance value of the DCL temperature sensor.",
-    "Replace the DCL if the resistance is as follows: 0.5 kΩ or below (short-circuit) or 1963 kΩ or above (open-circuit).",
-    "If the problem persists after restart operation, replace the inverter board. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "Replace the DCL if the resistance is as follows: 0.5 kΩ or below (short-circuit) or 1963 kΩ or above (open-circuit).",
+    "If the problem persists after restart operation, replace the inverter board. to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 179,
-   "pageLabel": "chapter 7 - 40",
+   "page": 217,
+   "pageLabel": "chapter 7 - 42",
    "section": "7-7-4"
   },
   {
@@ -1290,10 +1443,15 @@
     "High pressure sensor input circuit failure on the control board"
    ],
    "checks": [
-    "Refer to the following page(s). [8-5-1 Comparing the High-Pressure Sensor Measurement and Gauge Pressure]"
+    "Refer to the following page(s). [8-5-1 Comparing the High-Pressure Sensor Measurement and Gauge Pressure]",
+    "Check for refrigerant leakage",
+    "Check for damaged wire coating",
+    "Check whether a connector pin is missing",
+    "Check for disconnected or broken wire",
+    "Check the temperature detected by the sensor from the LED monitor. If the temperatureis significantly different from the actual temperature, replace the control board."
    ],
-   "page": 179,
-   "pageLabel": "chapter 7 - 40",
+   "page": 218,
+   "pageLabel": "chapter 7 - 43",
    "section": "7-7-5",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1303,8 +1461,8 @@
     "5301",
     "5301-115"
    ],
-   "kind": "Error",
-   "name": "ACCT sensor fault (Detail code 115)",
+   "kind": "Error, YNU models",
+   "name": "ACCT sensor fault (Detail code 115) (YNU)",
    "meaning": "When the formula \"output current < 1.8 Arms\" remains satisfied for 10 seconds while the inverter is in operation.",
    "causes": [
     "Contact failure",
@@ -1322,9 +1480,38 @@
     "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
     "Replace the INV board if the problem persists after the operation is resumed. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 180,
-   "pageLabel": "chapter 7 - 41",
+   "page": 218,
+   "pageLabel": "chapter 7 - 43",
    "section": "7-7-6"
+  },
+  {
+   "code": "5301 detail 115",
+   "codes": [
+    "5301",
+    "5301-115"
+   ],
+   "kind": "Error, TNU models",
+   "name": "ACCT sensor fault (Detail code 115) (TNU)",
+   "meaning": "When the formula \"output current < 2.0 Arms\" remains satisfied for 10 seconds while the inverter is in operation.",
+   "causes": [
+    "Contact failure",
+    "INV output phase loss",
+    "ACCT sensor failure",
+    "Compressor failure",
+    "INV board failure or inverter-related error codes,"
+   ],
+   "checks": [
+    "Check the connector (CNCT2) on the INV board for proper connection.",
+    "Check the output wire for proper connection.",
+    "Refer to the following page(s).",
+    "[8-9-14 Simple Check on Inverter Circuit Components]",
+    "Refer to the following page(s).",
+    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems]",
+    "Replace the INV board if the problem persists after the operation is resumed. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+   ],
+   "page": 219,
+   "pageLabel": "chapter 7 - 44",
+   "section": "7-7-7"
   },
   {
    "code": "5301 detail 117",
@@ -1337,7 +1524,7 @@
    "meaning": "When an error value is detected with the ACCT detection circuit just before the inverter starts",
    "causes": [
     "INV board failure",
-    "Compressor failure or inverter-related error"
+    "Compressor failure or inverter-related error codes,"
    ],
    "checks": [
     "Refer to the following page(s).",
@@ -1345,11 +1532,11 @@
     "[8-9-4 Checking the Inverter for Damage at No-Load]",
     "[8-9-5 Checking the Inverter for Damage during Compressor Operation]",
     "Refer to the following page(s).",
-    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 180,
-   "pageLabel": "chapter 7 - 41",
-   "section": "7-7-7"
+   "page": 219,
+   "pageLabel": "chapter 7 - 44",
+   "section": "7-7-8"
   },
   {
    "code": "5301 detail 119",
@@ -1364,7 +1551,7 @@
     "ACCT sensor disconnection",
     "ACCT sensor failure",
     "Inverter failure",
-    "Compressor failure or inverter-related error codes, refer"
+    "Compressor failure or inverter-related error codes,"
    ],
    "checks": [
     "Check the connector CNCT2 on the INV board for proper connection.",
@@ -1375,11 +1562,11 @@
     "[8-9-4 Checking the Inverter for Damage at No-Load]",
     "[8-9-5 Checking the Inverter for Damage during Compressor Operation]",
     "Refer to the following page(s).",
-    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 181,
-   "pageLabel": "chapter 7 - 42",
-   "section": "7-7-8"
+   "page": 220,
+   "pageLabel": "chapter 7 - 45",
+   "section": "7-7-9"
   },
   {
    "code": "5301 detail 120",
@@ -1391,12 +1578,13 @@
    "name": "Faulty ACCT wiring (Detail code 120)",
    "meaning": "Presence of target current cannot be detected during the self-diagnostic operation immediately before startup.",
    "causes": [
-    "ACCT sensor connection",
+    "ACCT sensor connection error",
     "ACCT sensor failure",
     "Inverter failure",
-    "Compressor failure or inverter-related error codes,"
+    "Compressor failure or inverter-related error codes, refer"
    ],
    "checks": [
+    "Check the ACCT for proper connection.",
     "Refer to the following page(s). [8-9-14 Simple Check on Inverter Circuit Components]",
     "Refer to the following page(s).",
     "[8-9-14 Simple Check on Inverter Circuit Components]",
@@ -1404,12 +1592,11 @@
     "[8-9-4 Checking the Inverter for Damage at No-Load]",
     "[8-9-5 Checking the Inverter for Damage during Compressor Operation]",
     "Refer to the following page(s).",
-    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-3 Checking the Compressor for Ground Fault and Coil Resistance Problems] to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 181,
-   "pageLabel": "chapter 7 - 42",
-   "section": "7-7-9",
-   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
+   "page": 220,
+   "pageLabel": "chapter 7 - 45",
+   "section": "7-7-10"
   },
   {
    "code": "5301 detail 127",
@@ -1430,9 +1617,9 @@
     "Check the wiring on the SC-L terminal.",
     "If the problem persists after restart operation, replace the inverter board. refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 182,
-   "pageLabel": "chapter 7 - 43",
-   "section": "7-7-10"
+   "page": 221,
+   "pageLabel": "chapter 7 - 46",
+   "section": "7-7-11"
   },
   {
    "code": "5305 detail 135",
@@ -1446,22 +1633,22 @@
    "name": "Current sensor fault (Detail code 135)",
    "meaning": "Detection of output current below 0.2 Arms for 10 continuous seconds while fan motor is in operation",
    "causes": [
-    "Open output phase",
+    "Open output phase of fan board",
     "Fan motor error",
-    "Fan board failure or inverter-related error"
+    "Fan board failure or inverter-related error codes, refer to"
    ],
    "checks": [
+    "Check the output wiring from the fan board for proper connection.",
     "Refer to the following page(s).",
     "[8-9-7 Checking the Fan Motor for Ground Fault and Coil Resistance Problems]",
     "Refer to the following page(s).",
     "[8-9-8 Checking the Fan Board Error Detection Circuit at No Load]",
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
-    "[8-9-10 Checking the Fan Board for Damage with Load] codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-10 Checking the Fan Board for Damage with Load] the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 182,
-   "pageLabel": "chapter 7 - 43",
-   "section": "7-7-11",
-   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
+   "page": 221,
+   "pageLabel": "chapter 7 - 46",
+   "section": "7-7-12"
   },
   {
    "code": "5305 detail 136",
@@ -1475,17 +1662,17 @@
    "name": "Current sensor/circuit fault (Detail code 136)",
    "meaning": "Detection of abnormal value by the current detection circuit before the startup of fan motor",
    "causes": [
-    "Fan board or inverter-related"
+    "Fan board fault or inverter-related error"
    ],
    "checks": [
+    "Refer to the following page(s).",
     "[8-9-8 Checking the Fan Board Error Detection Circuit at No Load]",
     "[8-9-9 Checking the Fan Board for Damage at No Load]",
-    "[8-9-10 Checking the Fan Board for Damage with Load] error codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
+    "[8-9-10 Checking the Fan Board for Damage with Load] codes, refer to the following page(s). [8-9 Troubleshooting Inverter Problems]"
    ],
-   "page": 183,
-   "pageLabel": "chapter 7 - 44",
-   "section": "7-7-12",
-   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
+   "page": 222,
+   "pageLabel": "chapter 7 - 47",
+   "section": "7-7-13"
   },
   {
    "code": "5701",
@@ -1500,9 +1687,9 @@
     "(1) CN4F disconnection or contact failure Check for disconnection of the connector (CN4F) on the indoor unit control board.",
     "7-8 Error Code Definitions and Solutions: Codes [6000 - 6999]"
    ],
-   "page": 183,
-   "pageLabel": "chapter 7 - 44",
-   "section": "7-7-13"
+   "page": 222,
+   "pageLabel": "chapter 7 - 47",
+   "section": "7-7-14"
   },
   {
    "code": "6201",
@@ -1516,8 +1703,8 @@
    "checks": [
     "(1) Remote controller failure Replace the remote controller."
    ],
-   "page": 184,
-   "pageLabel": "chapter 7 - 45",
+   "page": 223,
+   "pageLabel": "chapter 7 - 48",
    "section": "7-8-1"
   },
   {
@@ -1532,8 +1719,8 @@
    "checks": [
     "(1) Remote controller failure Replace the remote controller."
    ],
-   "page": 184,
-   "pageLabel": "chapter 7 - 45",
+   "page": 223,
+   "pageLabel": "chapter 7 - 48",
    "section": "7-8-2"
   },
   {
@@ -1551,10 +1738,10 @@
    "checks": [
     "Find the unit that has the same address as that of the error source.Once the unit is found, correct the address.",
     "Then, turn off the outdoor units, indoor units, and LOSSNAY units, keep them all turned off for at least five minutes, and turn them back on. When air conditioning units are operating normally despite the address overlap error Check the transmission wave shape and noise on the transmission line.",
-    "See the section \"Investigation of Transmission Wave Shape/Noise.\""
+    "Refer to the following page(s). [8-4 Checking Transmission Waveform and for Electrical Noise Interference]"
    ],
-   "page": 185,
-   "pageLabel": "chapter 7 - 46",
+   "page": 224,
+   "pageLabel": "chapter 7 - 49",
    "section": "7-8-3"
   },
   {
@@ -1566,15 +1753,15 @@
    "name": "Polarity setting error",
    "meaning": "The error detected when transmission processor cannot distinguish the polarities of the M-NET transmission line. Detail code 001: Detection of polarity setting error in centralized control system Detail code 002: Detection of polarity setting error in indoor unit system",
    "causes": [
-    "No voltage is applied to the M-NET transmission line that AG-150A/GB-50ADA/PAC-YG50ECA/BACHD150 are connected to.",
-    "M-NET transmission line to which AG-150A/GB50ADA/PAC-YG50ECA/BAC-HD150 are connected is short-circuited.",
+    "No voltage is applied to the M-NET transmission line that AE-200E/AG-150A/GB-50ADA/PACYG50ECA/BAC-HD150 are connected to.",
+    "M-NET transmission line to which AE-200E/AG150A/GB-50ADA/PAC-YG50ECA/BAC-HD150 are connected is short-circuited.",
     "When two or more power supplies are connected to the M-NET"
    ],
    "checks": [
-    "Check if power is supplied to the M-NET transmission line of the AG-150A/GB-50ADA/PAC-YG50ECA/BACHD150, and correct any problem found."
+    "Check if power is supplied to the M-NET transmission line of the AE-200E/AG-150A/GB-50ADA/PACYG50ECA/BAC-HD150, and correct any problem found."
    ],
-   "page": 186,
-   "pageLabel": "chapter 7 - 47",
+   "page": 224,
+   "pageLabel": "chapter 7 - 49",
    "section": "7-8-4"
   },
   {
@@ -1587,8 +1774,8 @@
    "meaning": "Although \"0\" was surely transmitted by the transmission processor, \"1\" is displayed on the transmission line. Detail code 001: Transmission processor hardware error in centralized control system Detail code 002: Transmission processor hardware error in indoor unit system The address/attribute appeared on the display on the remote controller indicates the controller where an error occurred.",
    "causes": [],
    "checks": [],
-   "page": 187,
-   "pageLabel": "chapter 7 - 48",
+   "page": 225,
+   "pageLabel": "chapter 7 - 50",
    "section": "7-8-5",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1606,10 +1793,10 @@
    ],
    "checks": [
     "Check the transmission wave shape and noise on the transmission line.",
-    "See the section \"Investigation of Transmission Wave Shape/Noise.\" → No noise indicates that the error source controller is a failure. → If noise exists, investigate the noise."
+    "Refer to the following page(s). [8-4 Checking Transmission Waveform and for Electrical Noise Interference] → No noise indicates that the error source controller is a failure. → If noise exists, investigate the noise."
    ],
-   "page": 188,
-   "pageLabel": "chapter 7 - 49",
+   "page": 226,
+   "pageLabel": "chapter 7 - 51",
    "section": "7-8-6",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1628,8 +1815,8 @@
    "checks": [
     "Turn off the power source of the outdoor and the indoor units.(When the power source is turned off separately, the microcomputer will not be reset, and the error will not be corrected.) → If the same error occurs, the error source controller is a failure."
    ],
-   "page": 188,
-   "pageLabel": "chapter 7 - 49",
+   "page": 226,
+   "pageLabel": "chapter 7 - 51",
    "section": "7-8-7"
   },
   {
@@ -1645,14 +1832,16 @@
     "Contact failure of transmission line of OC or IC",
     "Decrease of transmission line voltage/signal by exceeding acceptable range of transmission wiring. Farthest: 200 m [656ft] or less Remote controller wiring: 10m [32ft] or less",
     "Erroneous sizing of transmission line (Not within the range below). Wire diameter: 1.25mm2 [AWG16] or more",
-    "Outdoor unit control board failure"
+    "Outdoor unit control board failure",
+    "Firmware update error on the outdoor unit"
    ],
    "checks": [
-    "1) Turn off the power source of the outdoor unit, and turn it on again.",
-    "2) If the error is accidental, it will run normally. If not, check the causes (2) - (5)."
+    "1) Check whether Error Code [Er91] is displayed on the service LED on the outdoor unit.",
+    "2) If the code is not displayed, turn off the power to the outdoor unit, and then turn it back on.",
+    "3) If the error is accidental, it will run normally. If not, check the causes (2) - (5). * Skip check item 1) on the outdoor unit whose firmware does not need to be updated."
    ],
-   "page": 189,
-   "pageLabel": "chapter 7 - 50",
+   "page": 227,
+   "pageLabel": "chapter 7 - 52",
    "section": "7-8-8"
   },
   {
@@ -1671,17 +1860,15 @@
     "Indoor unit controller failure",
     "ME remote controller failure",
     "Troubleshooting problems for indoor units (B) Cause",
-    "When the power supply unit for transmiss and the male power supply connector is c female power supply switch connector (CN transmission line for centralized contro",
-    "Disconnection or shutdown of the power s power supply unit for transmission line",
-    "System controller (MELANS) malfunction"
+    "When the power supply unit for trans and the male power supply connector female power supply switch connector transmission line for centralized co",
+    "Disconnection or shutdown of the pow power supply unit for transmission l",
+    "System controller (MELANS) malfuncti"
    ],
    "checks": [
-    "Turn off the outdoor/indoor units for 5 or more minnd turn them on again.",
-    "40) for the 20 V or more: Check (1) on the left. l Less than 20 V: Check (2) on the left.",
-    "2) Check the causes of the error indicated by the error codes listed in items (1) through (3) in the \"Cause\" column."
+    "Turn off the outdoor/indoor units for 5 or more minnd turn them on again."
    ],
-   "page": 190,
-   "pageLabel": "chapter 7 - 51",
+   "page": 228,
+   "pageLabel": "chapter 7 - 53",
    "section": "7-8-9",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1706,8 +1893,8 @@
     "2) If the error is accidental, it will run normally.",
     "If not, check the causes (2) - (6)."
    ],
-   "page": 192,
-   "pageLabel": "chapter 7 - 53",
+   "page": 230,
+   "pageLabel": "chapter 7 - 55",
    "section": "7-8-10"
   },
   {
@@ -1729,8 +1916,8 @@
     "1) Turn off the power source of the outdoor unit for 5 minutes or more, and turn it on again.",
     "2) If not, check the causes (2) - (5)."
    ],
-   "page": 193,
-   "pageLabel": "chapter 7 - 54",
+   "page": 231,
+   "pageLabel": "chapter 7 - 56",
    "section": "7-8-11"
   },
   {
@@ -1751,8 +1938,8 @@
     "1) Turn off the power source of the outdoor unit for 5 minutes or more, and turn it on again.",
     "If not, check the causes (2) - (4)."
    ],
-   "page": 194,
-   "pageLabel": "chapter 7 - 55",
+   "page": 232,
+   "pageLabel": "chapter 7 - 57",
    "section": "7-8-12",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1790,8 +1977,8 @@
     "When no errors are present Check the causes of the error indicated by the error codes listed in items (5) through (7) in the \"Cause\" column.",
     "Check the causes of the error indicated by the error codes listed in items (1) through (3) in the \"Cause\" column."
    ],
-   "page": 195,
-   "pageLabel": "chapter 7 - 56",
+   "page": 233,
+   "pageLabel": "chapter 7 - 58",
    "section": "7-8-13",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1820,8 +2007,8 @@
     "5) Turn off the dip switch (SW5-2) on the outdoor unit control board.",
     "6) Turn on the power source of the outdoor unit."
    ],
-   "page": 196,
-   "pageLabel": "chapter 7 - 57",
+   "page": 234,
+   "pageLabel": "chapter 7 - 59",
    "section": "7-8-14",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1835,13 +2022,13 @@
    "meaning": "When no response command is returned although acknowledgement (ACK) is received after transmission, an error is detected. When the data is transmitted 10 times in a row with 3 seconds interval, an error is detected on the transmission side. The address/attribute appeared on the display on the remote controller indicates the controller where an error occurred.",
    "causes": [],
    "checks": [
-    "1) When an error occurs during commissioning, turn off the power sources for the outdoor unit, indoor unit, and LOSSNAY for 5 or more minutes, and then turn them on again.  When they return to normal operation, the cause of the error is the transmission line work performed with the power on. If an error occurs again, check the cause 2).",
-    "2) Check 3) and 4) above. If the cause is found, correct it.  If no cause is found, check 3).",
+    "1) When an error occurs during commissioning, turn off the power sources for the outdoor unit, indoor unit, and LOSSNAY for 5 or more minutes, and then turn them on again. When they return to normal operation, the cause of the error is the transmission line work performed with the power on. If an error occurs again, check the cause 2).",
+    "2) Check 3) and 4) above. If the cause is found, correct it. If no cause is found, check 3).",
     "3) Check the transmission waveform, and check the transmission line for electrical noise. For details, refer to the following page(s). [8-4 Checking Transmission Waveform and for Electrical Noise Interference]",
     "Noise is the most possible cause of the error \"6608\"."
    ],
-   "page": 197,
-   "pageLabel": "chapter 7 - 58",
+   "page": 235,
+   "pageLabel": "chapter 7 - 60",
    "section": "7-8-15"
   },
   {
@@ -1850,7 +2037,7 @@
     "6831"
    ],
    "kind": "Error",
-   "name": "MA controller signal reception error (No signal reception)",
+   "name": "MA remote controller signal reception error (No signal reception)",
    "meaning": "Communication between the MA remote controller and the indoor unit is not done properly. No proper data has been received for 3 minutes.",
    "causes": [],
    "checks": [
@@ -1859,8 +2046,8 @@
     "[6832, 6833, ERC]: Due to noise interference <Go to 6)> ) Check the transmission waveform, and check the MA remote controller line for electrical noise. For details, refer to the following page(s). [8-4 Checking Transmission Waveform and for Electrical Noise Interference] ) When no problems are found with items 1) through 6), replace the indoor unit board or the MA remote controller.",
     "The following status can be confirmed on LED1 and 2 on the indoor unit board. If LED1 is lit, the main power source of the indoor unit is turned on. If LED2 is lit, the MA remote controller line is being powered."
    ],
-   "page": 198,
-   "pageLabel": "chapter 7 - 59",
+   "page": 236,
+   "pageLabel": "chapter 7 - 61",
    "section": "7-8-16"
   },
   {
@@ -1870,7 +2057,7 @@
    ],
    "kind": "Error",
    "name": "MA remote controller signal transmission error (Synchronization error)",
-   "meaning": "MA remote controller and the indoor unit is not done properly. Failure to detect opening in the transmission path and unable to send signals Indoor unit: 3 minutes Remote controller: 6 seconds",
+   "meaning": "MA remote controller and the indoor unit is not done properly. Failure to detect opening in the transmission path and unable to send signals ∗Indoor unit: 3 minutes ∗Remote controller: 6 seconds",
    "causes": [],
    "checks": [
     "1) Check for disconnected or loose transmission lines for the indoor units or MA remote controllers.",
@@ -1884,8 +2071,8 @@
     "7) When no problems are found with items 1) through 6), replace the indoor unit board or the MA remote controller.",
     "The following status can be confirmed on LED1 and 2 on the indoor unit board. If LED1 is lit, the main power source of the indoor unit is turned on. If LED2 is lit, the MA remote controller line is being powered."
    ],
-   "page": 199,
-   "pageLabel": "chapter 7 - 60",
+   "page": 237,
+   "pageLabel": "chapter 7 - 62",
    "section": "7-8-17"
   },
   {
@@ -1903,8 +2090,8 @@
     "[6832, 6833, ERC]: Due to noise interference <Go to 6)> ) Check the transmission waveform, and check the MA remote controller line for electrical noise. For details, refer to the following page(s). [8-4 Checking Transmission Waveform and for Electrical Noise Interference] ) When no problems are found with items 1) through 6), replace the indoor unit board or the MA remote controller.",
     "The following status can be confirmed on LED1 and 2 on the indoor unit board. If LED1 is lit, the main power source of the indoor unit is turned on. If LED2 is lit, the MA remote controller line is being powered."
    ],
-   "page": 200,
-   "pageLabel": "chapter 7 - 61",
+   "page": 238,
+   "pageLabel": "chapter 7 - 63",
    "section": "7-8-18"
   },
   {
@@ -1913,7 +2100,7 @@
     "6834"
    ],
    "kind": "Error",
-   "name": "MA controller signal reception error (Start bit detection error)",
+   "name": "MA remote controller signal reception error (Start bit detection error)",
    "meaning": "Communication between the MA remote controller and the indoor unit is not done properly. No proper data has been received for 2 minutes.",
    "causes": [],
    "checks": [
@@ -1928,8 +2115,8 @@
     "7) When no problems are found with items 1) through 6), replace the indoor unit board or the MA remote controller.",
     "The following status can be confirmed on LED1 and 2 on the indoor unit board. If LED1 is lit, the main power source of the indoor unit is turned on If LED2 is lit, the MA remote controller line is being powered."
    ],
-   "page": 201,
-   "pageLabel": "chapter 7 - 62",
+   "page": 239,
+   "pageLabel": "chapter 7 - 64",
    "section": "7-8-19"
   },
   {
@@ -1938,7 +2125,7 @@
     "6840"
    ],
    "kind": "Error",
-   "name": "Indoor/outdoor unit communication error",
+   "name": "Indoor-outdoor communication: Reception error",
    "meaning": "Abnormal if indoor controller board could not receive any signal normally for 6 minutes after turning the power on Abnormal if indoor controller board could not receive any signal normally for 3 minutes. Consider the unit as abnormal under the following condition. When 2 or more indoor units are connected to an outdoor unit, indoor controller board could not receive a signal for 3 minutes from outdoor controller circuit board, a signal which allows outdoor controller circuit board to transmit signals.",
    "causes": [
     "Contact failure, short circuit or miswiring (converse wiring) of indoor/outdoor unit connecting wire.",
@@ -1954,8 +2141,8 @@
     "Turn the power off, and detach fan motor from connector (CNF1, 2). Then turn the power on again. If abnormality is not displayed, replace fan motor. If abnormality is displayed, replace outdoor controller circuit board.",
     "Check the rush current resistor on outdoor power circuit board with tester. If open is detected, replace the power circuit board."
    ],
-   "page": 202,
-   "pageLabel": "chapter 7 - 63",
+   "page": 240,
+   "pageLabel": "chapter 7 - 65",
    "section": "7-8-20",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -1971,16 +2158,17 @@
     "Indoor/outdoor unit connecting wire has contact failure.",
     "Defective communication circuit of outdoor controller circuit board.",
     "Noise has entered power supply.",
-    "Noise has entered indoor/outdoor unit connecting wire. ote: Refer also to the Service Handbook for the indoor units."
+    "Noise has entered indoor/outdoor unit connecting wire."
    ],
    "checks": [
     "Check disconnection or looseness of indoor/ outdoor unit connecting wire.",
     "Turn the power off, and on again to check.",
     "Replace outdoor controller circuit board if abnormality is displayed again."
    ],
-   "page": 202,
-   "pageLabel": "chapter 7 - 63",
-   "section": "7-8-21"
+   "page": 240,
+   "pageLabel": "chapter 7 - 65",
+   "section": "7-8-21",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "6842",
@@ -1988,18 +2176,18 @@
     "6842"
    ],
    "kind": "Error",
-   "name": "A control communication transmission/reception hardware trouble",
+   "name": "Indoor-outdoor communication: Transmission error",
    "meaning": "Indoor/outdoor unit communication error (Transmitting error) Abnormal if \"1\" receiving is detected 30 times continuously though indoor controller board has transmitted \"0\".",
    "causes": [
     "Defective transmitting receiving circuit of indoor controller board",
     "Noise has entered into power supply.",
-    "Noise has entered into outdoor control wire. ote: Refer also to the Service Handbook for the indoor units."
+    "Noise has entered into outdoor control wire."
    ],
    "checks": [
     "Turn the power off, and on again to check. If abnormality generates again, replace indoor"
    ],
-   "page": 203,
-   "pageLabel": "chapter 7 - 64",
+   "page": 241,
+   "pageLabel": "chapter 7 - 66",
    "section": "7-8-22",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2021,20 +2209,20 @@
     "Contact failure of indoor/outdoor unit connecting wire",
     "Defective communication circuit of outdoor controller circuit board",
     "Defective communication circuit of indoor controller board",
-    "Noise has entered into indoor/outdoor unit connecting wire. ote: Refer also to the Service Handbook for the indoor units."
+    "Noise has entered into indoor/outdoor unit connecting wire."
    ],
    "checks": [
     "Check disconnecting or looseness of indoor /outdoor unit connecting wire of all indoor units or outdoor units.",
     "Turn the power off, and on again to check. If abnormality generates again, replace indoor controller board or outdoor controller circuit",
     "Note: other indoor controller board may have defect.",
     "Turn the power off, and detach fan motor from connector (CNF1, 2). Then turn the power on again. If abnormality is not displayed, replace fan motor. If abnormality is displayed, replace outdoor controller circuit board.",
-    "Check the rush current resistor on outdoor power circuit board with tester. If open is detected, replace the power circuit board. for 3 minutes.",
+    "Check the rush current resistor on outdoor power circuit board with tester. If open is detected, replace the power circuit board.",
     "Check disconnection or looseness of indoor/ outdoor unit connecting wire of indoor or outdoor units.",
     "Turn the power off, and on again to check.",
     "Replace indoor controller board or outdoor controller circuit board if abnormality is dis-"
    ],
-   "page": 204,
-   "pageLabel": "chapter 7 - 65",
+   "page": 242,
+   "pageLabel": "chapter 7 - 67",
    "section": "7-8-23",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2050,7 +2238,7 @@
     "Contact failure of indoor/outdoor unit connecting wire",
     "Diameter or length of indoor/outdoor unit connecting wire is out of specified capacity.",
     "2 or more outdoor units have refrigerant address \"0\". (In case of group control)",
-    "Noise has entered into power supply or indoor/outdoor unit connecting wire. ote: Refer also to the Service Handbook for the indoor units. lutions: Codes [7000 - 7999]"
+    "Noise has entered into power supply or indoor/outdoor unit connecting wire. ote: Refer also to the Service Handbook for the indoor units."
    ],
    "checks": [
     "Check disconnection or looseness or polarity of indoor/outdoor unit connecting wire of indoor and outdoor units.",
@@ -2058,9 +2246,10 @@
     "When units are controlled as groups, check the refrigerant address (SW1 (3-6) on the outdoor unit control board settings) for duplicates.",
     "Check the transmission lines for problems."
    ],
-   "page": 205,
-   "pageLabel": "chapter 7 - 66",
-   "section": "7-8-24"
+   "page": 243,
+   "pageLabel": "chapter 7 - 68",
+   "section": "7-8-24",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "7100",
@@ -2072,7 +2261,6 @@
    "meaning": "The model total of indoor units in the system with one outdoor unit exceeds limitations.",
    "causes": [
     "The model total of indoor units in the system with",
-    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly.",
     "The outdoor unit and the auxiliary unit (OS) that is connected to the same system are not properly connected."
    ],
    "checks": [
@@ -2082,8 +2270,8 @@
     "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW53 - 5-8 on the outdoor unit control board).",
     "Confirm that the TB3 on the OC and OS are properly connected."
    ],
-   "page": 206,
-   "pageLabel": "chapter 7 - 67",
+   "page": 244,
+   "pageLabel": "chapter 7 - 69",
    "section": "7-9-1",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2096,16 +2284,15 @@
    "name": "Capacity code setting error",
    "meaning": "Connection of incompatible (wrong capacity code) indoor unit or outdoor unit",
    "causes": [
-    "The model name (capacity code) set by the",
-    "The model selection switches (SW5-3 - 5-8) on the outdoor unit are set incorrectly."
+    "The model name (capacity code) set by the"
    ],
    "checks": [
     "Check the model name (capacity code) of the indoor unit which has the error source address set by the switch (SW2 on indoor unit board).",
     "When the model name set by the switch is different from that of the unit connected, turn off the power source of the outdoor and the indoor units, and change the setting of the capacity code.",
     "Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-3 - 5-8 on the outdoor unit control board)."
    ],
-   "page": 207,
-   "pageLabel": "chapter 7 - 68",
+   "page": 245,
+   "pageLabel": "chapter 7 - 70",
    "section": "7-9-2",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2130,8 +2317,8 @@
     "3) Check whether the transmission line for the terminal block for centralized control (TB7) is not connected to the terminal block for the indoor/outdoor transmission line (TB3).",
     "4) Check the setting for the model selection switch on the outdoor unit (Dipswitches SW5-7 on the outdoor"
    ],
-   "page": 208,
-   "pageLabel": "chapter 7 - 69",
+   "page": 246,
+   "pageLabel": "chapter 7 - 71",
    "section": "7-9-3",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2147,8 +2334,8 @@
    "checks": [
     "Outdoor unit Erroneous setting of OC unit address Check that the address of OC unit is set to 51The address of outdoor unit is not being set to 51 - 100. 100. Reset the address if it stays out of the range, while shutting the power source off."
    ],
-   "page": 209,
-   "pageLabel": "chapter 7 - 70",
+   "page": 247,
+   "pageLabel": "chapter 7 - 72",
    "section": "7-9-4"
   },
   {
@@ -2158,11 +2345,14 @@
    ],
    "kind": "Error",
    "name": "Attribute setting error",
-   "meaning": "Error source Cause Check method and remedy",
+   "meaning": "",
    "causes": [],
-   "checks": [],
-   "page": 209,
-   "pageLabel": "chapter 7 - 70",
+   "checks": [
+    "- A remote controller for use with indoor To operate the OA processing unit directly via a reunits, such as the MA remote controller, is mote controller for use with indoor units, such as the connected to the OA processing unit whose MA remote controller, set the DIP SW 3-1 on the OA attribute is FU.",
+    "Operation Method SW3-1 Interlocked operation with the indoor unit OFF Direct operation via the ON MA remote controller"
+   ],
+   "page": 247,
+   "pageLabel": "chapter 7 - 72",
    "section": "7-9-5",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2187,8 +2377,8 @@
     "2) Confirm that the TB3 on the OC and OS are properly connected.",
     "3) Check the model selection switch on the outdoor unit (Dipswitch SW5-7 on the control"
    ],
-   "page": 210,
-   "pageLabel": "chapter 7 - 71",
+   "page": 248,
+   "pageLabel": "chapter 7 - 73",
    "section": "7-9-6",
    "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
@@ -2205,8 +2395,8 @@
     "The remote controller without the temperature Replace the remote controller with the one sensor (the wireless remote controller or the with built-in temperature sensor.",
     "ME compact remote controller (mounted type)) is used and the remote controller sensor for the indoor unit is specified. (SW1-1 is ON.)"
    ],
-   "page": 210,
-   "pageLabel": "chapter 7 - 71",
+   "page": 248,
+   "pageLabel": "chapter 7 - 73",
    "section": "7-9-7"
   },
   {
@@ -2219,32 +2409,39 @@
    "meaning": "",
    "causes": [
     "Wiring fault",
-    "Loose connectors, short-cir- 1 cuit, contact failure",
+    "Loose connectors, short-cir-",
     "Incompatible control board and INV board (replacement with a wrong circuit board)",
     "DIP SW setting error on the control board"
    ],
    "checks": [
     "(Detail code 15)",
-    ") Check the connector CNTYP5 on the control board for proper connection.",
+    "Check the connector CNTYP5 on the control board for proper connection.",
     "2) Check the connector CNTYP4 on the control board for proper connection. (Detail code 14)",
-    "1) Check the connector CNTYP4 on the control board for proper connection.",
-    "2) Check the settings of SW5-3 through SW5-6 on the control board. (Detail code 12)",
-    "1) Check the connector CNTYP2 on the control board for proper connection.",
+    "1) Check the settings of SW5-3 through SW5-6 on the control board.",
+    "2) Check the connector CNTYP4 on the control board for proper connection. (Detail code 12)",
+    "1) Check the settings of SW5-3 through SW5-6 on the control board.",
+    "2) Check the connector CNTYP2 on the control board for proper connection.",
+    "3) Check the connector CNTYP5 on the control board for proper connection.",
+    "4) Check the connector CNTYP on the INV board for proper connection. (Detail code 16)",
+    "1) Check the settings of SW5-3 through SW5-6 on the control board.",
     "2) Check the connector CNTYP5 on the control board for proper connection.",
-    "3) Check the settings of SW5-3 through SW5-6 on the control board. (Detail code 16)",
-    "1) Check the connector CNTYP on the INV board for proper connection.",
-    "2) Check the connector CNTYP5 on the control board for proper connection.",
-    "3) Check the settings of SW5-3 through SW5-6 on the control board.",
+    "3) Check the connector CNTYP2 on the control board for proper connection.",
     "4) Check the wiring between the control board and INV board.",
-    "Refer to the following page(s). [7-2-1 Error Code [0403]] (Detail code 0, 1, 5, 6)",
+    "Refer to the following page(s). [7-2-1 Error Code [0403]]",
+    "5) Check the connector CNTYP on the INV board for proper connection. (Detail codes 56, 66)",
+    "1) Check the settings of SW5-3 through SW5-6 on the control board.",
+    "2) Check the wiring between the control board and the Fan INV board.",
+    "Refer to the following page(s). [7-2-1 Error Code [0403]]",
+    "3) Make sure the FAN INV board has been properly replaced. (Detail code 0, 1, 5, 6)",
     "1) Check the wiring between the control board and INV board.",
     "Refer to the following page(s). [7-2-1 Error Code [0403]]",
     "2) Check the settings of SW5-3 through SW5-6 on the control board.",
     "3) Check the connector CNTYP5 on the control board for proper connection. (Detail code Miscellaneous) *If a set-model-name identification error occurs, check the detail code on the unit on which the error occurred. The detail code that appears on other units will be different from the ones shown above."
    ],
-   "page": 211,
-   "pageLabel": "chapter 7 - 72",
-   "section": "7-9-8"
+   "page": 249,
+   "pageLabel": "chapter 7 - 74",
+   "section": "7-9-8",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "7117",
@@ -2256,27 +2453,33 @@
    "meaning": "",
    "causes": [
     "Wiring fault",
-    "Loose connectors, short-circuit, contact failure"
+    "Loose connectors, short-circuit, con-"
    ],
    "checks": [
     "(Detail code 15)",
-    "1) Check the connector CNTYP5 on the control board for proper connection. (Detail code 14)",
+    "Check the connector CNTYP5 on the control board for proper connection. (Detail code 14)",
     "1) Check the connector CNTYP4 on the control board for proper connection. (Detail code 12)",
     "1) Check the connector CNTYP2 on the control board for proper connection.",
-    "2) Check the connector CNTYP5 on the control board for proper connection. (Detail code 16)",
-    "1) Check the connector CNTYP on the INV board for proper connection.",
     "2) Check the connector CNTYP5 on the control board for proper connection.",
+    "3) Check the connector CNTYP on the INV board for proper connection. (Detail code 16)",
+    "1) Check the connector CNTYP5 on the control board for proper connection.",
+    "2) Check the connector CNTYP2 on the control board for proper connection.",
     "3) Check the wiring between the control board and INV board.",
-    "Refer to the following page(s). [7-2-1 Error Code [0403]] (Detail code 0, 1, 5, 6)",
+    "Refer to the following page(s). [7-2-1 Error Code [0403]]",
+    "4) Check the connector CNTYP on the INV board for proper connection. (Detail codes 56, 66)",
+    "1) Check the wiring between the control board and the Fan INV board.",
+    "Refer to the following page(s). [7-2-1 Error Code [0403]]",
+    "2) Make sure the FAN INV board has been properly replaced. (Detail code 0, 1, 5, 6)",
     "1) Check the wiring between the control board and INV board.",
     "Refer to the following page(s). [7-2-1 Error Code [0403]]",
     "2) Check the settings of SW5-3 through SW5-6 on the control board.",
     "3) Check the connector CNTYP5 on the control board for proper connection. (Detail code Miscellaneous) *If a set-model-name identification error occurs, check the detail code on the unit on which the error occurred.",
     "The detail code that appears on other units will be different from the ones shown above."
    ],
-   "page": 212,
-   "pageLabel": "chapter 7 - 73",
-   "section": "7-9-9"
+   "page": 250,
+   "pageLabel": "chapter 7 - 75",
+   "section": "7-9-9",
+   "note": "Part of this code's check table or flowchart is not shown here. Open the cited page for the full steps."
   },
   {
    "code": "7130",
@@ -2285,14 +2488,19 @@
    ],
    "kind": "Error",
    "name": "Incompatible unit combination",
-   "meaning": "The check code will appear when the indoor units with different refrigerant systems are connected.",
-   "causes": [],
-   "checks": [
-    "Outdoor unit The connected indoor unit is for use with R22 Check the connected indoor unit model. or R407C. Incorrect type of indoor units are Check whether the connecting adapter for connected. M-NET is not connected to the indoor unit.",
-    "The M-NET connection adapter is connected (Connect the M-NET adapter to the centralto the indoor unit system in a system in which ized control system.) the Slim Model (A control) of units are connected to the M-NET."
+   "meaning": "The check code will appear when the indoor units with different refrigerant systems are connected or when the combination of the outdoor units is not as per [2-1 System Configurations].",
+   "causes": [
+    "Indoor units for use with different refrigerant systems The connected indoor unit is for use with R22 or R407C. Incorrect type of indoor units are connected. The M-NET connection adapter is connected to the indoor unit system in a system in which the Slim Model (A control) of units are connected to the M-NET.",
+    "Combination of outdoor units The outdoor unit (OC) is EP216 or EP240. The combination of the outdoor units is not as per [2-1 System Configurations]. In addition, the connected outdoor units cannot mix old and new model names."
    ],
-   "page": 213,
-   "pageLabel": "chapter 7 - 74",
+   "checks": [
+    "1) Check the connected indoor unit model.",
+    "Check whether the connecting adapter for M-NET is not connected to the indoor unit. (Connect the M-NET adapter to the centralized control system.)",
+    "2) Check the model name of the outdoor units (OC) and (OS).",
+    "Check whether the combination of the outdoor units is as per [2-1 System Configurations]."
+   ],
+   "page": 251,
+   "pageLabel": "chapter 7 - 76",
    "section": "7-9-10"
   }
  ]
