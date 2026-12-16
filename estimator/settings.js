@@ -177,26 +177,23 @@ var ESTIMATOR_SETTINGS = {
     equipmentPercent: 35
   },
 
-  /* Refrigerant gases. markupPercent is on the $/lb the tech enters.
-     Only R-410A at 200% is confirmed. Every other gas defaults to
-     200% until the branch confirms a different markup. Change one
-     gas here without touching the page.
+  /* Refrigerant gases. The default cost multiplier follows the selected
+     price book's parts markup sheet, using COST PER POUND as the unit
+     cost (same tiers as parts). Gas markupPercent below is unused for
+     the default; the tech can still override the multiplier per line.
      defaultUnitCost prefills $/lb when that gas is chosen. null means
-     the cost box starts blank so the tech enters the actual cost.
-     The old BuildOps example used R-410A at $10/lb. Leave this null
-     unless you want that cost filled in automatically. */
-  refrigerantDefaultMarkupPercent: 200,
+     the cost box starts blank so the tech enters the actual cost. */
   refrigerants: [
-    { id: "r454b", label: "R-454B", markupPercent: 200, defaultUnitCost: null },
-    { id: "r32", label: "R-32", markupPercent: 200, defaultUnitCost: null },
-    { id: "r410a", label: "R-410A", markupPercent: 200, defaultUnitCost: null },
-    { id: "r22", label: "R-22", markupPercent: 200, defaultUnitCost: null },
-    { id: "r407c", label: "R-407C", markupPercent: 200, defaultUnitCost: null },
-    { id: "r404a", label: "R-404A", markupPercent: 200, defaultUnitCost: null },
-    { id: "r134a", label: "R-134a", markupPercent: 200, defaultUnitCost: null },
-    { id: "r448a", label: "R-448A", markupPercent: 200, defaultUnitCost: null },
-    { id: "r449a", label: "R-449A", markupPercent: 200, defaultUnitCost: null },
-    { id: "other", label: "Other", markupPercent: 200, defaultUnitCost: null }
+    { id: "r454b", label: "R-454B", defaultUnitCost: null },
+    { id: "r32", label: "R-32", defaultUnitCost: null },
+    { id: "r410a", label: "R-410A", defaultUnitCost: null },
+    { id: "r22", label: "R-22", defaultUnitCost: null },
+    { id: "r407c", label: "R-407C", defaultUnitCost: null },
+    { id: "r404a", label: "R-404A", defaultUnitCost: null },
+    { id: "r134a", label: "R-134a", defaultUnitCost: null },
+    { id: "r448a", label: "R-448A", defaultUnitCost: null },
+    { id: "r449a", label: "R-449A", defaultUnitCost: null },
+    { id: "other", label: "Other", defaultUnitCost: null }
   ],
 
   /* When a replacement quote has at least one Vendor quote line, the

@@ -101,8 +101,21 @@
     return mark.equipmentPercent != null ? Number(mark.equipmentPercent) : 35;
   }
 
-  function defaultRefrigerantMarkup(gas) {
-    return gasMarkup(gas);
+  /* Refrigerant default markup uses the parts sheet on $/lb unit cost. */
+  function refrigerantDefaultMarkup(book, unitCostRaw) {
+    if (!String(unitCostRaw == null ? "" : unitCostRaw).trim()) return null;
+    return partsMarkup(bookById(book && book.id ? book.id : book), parseCostCents(unitCostRaw));
+  }
+
+  function refrigerantMarkupPercent(item, book) {
+    var defPct = refrigerantDefaultMarkup(book, item && item.unitCost);
+    if (item && item.markupOverride) {
+      if (item.markupPercent != null && item.markupPercent !== "" && isFinite(Number(item.markupPercent))) {
+        return Number(item.markupPercent);
+      }
+    }
+    if (defPct != null) return defPct;
+    return partsMarkup(bookById(book && book.id ? book.id : book), 0);
   }
 
   function floorMarginForMode(mode, opts) {
@@ -537,12 +550,6 @@
     return null;
   }
 
-  function gasMarkup(gas) {
-    if (gas && gas.markupPercent != null && isFinite(Number(gas.markupPercent))) return Number(gas.markupPercent);
-    if (SETTINGS.refrigerantDefaultMarkupPercent != null) return Number(SETTINGS.refrigerantDefaultMarkupPercent);
-    return 200;
-  }
-
   function typeMarkup(type) {
     if (!type) return 0;
     if (type.markupPercent != null && isFinite(Number(type.markupPercent))) return Number(type.markupPercent);
@@ -697,11 +704,8 @@
     if (type.kind === "refrigerant") {
       var qty = parseQty(item.qty, 0);
       if (qty <= 0 || !String(item.unitCost || "").trim()) return;
-      var gas = gasById(item.gas);
-      var defPct = gasMarkup(gas);
-      var pct = item.markupPercent;
-      if (pct == null || pct === "" || !isFinite(Number(pct))) pct = defPct;
-      else pct = Number(pct);
+      var defPct = refrigerantDefaultMarkup(book, item.unitCost);
+      var pct = refrigerantMarkupPercent(item, book);
       var unit = parseCostCents(item.unitCost);
       var unitSell = applyMarkupCents(unit, pct);
       var cost = extendCents(unit, qty);
@@ -765,8 +769,8 @@
           continue;
         }
         if (line.role === "refrigerant") {
-          defRef = line.defaultMarkupPercent != null ? Number(line.defaultMarkupPercent) : Number(SETTINGS.refrigerantDefaultMarkupPercent || 200);
-          if (line.markupPercent != null && Number(line.markupPercent) + 1e-9 < defRef) {
+          defRef = line.defaultMarkupPercent != null ? Number(line.defaultMarkupPercent) : null;
+          if (defRef != null && line.markupPercent != null && Number(line.markupPercent) + 1e-9 < defRef) {
             add("Refrigerant multiplier is below the default " + formatMultiplier(defRef) + " on " + name);
           } else if (h != null && h < floor) {
             add("Refrigerant on " + name + " is under the " + formatPercent(floorPct) + " floor");
@@ -1063,14 +1067,17 @@
       vendorName: "",
       quoteNumber: "",
       markupPercent: "",
-      multiplier: ""
+      multiplier: "",
+      markupOverride: false
     };
     if (type.kind === "refrigerant") {
-      var defM = gasMarkup(firstGas);
-      item.markupPercent = defM;
-      item.multiplier = formatMultiplier(defM).replace(/x$/, "");
       if (firstGas && firstGas.defaultUnitCost != null) {
         item.unitCost = moneyField(firstGas.defaultUnitCost);
+        var defM = refrigerantDefaultMarkup(bookById(state && state.priceBookId), item.unitCost);
+        if (defM != null) {
+          item.markupPercent = defM;
+          item.multiplier = formatMultiplier(defM).replace(/x$/, "");
+        }
       }
     }
     if (type.kind === "lump" || type.kind === "described-lump") {
@@ -1198,7 +1205,8 @@
         vendorName: str(src.vendorName),
         quoteNumber: str(src.quoteNumber),
         markupPercent: src.markupPercent === "" || src.markupPercent == null ? "" : Number(src.markupPercent),
-        multiplier: str(src.multiplier)
+        multiplier: str(src.multiplier),
+        markupOverride: !!src.markupOverride
       });
     }
     return out;
@@ -1343,10 +1351,23 @@
         gasOther: fieldOf(card, "gasOther"),
         vendorName: fieldOf(card, "vendorName"),
         quoteNumber: fieldOf(card, "quoteNumber"),
-        multiplier: fieldOf(card, "multiplier")
+        multiplier: fieldOf(card, "multiplier"),
+        markupOverride: false
       };
       if (type.kind === "refrigerant") {
-        extra.markupPercent = parseMultiplierToMarkup(extra.multiplier, gasMarkup(gasById(extra.gas)));
+        var book = bookById(state && state.priceBookId);
+        var defPct = refrigerantDefaultMarkup(book, extra.unitCost);
+        var fallback = defPct != null ? defPct : partsMarkup(book, 0);
+        extra.markupOverride = card.getAttribute("data-markup-override") === "1";
+        if (extra.markupOverride) {
+          extra.markupPercent = parseMultiplierToMarkup(extra.multiplier, fallback);
+        } else if (defPct != null) {
+          extra.markupPercent = defPct;
+          extra.multiplier = formatMultiplier(defPct).replace(/x$/, "");
+        } else {
+          extra.markupPercent = "";
+          extra.multiplier = "";
+        }
       } else {
         extra.markupPercent = "";
       }
@@ -1363,11 +1384,8 @@
       return "Vendor total " + formatMoney(parseCostCents(item.cost)) + " \u00b7 priced with the job to a margin tier";
     }
     if (type.kind === "refrigerant") {
-      var gas = gasById(item.gas);
-      var pct = item.markupPercent;
-      if (pct == null || pct === "" || !isFinite(Number(pct))) pct = gasMarkup(gas);
-      else pct = Number(pct);
-      if (!String(item.unitCost || "").trim()) return formatMultiplier(pct) + " \u00b7 enter $/lb";
+      var pct = refrigerantMarkupPercent(item, book);
+      if (!String(item.unitCost || "").trim()) return "Enter $/lb for the parts cost multiplier";
       var unit = parseCostCents(item.unitCost);
       var unitSell = applyMarkupCents(unit, pct);
       var qty = parseQty(item.qty, 0);
@@ -1395,6 +1413,7 @@
     card.className = "card extra";
     card.setAttribute("data-uid", item.uid);
     card.setAttribute("data-type", type.id);
+    if (type.kind === "refrigerant" && item.markupOverride) card.setAttribute("data-markup-override", "1");
     var head = document.createElement("div");
     head.className = "extra-head";
     var title = document.createElement("h2");
@@ -1443,11 +1462,20 @@
       split.appendChild(labelWrap("Pounds", fieldInput("qty", item.qty, "decimal", "0")));
       split.appendChild(labelWrap("Cost $/lb", fieldInput("unitCost", item.unitCost, "decimal", "0.00")));
       card.appendChild(split);
-      var defGas = gasById(gasSel.value);
-      var defPct = item.markupPercent;
-      if (defPct == null || defPct === "" || !isFinite(Number(defPct))) defPct = gasMarkup(defGas);
-      var multRef = item.multiplier || formatMultiplier(defPct).replace(/x$/, "");
-      card.appendChild(labelWrap("Cost multiplier", fieldInput("multiplier", multRef, "decimal", "3")));
+      var liveBook = bookById(state && state.priceBookId);
+      var liveDef = refrigerantDefaultMarkup(liveBook, item.unitCost);
+      var showPct = item.markupOverride && item.markupPercent != null && item.markupPercent !== "" && isFinite(Number(item.markupPercent))
+        ? Number(item.markupPercent)
+        : liveDef;
+      var multRef = "";
+      if (showPct != null) {
+        multRef = item.markupOverride && String(item.multiplier || "").trim()
+          ? String(item.multiplier).replace(/x$/i, "")
+          : formatMultiplier(showPct).replace(/x$/, "");
+      } else if (item.markupOverride && String(item.multiplier || "").trim()) {
+        multRef = String(item.multiplier).replace(/x$/i, "");
+      }
+      card.appendChild(labelWrap("Cost multiplier", fieldInput("multiplier", multRef, "decimal", "3.13")));
     } else if (type.kind === "material") {
       var desc = fieldInput("description", item.description, null, "Material");
       desc.spellcheck = true;
@@ -1470,7 +1498,10 @@
     if (type.kind === "vendor-quote") {
       hint.textContent = "No per-part markup. The whole job is priced to a margin target by job size.";
     } else if (type.kind === "refrigerant") {
-      hint.textContent = "Default " + formatMultiplier(SETTINGS.refrigerantDefaultMarkupPercent || 200) + ". Change it for this line.";
+      var hintDef = refrigerantDefaultMarkup(bookById(state && state.priceBookId), item.unitCost);
+      hint.textContent = hintDef != null
+        ? "Default " + formatMultiplier(hintDef) + " from the parts sheet for this $/lb. Change it for this line."
+        : "Default follows the parts cost multiplier for the $/lb. Change it for this line.";
     } else if (type.kind === "material") {
       hint.textContent = "Uses the price book cost multiplier.";
     } else {
@@ -1497,13 +1528,46 @@
     if (!box) return;
     var cards = box.querySelectorAll(".extra");
     var rows = state.replacement.extras || [];
-    var i, preview, other;
+    var i, preview, other, type, multInput, hint, defPct, multStr;
     for (i = 0; i < cards.length && i < rows.length; i++) {
+      type = extraTypeById(rows[i].type);
+      if (type && type.kind === "refrigerant") {
+        cards[i].setAttribute("data-markup-override", rows[i].markupOverride ? "1" : "0");
+        if (!rows[i].markupOverride) {
+          defPct = refrigerantDefaultMarkup(book, rows[i].unitCost);
+          multInput = cards[i].querySelector('[data-field="multiplier"]');
+          if (defPct != null) {
+            multStr = formatMultiplier(defPct).replace(/x$/, "");
+            rows[i].markupPercent = defPct;
+            rows[i].multiplier = multStr;
+            if (multInput) multInput.value = multStr;
+          } else {
+            rows[i].markupPercent = "";
+            rows[i].multiplier = "";
+            if (multInput) multInput.value = "";
+          }
+        }
+        hint = cards[i].querySelector(".hint");
+        if (hint) {
+          defPct = refrigerantDefaultMarkup(book, rows[i].unitCost);
+          hint.textContent = defPct != null
+            ? "Default " + formatMultiplier(defPct) + " from the parts sheet for this $/lb. Change it for this line."
+            : "Default follows the parts cost multiplier for the $/lb. Change it for this line.";
+        }
+      }
       preview = cards[i].querySelector(".preview");
       if (preview) preview.textContent = extraPreview(rows[i], book);
       other = cards[i].querySelector(".other-gas");
       if (other) other.hidden = rows[i].gas !== "other";
     }
+  }
+
+  function markRefrigerantMultiplierOverride(target) {
+    if (!target || target.getAttribute("data-field") !== "multiplier") return;
+    var card = target.closest ? target.closest(".extra") : null;
+    if (!card) return;
+    var type = extraTypeById(card.getAttribute("data-type"));
+    if (type && type.kind === "refrigerant") card.setAttribute("data-markup-override", "1");
   }
 
   function buildExtraMenu() {
@@ -2336,12 +2400,14 @@
     paint();
     var form = byId("estimator");
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("input", function () {
+    form.addEventListener("input", function (e) {
+      markRefrigerantMultiplierOverride(e && e.target);
       syncFromDom();
       persist();
       paint();
     });
-    form.addEventListener("change", function () {
+    form.addEventListener("change", function (e) {
+      markRefrigerantMultiplierOverride(e && e.target);
       syncFromDom();
       persist();
       paint();
@@ -2366,6 +2432,7 @@
     formatMultiplier: formatMultiplier,
     parseMultiplierToMarkup: parseMultiplierToMarkup,
     formatHours: formatHours,
+    refrigerantDefaultMarkup: refrigerantDefaultMarkup,
     blankState: blankState,
     quoteFromState: quoteFromState,
     emailFromState: emailFromState,
