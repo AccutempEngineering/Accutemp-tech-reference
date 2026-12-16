@@ -13,7 +13,7 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "cards.
   "faultcodes/data/honeywell-s8610u.js", "faultcodes/data/honeywell-s8600.js", "faultcodes/data/honeywell-sv9510.js",
   "faultcodes/data/honeywell-s9200u.js",
   "faultcodes/data/mitsubishi-citymulti-y.js", "faultcodes/data/mitsubishi-citymulti-r2.js",
-  "faultcodes/data/carrier-systemvu-lc.js"];
+  "faultcodes/data/carrier-systemvu-lc.js", "faultcodes/data/lennox-prodigy-m3.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
 var TOOL_PAGES = ["serial", "recwriter", "faultcodes"];
 var TIMEOUT_MS = 5000;

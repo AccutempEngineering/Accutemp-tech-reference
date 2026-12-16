@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "carrier-systemvu-lc"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 10, "10 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 11, "11 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -148,6 +148,16 @@ var r9 = L.lookup("carrier-systemvu-lc", "F999"); check(!r9.ok && r9.message ===
 [["48LC*06A2A5", "carrier-systemvu-lc"], ["50LCQM07", "carrier-systemvu-lc"]].forEach(function (t) {
   var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
+
+// Lennox Prodigy 2.0 (M3): Setup Guide 507241-07, Table 15 (PDF pages 38-47)
+e = has("lennox-prodigy-m3", "5", "5", "Alarm", "BLOWER S52", 38);
+check(e && e.checks.indexOf("Check blower operation.") !== -1 && /service relay/.test(e.note), "Prodigy 5 check and service relay mark match p38");
+e = has("lennox-prodigy-m3", "12", "12", "Alarm", "COMP 1 HIGH PRESS S4 OR HI TEMP S5", 38);
+check(e && e.checks[0] === "Check charge, fans and coil.", "Prodigy 12 first check matches p38");
+has("lennox-prodigy-m3", "140", "140", "Alarm", "ADVANCED AIRFLOW CFM UNATTAINABLE TARGET TOO LOW", 44);
+has("lennox-prodigy-m3", "80", "80", "Alarm", "ADD ON BOARD COMMUNICATION PROBLEM", 42);
+check(L.families().filter(function (x) { return x.id === "lennox-prodigy-m3"; })[0].entries.length === 131, "Prodigy has all 131 Table 15 codes");
+var r10 = L.lookup("lennox-prodigy-m3", "2"); check(!r10.ok && r10.message === NL, "Prodigy reserved code 2 says not in the library");
 
 // Not loaded: never guess
 [["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {
