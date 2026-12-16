@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#14324f">
+<title>Fault Codes</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.swrap { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
+.shead { background: #14324f; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sbox { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 12px; margin: 12px 0; }
+.sbox label { display: block; font-weight: 600; margin: 8px 0 4px; }
+.sbox select, .sbox input { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid #9aa7b3; border-radius: 8px; background: #fff; box-sizing: border-box; }
+.sbox button { margin-top: 12px; width: 100%; font: inherit; font-size: 16px; font-weight: 700; padding: 11px; border: 0; border-radius: 8px; background: #14324f; color: #fff; }
+.sout { margin-top: 12px; }
+.bad { background: #fdecea; border: 1px solid #e0a09a; border-radius: 8px; padding: 8px 10px; }
+.info { background: #eef4fa; border: 1px solid #b9c5d0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+.res { background: #fff; border: 1px solid #c8c8c8; border-left: 5px solid #14324f; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.res h3 { margin: 0 0 4px; font-size: 18px; color: #14324f; }
+.res .kind { display: inline-block; font-size: 12px; font-weight: 700; background: #eef4fa; color: #14324f; border-radius: 10px; padding: 2px 8px; margin-bottom: 6px; }
+.res ol { margin: 4px 0 4px 20px; padding: 0; }
+.res li { margin: 3px 0; }
+.res h4 { margin: 8px 0 2px; font-size: 14px; }
+.brand { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.brand h3 { margin: 0 0 6px; font-size: 16px; color: #14324f; }
+.small { font-size: 13px; color: #444; }
+details summary { cursor: pointer; font-weight: 600; color: #14324f; }
+.codelist { font-size: 13px; columns: 2; margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="shead"><span style="font-weight:600">Fault Codes</span></div>
+<nav class="toollinks" aria-label="Other Accutemp tools" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:#f4f6f8;border-bottom:1px solid #dde3e8;font-size:13px">
+  <a href="../" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Tech Reference</a>
+  <a href="../supplyfinder/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Supply Finder</a>
+  <a href="../estimator/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Pricebook</a>
+  <a href="../serial/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Serial Decoder</a>
+  <a href="../recwriter/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Rec Writer</a>
+</nav>
+<div class="swrap">
+  <p class="small">Pick the brand and product, then type the code on the display or the number of LED flashes. Every answer comes from the manufacturer document listed with it. Codes that are not loaded are never guessed.</p>
+  <form class="sbox" id="fform" autocomplete="off">
+    <label for="model">Model number (optional)</label>
+    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. CIMR-ZU, ACH580, FC-102">
+    <div class="small" id="modelmsg" role="status" aria-live="polite"></div>
+    <label for="brand">Brand</label>
+    <select id="brand"></select>
+    <label for="family">Product</label>
+    <select id="family"></select>
+    <label for="code">Fault code or LED flashes</label>
+    <input id="code" type="text" list="codelist" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="e.g. oV, GF, 2310, F0007, 7, 6+1">
+    <datalist id="codelist"></datalist>
+    <button type="submit">Look up code</button>
+    <div class="sout" id="sout" role="status" aria-live="polite"></div>
+  </form>
+  <h2 style="font-size:18px;color:#14324f">Loaded products and sources</h2>
+  <div id="families"></div>
+  <p class="small">Phase 1 covers Yaskawa, ABB and Danfoss HVAC drives and common Honeywell ignition controls. More brands will be added later. If a code is not here, check the unit's wiring diagram or label, or call the office.</p>
+</div>
+<script src="data/yaskawa-z1000.js"></script>
+<script src="data/abb-ach580.js"></script>
+<script src="data/danfoss-fc102.js"></script>
+<script src="data/honeywell-s8610u.js"></script>
+<script src="data/honeywell-s8600.js"></script>
+<script src="data/honeywell-sv9510.js"></script>
+<script src="data/honeywell-s9200u.js"></script>
+<script src="lookup.js"></script>
+<script>
+(function () {
+  var L = window.FaultCodes;
+  var brand = document.getElementById("brand");
+  var family = document.getElementById("family");
+  var model = document.getElementById("model");
+  var modelmsg = document.getElementById("modelmsg");
+  var code = document.getElementById("code");
+  var codelist = document.getElementById("codelist");
+  var out = document.getElementById("sout");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function famById(id) { return L.families().filter(function (f) { return f.id === id; })[0]; }
+
+  brand.innerHTML = '<option value="">Choose brand</option>' + L.brands().map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + "</option>"; }).join("");
+  function fillFamilies(keep) {
+    var list = L.families().filter(function (f) { return !brand.value || f.brand === brand.value; });
+    family.innerHTML = '<option value="">Choose product</option>' + list.map(function (f) { return '<option value="' + esc(f.id) + '">' + esc(f.family) + "</option>"; }).join("");
+    if (keep && list.some(function (f) { return f.id === keep; })) family.value = keep;
+    else if (list.length === 1) family.value = list[0].id;
+    fillCodes();
+  }
+  function fillCodes() {
+    var f = famById(family.value);
+    codelist.innerHTML = f ? f.entries.map(function (e) { return '<option value="' + esc(e.code) + '">' + esc(e.kind + ": " + e.name) + "</option>"; }).join("") : "";
+  }
+  function selectFamily(f) {
+    brand.value = f.brand;
+    fillFamilies(f.id);
+    family.value = f.id;
+    fillCodes();
+  }
+  brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; });
+  family.addEventListener("change", function () { fillCodes(); out.innerHTML = ""; });
+  fillFamilies();
+
+  function checkModel() {
+    var r = L.matchModel(model.value);
+    modelmsg.className = "small";
+    if (r.status === "empty") { modelmsg.textContent = ""; return r; }
+    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.family.label + "."; selectFamily(r.family); return r; }
+    modelmsg.textContent = "Model not matched to a loaded product. " + L.NOT_LOADED;
+    return r;
+  }
+  model.addEventListener("change", checkModel);
+  model.addEventListener("input", function () { if (!model.value) modelmsg.textContent = ""; });
+
+  function srcLine(f, e) {
+    return '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a>, page " + esc(e.page) + ".</p>";
+  }
+  function renderEntry(f, e) {
+    var h = '<div class="res"><span class="kind">' + esc(e.kind) + "</span><h3>" + esc(e.code) + ": " + esc(e.name) + "</h3>";
+    if (e.meaning && e.meaning !== e.name) h += "<p>" + esc(e.meaning) + "</p>";
+    if (e.checks && e.checks.length) {
+      h += "<h4>First checks (from the manual)</h4><ol>" + e.checks.slice(0, 3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol>";
+      if (e.checks.length > 3) {
+        h += "<details><summary>More checks from the manual (" + (e.checks.length - 3) + ")</summary><ol start=\"4\">" + e.checks.slice(3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol></details>";
+      }
+    } else {
+      h += '<p class="small">The manual lists no separate check for this code.</p>';
+    }
+    if (e.note) h += '<p class="small">' + esc(e.note) + "</p>";
+    h += srcLine(f, e);
+    h += '<p class="small">Follow lockout/tagout and Accutemp safety rules before opening the unit.</p></div>';
+    return h;
+  }
+
+  document.getElementById("fform").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var mr = model.value ? checkModel() : { status: "empty" };
+    if (mr.status === "none") { out.innerHTML = '<div class="bad">' + esc(L.NOT_LOADED) + "</div>"; return; }
+    if (!family.value) { out.innerHTML = '<div class="bad">Choose the brand and product, or type a model number.</div>'; return; }
+    var r = L.lookup(family.value, code.value);
+    if (!r.ok) { out.innerHTML = '<div class="bad">' + esc(r.message) + "</div>"; return; }
+    var h = "";
+    if (r.entries.length > 1) h += '<div class="info">' + r.entries.length + " entries use this code on this product. Check which one matches what the display or LED is doing.</div>";
+    h += r.entries.map(function (e) { return renderEntry(r.family, e); }).join("");
+    if (r.family.codeNote) h += '<p class="small">' + esc(r.family.codeNote) + "</p>";
+    out.innerHTML = h;
+  });
+
+  document.getElementById("families").innerHTML = L.families().map(function (f) {
+    return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
+      '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
+      "<details><summary>List codes</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details></div>";
+  }).join("");
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("../sw-ref.js", { scope: "../" }).catch(function () {});
+}
+</script>
+</body>
+</html>

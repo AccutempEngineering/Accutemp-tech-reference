@@ -1,0 +1,155 @@
+/* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
+var path = require("path"), fs = require("fs");
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u"].forEach(function (f) { require("./data/" + f + ".js"); });
+var L = require("./lookup.js");
+var fails = 0;
+function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
+var NL = "Not in the library yet. Check the unit's wiring diagram or label, or call the office.";
+
+function one(fam, q) { var r = L.lookup(fam, q); return r.ok ? r.entries : null; }
+function has(fam, q, code, kind, name, page) {
+  var es = one(fam, q);
+  var hit = es && es.filter(function (e) { return e.code === code && (!kind || e.kind === kind); })[0];
+  check(!!hit && hit.name.indexOf(name) !== -1 && hit.page === page, fam + " '" + q + "' -> " + code + " " + (kind || "") + " '" + name + "' p" + page + (hit ? "" : " (got " + (es ? es.map(function (e) { return e.code + "/" + e.kind; }).join(",") : "not loaded") + ")"));
+  return hit;
+}
+
+// Families loaded
+var ids = L.families().map(function (f) { return f.id; });
+check(ids.length === 7, "7 families loaded (" + ids.join(", ") + ")");
+L.families().forEach(function (f) {
+  check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
+  check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
+  var dup = {};
+  f.entries.forEach(function (e) { var k = e.code + "|" + e.kind; dup[k] = (dup[k] || 0) + 1; });
+  check(Object.keys(dup).every(function (k) { return dup[k] === 1; }), f.id + " no duplicate code within the same type");
+});
+
+// Spot checks against the manuals (document, page)
+// Yaskawa Z1000 User Manual TOEP C710616 45B
+var e = has("yaskawa-z1000", "ov", "ov", "Fault", "Overvoltage", 206);
+check(e && e.checks[0] === "Increase the deceleration time (C1-02 and C1-04).", "Yaskawa ov fault first check matches p206");
+check(one("yaskawa-z1000", "oV").length === 2, "Yaskawa ov returns the fault and the minor fault/alarm");
+e = has("yaskawa-z1000", "GF", "GF", "Fault", "Ground Fault", 201);
+check(e && e.checks[0] === "Check the insulation resistance of the motor.", "Yaskawa GF first check matches p201");
+e = has("yaskawa-z1000", "oc", "oC", "Fault", "Overcurrent", 202);
+check(e && e.checks[0] === "Check the insulation resistance.", "Yaskawa oC first check matches p202");
+has("yaskawa-z1000", "PF", "PF", "Fault", "Input Phase Loss", 206);
+has("yaskawa-z1000", "oL1", "oL1", "Fault", "Motor Overload", 204);
+has("yaskawa-z1000", "UL6", "UL6", "Fault", "Motor Underload", 207);
+has("yaskawa-z1000", "bb", "bb", "Minor fault / alarm", "Baseblock", 209);
+has("yaskawa-z1000", "CPF02", "CPF02", "Fault", "A/D Conversion Error", 198);
+has("yaskawa-z1000", "cpf00", "CPF00 / CPF01", "Fault", "Control Circuit Error", 198);
+has("yaskawa-z1000", "EF3", "EF3", "Fault", "External Fault (input terminal S3)", 199);
+has("yaskawa-z1000", "oFA33", "oFA33", "Fault", "Communication Option Card Connection Error (CN5)", 203);
+has("yaskawa-z1000", "ope02", "oPE02", "Operator programming error", "Parameter Range Setting Error", 216);
+e = has("yaskawa-z1000", "End4", "End4", "Auto-tuning error", "Adjusted Slip Calculation Error", 220);
+check(e && e.checks[0] === "Make sure the data entered for Auto-Tuning is correct.", "Yaskawa End4 check matches p220");
+e = has("yaskawa-z1000", "Er-03", "Er-03", "Auto-tuning error", "OFF Button Input", 221);
+check(e && e.checks[0] === "Auto-Tuning did not complete properly. Restart Auto-Tuning.", "Yaskawa Er-03 check matches p221");
+has("yaskawa-z1000", "Uv1", "Uv1", "Fault", "DC Bus Undervoltage", 208);
+
+// ABB ACH580 firmware manual 3AXD50000027537
+e = has("abb-ach580", "2310", "2310", "Fault", "Overcurrent", 319);
+check(e && e.checks[0] === "Check motor load.", "ABB 2310 first check matches p319");
+has("abb-ach580", "a2b1", "A2B1", "Warning", "Overcurrent", 312);
+has("abb-ach580", "2330", "2330", "Fault", "Earth leakage", 319);
+has("abb-ach580", "3130", "3130", "Fault", "Input phase loss", 320);
+has("abb-ach580", "3210", "3210", "Fault", "DC link overvoltage", 320);
+has("abb-ach580", "A3A2", "A3A2", "Warning", "DC link undervoltage", 313);
+e = has("abb-ach580", "A3A1", "A3A1", "Warning", "DC link overvoltage", 313);
+check(e && /brake chopper or resistor\.$/.test(e.checks[0]), "ABB A3A1 check keeps its wrapped ending");
+has("abb-ach580", "FA81", "FA81", "Fault", "Safe torque off 1", 326);
+e = has("abb-ach580", "FA82", "FA82", "Fault", "Safe torque off 2", 326);
+check(e && e.checks[0] === "Check the value of parameter 95.04 Control board supply.", "ABB FA82 checks start with the manual's own check");
+has("abb-ach580", "7121", "7121", "Fault", "Motor stall", 323);
+has("abb-ach580", "64FF", "64FF", "Warning", "Fault reset", 312);
+
+// Danfoss VLT HVAC Drive FC 102 Programming Guide MG11CE02
+e = has("danfoss-fc102", "7", "7", "Warning/Alarm", "DC overvoltage", 216);
+check(e && e.checks[0] === "Connect a brake resistor.", "Danfoss 7 first check matches p216");
+has("danfoss-fc102", "F0007", "7", "Warning/Alarm", "DC overvoltage", 216);
+has("danfoss-fc102", "0007", "7", null, "DC overvoltage", 216);
+has("danfoss-fc102", "14", "14", "Alarm", "Earth (ground) fault", 217);
+has("danfoss-fc102", "16", "16", "Alarm", "Short circuit", 217);
+has("danfoss-fc102", "13", "13", "Warning/Alarm", "Over current", 217);
+has("danfoss-fc102", "29", "29", "Alarm", "Heat Sink temp", 218);
+has("danfoss-fc102", "68", "68", "Alarm", "Safe Stop activated", 221);
+e = has("danfoss-fc102", "38", "38", "Alarm", "Internal fault", 219);
+check(e && e.checks.length === 3 && e.checks[2].indexOf("Serial port") === -1, "Danfoss 38 keeps its 3 checks without the internal fault code table");
+has("danfoss-fc102", "42", "42", null, "Overload of digital output on X30/6 or overload of digital output on X30/7", 220);
+has("danfoss-fc102", "alarm 4", "4", null, "Mains phase loss", 216);
+check(!L.lookup("danfoss-fc102", "35").ok, "Danfoss 35 (summary table only, no description) is not loaded");
+check(!L.lookup("danfoss-fc102", "3").ok, "Danfoss 3 (summary table only) is not loaded");
+
+// Honeywell
+e = has("honeywell-s8610u", "7", "7", "Flash code", "Flame rod shorted to ground", 21);
+check(e && e.checks[0] === "Check flame sense lead wire for damage or shorting.", "S8610U 7 first check matches p21");
+has("honeywell-s8610u", "2", "2", null, "5 minute Retry Delay", 21);
+has("honeywell-s8610u", "5", "5", null, "Damper Error", 21);
+check(!L.lookup("honeywell-s8600", "5").ok, "S8600 continuous retry table has no code 5, so 5 is not loaded there");
+has("honeywell-s8600", "6", "6", null, "Control Internal Error", 12);
+e = has("honeywell-sv9510", "3", "3 Flashes", null, "Airflow proving switch remains open", 14);
+check(e && e.checks.length === 3, "SV9510 3 flashes lists 3 checks");
+has("honeywell-sv9510", "6+1", "6+1 Flashes", "Soft lockout", "Maximum retry count exceeded", 14);
+has("honeywell-sv9510", "61", "6+1 Flashes", "Soft lockout", "Maximum retry count exceeded", 14);
+has("honeywell-sv9510", "6+7", "6+7 Flashes", null, "Valve drive hardware", 15);
+has("honeywell-sv9510", "10", "10", null, "polarity reversed", 15);
+has("honeywell-s9200u", "2+1", "2+1 (red)", null, "maximum number of retries", 21);
+has("honeywell-s9200u", "4+1", "4+1 (red)", null, "Rollout circuit open", 22);
+has("honeywell-s9200u", "5", "5 (red)", null, "Limit switch open", 21);
+check(one("honeywell-s9200u", "heartbeat").length === 2, "S9200U heartbeat shows both the red and amber LED meanings");
+
+// Not loaded: never guess
+[["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {
+  var r = L.lookup(t[0], t[1]);
+  check(!r.ok && r.message === NL, t[0] + " '" + t[1] + "' says not in the library");
+});
+check(!L.lookup("no-such-family", "7").ok, "unknown family says not in the library");
+check(L.NOT_LOADED === NL, "not loaded message is the required wording");
+
+// Model matching
+[["CIMR-ZU4A0011", "yaskawa-z1000"], ["Z1000", "yaskawa-z1000"], ["ACH580-01-12A7-4", "abb-ach580"], ["FC-102P11KT4", "danfoss-fc102"],
+ ["S8610U3009", "honeywell-s8610u"], ["S8610M3009", "honeywell-s8600"], ["SV9510M2528", "honeywell-sv9510"], ["S9200U1000", "honeywell-s9200u"]].forEach(function (t) {
+  var r = L.matchModel(t[0]);
+  check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
+["GA800", "ACH550", "SV9501", "Carrier 48TC", ""].forEach(function (m) {
+  var r = L.matchModel(m);
+  check(m === "" ? r.status === "empty" : r.status === "none" && r.message === NL, "model '" + m + "' is not matched to a loaded product");
+});
+
+// Text rules
+var dir = __dirname;
+var files = fs.readdirSync(dir).filter(function (f) { return /\.(html|js)$/.test(f) && f !== "test.js"; }).map(function (f) { return path.join(dir, f); })
+  .concat(fs.readdirSync(path.join(dir, "data")).map(function (f) { return path.join(dir, "data", f); }));
+var all = files.map(function (f) { return fs.readFileSync(f, "utf8"); }).join("\n");
+check(all.indexOf("\u2014") === -1, "no em dashes in faultcodes text");
+check(!/justin|@accutemp/i.test(all), "no names or emails in faultcodes");
+
+// Pills: Fault Codes only on the root reference page (Justin, Dec 16)
+var root = path.join(dir, "..");
+function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
+check(/href="faultcodes\/"[^>]*>Fault Codes<\/a>/.test(rd("index.html")), "reference has the Fault Codes pill");
+check(!/faultcodes/.test(rd("supplyfinder/index.html")), "supply finder does not have the Fault Codes pill");
+check(!/faultcodes/.test(rd("estimator/index.html")), "Pricebook does not have the Fault Codes pill");
+check(!/faultcodes/.test(rd("serial/index.html")), "serial decoder does not have the Fault Codes pill");
+var fp = rd("faultcodes/index.html");
+check(['href="../"', 'href="../supplyfinder/"', 'href="../estimator/"', 'href="../serial/"', 'href="../recwriter/"'].every(function (h) { return fp.indexOf(h) !== -1; }), "fault codes page links back to the reference, supply finder, Pricebook serial decoder and Rec Writer");
+// Pill order on the reference: Supply Finder, Pricebook, Serial Decoder, Fault Codes
+var order = ["supplyfinder/", "estimator/", "serial/", "faultcodes/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
+check(order.every(function (v, i) { return v > 0 && (i === 0 || v > order[i - 1]); }), "reference pill order is Supply Finder, Pricebook, Serial Decoder, Fault Codes");
+
+check(/href="\.\.\/faultcodes\/"[^>]*>Fault Codes<\/a>/.test(rd("recwriter/index.html")), "Rec Writer links to Fault Codes");
+var order2 = ["supplyfinder/", "estimator/", "serial/", "faultcodes/", "recwriter/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
+check(order2[4] > order2[3], "reference pill order ends with Fault Codes, Rec Writer");
+var sw = rd("sw-ref.js");
+check(/"faultcodes"/.test(sw) && sw.indexOf('"faultcodes/lookup.js"') !== -1, "service worker saves the fault codes page");
+fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(sw.indexOf('"faultcodes/data/' + f + '"') !== -1, "service worker saves faultcodes/data/" + f); });
+check(fp.indexOf('register("../sw-ref.js"') !== -1, "fault codes page registers the reference service worker");
+
+// Data files are registered for the browser
+check(rd("faultcodes/index.html").indexOf("lookup.js") !== -1, "page loads lookup.js");
+
+console.log(fails ? fails + " FAILED" : "ALL PASSED");
+process.exit(fails ? 1 : 0);

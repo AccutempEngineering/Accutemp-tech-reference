@@ -2,14 +2,18 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v4";
+var VERSION = "accutemp-ref-v5";
 var CORE = ["./", "index.html", "app.js", "styles.css", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
   "serial/", "serial/index.html", "serial/serial.js",
-  "recwriter/", "recwriter/index.html", "recwriter/recwriter.js"];
+  "recwriter/", "recwriter/index.html", "recwriter/recwriter.js",
+  "faultcodes/", "faultcodes/index.html", "faultcodes/lookup.js",
+  "faultcodes/data/yaskawa-z1000.js", "faultcodes/data/abb-ach580.js", "faultcodes/data/danfoss-fc102.js",
+  "faultcodes/data/honeywell-s8610u.js", "faultcodes/data/honeywell-s8600.js", "faultcodes/data/honeywell-sv9510.js",
+  "faultcodes/data/honeywell-s9200u.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
-var TOOL_PAGES = ["serial", "recwriter"];
+var TOOL_PAGES = ["serial", "recwriter", "faultcodes"];
 var TIMEOUT_MS = 5000;
 
 self.addEventListener("install", function (e) {
