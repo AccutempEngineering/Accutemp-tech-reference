@@ -30,11 +30,18 @@ check(R.ageYears(2030, null, now) === null, "future year gives no age");
 
 // Brand mapping to the shared serial decoder
 [["Carrier", "carrier"], ["Bryant", "carrier"], ["Tempstar", "icp"], ["Trane", "trane"], ["Lennox", "lennox"],
- ["Ruud", "rheem"], ["Daikin", "goodman"], ["York", null], ["AAON", null], ["", null]].forEach(function (p) {
+ ["Ruud", "rheem"], ["Daikin", "goodman"], ["York", null], ["AAON", "aaon"], ["American Standard", "americanstandard"], ["", null]].forEach(function (p) {
   check(R.decoderBrand(p[0], S) === p[1], "brand '" + p[0] + "' maps to " + p[1]);
 });
 var d = S.decode(R.decoderBrand("Carrier", S), "0909G12345", now);
 check(d.ok && d.readings[0].year === 2009, "Carrier 0909G12345 decodes to 2009 through the shared module");
+
+var da = S.decode(R.decoderBrand("AAON", S), "201811-BWHL0001054", now);
+check(da.ok && da.readings[0].year === 2018 && da.readings[0].month === 10, "AAON 201811-BWHL0001054 decodes to November 2018 through the shared module");
+var dm = S.decode(R.decoderBrand("American Standard", S), "182347BT5F", now);
+check(dm.ok && dm.readings[0].year === 2018 && dm.readings[0].month === 5, "American Standard 182347BT5F decodes to June 2018 through the shared module");
+var dw = S.decode(R.decoderBrand("American Standard", S), "63720ABCD", now);
+check(dw.ok && dw.ambiguous && dw.readings.some(function (x) { return x.year === 2006; }), "American Standard 9-character serial starting 6372 lists 2006 among the readings");
 
 // Page wiring
 var page = rd("recwriter/index.html");

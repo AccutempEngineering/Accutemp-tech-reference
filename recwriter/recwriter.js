@@ -14,7 +14,9 @@
     { id: "trane", re: /\btrane\b/i },
     { id: "lennox", re: /\blennox\b/i },
     { id: "rheem", re: /\b(rheem|ruud)\b/i },
-    { id: "goodman", re: /\b(goodman|daikin|amana)\b/i }
+    { id: "goodman", re: /\b(goodman|daikin|amana)\b/i },
+    { id: "americanstandard", re: /\b(american\s+standard|ameristar)\b/i },
+    { id: "aaon", re: /\baaon\b/i }
   ];
 
   var ACTIONS = {
