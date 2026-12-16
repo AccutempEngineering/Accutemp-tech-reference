@@ -1,6 +1,6 @@
 /* Accutemp serial number age decoder.
    Only serial formats documented by the manufacturer, by the Energy Trust of
-   Oregon age guide, by a York serial identification sheet, or by Accutemp
+   Oregon age guide, or by Accutemp
    field-verified rating plates, are decoded. Where the serial does not show the century, or
    the format could fit more than one era, every possible reading is listed and
    the tech is told to confirm it. Nothing is guessed. */
@@ -193,28 +193,6 @@
         if (mo < 1 || mo > 12) return { error: "Digits 5-6 should be a month from 01 to 12." };
         if (year < 1988 || year > now.getFullYear()) return { error: "The first 4 digits should be a year from 1988 up to this year." };
         return { readings: [{ year: year, month: mo - 1 }] };
-      }
-    },
-    {
-      id: "york",
-      label: "York / Johnson Controls (from October 2004)",
-      format: "10 characters: plant letter, digit, month letter, digit, 6 digits. Characters 2 and 4 together are the year, character 3 is the month letter: A-H January to August, K-N September to December (no I or J).",
-      sources: [
-        { name: "York Serial Numbers ID sheet, \"New Serial Number Nomenclature\" (archived dealer copy): position 3 month letter, positions 2 and 4 year", url: "https://web.archive.org/web/20171118111839/http://www.usair-eng.com/Serialnumber.pdf" },
-        { name: "Building Intelligence Center, York HVAC age (Style 1, used since 2004: year in positions 2 and 4, month letter in position 3)", url: "https://www.building-center.org/york-hvac-age/" }
-      ],
-      notes: [
-        "Older York serials with four letters before the digits use year letters that repeat, so they are not decoded here."
-      ],
-      decode: function (s, now) {
-        var m = /^[A-Z](\d)([A-Z])(\d)\d{6}$/.exec(s);
-        if (!m) return null;
-        var months = { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5, G: 6, H: 7, K: 8, L: 9, M: 10, N: 11 };
-        if (!(m[2] in months)) return { error: "The 3rd character should be a month letter A-H or K-N." };
-        var yy = parseInt(m[1] + m[3], 10);
-        var years = yearChoices(yy, now.getFullYear(), 2004);
-        if (!years.length) return { error: "The year digits do not fit a York serial from October 2004 on." };
-        return { readings: years.map(function (y) { return { year: y, month: months[m[2]] }; }) };
       }
     },
     {

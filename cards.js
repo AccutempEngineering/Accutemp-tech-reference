@@ -3119,11 +3119,11 @@ window.ACCUTEMP_DATA = {
       ],
       [
        "Brands covered",
-       "Carrier / Bryant, ICP (Heil, Tempstar, Comfortmaker, Keeprite, Day &amp; Night, Arcoaire), Trane (2010 on, and 2002 to 2009 9-character serials), American Standard (same formats as Trane), Lennox, Rheem / Ruud commercial package units, Goodman / Daikin / Amana, AAON (including AAON Coil Products), York / Johnson Controls (from October 2004)."
+       "Carrier / Bryant, ICP (Heil, Tempstar, Comfortmaker, Keeprite, Day &amp; Night, Arcoaire), Trane (2010 on, and 2002 to 2009 9-character serials), American Standard (same formats as Trane), Lennox, Rheem / Ruud commercial package units, Goodman / Daikin / Amana, AAON (including AAON Coil Products)."
       ],
       [
        "Not covered",
-       "Older formats: York / Johnson Controls before October 2004, AAON serials that do not start with a 4-digit year and 2-digit month, and Trane or American Standard serials from 2001 and earlier that start with a year letter. Look for a manufacture date printed on the rating plate."
+       "York / Johnson Controls is not decoded yet. Older formats: AAON serials that do not start with a 4-digit year and 2-digit month, and Trane or American Standard serials from 2001 and earlier that start with a year letter. Look for a manufacture date printed on the rating plate."
       ],
       [
        "Check the date",

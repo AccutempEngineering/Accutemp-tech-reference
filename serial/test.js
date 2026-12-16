@@ -50,7 +50,8 @@ check(r.ok && !r.ambiguous, "Carrier 2012 has one reading");
 
 // Brands left out are not offered
 var ids = S.BRANDS.map(function (b) { return b.id; });
-check(ids.indexOf("york") !== -1 && ids.indexOf("aaon") !== -1 && ids.indexOf("americanstandard") !== -1, "York, AAON and American Standard are offered");
+check(ids.indexOf("york") === -1, "York is not offered");
+check(ids.indexOf("aaon") !== -1 && ids.indexOf("americanstandard") !== -1, "AAON and American Standard are offered");
 S.BRANDS.forEach(function (b) { check(b.sources.length > 0 && b.sources.every(function (s) { return /^https:\/\//.test(s.url) || s.name.indexOf("Accutemp field-verified rating plates") === 0; }), b.label + " lists its source"); });
 
 // AAON: Accutemp field-verified rating plates, first 4 digits year, digits 5-6 month
@@ -67,11 +68,6 @@ check(S.decode("americanstandard", "63720ABCD", new Date(2026, 11, 16)).ambiguou
 check(eq(texts("trane", "63720ABCD"), ["September 2006", "September 2016", "September 2026"]), "Trane 9-character 2002-2009 serial uses the same year digit and week");
 check(eq(texts("trane", "63720ABCD", new Date(2016, 0, 10)), ["September 2006"]), "future decades are not listed");
 
-// York from October 2004: positions 2 and 4 year, position 3 month letter
-check(eq(texts("york", "N1C4508055"), ["March 2014"]), "York N1C4508055 is March 2014");
-check(eq(texts("york", "N1F8865643"), ["June 2018"]), "York N1F8865643 is June 2018");
-check(eq(texts("york", "W0K5896070"), ["September 2005"]), "York sheet/BIC example W0K5896070 is September 2005");
-check(texts("york", "WAKM011379")[0].indexOf("ERROR") === 0, "older York four-letter serial is not decoded");
 check(JSON.stringify(S.BRANDS).indexOf("\u2014") === -1, "no em dashes in decoder text");
 
 
