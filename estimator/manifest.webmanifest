@@ -1,6 +1,6 @@
 {
- "name": "Accutemp Quote Estimator",
- "short_name": "Estimator",
+ "name": "Accutemp Pricebook",
+ "short_name": "Pricebook",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

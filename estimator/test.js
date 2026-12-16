@@ -435,8 +435,10 @@ var localName = addr.split("@")[0].toLowerCase();
 var page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
 check(page.indexOf("Accutemp · Commercial Service") !== -1 && page.indexOf("Accutemp Bow · Commercial Service") === -1, "header eyebrow is Accutemp · Commercial Service");
 check(page.indexOf("Labor is billed at hours \u00d7 the hourly rate.") !== -1 && page.indexOf("25%") === -1, "labor hints say hours x rate and have no 25% buffer");
-check(page.indexOf("<title>Quote Estimator</title>") !== -1 && page.indexOf("Bow Quote Estimator") === -1, "page title is Quote Estimator");
-check(page.indexOf(">Quote Estimator<") !== -1, "page h1 is Quote Estimator");
+check(page.indexOf("<title>Pricebook</title>") !== -1 && page.indexOf("Bow Quote Estimator") === -1 && page.indexOf("Quote Estimator") === -1, "page title is Pricebook");
+check(page.indexOf("<h1>Pricebook</h1>") !== -1, "page h1 is Pricebook");
+check(page.indexOf("Internal use only. Do not send to customers.") !== -1 && page.indexOf("Field estimate for the branch") === -1, "subtitle says internal use only, do not send to customers");
+check(page.indexOf("Accutemp · Commercial Service") !== -1, "eyebrow stays Accutemp · Commercial Service");
 check(page.indexOf("Email Estimate") === -1 && page.indexOf("emailBtn") === -1, "Email Estimate button is removed");
 check(page.indexOf(">Save PDF<") !== -1, "button text is Save PDF");
 check(page.indexOf(">Share PDF<") !== -1, "button text is Share PDF");
@@ -630,7 +632,7 @@ check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0
   var src = fs.readFileSync(path.join(dir, "..", name), "utf8");
   if (name === "index.html" || name === "supplyfinder/index.html") {
     // Justin approved a navigation link to the estimator on these two pages. Their code must still stay separate.
-    var rest = src.replace(/<a href="(\.\.\/)?estimator\/"[^>]*>Quote Estimator<\/a>/g, "");
+    var rest = src.replace(/<a href="(\.\.\/)?estimator\/"[^>]*>Pricebook<\/a>/g, "");
     check(rest.toLowerCase().indexOf("estimator") === -1, "existing " + name + " mentions the estimator only in its navigation link");
     check(/estimator\/(app|settings|styles)\./.test(src) === false && src.indexOf("estimator/jspdf") === -1, "existing " + name + " does not load estimator files");
     return;
@@ -638,7 +640,7 @@ check(truckSell("bow", "quoted") === 10000 && truckSell("state", "quoted") === 0
   check(src.toLowerCase().indexOf("estimator") === -1, "existing " + name + " does not mention the estimator");
 });
 var estManifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.webmanifest"), "utf8"));
-check(estManifest.start_url === "./" && estManifest.scope === "./" && estManifest.short_name === "Estimator", "estimator manifest starts at the estimator with its own name");
+check(estManifest.start_url === "./" && estManifest.scope === "./" && estManifest.short_name === "Pricebook" && estManifest.name === "Accutemp Pricebook", "estimator manifest starts at the estimator with its own name");
 check(page.indexOf('rel="manifest" href="manifest.webmanifest"') !== -1 && page.indexOf('rel="apple-touch-icon" href="icon-180.png"') !== -1, "estimator page links its manifest and apple touch icon");
 ["icon-180.png", "icon-192.png", "icon-512.png"].forEach(function (n) {
   check(fs.existsSync(path.join(dir, n)), "estimator home screen icon " + n + " exists");
