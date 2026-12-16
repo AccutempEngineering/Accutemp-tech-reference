@@ -97,3 +97,39 @@ header nav.toollinks > a:active {
   background: #d5e0ea !important;
   box-shadow: 0 1px 0 #8fa3b8, inset 0 2px 4px rgba(0, 0, 0, .2) !important;
 }
+/* Desktop and tablet (wider than 560px): a centered block in the same column as the page content.
+   The Tools: label sits centered above the buttons, so every button fits on one row.
+   Phones (560px and under) keep the grid layout above. */
+@media (min-width: 561px) {
+  nav.toollinks {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-items: stretch !important;
+    box-sizing: border-box;
+    max-width: 760px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    gap: 10px !important;
+  }
+  nav.toollinks::before {
+    flex: 0 0 100%;
+    text-align: center;
+    margin-right: 0;
+    font-size: 14px;
+  }
+  nav.toollinks > a {
+    flex: 0 0 auto;
+    min-width: 132px;
+    padding: 6px 16px !important;
+    font-size: 14px;
+  }
+  /* Pricebook content column is 640px wide. */
+  header nav.toollinks {
+    max-width: 640px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}

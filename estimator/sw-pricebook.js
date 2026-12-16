@@ -4,7 +4,7 @@
    The field reference (sw-ref.js) and the supply finder (supplyfinder/sw.js)
    are separate and are left alone.
    Bump VERSION when this file's caching rules change. */
-var VERSION = "accutemp-pricebook-v2";
+var VERSION = "accutemp-pricebook-v3";
 var CORE = ["./", "index.html", "app.js", "settings.js", "styles.css", "../toollinks.css", "jspdf.umd.min.js",
   "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 

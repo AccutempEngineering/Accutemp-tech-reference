@@ -506,44 +506,6 @@ window.ACCUTEMP_DATA = {
        ]
       },
       {
-       "id": "rtu-149",
-       "title": "Rheem Classic (RGECYB) high-static vs standard-static CT blower",
-       "level": "sub",
-       "tags": [
-        "airflow"
-       ],
-       "content": [
-        {
-         "html": "<p class=\"ptext\">RGECYB Classic 3 to 6 ton units use a direct-drive constant-torque (CT) blower. There is no VFD and no potentiometer: airflow is set only by programmed motor taps. Model digit 12 tells you the drive: <b>T</b> = standard static, <b>U</b> = high static. Rheem rates the high-static drive for nominal airflow up to 1.5\" ESP.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">LOTO the unit disconnect and verify zero voltage at the blower harness with a proven meter before moving any tap wire. Follow Accutemp safety rules. Close panels before taking static readings.</div></div><div class=\"frow\"><div class=\"flabel\">1. Read the unit</div><div class=\"fval\">Digit 12 of the model (T or U), blower HP and the \"External Static Pressure Range\" on the nameplate. Use the airflow table that matches the exact model, drive (T or U), voltage and sideflow vs downflow. In the Rheem spec sheet (R11-880 Rev 2) the standard-static tables run 0.1 to 0.8\" ESP and the high-static tables run 0.8 to 1.5\" ESP.</div></div><div class=\"frow\"><div class=\"flabel\">2. Selection</div><div class=\"fval\">High static is for duct systems that actually need it (long runs, high-resistance accessories). On existing duct that an older or standard-static unit ran at low ESP, a high-static drive can push static and noise up, worst on zoned duct. Before install, compare the old nameplate (blower HP, ESP rating) to the new one and flag a mismatch to the office.</div></div><div class=\"frow\"><div class=\"flabel\">3. Separate taps</div><div class=\"fval\">Each call energizes its own programmed torque: Fan Only, Low Heat, High Heat, Rated Cool, Max Speed. Rheem notes Tap 4 = factory cooling tap. Moving the cooling tap does <b>not</b> change fan-only or heat airflow. Confirm tap wire colors and the field change procedure on the unit wiring diagram / I&amp;O before moving anything.</div></div><div class=\"frow\"><div class=\"flabel\">4. CT motor behavior</div><div class=\"fval\">Constant torque holds torque, not CFM. Delivered CFM floats with static: lower static = more air, higher static = less air and more noise. The unit does not hold a duct static setpoint.</div></div><div class=\"frow\"><div class=\"flabel\">5. Motor swap</div><div class=\"fval\">HP alone is <b>not</b> an approved swap. The T and U drives use different programmed torque per tap (the 4 ton spec sheet lists 3/4 HP standard static vs 1.5 HP high static, same frame 48). Matching frame, wheel or RPM does not prove compatibility. Any T to U or U to T conversion only with Rheem/supplier confirmation by full model and serial, using the OEM programmed motor part number. Never install a generic CT/ECM motor by HP.</div></div><div class=\"frow\"><div class=\"flabel\">6. Measure TESP</div><div class=\"fval\">Close economizer / OA damper. Run the blower on the call you are checking (usually cooling). Probe supply after the unit and return before the unit at the I&amp;O test locations. TESP = supply + return magnitude (example: +0.50\" and -0.30\" = 0.80\" WC).</div></div><div class=\"frow\"><div class=\"flabel\">7. Compare to the table</div><div class=\"fval\">Is TESP inside the nameplate ESP range? Read CFM at that ESP for the active tap from the correct table and check it is inside the table's Manufacturer Recommended Airflow Range (min/max). Apply the table notes (Rheem lists approx. wet coil 0.09\" and downflow 0.1\" drops for 3 to 5 ton). TESP above the last column = off chart: you cannot read CFM from the table, fix static first.</div></div><div class=\"frow\"><div class=\"flabel\">8. Zoned duct</div><div class=\"fval\">Every zone damper that closes removes airflow path, so ESP climbs and open registers get loud. Take TESP with <b>all zones calling</b> and with the <b>smallest zone calling alone</b>. If minimum-zone TESP is over the nameplate range: check bypass / relief damper setting and operation, zone damper minimum stops, and zone panel fan/staging setup. Airflow must stay at or above the OEM minimum in the recommended range.</div></div><div class=\"frow\"><div class=\"flabel\">9. When taps run out</div><div class=\"fval\">If cooling is already on the lowest available tap and static is still over range, a tap change is not the fix. Write up both TESP readings and escalate to the office for supplier/Rheem review (approved drive conversion or zoning correction). Verify cooling airflow and heating temperature rise after any change.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): RGECYB048ACU (1.5 HP high static, nameplate 0.8 to 1.5\" ESP) replaced a unit rated 0.5\" max ESP on zoned duct. Static was in range with all zones open, but hit 2.32\" TESP (+1.96\" supply, -0.36\" return) with zones satisfied. Problem showed up only after the swap. For reference, the R11-880 Rev 2 high-static sideflow table (208-230V / 575V) lists RGECYB048 Rated Cool at 1793 CFM at 0.8\" ESP, falling to 1469 CFM at 1.5\". 2.32\" is off the chart. Always check min-zone static on zoned replacements.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://files.myrheem.com/webpartners/ProductDocuments/FE04146A-56D9-4F9E-AEE1-41EF8C39FD72.pdf\" target=\"_blank\">Rheem RGEC Classic / Classic Plus spec sheet, Form R11-880 Rev 2 (nomenclature, blower data, airflow tables)</a></div><div class=\"reflink\">Related: <a href=\"https://www.hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/\" target=\"_blank\">Total External Static Pressure (TESP): A Basic Review, HVAC School</a></div>"
-        }
-       ],
-       "updated": "2026-11-29",
-       "quickCheck": [
-        {
-         "label": "1. Read the unit",
-         "text": "Digit 12 of the model (T or U), blower HP and the \"External Static Pressure Range\" on the nameplate."
-        },
-        {
-         "label": "6. Measure TESP",
-         "text": "Close economizer / OA damper."
-        },
-        {
-         "label": "7. Compare to the table",
-         "text": "Is TESP inside the nameplate ESP range?"
-        }
-       ],
-       "sources": [
-        {
-         "name": "Rheem RGEC Classic / Classic Plus spec sheet, Form R11-880 Rev 2 (nomenclature, blower data, airflow tables)",
-         "url": "https://files.myrheem.com/webpartners/ProductDocuments/FE04146A-56D9-4F9E-AEE1-41EF8C39FD72.pdf"
-        },
-        {
-         "name": "Total External Static Pressure (TESP): A Basic Review, HVAC School",
-         "url": "https://www.hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/"
-        }
-       ]
-      },
-      {
        "id": "rtu-163",
        "title": "Zoned system: static spikes as zones close (bypass damper check)",
        "level": "sub",
@@ -578,7 +540,7 @@ window.ACCUTEMP_DATA = {
          "Close all but the smallest zone. Confirm TESP stays within the blower / unit nameplate ESP range and the bypass modulates open."
         ]
        ],
-       "tip": "High-static drives on zoned duct have nowhere to dump air when zones close, so a dead bypass shows up as high static and noise, not as a bad motor. See the Rheem RGECYB card step 8 for taking TESP with all zones vs the smallest zone.",
+       "tip": "High-static drives on zoned duct have nowhere to dump air when zones close, so a dead bypass shows up as high static and noise, not as a bad motor.",
        "quickCheck": [
         {
          "label": "1. Check the bypass first",

@@ -85,7 +85,7 @@ def main():
         pg.click("text=Collapse all")
         # search
         cases = {
-            "rgecyb": "Rheem Classic (RGECYB)", "RGECYB-048": "Rheem Classic (RGECYB)", "transformer": "Transformer keeps failing",
+            "rheem": "RTU gas heat", "transformer": "Transformer keeps failing",
             "flame sens": "Flame sensing", "tesp": "Total external static pressure", "Gasket": "Door won't seal",
             "kit03033": "Trane Voyager", "kit03033usa": "Trane Voyager", "hsi": "Trane Voyager", "igniter": "Trane Voyager",
             "ignitor": "Trane Voyager", "voyager": "Trane Voyager", "superheat": None, "City Multi": None,
@@ -167,7 +167,7 @@ def main():
         pg.reload(); pg.wait_for_selector("details.cd", timeout=8000)
         n = pg.evaluate("document.querySelectorAll('#tabbar button').length")
         check(n == 3, "offline reload still shows the page")
-        head, titles = search(pg, "rgecyb")
+        head, titles = search(pg, "rheem")
         check(bool(titles), "offline search works")
         check(pg.is_visible("#netstate"), "offline badge shows")
         pg.goto(base + "index.html?x=1"); pg.wait_for_selector("details.cd", timeout=8000)
