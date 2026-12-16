@@ -65,6 +65,28 @@ h3 { margin: 0; font-size: 15px; }
   border-radius: 8px;
   background: #ffffff;
 }
+.book-lbl { text-align: left; }
+.book-select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 6px;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2314324f' d='M4 6l4 5 4-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+  padding-right: 40px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.flag-list { margin: 8px 0 0; padding-left: 1.2em; }
+.flag-list li { margin: 4px 0; }
 textarea { min-height: 88px; resize: vertical; line-height: 1.4; }
 input:focus, select:focus, textarea:focus, button:focus-visible {
   outline: 3px solid #8fb3d6;
@@ -271,8 +293,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 8px;
   line-height: 1.2;
 }
-.actions .primary { flex: 1 1 100%; }
-.actions .secondary { flex: 1 1 calc(50% - 4px); }
+.actions .primary { flex: 1 1 calc(55% - 4px); }
+.actions .secondary { flex: 1 1 calc(45% - 4px); }
 .primary { background: var(--navy); color: #ffffff; border: 0; }
 .secondary { background: #ffffff; color: var(--navy); border: 1px solid var(--navy); }
 button:disabled { opacity: .45; cursor: not-allowed; }
