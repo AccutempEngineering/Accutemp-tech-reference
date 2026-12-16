@@ -896,7 +896,7 @@
   }
 
   function subjectLine(stateObj, quote) {
-    var name = oneLine(stateObj.jobName) || "Bow estimate";
+    var name = oneLine(stateObj.jobName) || "Estimate";
     return name + " \u2014 " + formatDollars(quote.customerTotalCents);
   }
 

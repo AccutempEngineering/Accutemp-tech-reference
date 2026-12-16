@@ -301,6 +301,11 @@ check(repairMail.body.indexOf("At or above the 35% target.") !== -1, "repair ema
 check(repairMail.body.indexOf("1) HOURS\n") !== -1, "repair email numbers the labor line");
 check(E.emailFromState(low).body.indexOf("RED FLAG. Under the 35% floor. Suggested customer total for 35%: $2,093") !== -1, "a low repair margin is a red flag in the email");
 check(repairMail.subject === "Salem RTU" + dash + "$3,623", "repair subject uses the rounded-up total");
+var blankJob = E.blankState();
+blankJob.mode = "repair";
+blankJob.jobName = "";
+blankJob.repair.parts = [];
+check(E.emailFromState(blankJob).subject.indexOf("Estimate" + dash) === 0 && E.emailFromState(blankJob).subject.indexOf("Bow estimate") === -1, "blank job email subject falls back to Estimate");
 
 var vendorOnly = E.blankState();
 vendorOnly.mode = "replacement";
@@ -375,7 +380,8 @@ var localName = addr.split("@")[0].toLowerCase();
 var page = fs.readFileSync(path.join(dir, "index.html"), "utf8");
 check(page.indexOf("Accutemp · Commercial Service") !== -1 && page.indexOf("Accutemp Bow · Commercial Service") === -1, "header eyebrow is Accutemp · Commercial Service");
 check(page.indexOf("Entered hours are billed as entered.") !== -1 && page.indexOf("25%") === -1, "replacement labor hint has no 25% buffer");
-check(page.indexOf(">Bow Quote Estimator<") !== -1 || page.indexOf("Bow Quote Estimator") !== -1, "page title stays Bow Quote Estimator");
+check(page.indexOf("<title>Quote Estimator</title>") !== -1 && page.indexOf("Bow Quote Estimator") === -1, "page title is Quote Estimator");
+check(page.indexOf(">Quote Estimator<") !== -1, "page h1 is Quote Estimator");
 check(page.indexOf(">Email Estimate<") !== -1, "button text is Email Estimate");
 check(page.indexOf(">Save PDF<") !== -1, "button text is Save PDF");
 check(page.indexOf(">Share PDF<") !== -1, "button text is Share PDF");
