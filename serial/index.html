@@ -46,11 +46,11 @@
   <h2 style="font-size:18px;color:#14324f">Formats and sources</h2>
   <div id="brands"></div>
   <div class="brand">
-    <h3>Not decoded</h3>
+    <h3>Older formats not decoded</h3>
     <ul>
-      <li><b>York / Johnson Controls:</b> no manufacturer document for the serial formats was found, and third-party charts disagree, so it is left out.</li>
-      <li><b>AAON:</b> no manufacturer document for the serial format could be read, and other references list several styles, so it is left out.</li>
-      <li><b>American Standard:</b> Trane's light commercial date code article does not mention American Standard, so it is left out.</li>
+      <li><b>York / Johnson Controls before October 2004:</b> four letters before the digits, with year letters that repeat, so the year is not decoded.</li>
+      <li><b>AAON older styles:</b> serials that do not start with a 4-digit year and 2-digit month are not decoded.</li>
+      <li><b>Trane and American Standard 2001 and earlier:</b> serials that start with a year letter are not decoded.</li>
     </ul>
     <p class="small">If the serial will not decode, look for a manufacture date printed on the rating plate, or check the start-up report or warranty registration.</p>
   </div>
@@ -69,7 +69,7 @@
   document.getElementById("brands").innerHTML = S.BRANDS.map(function (b) {
     return '<div class="brand"><h3>' + esc(b.label) + "</h3><p>" + esc(b.format) + "</p>" +
       (b.notes && b.notes.length ? "<ul>" + b.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") +
-      b.sources.map(function (s) { return '<p class="small">Source: <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></p>"; }).join("") +
+      b.sources.map(function (s) { return '<p class="small">Source: ' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name)) + "</p>"; }).join("") +
       "</div>";
   }).join("");
   document.getElementById("sform").addEventListener("submit", function (e) {
@@ -81,7 +81,7 @@
       h += '<div class="big">More than one possible date</div><ul>' + r.readings.map(function (x) {
         return "<li><b>" + esc(x.text) + "</b>" + (x.age ? ", about " + esc(x.age) + " old" : "") + "</li>";
       }).join("") + "</ul>";
-      h += '<div class="warn">The serial gives only two year digits, so it does not show the century. Check a manufacture date on the rating plate, the install records or the building history to pick the right one.</div>';
+      h += '<div class="warn">' + (r.ambiguousText ? esc(r.ambiguousText) : "The serial gives only two year digits, so it does not show the century. Check a manufacture date on the rating plate, the install records or the building history to pick the right one.") + "</div>";
     } else {
       var x = r.readings[0];
       h += '<div class="big">Built ' + esc(x.text) + "</div>" + (x.age ? "<p>About " + esc(x.age) + " old.</p>" : "");
