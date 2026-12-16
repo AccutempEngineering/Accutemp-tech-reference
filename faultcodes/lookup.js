@@ -1,0 +1,80 @@
+/* Fault code lookup logic. Data lives in faultcodes/data/<family>.js, one file per brand family. */
+(function (root) {
+  var NOT_LOADED = "Not in the library yet. Check the unit's wiring diagram or label, or call the office.";
+
+  function families() { return root.FAULT_FAMILIES || []; }
+
+  function norm(s) {
+    return String(s || "").toUpperCase().replace(/[^A-Z0-9+]/g, "");
+  }
+  function stripZeros(s) {
+    // "0007" -> "7", "F0007" -> "F7"; leaves "A0" alone
+    return s.replace(/^0+(?=\d)/, "").replace(/^([A-Z])0+(?=\d)/, "$1");
+  }
+  function keysFor(entry) {
+    var k = {};
+    (entry.codes || [entry.code]).forEach(function (c) { k[norm(c)] = 1; });
+    k[norm(entry.code)] = 1;
+    var out = Object.keys(k);
+    out.slice().forEach(function (x) { var z = stripZeros(x); if (z) k[z] = 1; });
+    return Object.keys(k);
+  }
+  function queryKeys(q) {
+    var n = norm(q);
+    var out = {};
+    if (!n) return [];
+    out[n] = 1;
+    out[stripZeros(n)] = 1;
+    // "F7" or "A7" typed for Danfoss alarm/warning 7
+    var m = n.match(/^[FA]0*(\d+)$/);
+    if (m) out[m[1]] = 1;
+    // "ALARM7", "WARNING7", "FAULT2310"
+    m = n.match(/^(?:ALARM|WARNING|FAULT|CODE|FLASH|FLASHES)(.+)$/);
+    if (m) { out[m[1]] = 1; out[stripZeros(m[1])] = 1; }
+    // "6 FLASHES" etc: already stripped non-alphanumerics, so "6FLASHES"
+    m = n.match(/^(\d\+?\d?)(?:FLASH|FLASHES)$/);
+    if (m) out[m[1]] = 1;
+    return Object.keys(out).filter(Boolean);
+  }
+
+  function lookup(familyId, query) {
+    var fam = families().filter(function (f) { return f.id === familyId; })[0];
+    if (!fam) return { ok: false, message: NOT_LOADED };
+    var qk = queryKeys(query);
+    if (!qk.length) return { ok: false, message: "Type the code shown on the display or count the LED flashes." };
+    var hits = fam.entries.filter(function (e) {
+      var ek = keysFor(e);
+      return qk.some(function (q) { return ek.indexOf(q) !== -1; });
+    });
+    if (!hits.length) return { ok: false, message: NOT_LOADED, family: fam };
+    return { ok: true, family: fam, entries: hits };
+  }
+
+  // Match a typed model number to a family, only when the manual's model naming makes it certain.
+  function matchModel(model) {
+    var m = norm(model);
+    if (!m) return { status: "empty" };
+    var hits = families().filter(function (f) {
+      return (f.modelPrefixes || []).some(function (p) { return m.indexOf(norm(p)) !== -1; });
+    });
+    // S8610U also starts with S8610; prefer the longest matching prefix
+    if (hits.length > 1) {
+      var best = 0;
+      hits.forEach(function (f) { (f.modelPrefixes || []).forEach(function (p) { if (m.indexOf(norm(p)) !== -1) best = Math.max(best, norm(p).length); }); });
+      hits = hits.filter(function (f) { return (f.modelPrefixes || []).some(function (p) { return m.indexOf(norm(p)) !== -1 && norm(p).length === best; }); });
+    }
+    if (hits.length === 1) return { status: "match", family: hits[0] };
+    if (hits.length > 1) return { status: "multiple", families: hits };
+    return { status: "none", message: NOT_LOADED };
+  }
+
+  function brands() {
+    var seen = [], out = [];
+    families().forEach(function (f) { if (seen.indexOf(f.brand) === -1) { seen.push(f.brand); out.push(f.brand); } });
+    return out;
+  }
+
+  var api = { NOT_LOADED: NOT_LOADED, families: families, lookup: lookup, matchModel: matchModel, brands: brands, norm: norm };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.FaultCodes = api;
+})(typeof window !== "undefined" ? window : globalThis);
