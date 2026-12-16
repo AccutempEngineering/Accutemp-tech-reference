@@ -37,6 +37,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   <a href="../supplyfinder/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Supply Finder</a>
   <a href="../estimator/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Pricebook</a>
   <a href="../serial/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Serial Decoder</a>
+  <a href="../recwriter/" style="color:#14324f;font-weight:600;text-decoration:none;border:1px solid #b9c5d0;border-radius:14px;padding:4px 12px;background:#fff">Rec Writer</a>
 </nav>
 <div class="swrap">
   <p class="small">Pick the brand and product, then type the code on the display or the number of LED flashes. Every answer comes from the manufacturer document listed with it. Codes that are not loaded are never guessed.</p>
@@ -152,6 +153,11 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
       "<details><summary>List codes</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details></div>";
   }).join("");
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("../sw-ref.js", { scope: "../" }).catch(function () {});
+}
 </script>
 </body>
 </html>

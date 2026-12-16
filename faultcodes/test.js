@@ -135,10 +135,18 @@ check(!/faultcodes/.test(rd("supplyfinder/index.html")), "supply finder does not
 check(!/faultcodes/.test(rd("estimator/index.html")), "Pricebook does not have the Fault Codes pill");
 check(!/faultcodes/.test(rd("serial/index.html")), "serial decoder does not have the Fault Codes pill");
 var fp = rd("faultcodes/index.html");
-check(['href="../"', 'href="../supplyfinder/"', 'href="../estimator/"', 'href="../serial/"'].every(function (h) { return fp.indexOf(h) !== -1; }), "fault codes page links back to the reference, supply finder, Pricebook and serial decoder");
+check(['href="../"', 'href="../supplyfinder/"', 'href="../estimator/"', 'href="../serial/"', 'href="../recwriter/"'].every(function (h) { return fp.indexOf(h) !== -1; }), "fault codes page links back to the reference, supply finder, Pricebook serial decoder and Rec Writer");
 // Pill order on the reference: Supply Finder, Pricebook, Serial Decoder, Fault Codes
 var order = ["supplyfinder/", "estimator/", "serial/", "faultcodes/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
 check(order.every(function (v, i) { return v > 0 && (i === 0 || v > order[i - 1]); }), "reference pill order is Supply Finder, Pricebook, Serial Decoder, Fault Codes");
+
+check(/href="\.\.\/faultcodes\/"[^>]*>Fault Codes<\/a>/.test(rd("recwriter/index.html")), "Rec Writer links to Fault Codes");
+var order2 = ["supplyfinder/", "estimator/", "serial/", "faultcodes/", "recwriter/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
+check(order2[4] > order2[3], "reference pill order ends with Fault Codes, Rec Writer");
+var sw = rd("sw-ref.js");
+check(/"faultcodes"/.test(sw) && sw.indexOf('"faultcodes/lookup.js"') !== -1, "service worker saves the fault codes page");
+fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(sw.indexOf('"faultcodes/data/' + f + '"') !== -1, "service worker saves faultcodes/data/" + f); });
+check(fp.indexOf('register("../sw-ref.js"') !== -1, "fault codes page registers the reference service worker");
 
 // Data files are registered for the browser
 check(rd("faultcodes/index.html").indexOf("lookup.js") !== -1, "page loads lookup.js");
