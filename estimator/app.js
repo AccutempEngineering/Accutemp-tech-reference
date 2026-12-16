@@ -130,7 +130,21 @@
       return 40;
     }
     if (opts.floorMarginPercent != null) return Number(opts.floorMarginPercent);
+    if (SETTINGS.replacementFloorMarginPercent != null) return Number(SETTINGS.replacementFloorMarginPercent);
     return Number(SETTINGS.targetMarginPercent);
+  }
+
+  /* Replacement / Install target margin (truck excluded). */
+  function replacementTargetMarginPercent() {
+    return Number(SETTINGS.targetMarginPercent);
+  }
+
+  function quotedPctText() {
+    return formatPercent(quotedTargetMarginPercent());
+  }
+
+  function replPctText() {
+    return formatPercent(replacementTargetMarginPercent());
   }
 
   function modeLabelFor(mode) {
@@ -145,7 +159,7 @@
 
   function quotedTargetMarginPercent() {
     if (SETTINGS.quotedTargetMarginPercent != null) return Number(SETTINGS.quotedTargetMarginPercent);
-    return 42;
+    return 50;
   }
 
   function marginToMarkupPercent(marginPercent) {
@@ -651,16 +665,24 @@
     return rows.join("\n");
   }
 
-  /* Spread the target-margin sell across lines by cost so the default
-     total hits the margin. Truck keeps its fixed sell and is reserved
-     out of the pool. Overridden lines keep their markup sell; other
-     lines keep the default spread (no padding when an override drops
-     the total). */
+  /* Quoted repairs and Replacement / Install pricing.
+     Labor keeps its price-book sell (hours x hourly rate, plus OT hours
+     x OT rate). It is never spread. Parts, equipment, vendor quotes,
+     and the other lines take what is left so labor + those lines hit
+     the target margin. The truck is added on top: it is not in the
+     cost, the sell, or the target used here.
+       target sell (no truck) = cost (no truck) / (1 - target)
+       pool for non-labor lines = target sell - labor sell
+     The pool is split across non-labor lines by cost. Overridden lines
+     keep their own multiplier sell; other lines keep their default
+     share (no padding when an override drops the total). If labor
+     alone is already above the target sell, the pool is 0 and the job
+     lands above target (no special case). */
   function applyJobMarginPricing(groups, labor, book, targetPct) {
     var pct = Number(targetPct);
     var flat = [];
     var truckLines = [];
-    var i, g, li, line, totalCost, targetSell, truckSell, pool, withCost, assigned, share, effPct;
+    var i, g, li, line, totalCost, targetSell, laborSell, pool, withCost, assigned, share, effPct;
     for (i = 0; i < groups.length; i++) {
       for (li = 0; li < groups[i].lines.length; li++) {
         line = groups[i].lines[li];
@@ -669,16 +691,16 @@
       }
     }
     totalCost = 0;
-    truckSell = 0;
-    for (i = 0; i < flat.length; i++) totalCost += flat[i].costCents;
-    for (i = 0; i < truckLines.length; i++) {
-      totalCost += truckLines[i].costCents;
-      truckSell += truckLines[i].sellCents;
+    laborSell = 0;
+    for (i = 0; i < flat.length; i++) {
+      totalCost += flat[i].costCents;
+      if (flat[i].role === "labor") laborSell += flat[i].sellCents;
     }
     targetSell = suggestedPriceCents(totalCost, pct);
-    pool = Math.max(0, targetSell - truckSell);
+    pool = Math.max(0, targetSell - laborSell);
     withCost = [];
     for (i = 0; i < flat.length; i++) {
+      if (flat[i].role === "labor") continue;
       flat[i]._markupSellCents = flat[i].sellCents;
       if (flat[i].costCents > 0) withCost.push(flat[i]);
       else if (!flat[i].markupOverride) flat[i].sellCents = 0;
@@ -696,6 +718,11 @@
     }
     for (i = 0; i < flat.length; i++) {
       line = flat[i];
+      if (line.role === "labor") {
+        line.detail = laborDetailText(labor, book);
+        line.emailLines = line.detail.split("\n");
+        continue;
+      }
       if (line.markupOverride) {
         line.sellCents = line._markupSellCents;
       } else if (line._defaultSellCents != null) {
@@ -707,9 +734,6 @@
         line.label = "Materials (per vendor quote)";
         line.detail = "Per vendor quote \u00b7 Sell " + formatMoney(line.sellCents);
         line.emailLines = vendorQuoteEmailLines(line.vendorQuote, line.sellCents);
-      } else if (line.role === "labor") {
-        line.detail = laborMarginDetail(labor, book, line.sellCents);
-        line.emailLines = line.detail.split("\n");
       } else if (line.costCents > 0) {
         effPct = line.costCents ? Math.round(((line.sellCents / line.costCents) - 1) * 1000) / 10 : 0;
         line.markupPercent = effPct;
@@ -874,8 +898,25 @@
       targetMarginPercent: opts.targetMarginPercent,
       vendorTier: opts.vendorTier
     };
-    var status = marginStatus(sell, cost, floorOpts);
-    var suggested = status.suggestedCents == null ? null : ceilToDollarCents(status.suggestedCents);
+    /* Quoted repairs and Replacement / Install: the truck is added on
+       top, so the margin, the red flag, and the suggested price use
+       sell and cost without the truck. The suggested customer total
+       adds the truck back. Repair / T&M is unchanged (truck counted). */
+    var truckSell = 0;
+    var truckCost = 0;
+    var li;
+    if (opts.excludeTruck) {
+      for (i = 0; i < groups.length; i++) {
+        for (li = 0; li < groups[i].lines.length; li++) {
+          if (groups[i].lines[li].role === "truck") {
+            truckSell += groups[i].lines[li].sellCents;
+            truckCost += groups[i].lines[li].costCents;
+          }
+        }
+      }
+    }
+    var status = marginStatus(sell - truckSell, cost - truckCost, floorOpts);
+    var suggested = status.suggestedCents == null ? null : ceilToDollarCents(status.suggestedCents + truckSell);
     return {
       mode: mode,
       modeLabel: modeLabelFor(mode),
@@ -887,6 +928,9 @@
       sellCents: sell,
       customerTotalCents: ceilToDollarCents(sell),
       costCents: cost,
+      truckSellCents: truckSell,
+      marginSellCents: sell - truckSell,
+      marginCostCents: cost - truckCost,
       marginText: status.marginText,
       flag: status.level,
       suggestedCents: suggested,
@@ -935,6 +979,7 @@
     pushLine(group, {
       label: String(row.description || "").trim() || "(no description)",
       role: "part",
+      uid: row.uid,
       costCents: cost,
       sellCents: sell,
       markupPercent: pct,
@@ -972,7 +1017,8 @@
     return finishQuote("quoted", book, groups, labor, {
       floorMarginPercent: floorMarginForMode("quoted"),
       targetMarginPercent: targetPct,
-      targetText: "Target " + formatPercent(targetPct) + " (quoted repairs)"
+      excludeTruck: true,
+      targetText: "Target " + formatPercent(targetPct) + " before truck (quoted repairs)"
     });
   }
 
@@ -992,6 +1038,7 @@
       var eqOverride = !!equipment[i].markupOverride;
       pushLine(equip, {
         label: String(equipment[i].description || "").trim() || "(no description)",
+        uid: equipment[i].uid,
         role: "equipment",
         costCents: lump.costCents,
         sellCents: lump.sellCents,
@@ -1023,11 +1070,12 @@
     groups.push(inst);
     if (elec.lines.length) groups.push(elec);
     appendTruck(groups, book, "replacement", stateObj);
-    var targetPct = Number(SETTINGS.targetMarginPercent);
+    var targetPct = replacementTargetMarginPercent();
     applyJobMarginPricing(groups, labor, book, targetPct);
     return finishQuote("replacement", book, groups, labor, {
-      floorMarginPercent: targetPct,
-      targetMarginPercent: targetPct
+      floorMarginPercent: floorMarginForMode("replacement"),
+      targetMarginPercent: targetPct,
+      excludeTruck: true
     });
   }
 
@@ -1254,7 +1302,7 @@
       techName: "",
       notes: "",
       mode: "repair",
-      truckOn: true,
+      truckBySection: truckDefaults(),
       priceBookId: bookById(SETTINGS.defaultPriceBook).id,
       repair: { hours: "", otHours: "", parts: [blankPart()] },
       quoted: {
@@ -1347,6 +1395,25 @@
     }
   }
 
+  /* Each section keeps its own truck Yes/No. Drafts saved before this
+     have one truckOn value: Repair / T&M takes its default (No), and
+     quoted repairs / replacement keep the saved truckOn (Yes when it
+     was never set). Nothing else in the draft changes. */
+  function normTruckBySection(saved) {
+    var defs = truckDefaults();
+    var by = saved && saved.truckBySection;
+    var out = {};
+    var modes = ["repair", "quoted", "replacement"];
+    var i, m;
+    for (i = 0; i < modes.length; i++) {
+      m = modes[i];
+      if (by && typeof by[m] === "boolean") out[m] = by[m];
+      else if (m !== "repair" && saved && typeof saved.truckOn === "boolean") out[m] = saved.truckOn;
+      else out[m] = defs[m];
+    }
+    return out;
+  }
+
   function normalize(saved) {
     var base = blankState();
     base.jobName = str(saved.jobName);
@@ -1355,7 +1422,7 @@
     if (saved.mode === "replacement") base.mode = "replacement";
     else if (saved.mode === "quoted") base.mode = "quoted";
     else base.mode = "repair";
-    base.truckOn = saved.truckOn !== false;
+    base.truckBySection = normTruckBySection(saved);
     base.priceBookId = bookById(saved.priceBookId).id;
     var repair = saved.repair || {};
     base.repair.hours = str(repair.hours);
@@ -1603,7 +1670,7 @@
     if (!type) return "";
     if (type.kind === "vendor-quote") {
       if (!String(item.cost || "").trim()) return "Enter the vendor total cost";
-      return "Vendor total " + formatMoney(parseCostCents(item.cost)) + " \u00b7 priced with the job to 35% margin";
+      return "Vendor total " + formatMoney(parseCostCents(item.cost)) + " \u00b7 priced with the job to " + replPctText() + " margin";
     }
     if (type.kind === "refrigerant") {
       if (!String(item.unitCost || "").trim()) return "Enter $/lb";
@@ -1616,18 +1683,18 @@
         if (qty === 0) return formatMultiplier(pct) + " \u00b7 " + formatMoney(unitSell) + "/lb \u00b7 enter pounds";
         return formatQty(qty) + " lb \u00b7 " + formatMultiplier(pct) + " \u2192 " + formatMoney(extendCents(unitSell, qty));
       }
-      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 priced with job to 35% margin";
-      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 priced with job to 35% margin";
+      if (qty === 0) return "Cost " + formatMoney(unit) + "/lb \u00b7 priced with job to " + replPctText() + " margin";
+      return formatQty(qty) + " lb \u00b7 cost " + formatMoney(cost) + " \u00b7 priced with job to " + replPctText() + " margin";
     }
     if (type.kind === "material") {
       if (!String(item.unitCost || "").trim()) return "";
       return "Cost " + formatMoney(extendCents(parseCostCents(item.unitCost), parseQty(item.qty, 1))) +
-        " \u00b7 priced with job to 35% margin";
+        " \u00b7 priced with job to " + replPctText() + " margin";
     }
     var pctL = typeMarkup(type);
-    if (!String(item.cost || "").trim()) return "Priced with job to 35% margin";
+    if (!String(item.cost || "").trim()) return "Priced with job to " + replPctText() + " margin";
     var lump = markedUpLump(item.cost, 0);
-    return "Cost " + formatMoney(lump.costCents) + " \u00b7 priced with job to 35% margin";
+    return "Cost " + formatMoney(lump.costCents) + " \u00b7 priced with job to " + replPctText() + " margin";
   }
 
   function makeSelect(field, value) {
@@ -1722,14 +1789,14 @@
     var hint = document.createElement("p");
     hint.className = "hint";
     if (type.kind === "vendor-quote") {
-      hint.textContent = "No per-part markup. The whole job is priced to the replacement 35% margin.";
+      hint.textContent = "No per-part markup. The whole job is priced to the replacement " + replPctText() + " margin.";
     } else if (type.kind === "refrigerant") {
       hint.textContent = "Default " + formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) +
-        " from the 35% job margin. Change it for this line.";
+        " from the " + replPctText() + " job margin. Change it for this line.";
     } else if (type.kind === "material") {
-      hint.textContent = "Priced with the job to the 35% margin unless you override a line elsewhere.";
+      hint.textContent = "Priced with the job to the " + replPctText() + " margin unless you override a line elsewhere.";
     } else {
-      hint.textContent = "Priced with the job to the 35% margin (default " +
+      hint.textContent = "Priced with the job to the " + replPctText() + " margin (default " +
         formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) + ").";
     }
     card.appendChild(hint);
@@ -1769,7 +1836,7 @@
         hint = cards[i].querySelector(".hint");
         if (hint) {
           hint.textContent = "Default " + formatMultiplier(marginToMarkupPercent(SETTINGS.targetMarginPercent)) +
-            " from the 35% job margin. Change it for this line.";
+            " from the " + replPctText() + " job margin. Change it for this line.";
         }
       }
       preview = cards[i].querySelector(".preview");
@@ -1883,7 +1950,27 @@
     return formatMultiplier(p.markupPercent) + " \u2192 " + formatMoney(p.unitSellCents) + " ea \u00b7 " + formatMoney(p.sellCents);
   }
 
-  function paintList(containerId, rows, book, kind) {
+  function linesByUid(quote) {
+    var out = {};
+    var i, li, line;
+    for (i = 0; i < quote.groups.length; i++) {
+      for (li = 0; li < quote.groups[i].lines.length; li++) {
+        line = quote.groups[i].lines[li];
+        if (line.uid) out[line.uid] = line;
+      }
+    }
+    return out;
+  }
+
+  function jobPricedText(costCents, priced, pctText) {
+    if (priced && priced.costCents > 0 && !priced.markupOverride) {
+      return "Cost " + formatMoney(costCents) + " \u00b7 " + formatMultiplier(priced.markupPercent) + " \u2192 " + formatMoney(priced.sellCents) + " \u00b7 priced with job to " + pctText + " margin";
+    }
+    return "Cost " + formatMoney(costCents) + " \u00b7 priced with job to " + pctText + " margin";
+  }
+
+  function paintList(containerId, rows, book, kind, priced) {
+    priced = priced || {};
     var box = byId(containerId);
     if (!box) return;
     var nodes = box.querySelectorAll(".line");
@@ -1903,7 +1990,7 @@
             text = formatMultiplier(pct) + " \u2192 " + formatMoney(lump.sellCents);
           } else {
             cost = parseCostCents(rows[i].cost);
-            text = "Cost " + formatMoney(cost) + " \u00b7 priced with job to 35% margin";
+            text = jobPricedText(cost, priced[rows[i].uid], replPctText());
           }
         }
       } else if (kind === "quoted-part") {
@@ -1922,7 +2009,7 @@
             text = formatMultiplier(pct) + " \u2192 " + formatMoney(lump.sellCents);
           } else {
             cost = extendCents(parseCostCents(rows[i].unitCost), parseQty(rows[i].qty, 1));
-            text = "Cost " + formatMoney(cost) + " \u00b7 priced with job to 42% margin";
+            text = jobPricedText(cost, priced[rows[i].uid], quotedPctText());
           }
         }
       } else {
@@ -2105,13 +2192,14 @@
     byId("quotedLaborReadout").textContent = laborDetailText(quotedQuote.labor, book);
     byId("replaceLaborReadout").textContent = laborDetailText(replaceQuote.labor, book);
     paintList("repairParts", state.repair.parts, book, "part");
-    paintList("quotedParts", state.quoted.parts, book, "quoted-part");
-    paintList("equipLines", state.replacement.equipment, book, "equip");
+    paintList("quotedParts", state.quoted.parts, book, "quoted-part", linesByUid(quotedQuote));
+    paintList("equipLines", state.replacement.equipment, book, "equip", linesByUid(replaceQuote));
     paintExtraPreviews(book);
     paintYn();
     paintTruckControls(book);
     var repairTruck = dollarsToCents(truckSellDollars(book, "repair", state));
     var quotedTruck = dollarsToCents(truckSellDollars(book, "quoted", state));
+    var replaceTruck = dollarsToCents(truckSellDollars(book, "replacement", state));
     byId("truckRepairHint").hidden = repairTruck <= 0;
     byId("repairTruckRow").hidden = repairTruck <= 0;
     byId("truckRepairAmt").textContent = repairTruck > 0 ? formatMoney(repairTruck) : "";
@@ -2120,8 +2208,8 @@
     var replaceHint = byId("truckReplaceHint");
     var quotedHintAmt = byId("truckQuotedAmt");
     var quotedHint = byId("truckQuotedHint");
-    if (replaceHintAmt) replaceHintAmt.textContent = quotedTruck > 0 ? formatMoney(quotedTruck) : "";
-    if (replaceHint) replaceHint.hidden = quotedTruck <= 0;
+    if (replaceHintAmt) replaceHintAmt.textContent = replaceTruck > 0 ? formatMoney(replaceTruck) : "";
+    if (replaceHint) replaceHint.hidden = replaceTruck <= 0;
     if (quotedHintAmt) quotedHintAmt.textContent = quotedTruck > 0 ? formatMoney(quotedTruck) : "";
     if (quotedHint) quotedHint.hidden = quotedTruck <= 0;
     byId("repairPartsTotal").textContent = formatMoney(groupByLabel(repairQuote, "Parts").sellCents);
@@ -2609,7 +2697,8 @@
     if (btn.id === "pdfBtn") { savePdf(); return; }
     if (btn.id === "shareBtn") { sharePdf(); return; }
     if (btn.getAttribute("data-truck")) {
-      state.truckOn = btn.getAttribute("data-truck") === "yes";
+      if (!state.truckBySection) state.truckBySection = truckDefaults();
+      state.truckBySection[state.mode] = btn.getAttribute("data-truck") === "yes";
       persist();
       paint();
       return;
@@ -2630,6 +2719,16 @@
       else pct = marks[key];
       nodes[i].textContent = formatMultiplier(pct);
     }
+    var pctNodes = document.querySelectorAll("[data-pct]");
+    for (i = 0; i < pctNodes.length; i++) {
+      key = pctNodes[i].getAttribute("data-pct");
+      if (key === "quotedTarget") pct = quotedTargetMarginPercent();
+      else if (key === "quotedFloor") pct = floorMarginForMode("quoted");
+      else if (key === "replaceTarget") pct = replacementTargetMarginPercent();
+      else if (key === "replaceFloor") pct = floorMarginForMode("replacement");
+      else continue;
+      pctNodes[i].textContent = formatPercent(pct);
+    }
     var bufferPct = byId("bufferPct");
     if (bufferPct) bufferPct.textContent = formatPercent(SETTINGS.laborBufferPercent);
   }
@@ -2649,11 +2748,34 @@
     return isQuotedWork(mode) ? Number(row.quoted) || 0 : Number(row.tm) || 0;
   }
 
+  function truckDefaults() {
+    var d = SETTINGS.truckDefaults || {};
+    return {
+      repair: d.repair === true,
+      quoted: d.quoted !== false,
+      replacement: d.replacement !== false
+    };
+  }
+
+  function sectionKey(mode) {
+    if (mode === "replacement" || mode === "quoted") return mode;
+    return "repair";
+  }
+
+  /* Truck Yes/No for one section. A state object without
+     truckBySection (built by hand) gets the section default. */
+  function truckOnFor(stateObj, mode) {
+    var key = sectionKey(mode);
+    var by = stateObj && stateObj.truckBySection;
+    if (by && typeof by[key] === "boolean") return by[key];
+    return truckDefaults()[key];
+  }
+
   function truckSellDollars(book, mode, stateObj) {
     var amount = truckAmountDollars(book, mode);
     if (amount <= 0) return 0;
     if (truckIsOptional(book)) {
-      if (stateObj && stateObj.truckOn === false) return 0;
+      if (!truckOnFor(stateObj, mode)) return 0;
     }
     return amount;
   }
@@ -2661,11 +2783,11 @@
   function paintTruckControls(book) {
     var card = byId("truckToggleCard");
     var optional = truckIsOptional(book);
-    var amount = Math.max(truckAmountDollars(book, "repair"), truckAmountDollars(book, "replacement"));
+    var amount = truckAmountDollars(book, state.mode);
     if (card) card.hidden = !optional || amount <= 0;
     var amt = byId("truckToggleAmt");
     if (amt) amt.textContent = formatMoney(dollarsToCents(amount));
-    var on = state.truckOn !== false;
+    var on = truckOnFor(state, state.mode);
     var buttons = document.querySelectorAll("#truckToggle button[data-truck]");
     var i;
     for (i = 0; i < buttons.length; i++) {
@@ -2755,6 +2877,9 @@
     formatHours: formatHours,
     refrigerantDefaultMarkup: refrigerantDefaultMarkup,
     blankState: blankState,
+    normalizeState: normalize,
+    truckOnFor: truckOnFor,
+    truckDefaults: truckDefaults,
     quoteFromState: quoteFromState,
     emailFromState: emailFromState,
     canExport: canExport,

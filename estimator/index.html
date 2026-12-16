@@ -53,7 +53,7 @@
           <button type="button" data-truck="no">No</button>
         </div>
       </div>
-      <p class="hint">Off leaves the truck off the customer total.</p>
+      <p class="hint">Each section keeps its own choice. New estimates: No on Repair / T&amp;M, Yes on Quoted repairs and Replacement / Install. Off leaves the truck off the customer total.</p>
     </div>
 
     <div class="only-repair">
@@ -140,7 +140,7 @@
     <div class="only-quoted">
       <div class="card">
         <h2>Labor</h2>
-        <p class="hint">Hours are part of the job cost. The whole job is priced to a 42% margin.</p>
+        <p class="hint">Labor is billed at hours × the hourly rate. Parts are priced so labor + parts hit a <span data-pct="quotedTarget">50%</span> margin (truck not counted).</p>
         <label class="lbl" for="quotedHours">Labor hours
           <input id="quotedHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
         </label>
@@ -154,12 +154,12 @@
 
       <div class="card">
         <h2>Parts / materials</h2>
-        <p class="hint" id="quotedPartsHint">Enter Accutemp cost. The whole job is priced to a 42% margin — not the T&amp;M parts sheet.</p>
+        <p class="hint" id="quotedPartsHint">Enter Accutemp cost. Parts are priced so labor + parts hit a <span data-pct="quotedTarget">50%</span> margin — not the T&amp;M parts sheet.</p>
         <div id="quotedParts"></div>
         <button type="button" class="add" id="addQuotedPart">Add part</button>
       </div>
 
-      <p class="hint" id="truckQuotedHint">Truck charge on quoted work: <strong id="truckQuotedAmt"></strong>. It is included in the customer total.</p>
+      <p class="hint" id="truckQuotedHint">Truck charge: <strong id="truckQuotedAmt"></strong>. It is added to the customer total and is not counted in the margin.</p>
 
       <div id="quotedLock" class="warn">
         <strong>Total locked.</strong>
@@ -172,7 +172,7 @@
         <div class="card totalcard" aria-live="polite">
           <div class="sumrow grand"><span>Customer total</span><span id="quotedCustomerTotal"></span></div>
           <div class="sumrow" id="quotedMarginRow" hidden><span>Margin</span><span id="quotedMargin"></span></div>
-          <p class="hint" id="quotedMarginExplain" hidden>Margin = (price - cost) / price.</p>
+          <p class="hint" id="quotedMarginExplain" hidden>Margin = (price - cost) / price, without the truck charge.</p>
           <div id="quotedFlag" hidden></div>
         </div>
       </div>
@@ -181,7 +181,7 @@
     <div class="only-replacement">
       <div class="card">
         <h2>Labor</h2>
-        <p class="hint">Entered hours are billed as entered. The whole job defaults to a 35% margin.</p>
+        <p class="hint">Labor is billed at hours × the hourly rate. Equipment and other lines are priced so the job hits a <span data-pct="replaceTarget">38%</span> margin (truck not counted).</p>
         <label class="lbl" for="replaceHours">Estimated hours
           <input id="replaceHours" type="text" inputmode="decimal" placeholder="0" autocomplete="off" spellcheck="false">
         </label>
@@ -195,7 +195,7 @@
 
       <div class="card">
         <h2>Equipment</h2>
-        <p class="hint">The whole job defaults to a 35% margin (about <span data-markup="equipmentPercent"></span>). Change a line multiplier to override that line.</p>
+        <p class="hint">The job defaults to a <span data-pct="replaceTarget">38%</span> margin (about <span data-markup="equipmentPercent"></span> before labor is counted). Change a line multiplier to override that line.</p>
         <div id="equipLines"></div>
         <button type="button" class="add" id="addEquip">Add equipment</button>
       </div>
@@ -216,7 +216,7 @@
         <div id="vendorAttachList"></div>
       </div>
 
-      <p class="hint" id="truckReplaceHint">Truck charge on quoted work: <strong id="truckReplaceAmt"></strong>. It is included in the customer total.</p>
+      <p class="hint" id="truckReplaceHint">Truck charge: <strong id="truckReplaceAmt"></strong>. It is added to the customer total and is not counted in the margin.</p>
 
       <div id="replaceLock" class="warn">
         <strong>Total locked.</strong>
@@ -230,7 +230,7 @@
           <div class="sumrow grand"><span>Customer total</span><span id="replaceCustomerTotal"></span></div>
           <div class="sumrow" id="replaceMarginRow" hidden><span>Margin</span><span id="replaceMargin"></span></div>
           <p class="hint" id="vendorTierNote" hidden></p>
-          <p class="hint" id="marginExplain" hidden>Margin = (price - cost) / price.</p>
+          <p class="hint" id="marginExplain" hidden>Margin = (price - cost) / price, without the truck charge.</p>
           <div id="replaceFlag" hidden></div>
         </div>
       </div>
