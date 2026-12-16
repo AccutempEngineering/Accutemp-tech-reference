@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "carrier-systemvu-lc"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 9, "9 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 10, "10 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -131,6 +131,24 @@ check(one("mitsubishi-citymulti-y", "6607").length === 7, "Y 6607 shows all 7 er
 check(L.matchModel("PUMY-P48NKMU").status === "none", "PUMY is not matched to City Multi Y or R2");
 check(L.brands().indexOf("Mitsubishi Electric") !== -1, "Mitsubishi Electric is a brand choice");
 
+// Carrier SystemVu 48/50LC: S-VU-LC-4-26-06T, Table 19 (PDF pages 39-41)
+e = has("carrier-systemvu-lc", "F311", "F311", "Fault", "CIR.A LOW CHARGE", 40);
+check(e && e.causes[0] === "Low refrigerant or faulty pressure transducer." && /Reset: Manual\./.test(e.meaning), "SystemVu F311 cause and manual reset match Table 19");
+e = has("carrier-systemvu-lc", "a316", "A316", "Alert", "CIR.A LOW SUCTION", 40);
+e = has("carrier-systemvu-lc", "F010", "F010", "Fault", "MBB LOW VOLTAGE", 39);
+check(e && /falls below 17 volts AC/.test(e.meaning), "SystemVu F010 description matches the manual");
+e = has("carrier-systemvu-lc", "A190", "A190", "Alert", "TSTAT HEAT/COOL CALL", 40);
+check(e && e.checks[0] === "Verify thermostat and thermostat wiring.", "SystemVu A190 check matches the manual");
+e = has("carrier-systemvu-lc", "F612", "F612", "Fault", "IDF VFD CTL WORD LOSS", 41);
+check(e && e.checks[0] === "See fault F601." && e.checks.length > 1, "SystemVu F612 points to F601 and carries its checks");
+has("carrier-systemvu-lc", "F602", "F602", "Fault", "IDF VFD LOCKOUT", 41);
+has("carrier-systemvu-lc", "A603", "A603", "Alert", "IDF VFD IN HAND", 41);
+check(L.families().filter(function (x) { return x.id === "carrier-systemvu-lc"; })[0].entries.length === 107, "SystemVu has all 107 Table 19 codes");
+var r9 = L.lookup("carrier-systemvu-lc", "F999"); check(!r9.ok && r9.message === NL, "SystemVu 'F999' says not in the library");
+[["48LC*06A2A5", "carrier-systemvu-lc"], ["50LCQM07", "carrier-systemvu-lc"]].forEach(function (t) {
+  var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
+
 // Not loaded: never guess
 [["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {
   var r = L.lookup(t[0], t[1]);
@@ -145,7 +163,7 @@ check(L.NOT_LOADED === NL, "not loaded message is the required wording");
   var r = L.matchModel(t[0]);
   check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
-["GA800", "ACH550", "SV9501", "Carrier 48TC", ""].forEach(function (m) {
+["GA800", "ACH550", "SV9501", "Carrier 48TC", "48TC", ""].forEach(function (m) {
   var r = L.matchModel(m);
   check(m === "" ? r.status === "empty" : r.status === "none" && r.message === NL, "model '" + m + "' is not matched to a loaded product");
 });
