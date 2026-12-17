@@ -2,7 +2,7 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v14";
+var VERSION = "accutemp-ref-v15";
 var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toollinks.js", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
@@ -17,7 +17,9 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toolli
   "faultcodes/data/carrier-systemvu-lc.js", "faultcodes/data/lennox-prodigy-m3.js",
   "startup/", "startup/index.html", "startup/startup.js",
   "startup/data/mitsubishi-citymulti.js", "startup/data/carrier-systemvu-lc.js",
-  "startup/data/captiveaire-hmi.js", "startup/data/trane-symbio-700.js"];
+  "startup/data/captiveaire-hmi.js", "startup/data/trane-symbio-700.js",
+  "startup/data/captiveaire-mua-df.js", "startup/data/trane-reliatel-precedent.js",
+  "startup/data/carrier-comfortlink-hc.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
 var TOOL_PAGES = ["serial", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;

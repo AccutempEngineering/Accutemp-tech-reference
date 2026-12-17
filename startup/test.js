@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 9, "9 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 12, "12 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -28,6 +28,11 @@ m("PQRY-P144YLMU-A1", "mitsubishi-pqhy-pqry");
 m("48LC", "carrier-systemvu-lc");
 m("50LC", "carrier-systemvu-lc");
 m("YZJ150A", "trane-symbio-700-precedent");
+m("YSC060G", "trane-reliatel-precedent");
+m("YHC120F", "trane-reliatel-precedent");
+m("48HCED06", "carrier-comfortlink-hc");
+m("50HC-A08", "carrier-comfortlink-hc");
+m("48LC", "carrier-systemvu-lc");
 check(S.matchModel("").status === "empty", "empty model -> empty");
 check(S.matchModel("XYZ-123").status === "none", "unknown model -> not loaded");
 check(S.matchModel("PURY").status === "none", "plain PURY without P/EP/HP -> not loaded (same as Fault Codes)");
@@ -54,6 +59,10 @@ S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).for
   check(f.source.url.indexOf("https://www.mylinkdrive.com/viewPdf") === 0, f.id + " uses Mitsubishi MyLinkDrive");
 });
 check(/brandportal\.carrier\.com/.test(S.byId("carrier-systemvu-lc").source.url), "Carrier checklist cites the Carrier brand portal");
+check(/shareddocs\.com/.test(S.byId("carrier-comfortlink-hc").source.url), "Carrier ComfortLink checklist cites official Carrier literature");
+check(/elibrary\.tranetechnologies\.com/.test(S.byId("trane-reliatel-precedent").source.url), "Trane ReliaTel checklist cites the Trane eLibrary");
+check(/captiveaire\.com\/Manuals\/MakeUpAir/.test(S.byId("captiveaire-mua-direct-fired").source.url), "CaptiveAire MUA checklist cites the CaptiveAire manuals page");
+check(!/energyx/i.test(JSON.stringify(S.byId("carrier-comfortlink-hc"))) && S.stepIds(S.byId("carrier-comfortlink-hc")).length === 27, "Carrier ComfortLink checklist has no EnergyX section (27 steps)");
 
 // Saved progress uses startup-v1 only and never touches the quote key
 var mem = {};
@@ -84,8 +93,8 @@ S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).for
 var page = rd("startup/index.html");
 check(page.indexOf("f.refrigerant ? ") !== -1 && page.indexOf("Refrigerant checks: follow EPA 608 rules.") !== -1, "page builds one combined safety notice at the top of the checklist");
 check((page.match(/class="safety"/g) || []).length === 1, "the safety notice is written once in the page template");
-check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi", "only the CaptiveAire HMI checklist leaves out the refrigerant line");
-check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
+check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi,captiveaire-mua-direct-fired", "only the CaptiveAire HMI and CaptiveAire MUA checklists leave out the refrigerant line");
+check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id !== "captiveaire-mua-direct-fired"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
@@ -99,7 +108,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v14/.test(sw), "service worker is v14");
+check(/accutemp-ref-v15/.test(sw), "service worker is v15");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
