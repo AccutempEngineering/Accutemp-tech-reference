@@ -24,7 +24,7 @@ root.STARTUP_LISTS.push({
   refrigerant: false,
   sections: [
     { title: "Safety", items: [
-      rh("Safety: gas furnace. Shut off gas and electrical power and follow lockout/tagout and Accutemp safety rules before opening the unit or working on gas piping. Never use an open flame to test for gas leaks. On a horizontal install above the floor, use fall protection and secure support. If anything does not match the furnace door label, stop and call the office.", 69, { k: "info", pageLabel: "69, 83" })
+      rh("Safety: gas furnace. Shut off gas and electrical power and follow lockout/tagout, local codes, and all applicable safety and compliance requirements before opening the unit or working on gas piping. Never use an open flame to test for gas leaks. On a horizontal install above the floor, use fall protection and secure support. If anything does not match the furnace door label, stop and call the office.", 69, { k: "info", pageLabel: "69, 83" })
     ] },
     { title: "Support and Level (Horizontal)", items: [
       rh("IMPORTANT: Support this unit when installed. Since this furnace is suitable for attic or crawl space installation, it may be installed on combustible wood flooring or by using support brackets.", 9),

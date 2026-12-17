@@ -517,7 +517,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "LOTO the unit disconnect and verify de-energized before working on blower or damper wiring. Follow Accutemp safety rules. Close panels before taking static readings."
+         "LOTO the unit disconnect and verify de-energized before working on blower or damper wiring. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements. Close panels before taking static readings."
         ],
         [
          "1. Check the bypass first",
@@ -565,7 +565,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Shut off gas and LOTO the unit, then verify de-energized with a proven meter before removing or ohming the HSI. Only energize for amp and flame checks with hands clear of the burner. Follow Accutemp safety rules."
+         "Shut off gas and LOTO the unit, then verify de-energized with a proven meter before removing or ohming the HSI. Only energize for amp and flame checks with hands clear of the burner. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "Handling",
@@ -638,7 +638,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Before opening the burner section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Let the heat section cool before you touch it (Carrier warns heat section parts stay hot after running). Leak-check every gas joint you opened before you leave. Carry a personal CO monitor. Follow Accutemp safety rules."
+         "Before opening the burner section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Let the heat section cool before you touch it (Carrier warns heat section parts stay hot after running). Leak-check every gas joint you opened before you leave. Carry a personal CO monitor. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Look before you fire",
@@ -665,7 +665,7 @@ window.ACCUTEMP_DATA = {
          "If you have a combustion analyzer, probe the flue and watch O2 and excess air as the supply blower starts. A substantial change can mean a cracked heat exchanger (Sauermann). See <a href=\"#boil-64\">Combustion troubleshooting matrix</a>."
         ],
         [
-         "7. Red tag (Accutemp policy)",
+         "7. Red tag",
          "A crack, hole or rust-through in the heat exchanger or flue box, or a rollout you can't clear, means the heat stays off. Shut gas off to unit, shut gas valve off, remove W1/W2 from board, tape all wires removed and make safe."
         ],
         [
@@ -713,7 +713,7 @@ window.ACCUTEMP_DATA = {
        ],
        "quickCheck": [
         {
-         "label": "7. Red tag (Accutemp policy)",
+         "label": "7. Red tag",
          "text": "Shut gas off to unit, shut gas valve off, remove W1/W2 from board, tape all wires removed and make safe."
         },
         {
@@ -726,7 +726,7 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-29",
-       "reviewNote": "Inspection steps, flame appearance, rollout behavior, resealing and the O2 crack test compared to Carrier 48HJ-2SO, Lennox 507410-07 and 506345-03, Trane RT-SVU03L-EN, Rheem R11-880 Rev 2 and Sauermann. Red tag step is Accutemp policy wording. No numeric specs on this card.",
+       "reviewNote": "Inspection steps, flame appearance, rollout behavior, resealing and the O2 crack test compared to Carrier 48HJ-2SO, Lennox 507410-07 and 506345-03, Trane RT-SVU03L-EN, Rheem R11-880 Rev 2 and Sauermann. Red tag step is company policy wording. No numeric specs on this card.",
        "updated": "2026-11-29"
       },
       {
@@ -742,7 +742,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Before opening the burner or control section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Before lighting, smell all around the unit for gas, including near the floor. If you smell gas, stop and follow the gas supplier's instructions. No matches, candles or open flame to look for a leak. Leak-check every gas joint and pressure tap plug you opened with leak detection solution before you leave. Carry a personal CO monitor. Follow Accutemp safety rules."
+         "Before opening the burner or control section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage. Before lighting, smell all around the unit for gas, including near the floor. If you smell gas, stop and follow the gas supplier's instructions. No matches, candles or open flame to look for a leak. Leak-check every gas joint and pressure tap plug you opened with leak detection solution before you leave. Carry a personal CO monitor. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "Stop if unsure",
@@ -1050,7 +1050,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "LOTO the unit disconnect and verify zero voltage before touching compressor terminals, and don't disturb the terminals while the system is pressurized. Recover the high and low side before cutting or brazing: a pressurized refrigerant and oil mix can ignite at the torch (Copeland AE4-1365). Burnout oil can burn skin and the fumes can be toxic: rubber gloves, safety glasses, ventilate (Copeland AE24-1105). Nitrogen only through a regulator and relief valve. Follow Accutemp safety rules."
+         "LOTO the unit disconnect and verify zero voltage before touching compressor terminals, and don't disturb the terminals while the system is pressurized. Recover the high and low side before cutting or brazing: a pressurized refrigerant and oil mix can ignite at the torch (Copeland AE4-1365). Burnout oil can burn skin and the fumes can be toxic: rubber gloves, safety glasses, ventilate (Copeland AE24-1105). Nitrogen only through a regulator and relief valve. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Find the cause first",
@@ -1531,7 +1531,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Let hot loops cool and relieve pressure before opening. LOTO the pumps before opening the loop. Gloves and eye protection. Collect drained glycol for proper disposal. Follow Accutemp safety rules."
+         "Let hot loops cool and relieve pressure before opening. LOTO the pumps before opening the loop. Gloves and eye protection. Collect drained glycol for proper disposal. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Identify the fluid",
@@ -1605,7 +1605,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Shut the boiler off, close its gas cock and LOTO. Leave it off and tagged until it is repaired or replaced; do not patch the collector. Check CO in the boiler room. Follow Accutemp safety rules."
+         "Shut the boiler off, close its gas cock and LOTO. Leave it off and tagged until it is repaired or replaced; do not patch the collector. Check CO in the boiler room. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Why it is a shutdown",
@@ -1666,7 +1666,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "The failed boiler stays off with its gas closed, locked out and tagged. Follow Accutemp safety rules."
+         "The failed boiler stays off with its gas closed, locked out and tagged. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Can the other boiler carry it?",
@@ -1845,7 +1845,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Disconnect, lock out and tag out all fans and pumps before any work in or near the tower. Tower water can carry Legionella: anyone in the discharge air or drift, or cleaning with high pressure water or compressed air, must wear approved respiratory protection. Follow Accutemp safety rules."
+         "Disconnect, lock out and tag out all fans and pumps before any work in or near the tower. Tower water can carry Legionella: anyone in the discharge air or drift, or cleaning with high pressure water or compressed air, must wear approved respiratory protection. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Shutdown (over 3 days)",
@@ -1986,7 +1986,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Before any service, turn off gas at the manual shut-off valve ahead of the combination gas control and turn off all electric power to the heater (Modine). LOTO and verify de-energized before touching wiring. The spark wire and electrode carry high voltage: do not touch when energized (Reznor). Follow Accutemp safety rules."
+         "Before any service, turn off gas at the manual shut-off valve ahead of the combination gas control and turn off all electric power to the heater (Modine). LOTO and verify de-energized before touching wiring. The spark wire and electrode carry high voltage: do not touch when energized (Reznor). Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Basics",
@@ -2164,7 +2164,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Turn off and LOTO the unit before working at the damper. A spring return actuator drives the damper when power drops: keep hands clear of blades and linkage. Follow Accutemp safety rules."
+         "Turn off and LOTO the unit before working at the damper. A spring return actuator drives the damper when power drops: keep hands clear of blades and linkage. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "LF24-SR US vs LF24-SR-S US",
@@ -2247,7 +2247,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "LOTO the AHU or RTU before working on fans or drives. Ladder safety at the boxes. Follow Accutemp safety rules."
+         "LOTO the AHU or RTU before working on fans or drives. Ladder safety at the boxes. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Many boxes low?",
@@ -2362,7 +2362,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Turn the unit off and LOTO before changing thermostat or unit low-voltage wiring. Follow Accutemp safety rules."
+         "Turn the unit off and LOTO before changing thermostat or unit low-voltage wiring. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Installer setup first",
@@ -2424,7 +2424,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "If you open the thermostat or unit wiring, turn the unit off first. Follow Accutemp safety rules."
+         "If you open the thermostat or unit wiring, turn the unit off first. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Batteries first",
@@ -2632,7 +2632,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">A second transformer that fails within minutes is telling you something is wrong in the circuit, not that you got two bad parts. Do not install a third transformer until the cause is found.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">LOTO the furnace disconnect and verify de-energized with a proven meter before pulling connectors or ohming wiring. Only energize for live readings with panels arranged so line voltage cannot be touched. Follow Accutemp safety rules.</div></div><div class=\"frow\"><div class=\"flabel\">Primary-side burn</div><div class=\"fval\">Does <b>not</b> prove a supply fault. A secondary overload or short heats the whole transformer, and many have internal thermal protection in the primary that opens. Also inspect the primary spade, crimp and connector: a loose or burned terminal causes local heating. Replace heat-damaged connectors and wire, not just the transformer.</div></div><div class=\"frow\"><div class=\"flabel\">1. Primary voltage</div><div class=\"fval\">Measure across both primary terminals (not just hot to ground), under load. Must match the transformer primary rating on the label.</div></div><div class=\"frow\"><div class=\"flabel\">2. Match the part</div><div class=\"fval\">Replacement primary V, secondary V, VA, frequency and mounting must match the original / OEM spec. Read the label carefully: \"50/60\" is Hz, not VA.</div></div><div class=\"frow\"><div class=\"flabel\">3. No-load test</div><div class=\"fval\">Install the transformer with the secondary disconnected and insulated. Power up, confirm secondary output, watch for heating. Abnormal with no load = transformer, primary wiring or connection problem.</div></div><div class=\"frow\"><div class=\"flabel\">4. Ohm the field wiring</div><div class=\"fval\">Power off. Lift thermostat and outdoor/accessory wires. Ohm each conductor to C and to ground. A load should read its coil resistance; near 0 ohms = short. Check for chafe at sheet metal edges, staples, pinched under panels, rodent damage.</div></div><div class=\"frow\"><div class=\"flabel\">5. Add loads back</div><div class=\"fval\">Reconnect the board first, then one circuit at a time, powering down between changes. Clamp secondary amps on each call: heat, cool, fan, accessories. Max continuous amps = VA / secondary volts (40 VA / 24 V = 1.67 A, 75 VA / 24 V = 3.13 A). The circuit that spikes or trips is your fault.</div></div><div class=\"frow\"><div class=\"flabel\">Common culprits</div><div class=\"fval\">Shorted gas valve coil, contactor or relay coil, zone damper motors, chafed or shorted thermostat cable, mislanded wire on the board, added accessories (humidifier, UV light, zoning, powered thermostat) overloading the VA.</div></div><div class=\"frow\"><div class=\"flabel\">Fuse</div><div class=\"fval\">Keep the OEM fuse size shown on the print. Never upsize or bypass it. An intact fuse does not clear an overload, especially with loads wired ahead of it.</div></div><div class=\"frow\"><div class=\"flabel\">VA upsize</div><div class=\"fval\">OK only when primary V, secondary V and frequency match, it fits, and the equipment literature allows it. More VA = more available capacity, it does not force more current. It is <b>not</b> a fix for a short: a short will cook the bigger one too. A breaker-protected 75 VA transformer can be used as a temporary diagnostic tool while isolating the fault.</div></div><div class=\"frow\"><div class=\"flabel\">Verify</div><div class=\"fval\">After the repair, run full heat and cool cycles well past the old failure time. Check primary and secondary voltage, secondary amps, and no hot connectors. Restore all wiring and safety interlocks.</div></div></div><div class=\"tip\"><b>Field tip:</b> If a load spec is unknown, do not guess the VA budget: verify on the unit nameplate / IOM and the device data, and measure actual secondary amps on every call.</div><div class=\"reflink\">Source: <a href=\"https://www.marsdelivers.com/wps/wcm/connect/ef3d50aa-0b03-4a5c-8fb0-88efa2ab0f98/MARS+Tech-Transformer-Troubleshooting-Jack.pdf?MOD=AJPERES\" target=\"_blank\">MARS Tech: Transformer Troubleshooting Guide</a></div><div class=\"reflink\">Related: <a href=\"https://www.hvacrschool.com/careful-with-that-40va-transformer/\" target=\"_blank\">Careful With That 40VA Transformer, HVAC School</a></div>"
+         "html": "<p class=\"ptext\">A second transformer that fails within minutes is telling you something is wrong in the circuit, not that you got two bad parts. Do not install a third transformer until the cause is found.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">LOTO the furnace disconnect and verify de-energized with a proven meter before pulling connectors or ohming wiring. Only energize for live readings with panels arranged so line voltage cannot be touched. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</div></div><div class=\"frow\"><div class=\"flabel\">Primary-side burn</div><div class=\"fval\">Does <b>not</b> prove a supply fault. A secondary overload or short heats the whole transformer, and many have internal thermal protection in the primary that opens. Also inspect the primary spade, crimp and connector: a loose or burned terminal causes local heating. Replace heat-damaged connectors and wire, not just the transformer.</div></div><div class=\"frow\"><div class=\"flabel\">1. Primary voltage</div><div class=\"fval\">Measure across both primary terminals (not just hot to ground), under load. Must match the transformer primary rating on the label.</div></div><div class=\"frow\"><div class=\"flabel\">2. Match the part</div><div class=\"fval\">Replacement primary V, secondary V, VA, frequency and mounting must match the original / OEM spec. Read the label carefully: \"50/60\" is Hz, not VA.</div></div><div class=\"frow\"><div class=\"flabel\">3. No-load test</div><div class=\"fval\">Install the transformer with the secondary disconnected and insulated. Power up, confirm secondary output, watch for heating. Abnormal with no load = transformer, primary wiring or connection problem.</div></div><div class=\"frow\"><div class=\"flabel\">4. Ohm the field wiring</div><div class=\"fval\">Power off. Lift thermostat and outdoor/accessory wires. Ohm each conductor to C and to ground. A load should read its coil resistance; near 0 ohms = short. Check for chafe at sheet metal edges, staples, pinched under panels, rodent damage.</div></div><div class=\"frow\"><div class=\"flabel\">5. Add loads back</div><div class=\"fval\">Reconnect the board first, then one circuit at a time, powering down between changes. Clamp secondary amps on each call: heat, cool, fan, accessories. Max continuous amps = VA / secondary volts (40 VA / 24 V = 1.67 A, 75 VA / 24 V = 3.13 A). The circuit that spikes or trips is your fault.</div></div><div class=\"frow\"><div class=\"flabel\">Common culprits</div><div class=\"fval\">Shorted gas valve coil, contactor or relay coil, zone damper motors, chafed or shorted thermostat cable, mislanded wire on the board, added accessories (humidifier, UV light, zoning, powered thermostat) overloading the VA.</div></div><div class=\"frow\"><div class=\"flabel\">Fuse</div><div class=\"fval\">Keep the OEM fuse size shown on the print. Never upsize or bypass it. An intact fuse does not clear an overload, especially with loads wired ahead of it.</div></div><div class=\"frow\"><div class=\"flabel\">VA upsize</div><div class=\"fval\">OK only when primary V, secondary V and frequency match, it fits, and the equipment literature allows it. More VA = more available capacity, it does not force more current. It is <b>not</b> a fix for a short: a short will cook the bigger one too. A breaker-protected 75 VA transformer can be used as a temporary diagnostic tool while isolating the fault.</div></div><div class=\"frow\"><div class=\"flabel\">Verify</div><div class=\"fval\">After the repair, run full heat and cool cycles well past the old failure time. Check primary and secondary voltage, secondary amps, and no hot connectors. Restore all wiring and safety interlocks.</div></div></div><div class=\"tip\"><b>Field tip:</b> If a load spec is unknown, do not guess the VA budget: verify on the unit nameplate / IOM and the device data, and measure actual secondary amps on every call.</div><div class=\"reflink\">Source: <a href=\"https://www.marsdelivers.com/wps/wcm/connect/ef3d50aa-0b03-4a5c-8fb0-88efa2ab0f98/MARS+Tech-Transformer-Troubleshooting-Jack.pdf?MOD=AJPERES\" target=\"_blank\">MARS Tech: Transformer Troubleshooting Guide</a></div><div class=\"reflink\">Related: <a href=\"https://www.hvacrschool.com/careful-with-that-40va-transformer/\" target=\"_blank\">Careful With That 40VA Transformer, HVAC School</a></div>"
         }
        ],
        "updated": "2026-11-09",
@@ -2678,7 +2678,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">Use when a walk-in cooler or freezer door gaps on one side, frosts at the jamb, or will not pull tight. New gasket, sweep and latch with the gap still there usually means alignment, not parts.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">Support the door before loosening hinge screws: never remove all hinge screws on an unsupported door. LOTO the door heater / light circuit and verify de-energized before opening the junction or touching heater wire. Watch footing on ice in freezers. Follow Accutemp safety rules.</div></div><div class=\"frow\"><div class=\"flabel\">1. Dollar-bill test</div><div class=\"fval\">Close the door on a bill every 6 to 12\" around the whole perimeter. Drag = sealing, slides out = gap. Mark the gaps and note the side: hinge, latch, top or bottom.</div></div><div class=\"frow\"><div class=\"flabel\">2. Gasket</div><div class=\"fval\">Correct profile for that door (by manufacturer part number), fully seated in the retainer channel, corners not stretched or kinked, magnet pulls to the frame. Torn, hard or flattened = replace.</div></div><div class=\"frow\"><div class=\"flabel\">3. Gap on hinge side</div><div class=\"fval\">Tight hinges are not aligned hinges. Shim and adjust per the door maker. Kolpak adjustable hinge: close door, remove hinge covers, loosen the 4 leaf screws slightly, shim to center the door in the opening, snug the micro-adjust screws (upper clockwise, lower counter-clockwise), retighten without over-torquing. Norlake: shim under the door for 1/4\" gap at the top, then tighten hinge blade screws.</div></div><div class=\"frow\"><div class=\"flabel\">4. Gap on latch side</div><div class=\"fval\">Latch strike set too shallow or loose, or hinge sag swinging the door away. Adjust the strike so the latch pulls the door into the gasket.</div></div><div class=\"frow\"><div class=\"flabel\">5. Warped door</div><div class=\"fval\">Straightedge or string line corner to corner across the door face. Twist or bow shows as a gap. Common after ice buildup or heat damage. Twisted slab = door or door section quote, not hinge chasing.</div></div><div class=\"frow\"><div class=\"flabel\">6. Racked frame</div><div class=\"fval\">4 ft level on both jambs and the header (plumb and flat). Measure the opening diagonals: unequal = racked. Causes: settled floor, frost heave, loose panel cam-locks. Flag to the office for box/panel repair.</div></div><div class=\"frow\"><div class=\"flabel\">7. Heater wire &amp; ice</div><div class=\"fval\">Freezer doors (and many coolers with metal thresholds) have an anti-condensate heater around the opening. Feel or IR the jamb and threshold for a warm side and a cold side. Ice on the frame holds the door off the gasket. Verify the heater has power and compare amps or resistance to the door section label. Cold section = open heater wire or bad connection.</div></div><div class=\"frow\"><div class=\"flabel\">8. Sweep gasket</div><div class=\"fval\">Should lightly touch the threshold through the swing. Adjust or trim it, seal any gap between the bottom of the door gasket and the top of the sweep, and check floor tile is level with the threshold.</div></div><div class=\"frow\"><div class=\"flabel\">9. Self-closing (flag separately)</div><div class=\"fval\">Non-self-closing hinges are a separate finding, not the seal fix. Federal walk-in standard (10 CFR 431.306) requires automatic closers on walk-ins built on or after Jan 1, 2009 (doors up to 3' 9\" wide and 7' tall). Note it on the ticket and recommend self-closing hinges or a closer.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): freezer with new gasket, sweep and latch, no spring hinges, right side not compressing. Parts were new, so start with hinge shim / door twist / frame plumb checks, then heater and ice.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://www.webstaurantstore.com/documents/pdf/kolpak_walk-in_installation_operation_manual.pdf\" target=\"_blank\">Kolpak Walk-In Installation &amp; Operation Manual (door, hinge and sweep adjustment)</a></div><div class=\"reflink\">Manufacturer source: <a href=\"https://norlake.com/wp-content/uploads/2024/03/132617-Walk-in-Manual.pdf\" target=\"_blank\">Norlake Walk-In Installation Manual (hinge shim, gasket replacement, door heater)</a></div><div class=\"reflink\">Regulation: <a href=\"https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/section-431.306\" target=\"_blank\">10 CFR 431.306 walk-in cooler / freezer standards (eCFR)</a></div>"
+         "html": "<p class=\"ptext\">Use when a walk-in cooler or freezer door gaps on one side, frosts at the jamb, or will not pull tight. New gasket, sweep and latch with the gap still there usually means alignment, not parts.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">Support the door before loosening hinge screws: never remove all hinge screws on an unsupported door. LOTO the door heater / light circuit and verify de-energized before opening the junction or touching heater wire. Watch footing on ice in freezers. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</div></div><div class=\"frow\"><div class=\"flabel\">1. Dollar-bill test</div><div class=\"fval\">Close the door on a bill every 6 to 12\" around the whole perimeter. Drag = sealing, slides out = gap. Mark the gaps and note the side: hinge, latch, top or bottom.</div></div><div class=\"frow\"><div class=\"flabel\">2. Gasket</div><div class=\"fval\">Correct profile for that door (by manufacturer part number), fully seated in the retainer channel, corners not stretched or kinked, magnet pulls to the frame. Torn, hard or flattened = replace.</div></div><div class=\"frow\"><div class=\"flabel\">3. Gap on hinge side</div><div class=\"fval\">Tight hinges are not aligned hinges. Shim and adjust per the door maker. Kolpak adjustable hinge: close door, remove hinge covers, loosen the 4 leaf screws slightly, shim to center the door in the opening, snug the micro-adjust screws (upper clockwise, lower counter-clockwise), retighten without over-torquing. Norlake: shim under the door for 1/4\" gap at the top, then tighten hinge blade screws.</div></div><div class=\"frow\"><div class=\"flabel\">4. Gap on latch side</div><div class=\"fval\">Latch strike set too shallow or loose, or hinge sag swinging the door away. Adjust the strike so the latch pulls the door into the gasket.</div></div><div class=\"frow\"><div class=\"flabel\">5. Warped door</div><div class=\"fval\">Straightedge or string line corner to corner across the door face. Twist or bow shows as a gap. Common after ice buildup or heat damage. Twisted slab = door or door section quote, not hinge chasing.</div></div><div class=\"frow\"><div class=\"flabel\">6. Racked frame</div><div class=\"fval\">4 ft level on both jambs and the header (plumb and flat). Measure the opening diagonals: unequal = racked. Causes: settled floor, frost heave, loose panel cam-locks. Flag to the office for box/panel repair.</div></div><div class=\"frow\"><div class=\"flabel\">7. Heater wire &amp; ice</div><div class=\"fval\">Freezer doors (and many coolers with metal thresholds) have an anti-condensate heater around the opening. Feel or IR the jamb and threshold for a warm side and a cold side. Ice on the frame holds the door off the gasket. Verify the heater has power and compare amps or resistance to the door section label. Cold section = open heater wire or bad connection.</div></div><div class=\"frow\"><div class=\"flabel\">8. Sweep gasket</div><div class=\"fval\">Should lightly touch the threshold through the swing. Adjust or trim it, seal any gap between the bottom of the door gasket and the top of the sweep, and check floor tile is level with the threshold.</div></div><div class=\"frow\"><div class=\"flabel\">9. Self-closing (flag separately)</div><div class=\"fval\">Non-self-closing hinges are a separate finding, not the seal fix. Federal walk-in standard (10 CFR 431.306) requires automatic closers on walk-ins built on or after Jan 1, 2009 (doors up to 3' 9\" wide and 7' tall). Note it on the ticket and recommend self-closing hinges or a closer.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): freezer with new gasket, sweep and latch, no spring hinges, right side not compressing. Parts were new, so start with hinge shim / door twist / frame plumb checks, then heater and ice.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://www.webstaurantstore.com/documents/pdf/kolpak_walk-in_installation_operation_manual.pdf\" target=\"_blank\">Kolpak Walk-In Installation &amp; Operation Manual (door, hinge and sweep adjustment)</a></div><div class=\"reflink\">Manufacturer source: <a href=\"https://norlake.com/wp-content/uploads/2024/03/132617-Walk-in-Manual.pdf\" target=\"_blank\">Norlake Walk-In Installation Manual (hinge shim, gasket replacement, door heater)</a></div><div class=\"reflink\">Regulation: <a href=\"https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/section-431.306\" target=\"_blank\">10 CFR 431.306 walk-in cooler / freezer standards (eCFR)</a></div>"
         }
        ],
        "updated": "2026-11-09",
@@ -2720,7 +2720,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "LOTO the condensing unit and evaporator before working on fans, heaters or wiring. Recover refrigerant before opening the system. Gloves and eye protection on refrigerant connections. Follow Accutemp safety rules."
+         "LOTO the condensing unit and evaporator before working on fans, heaters or wiring. Recover refrigerant before opening the system. Gloves and eye protection on refrigerant connections. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Confirm the symptom",
@@ -2923,7 +2923,7 @@ window.ACCUTEMP_DATA = {
        "tags": [
         "pm-checklist"
        ],
-       "intro": "Field case ATE3671-1 (Nov 2026): a boiler was left with its switch and gas off after the tag was pulled. Follow the Accutemp LOTO procedure; this card is the release checklist, not a replacement for it. Follow Accutemp safety rules.",
+       "intro": "Field case ATE3671-1 (Nov 2026): a boiler was left with its switch and gas off after the tag was pulled. Follow the lockout/tagout procedure and all applicable safety and compliance requirements; this card is the release checklist, not a replacement for it. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.",
        "rows": [
         [
          "1. Equipment ready",
@@ -2935,7 +2935,7 @@ window.ACCUTEMP_DATA = {
         ],
         [
          "3. Remove your own lock",
-         "Each lock or tag is removed by the person who put it on (1910.147(e)(3)). Any other case goes through the Accutemp LOTO procedure."
+         "Each lock or tag is removed by the person who put it on (1910.147(e)(3)). Any other case goes through the lockout/tagout procedure and all applicable safety and compliance requirements."
         ],
         [
          "4. Restore every energy source",
@@ -3009,7 +3009,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "LOTO and verify de-energized before landing power. Shut and lock the gas before connecting, and leak-test the gas connections. Follow Accutemp safety rules."
+         "LOTO and verify de-energized before landing power. Shut and lock the gas before connecting, and leak-test the gas connections. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Electrical (before the lift)",
@@ -3324,7 +3324,7 @@ window.ACCUTEMP_DATA = {
      "rows": [
       [
        "Safety",
-       "Shut off the gas upstream before working on the regulator or its vent, and leak-test after. Follow Accutemp safety rules."
+       "Shut off the gas upstream before working on the regulator or its vent, and leak-test after. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
       ],
       [
        "Vent position (outdoors)",
@@ -3386,7 +3386,7 @@ window.ACCUTEMP_DATA = {
      "rows": [
       [
        "Safety",
-       "Recover the refrigerant before opening the system; never cut into a line under pressure. LOTO the unit before brazing. Follow Accutemp safety rules."
+       "Recover the refrigerant before opening the system; never cut into a line under pressure. LOTO the unit before brazing. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
       ],
       [
        "Liquid line vs suction line",
@@ -4125,7 +4125,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">General process-of-elimination approach for an ECM/X13 motor that isn't running. Most of the best practices and diagnostic tools for these come from Regal/Genteq's Dealer Toolbox resources and their TECInspect diagnostic tool.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">1. Confirm power</div><div class=\"fval\">Proper line voltage and 24V calls to the correct terminals in the equipment</div></div><div class=\"frow\"><div class=\"flabel\">2. Confirm control signal</div><div class=\"fval\">Proper control signal reaching the motor from the 24V field wiring/board. Fan speed selection and programming vary by manufacturer &mdash; a dedicated tool like TECInspect helps verify this input signal is actually correct</div></div><div class=\"frow\"><div class=\"flabel\">3&ndash;4. Mechanical check</div><div class=\"fval\">Power off, remove the blower housing, check for abnormal sounds and side-to-side bearing play. These motors have a permanent-magnet rotor, so they won't spin freely by hand like a standard motor &mdash; expect an \"indexing\" feel as you turn the shaft, not free rotation</div></div><div class=\"frow\"><div class=\"flabel\">5. Visual check</div><div class=\"fval\">Look for signs of overheating, burned spots, or other visible damage</div></div><div class=\"frow\"><div class=\"flabel\">6. Isolate the motor</div><div class=\"fval\">Remove the module from the motor and disconnect the plug connecting the motor to the module</div></div><div class=\"frow\"><div class=\"flabel\">7. Winding-to-winding (phase-to-phase)</div><div class=\"fval\">Measure at the plug feeding the motor. Should read less than 20&Omega; and be nearly equal across all windings</div></div><div class=\"frow\"><div class=\"flabel\">8. Winding-to-ground</div><div class=\"fval\">Measure from each winding to the casing/ground. Should read no less than 100k ohms</div></div><div class=\"frow\"><div class=\"flabel\">9. If motor and signal both check out</div><div class=\"fval\">The module itself is the failed part and needs replacement</div></div><div class=\"frow\"><div class=\"flabel\">Thermal protector found jumped</div><div class=\"fval\">Never leave a motor thermal protector jumped. Remove the jumper and find why it opened: amps vs nameplate FLA, external static and airflow, bearings, blower wheel, ambient. Restore the safety, and write it up as a Rec. Field case ATE4391-1 (ClearChoice Tilton RTU-1, Nov 2026): the jumper was only noted in internal tech notes. LOTO before removing the jumper. Follow Accutemp safety rules.</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip step 2 (confirming the control signal) before condemning the motor &mdash; a motor that tests electrically fine but isn't receiving a proper input signal will never run no matter how good the windings are.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/diagnosing-ecm-x13-motors/\" target=\"_blank\">Diagnosing ECM & X13 Motors &mdash; HVAC School</a></div>"
+         "html": "<p class=\"ptext\">General process-of-elimination approach for an ECM/X13 motor that isn't running. Most of the best practices and diagnostic tools for these come from Regal/Genteq's Dealer Toolbox resources and their TECInspect diagnostic tool.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">1. Confirm power</div><div class=\"fval\">Proper line voltage and 24V calls to the correct terminals in the equipment</div></div><div class=\"frow\"><div class=\"flabel\">2. Confirm control signal</div><div class=\"fval\">Proper control signal reaching the motor from the 24V field wiring/board. Fan speed selection and programming vary by manufacturer &mdash; a dedicated tool like TECInspect helps verify this input signal is actually correct</div></div><div class=\"frow\"><div class=\"flabel\">3&ndash;4. Mechanical check</div><div class=\"fval\">Power off, remove the blower housing, check for abnormal sounds and side-to-side bearing play. These motors have a permanent-magnet rotor, so they won't spin freely by hand like a standard motor &mdash; expect an \"indexing\" feel as you turn the shaft, not free rotation</div></div><div class=\"frow\"><div class=\"flabel\">5. Visual check</div><div class=\"fval\">Look for signs of overheating, burned spots, or other visible damage</div></div><div class=\"frow\"><div class=\"flabel\">6. Isolate the motor</div><div class=\"fval\">Remove the module from the motor and disconnect the plug connecting the motor to the module</div></div><div class=\"frow\"><div class=\"flabel\">7. Winding-to-winding (phase-to-phase)</div><div class=\"fval\">Measure at the plug feeding the motor. Should read less than 20&Omega; and be nearly equal across all windings</div></div><div class=\"frow\"><div class=\"flabel\">8. Winding-to-ground</div><div class=\"fval\">Measure from each winding to the casing/ground. Should read no less than 100k ohms</div></div><div class=\"frow\"><div class=\"flabel\">9. If motor and signal both check out</div><div class=\"fval\">The module itself is the failed part and needs replacement</div></div><div class=\"frow\"><div class=\"flabel\">Thermal protector found jumped</div><div class=\"fval\">Never leave a motor thermal protector jumped. Remove the jumper and find why it opened: amps vs nameplate FLA, external static and airflow, bearings, blower wheel, ambient. Restore the safety, and write it up as a Rec. Field case ATE4391-1 (ClearChoice Tilton RTU-1, Nov 2026): the jumper was only noted in internal tech notes. LOTO before removing the jumper. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't skip step 2 (confirming the control signal) before condemning the motor &mdash; a motor that tests electrically fine but isn't receiving a proper input signal will never run no matter how good the windings are.</div><div class=\"reflink\">Full reference: <a href=\"https://www.hvacrschool.com/diagnosing-ecm-x13-motors/\" target=\"_blank\">Diagnosing ECM & X13 Motors &mdash; HVAC School</a></div>"
         }
        ],
        "updated": "2026-11-25",
@@ -4479,7 +4479,7 @@ window.ACCUTEMP_DATA = {
        "rows": [
         [
          "Safety",
-         "Voltage checks under load are live work: proper PPE, a meter rated for the circuit, hands clear. Ohm checks only with power off, locked out and verified dead. Follow Accutemp safety rules."
+         "Voltage checks under load are live work: proper PPE, a meter rated for the circuit, hands clear. Ohm checks only with power off, locked out and verified dead. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "1. Contactor under load",
@@ -4495,7 +4495,7 @@ window.ACCUTEMP_DATA = {
         ],
         [
          "6. Fuses found blown",
-         "If both fuses (or more than one) are blown, don't just replace them: fuses don't fail open on their own (<a href=\"#wire-115\">Isolation diagnosis method</a>). LOTO and verify dead. Check the compressor and the condenser and blower motors for a short or ground (<a href=\"#wire-84\">Compressor electrical diagnostics</a>), and check the contactor for pitted or burnt contacts. Replace fuses only with the maximum fuse / maximum overcurrent protection size on the unit nameplate (Lennox and Rheem both point to the nameplate for this). If the fault can't be cleared and the unit stays off, tag it out of service, tell the site contact, and write a Rec with photos. Follow Accutemp safety rules."
+         "If both fuses (or more than one) are blown, don't just replace them: fuses don't fail open on their own (<a href=\"#wire-115\">Isolation diagnosis method</a>). LOTO and verify dead. Check the compressor and the condenser and blower motors for a short or ground (<a href=\"#wire-84\">Compressor electrical diagnostics</a>), and check the contactor for pitted or burnt contacts. Replace fuses only with the maximum fuse / maximum overcurrent protection size on the unit nameplate (Lennox and Rheem both point to the nameplate for this). If the fault can't be cleared and the unit stays off, tag it out of service, tell the site contact, and write a Rec with photos. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
         ],
         [
          "4. Ohm checks",
