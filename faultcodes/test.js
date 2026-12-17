@@ -414,7 +414,7 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
 (function () {
   var id = "mitsubishi-tpefy-ma144a";
   var f = L.families().filter(function (x) { return x.id === id; })[0];
-  check(!!f && f.entries.length === 15, "TPEFYP-MA144A has 15 entries (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && f.entries.length === 39, "TPEFYP-MA144A has 39 entries (" + (f ? f.entries.length : 0) + ")");
   check(!!f && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url) && /HWE2016A/.test(f.source.name) && f.refrigerant === true && !f.startupList, "TPEFYP-MA144A cites the MyLinkDrive HWE2016A service manual, has the refrigerant line, and has no start-up link");
   check(!!f && !/trane/i.test(JSON.stringify(f)) && f.brand === "Mitsubishi Electric", "TPEFYP-MA144A does not cite a Trane document");
   check(!!f && f.entries.every(function (x) { return x.pageLabel && (x.checks.length || x.causes.length || x.note); }), "TPEFYP-MA144A every entry cites a page and has checks, causes or a note");
@@ -429,6 +429,18 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   [["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PUMY-P48NKMU3", "mitsubishi-pumy"]].forEach(function (t) {
     var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " still matches " + t[1]);
   });
+  [["2503", "Drain sensor (Thd) fault", 192], ["5102", "Pipe temperature sensor (TH22) fault (Indoor unit)", 215], ["5103", "Gas-side pipe temperature sensor (TH23) fault (Indoor unit)", 215],
+   ["4116", "RPM error/Motor error", 199], ["5701", "Loose float switch connector", 222], ["5101", "Return air temperature sensor (TH21) fault (Indoor unit)", 215],
+   ["4109", "Indoor unit fan operation error", 198], ["4114", "Indoor unit fan motor error", 199], ["2500", "Drain sensor submergence", 189], ["0404", "Indoor unit control-related errors", 183],
+   ["6607", "No ACK error", 228], ["6846", "Start-up time over", 243]].forEach(function (t) {
+    var es = one(id, t[0]) || [];
+    var hit = es.filter(function (x) { return x.code === t[0]; })[0];
+    check(!!hit && hit.name === t[1] && hit.page === t[2] && /HWE1823D, printed page chapter 7 - /.test(hit.note || ""), "TPEFYP-MA144A handbook code " + t[0] + " '" + t[1] + "' cites HWE1823D");
+  });
+  var d2 = (one(id, "2502") || []).filter(function (x) { return x.code === "2502"; })[0];
+  check(!!d2 && d2.causes.some(function (c) { return /Stuck float switch/.test(c); }) && /chapter 7 - 16/.test(d2.note || ""), "TPEFYP-MA144A 2502 has the handbook float switch causes, chapter 7 - 16");
+  check(!!f && /City Multi system service handbook/.test(f.codeNote) && /no full code table/.test(f.codeNote), "TPEFYP-MA144A list notes the codes come from the City Multi system handbook");
+  check(!!f && !f.entries.some(function (x) { return /^(1102|1301|1302|1500|4121|5105|5106|5107|5201)$/.test(x.code); }), "TPEFYP-MA144A has no outdoor-unit-only codes");
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
