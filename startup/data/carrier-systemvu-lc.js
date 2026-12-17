@@ -11,7 +11,6 @@ root.STARTUP_LISTS.push({
   modelNote: "SystemVu controls on 48/50LC 04-26 rooftop units. Written from the SystemVu Controls, Start-Up, Operation, and Troubleshooting manual, which includes the Unit Start-Up Checklist.",
   source: { name: "Carrier 48/50LC 04-26 with SystemVu Controls Version 7.X, Controls, Start-Up, Operation, and Troubleshooting, S-VU-LC-4-26-06T", url: "https://brandportal.carrier.com/asset/4cca75f1-e40c-4439-aaee-26020fcf2db9/S-VU-LC-4-26-06T.pdf", note: "Official Carrier brand portal PDF. Page numbers are PDF pages; the printed page number is shown too (the checklist pages are printed CL-1 and CL-2)." },
   refrigerant: true,
-  gas: true,
   sections: [
     { title: "Start-Up (manual procedure)", items: [
       cv("IMPORTANT: Do not attempt to start unit, even momentarily, until all items on the Start-Up Checklist (see CL-1, CL-2) and the following steps have been read/completed.", 7, 7, { k: "info" }),
