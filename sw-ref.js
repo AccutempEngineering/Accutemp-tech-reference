@@ -24,7 +24,7 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toolli
   "startup/data/captiveaire-mua-df.js", "startup/data/trane-reliatel-precedent.js",
   "startup/data/carrier-comfortlink-hc.js",
   "startup/data/daikin-rebel-dps.js", "startup/data/aaon-rn-series.js", "startup/data/rheem-r962v.js", "startup/data/mitsubishi-pka-puy-ak36nl.js", "startup/data/york-nc180.js", "startup/data/daikin-rebel-applied.js", "startup/data/trane-symbio-800-intellipak.js", "startup/data/captiveaire-paragon.js",
-  "faultcodes/data/daikin-rebel-applied.js", "faultcodes/data/trane-symbio-800-intellipak.js", "faultcodes/data/captiveaire-paragon.js", "startup/data/modine-dfp.js", "startup/data/icp-rgv072.js", "faultcodes/data/mitsubishi-tpefy-ma144a.js", "faultcodes/data/cleaver-brooks-cb-le.js"];
+  "faultcodes/data/daikin-rebel-applied.js", "faultcodes/data/trane-symbio-800-intellipak.js", "faultcodes/data/captiveaire-paragon.js", "startup/data/modine-dfp.js", "startup/data/icp-rgv072.js", "faultcodes/data/mitsubishi-tpefy-ma144a.js", "faultcodes/data/cleaver-brooks-cb-le.js", "faultcodes/data/honeywell-7800.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
 var TOOL_PAGES = ["serial", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;

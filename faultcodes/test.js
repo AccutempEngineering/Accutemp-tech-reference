@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le", "honeywell-7800"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 31, "31 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 32, "32 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -447,16 +447,42 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
 (function () {
   var id = "cleaver-brooks-cb-le";
   var f = L.families().filter(function (x) { return x.id === id; })[0];
-  check(!!f && f.entries.length === 13, "Cleaver-Brooks CB/CB-LE has 13 entries (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && f.entries.length === 124, "Cleaver-Brooks CB/CB-LE has 124 entries, 13 boiler plus 111 Honeywell (" + (f ? f.entries.length : 0) + ")");
   check(!!f && /cleaverbrooks\.sharepoint\.com/.test(f.source.url) && /750-00454-000/.test(f.source.name) && f.refrigerant === false && !f.startupList, "Cleaver-Brooks list cites the official Cleaver-Brooks manual, has no refrigerant line, and has no start-up link");
-  check(!!f && f.brand === "Cleaver-Brooks" && /Honeywell 7800 Series/.test(f.modelNote) && /exact RM model is not confirmed/.test(f.codeNote) && !/unknown/i.test(f.codeNote + f.modelNote), "Cleaver-Brooks list names the Honeywell 7800 Series burner control and does not call it unknown");
+  check(!!f && f.brand === "Cleaver-Brooks" && /RM7800L1012/.test(f.modelNote) && /S7800A1001/.test(f.modelNote) && /ST7800A1039/.test(f.modelNote) && !/unknown/i.test(f.codeNote + f.modelNote), "Cleaver-Brooks list names the RM7800L1012, S7800A1001 and ST7800A1039 burner control and does not call it unknown");
+  check(!!f && f.relatedList === "honeywell-7800", "Cleaver-Brooks list links to the Honeywell 7800 Series card");
+  check(!!f && f.entries.filter(function (x) { return x.source && /65-0090-6/.test(x.source.name); }).length === 111, "Cleaver-Brooks Honeywell entries cite Honeywell 65-0090-6");
   check(!!f && f.entries.every(function (x) { return x.pageLabel && (x.checks.length || x.causes.length || x.note || x.meaning); }), "Cleaver-Brooks every entry cites a page");
-  check(!!f && !f.entries.some(function (x) { return /^\d+$/.test(x.code); }), "Cleaver-Brooks list has no numeric flame safeguard codes");
+  has(id, "28", "Fault 28", "Lockout fault (S7800 KDM)", "Pilot Flame Fail", 18);
+  has(id, "Fault 28", "Fault 28", "Lockout fault (S7800 KDM)", "Pilot Flame Fail", 18);
   has(id, "Burner does not start", "Burner does not start", "Troubleshooting chart problem", "Burner does not start", 111);
   has(id, "No ignition", "No ignition", "Troubleshooting chart problem", "No ignition", 111);
   has(id, "Loss of flame", "Loss of flame", "Lockout and shutdown behavior", "Loss of flame", 99);
   ["CB", "CB-LE", "CBLE", "CB-LE-300"].forEach(function (mm) {
     var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches Cleaver-Brooks CB/CB-LE (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
+})();
+
+// Honeywell 7800 Series burner control diagnostics
+(function () {
+  var id = "honeywell-7800";
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(!!f && f.entries.length === 127, "Honeywell 7800 has 127 entries (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && f.brand === "Honeywell" && /65-0090-6/.test(f.source.name) && f.refrigerant === false && !f.startupList, "Honeywell 7800 cites the S7800A KDM product data and has no refrigerant line");
+  check(!!f && f.relatedList === "cleaver-brooks-cb-le", "Honeywell 7800 links to the Cleaver-Brooks CB / CB-LE card");
+  check(!!f && f.entries.filter(function (x) { return x.kind === "Relay module model"; }).length === 9, "Honeywell 7800 has 9 relay module model entries");
+  check(!!f && f.entries.filter(function (x) { return x.kind === "Lockout fault (S7800 KDM)"; }).length === 89, "Honeywell 7800 has 89 lockout fault entries");
+  check(!!f && f.entries.filter(function (x) { return x.kind === "Hold or status message (S7800 KDM)"; }).length === 22, "Honeywell 7800 has 22 hold and status message entries");
+  check(!!f && f.entries.every(function (x) { return x.source && /^https:\/\/prod-edam\.honeywell\.com\//.test(x.source.url) && x.page > 0; }), "Honeywell 7800 every entry cites an official Honeywell document and page");
+  has(id, "28", "Fault 28", "Lockout fault (S7800 KDM)", "Pilot Flame Fail", 18);
+  has(id, "120", "Fault 112-126", "Lockout fault (S7800 KDM)", "Call Service", 24);
+  has(id, "RM7800L1012", "RM7800 / RM7840", "Relay module model", "RM7800E,G,L,M; RM7840E,G,L,M relay modules", 1);
+  has(id, "ST7800A1039", "ST7800A1039", "Purge card", "ST7800A1039 purge timer, 30 seconds", 2);
+  ["RM7800L1012", "S7800A1001", "ST7800A1039", "RM7897A1002", "RM7838B1013", "EC7820A1026", "RM7850A1001"].forEach(function (mm) {
+    var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches Honeywell 7800 (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
+  ["CB", "CB-LE"].forEach(function (mm) {
+    var r = L.matchModel(mm); check(r.status === "match" && r.family.id === "cleaver-brooks-cb-le", "model " + mm + " still matches Cleaver-Brooks (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
   });
 })();
 

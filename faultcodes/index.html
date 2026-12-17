@@ -97,6 +97,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 <script src="data/icp-rgv072.js"></script>
 <script src="data/mitsubishi-tpefy-ma144a.js"></script>
 <script src="data/cleaver-brooks-cb-le.js"></script>
+<script src="data/honeywell-7800.js"></script>
 <script src="lookup.js"></script>
 <script>
 (function () {
@@ -138,6 +139,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   function showPair() {
     var f = famById(family.value);
     pairlink.innerHTML = f && f.startupList ? '<a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Open the start-up checklist for ' + esc(f.label) + "</a>" : "";
+    if (f && f.relatedList && famById(f.relatedList)) pairlink.innerHTML += (pairlink.innerHTML ? "<br>" : "") + '<a href="?list=' + encodeURIComponent(f.relatedList) + '">' + esc(f.relatedLabel) + "</a>";
     allcodes.innerHTML = f ? codeListHtml(f, "Show all " + f.entries.length + " codes for this product") : "";
   }
   brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; showPair(); });
@@ -160,7 +162,8 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   model.addEventListener("input", function () { if (!model.value) modelmsg.textContent = ""; });
 
   function srcLine(f, e) {
-    return '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a>, page " + esc(e.page) + (e.pageLabel ? " (printed " + esc(e.pageLabel) + ")" : "") + (e.section ? ", section " + esc(e.section) : "") + ".</p>";
+    var src = e.source || f.source;
+    return '<p class="small">Source: <a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.name) + "</a>, page " + esc(e.page) + (e.pageLabel ? " (printed " + esc(e.pageLabel) + ")" : "") + (e.section ? ", section " + esc(e.section) : "") + ".</p>";
   }
   function renderEntry(f, e) {
     var h = '<div class="res"><span class="kind">' + esc(e.kind) + "</span><h3>" + esc(e.code) + ": " + esc(e.name) + "</h3>";
@@ -205,6 +208,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
       '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
       (f.startupList ? '<p class="small"><a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Start-up checklist for this product</a></p>' : "") +
+      (f.relatedList ? '<p class="small"><a href="?list=' + encodeURIComponent(f.relatedList) + '">' + esc(f.relatedLabel) + "</a></p>" : "") +
       codeListHtml(f, "List codes") + "</div>";
   }).join("");
 })();
