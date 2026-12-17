@@ -133,3 +133,12 @@ header nav.toollinks > a:active {
     padding-right: 12px !important;
   }
 }
+/* Six tool buttons on desktop: slightly narrower buttons so all six stay on one centered row.
+   Phones (560px and under) keep the 3-column grid above. */
+@media (min-width: 561px) {
+  nav.toollinks { gap: 8px !important; }
+  nav.toollinks > a {
+    min-width: 104px;
+    padding: 6px 8px !important;
+  }
+}

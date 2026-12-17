@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#14324f">
+<title>Start-up Checklists</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../toollinks.css">
+<style>
+.swrap { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
+.shead { background: #14324f; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sbox { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 12px; margin: 12px 0; }
+.sbox label { display: block; font-weight: 600; margin: 8px 0 4px; }
+.sbox select, .sbox input[type=text] { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid #9aa7b3; border-radius: 8px; background: #fff; box-sizing: border-box; }
+.bad { background: #fdecea; border: 1px solid #e0a09a; border-radius: 8px; padding: 8px 10px; }
+.info { background: #eef4fa; border: 1px solid #b9c5d0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+.small { font-size: 13px; color: #444; }
+.lhead { background: #fff; border: 1px solid #c8c8c8; border-left: 5px solid #14324f; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.lhead h2 { margin: 0 0 4px; font-size: 18px; color: #14324f; }
+.safety { background: #fff6e0; border: 1px solid #e2c27a; border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.prog { margin: 10px 0 4px; font-weight: 700; color: #14324f; }
+.bar { height: 10px; background: #e3e8ee; border-radius: 6px; overflow: hidden; }
+.bar > div { height: 100%; background: #2e8b57; width: 0; }
+.clear { margin-top: 10px; font: inherit; font-size: 15px; font-weight: 700; padding: 10px 14px; border: 1px solid #14324f; border-radius: 8px; background: #fff; color: #14324f; min-height: 44px; }
+.sec { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; margin: 12px 0; overflow: hidden; }
+.sec h3 { margin: 0; padding: 10px 12px; font-size: 16px; color: #fff; background: #14324f; }
+.step { display: flex; gap: 10px; padding: 10px 12px; border-top: 1px solid #e3e8ee; cursor: pointer; align-items: flex-start; }
+.step input { width: 24px; height: 24px; flex: 0 0 24px; margin: 1px 0 0; accent-color: #2e8b57; }
+.step .body { flex: 1 1 auto; min-width: 0; }
+.step.done .txt label { text-decoration: line-through; color: #5a6b7a; }
+.step.info { cursor: default; background: #f7f9fb; }
+.step .txt { font-size: 15.5px; }
+.step ul { margin: 6px 0 0 18px; padding: 0; }
+.step li { margin: 3px 0; font-size: 14.5px; }
+.step .note { margin: 5px 0 0; font-size: 13.5px; color: #333; }
+.step .src { margin: 5px 0 0; font-size: 12.5px; color: #555; }
+.brand { background: #fff; border: 1px solid #c8c8c8; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.brand h3 { margin: 0 0 6px; font-size: 16px; color: #14324f; }
+</style>
+</head>
+<body>
+<div class="shead"><span style="font-weight:600">Start-up Checklists</span></div>
+<nav class="toollinks" aria-label="Other Accutemp tools">
+  <a href="../">Tech Reference</a>
+  <a href="../supplyfinder/">Supply Finder</a>
+  <a href="../estimator/">Pricebook</a>
+  <a href="../serial/">Serial Decoder</a>
+  <a href="../faultcodes/">Fault Codes</a>
+  <a href="../recwriter/">Rec Writer</a>
+</nav>
+<div class="swrap">
+  <p class="small">Pick the brand and product, or type the model number. Tap each step when it is done. Every step is in the manual's own wording and order, with its page. Checks are saved on this phone until you clear them.</p>
+  <div class="sbox">
+    <label for="model">Model number (optional)</label>
+    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. PUHY, PURY, PUMY, PQHY, 48LC">
+    <div class="small" id="modelmsg" role="status" aria-live="polite"></div>
+    <label for="brand">Brand</label>
+    <select id="brand"></select>
+    <label for="family">Product</label>
+    <select id="family"></select>
+  </div>
+  <div id="out" role="status" aria-live="polite"></div>
+  <h2 style="font-size:18px;color:#14324f">Loaded checklists and sources</h2>
+  <div id="lists"></div>
+</div>
+<script src="data/mitsubishi-citymulti.js"></script>
+<script src="data/carrier-systemvu-lc.js"></script>
+<script src="startup.js"></script>
+<script>
+(function () {
+  var S = window.StartUp;
+  var brand = document.getElementById("brand");
+  var family = document.getElementById("family");
+  var model = document.getElementById("model");
+  var modelmsg = document.getElementById("modelmsg");
+  var out = document.getElementById("out");
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = { getItem: function () { return null; }, setItem: function () {} }; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  brand.innerHTML = '<option value="">Choose brand</option>' + S.brands().map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + "</option>"; }).join("");
+  function fillFamilies(keep) {
+    var list = S.lists().filter(function (f) { return !brand.value || f.brand === brand.value; });
+    family.innerHTML = '<option value="">Choose product</option>' + list.map(function (f) { return '<option value="' + esc(f.id) + '">' + esc(f.family) + "</option>"; }).join("");
+    if (keep && list.some(function (f) { return f.id === keep; })) family.value = keep;
+    else if (list.length === 1) family.value = list[0].id;
+  }
+  function selectList(f) { brand.value = f.brand; fillFamilies(f.id); family.value = f.id; render(); }
+  brand.addEventListener("change", function () { fillFamilies(); render(); });
+  family.addEventListener("change", render);
+
+  function checkModel() {
+    var r = S.matchModel(model.value);
+    if (r.status === "empty") { modelmsg.textContent = ""; return r; }
+    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.list.label + "."; selectList(r.list); return r; }
+    modelmsg.textContent = "Model not matched to a loaded checklist. " + S.NOT_LOADED;
+    return r;
+  }
+  model.addEventListener("change", checkModel);
+  model.addEventListener("input", function () { if (!model.value) modelmsg.textContent = ""; });
+
+  function cite(f, it) { return "Page " + it.page + (it.pageLabel ? " (printed " + it.pageLabel + ")" : ""); }
+  function srcLink(f) { return '<a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a>"; }
+
+  function renderItem(f, it, sid, checked) {
+    var info = it.k === "info";
+    var done = !info && checked[sid];
+    var h = '<div class="step' + (info ? " info" : "") + (done ? " done" : "") + '"' + (info ? "" : ' data-step="' + sid + '"') + ">";
+    if (!info) h += '<input type="checkbox" id="s' + sid + '" data-step="' + sid + '"' + (done ? " checked" : "") + ' aria-label="Step done">';
+    h += '<div class="body"><div class="txt">' + (info ? "" : '<label for="s' + sid + '">') + esc(it.t) + (info ? "" : "</label>") + "</div>";
+    if (it.list && it.list.length) h += "<ul>" + it.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    (it.notes || []).forEach(function (n) { h += '<p class="note">' + esc(n) + "</p>"; });
+    h += '<p class="src">' + esc(cite(f, it)) + "</p></div></div>";
+    return h;
+  }
+
+  function render() {
+    var f = S.byId(family.value);
+    if (!f) { out.innerHTML = ""; return; }
+    var state = S.load(store);
+    var checked = S.checkedFor(state, f.id);
+    var pr = S.progress(f, state);
+    var h = '<div class="lhead"><h2>' + esc(f.label) + "</h2>";
+    if (f.modelNote) h += '<p class="small">' + esc(f.modelNote) + "</p>";
+    h += '<p class="small">Source: ' + srcLink(f) + ". " + esc(f.source.note || "") + "</p>";
+    h += '<div class="safety">Follow lockout/tagout and Accutemp safety rules before opening the unit.</div>';
+    if (f.refrigerant) h += '<div class="safety">Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.</div>';
+    h += '<div class="prog" id="prog">' + pr.done + " of " + pr.total + ' steps checked</div><div class="bar"><div id="barfill" style="width:' + (pr.total ? Math.round(100 * pr.done / pr.total) : 0) + '%"></div></div>';
+    h += '<button type="button" class="clear" id="clear">Clear checklist</button></div>';
+    f.sections.forEach(function (s, si) {
+      h += '<div class="sec"><h3>' + esc(s.title) + "</h3>";
+      s.items.forEach(function (it, ii) { h += renderItem(f, it, si + "-" + ii, checked); });
+      h += "</div>";
+    });
+    out.innerHTML = h;
+    out.querySelectorAll('input[type=checkbox][data-step]').forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var st = S.setChecked(store, f.id, cb.getAttribute("data-step"), cb.checked);
+        cb.parentNode.classList.toggle("done", cb.checked);
+        var p = S.progress(f, st);
+        document.getElementById("prog").textContent = p.done + " of " + p.total + " steps checked";
+        document.getElementById("barfill").style.width = (p.total ? Math.round(100 * p.done / p.total) : 0) + "%";
+      });
+    });
+    document.getElementById("clear").addEventListener("click", function () {
+      if (!window.confirm("Clear all checks on this checklist?")) return;
+      S.clearList(store, f.id);
+      render();
+    });
+  }
+
+  // Restore the last checklist used on this phone.
+  var last = S.load(store).last;
+  fillFamilies();
+  if (last && S.byId(last)) selectList(S.byId(last));
+
+  document.getElementById("lists").innerHTML = S.lists().map(function (f) {
+    var n = S.stepIds(f).length;
+    return '<div class="brand"><h3>' + esc(f.label) + '</h3><p class="small">' + n + " steps. " + esc(f.modelNote || "") + '</p><p class="small">Source: ' + srcLink(f) + "</p></div>";
+  }).join("");
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("../sw-ref.js", { scope: "../" }).catch(function () {});
+}
+</script>
+</body>
+</html>

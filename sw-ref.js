@@ -2,7 +2,7 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v10";
+var VERSION = "accutemp-ref-v11";
 var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
@@ -15,9 +15,11 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "cards.
   "faultcodes/data/mitsubishi-citymulti-y.js", "faultcodes/data/mitsubishi-citymulti-r2.js",
   "faultcodes/data/mitsubishi-pumy.js", "faultcodes/data/mitsubishi-pqhy-pqry.js",
   "faultcodes/data/mitsubishi-puhy-hp.js", "faultcodes/data/mitsubishi-pury-hp.js",
-  "faultcodes/data/carrier-systemvu-lc.js", "faultcodes/data/lennox-prodigy-m3.js"];
+  "faultcodes/data/carrier-systemvu-lc.js", "faultcodes/data/lennox-prodigy-m3.js",
+  "startup/", "startup/index.html", "startup/startup.js",
+  "startup/data/mitsubishi-citymulti.js", "startup/data/carrier-systemvu-lc.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
-var TOOL_PAGES = ["serial", "recwriter", "faultcodes"];
+var TOOL_PAGES = ["serial", "recwriter", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;
 
 self.addEventListener("install", function (e) {

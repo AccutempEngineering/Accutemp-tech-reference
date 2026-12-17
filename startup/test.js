@@ -1,0 +1,101 @@
+/* Tests for the Start-up checklists. Run: node startup/test.js */
+var path = require("path"), fs = require("fs");
+var dir = __dirname, root = path.join(dir, "..");
+["mitsubishi-citymulti", "carrier-systemvu-lc"].forEach(function (f) { require("./data/" + f + ".js"); });
+var S = require("./startup.js");
+var fails = 0;
+function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
+function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
+
+var ids = S.lists().map(function (f) { return f.id; });
+check(ids.length === 7, "7 checklists loaded (" + ids.join(", ") + ")");
+
+// Model matching, same rules as Fault Codes
+function m(model, id) {
+  var r = S.matchModel(model);
+  check(r.status === "match" && r.list.id === id, "model '" + model + "' -> " + id + (r.status === "match" ? (r.list.id === id ? "" : " (got " + r.list.id + ")") : " (got " + r.status + ")"));
+}
+m("PUHY-P120TNU-A", "mitsubishi-citymulti-y");
+m("PUHY-EP96YNU-A", "mitsubishi-citymulti-y");
+m("PUHY-HP144TNU-A", "mitsubishi-puhy-hp");
+m("PURY-P144TSNU-A", "mitsubishi-citymulti-r2");
+m("PURY-EP192YSNU-A", "mitsubishi-citymulti-r2");
+m("PURY-HP192TNU-A", "mitsubishi-pury-hp");
+m("PUMY-P48NKMU3", "mitsubishi-pumy");
+m("PUMY-HP36NKMU1", "mitsubishi-pumy");
+m("PQHY-P96TLMU-A2", "mitsubishi-pqhy-pqry");
+m("PQRY-P144YLMU-A1", "mitsubishi-pqhy-pqry");
+m("48LC", "carrier-systemvu-lc");
+m("50LC", "carrier-systemvu-lc");
+check(S.matchModel("").status === "empty", "empty model -> empty");
+check(S.matchModel("XYZ-123").status === "none", "unknown model -> not loaded");
+check(S.matchModel("PURY").status === "none", "plain PURY without P/EP/HP -> not loaded (same as Fault Codes)");
+
+// Every step has a source page, source link, sections
+S.lists().forEach(function (f) {
+  check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
+  check(f.sections.length > 0, f.id + " has sections");
+  var bad = [];
+  f.sections.forEach(function (s, si) {
+    if (!s.title) bad.push("section " + si + " no title");
+    s.items.forEach(function (it, ii) {
+      if (!(typeof it.page === "number" && it.page > 0)) bad.push(si + "-" + ii + " no page");
+      if (!it.pageLabel) bad.push(si + "-" + ii + " no printed page");
+      if (!it.t) bad.push(si + "-" + ii + " no text");
+    });
+  });
+  check(bad.length === 0, f.id + " every step has text, PDF page and printed page" + (bad.length ? " (" + bad.join(", ") + ")" : ""));
+  check(S.stepIds(f).length > 0, f.id + " has checkable steps (" + S.stepIds(f).length + ")");
+});
+
+// Mitsubishi sources are MyLinkDrive only, no Trane
+S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).forEach(function (f) {
+  check(f.source.url.indexOf("https://www.mylinkdrive.com/viewPdf") === 0, f.id + " uses Mitsubishi MyLinkDrive");
+});
+check(/brandportal\.carrier\.com/.test(S.byId("carrier-systemvu-lc").source.url), "Carrier checklist cites the Carrier brand portal");
+
+// Saved progress uses startup-v1 only and never touches the quote key
+var mem = {};
+var storage = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); } };
+mem["accutemp-bow-quote-v1"] = "keep";
+var y = S.byId("mitsubishi-citymulti-y");
+var sid = S.stepIds(y)[0];
+S.setChecked(storage, y.id, sid, true);
+check(S.progress(y, S.load(storage)).done === 1, "checking a step saves progress");
+check(S.load(storage).last === y.id, "last used checklist is remembered");
+S.setChecked(storage, y.id, sid, false);
+check(S.progress(y, S.load(storage)).done === 0, "unchecking a step clears it");
+S.setChecked(storage, y.id, sid, true);
+S.clearList(storage, y.id);
+check(S.progress(y, S.load(storage)).done === 0, "Clear checklist clears that checklist");
+check(Object.keys(mem).every(function (k) { return k === "startup-v1" || k === "accutemp-bow-quote-v1"; }) && mem["accutemp-bow-quote-v1"] === "keep", "only startup-v1 is written; accutemp-bow-quote-v1 untouched");
+
+// Text rules
+var files = ["startup/index.html", "startup/startup.js"].concat(fs.readdirSync(path.join(dir, "data")).map(function (f) { return "startup/data/" + f; }));
+var all = files.map(rd).join("\n");
+check(all.indexOf("\u2014") === -1, "no em dashes in startup text");
+check(!/\bjustin\b|@accutemp|\btech bot\b/i.test(all), "no names, emails or Tech Bot in startup text");
+check(!/trane/i.test(all), "no Trane references in startup text");
+var page = rd("startup/index.html");
+check(page.indexOf("Follow lockout/tagout and Accutemp safety rules before opening the unit.") !== -1, "page shows the lockout/tagout line");
+check(page.indexOf("Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.") !== -1, "page shows the refrigerant line");
+check(S.lists().every(function (f) { return f.refrigerant === true; }), "every checklist is marked as involving refrigerant");
+check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
+check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
+fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
+
+// Pills on every page with a Tools row
+["index.html", "serial/index.html", "recwriter/index.html", "faultcodes/index.html", "supplyfinder/index.html", "estimator/index.html"].forEach(function (f) {
+  var s = rd(f);
+  var nav = (s.match(/<nav class="toollinks[^"]*"[\s\S]*?<\/nav>/) || [""])[0];
+  check(/href="(\.\.\/)?startup\/"[^>]*>Start-up<\/a>/.test(nav), f + " has the Start-up pill");
+});
+
+// Service worker
+var sw = rd("sw-ref.js");
+check(/accutemp-ref-v11/.test(sw), "service worker is v11");
+check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
+files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
+
+console.log(fails ? fails + " FAILED" : "ALL PASSED");
+process.exit(fails ? 1 : 0);
