@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "aaon-vccx2",
+ "startupList": "aaon-rn-series",
  "brand": "AAON",
  "family": "VCCX2 controller, RTU controls alarm screens",
  "label": "AAON VCCX2 (RTU controls)",
