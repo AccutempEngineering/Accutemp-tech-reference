@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "daikin-rebel-microtech",
+ "startupList": "daikin-rebel-dps",
  "brand": "Daikin",
  "family": "Rebel DPS commercial packaged rooftop, MicroTech unit controller",
  "label": "Daikin Rebel DPS (MicroTech)",
