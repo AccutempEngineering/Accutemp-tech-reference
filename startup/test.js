@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 15, "15 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 16, "16 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -59,6 +59,7 @@ S.lists().forEach(function (f) {
 
 // Mitsubishi sources are MyLinkDrive only, no Trane
 S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).forEach(function (f) {
+  if (f.id === "mitsubishi-pka-puy-ak36nl") { check(f.source.url.indexOf("https://www.mitsubishipro.com/") === 0, f.id + " uses MitsubishiPro, approved for this pair"); return; }
   check(f.source.url.indexOf("https://www.mylinkdrive.com/viewPdf") === 0, f.id + " uses Mitsubishi MyLinkDrive");
 });
 check(/brandportal\.carrier\.com/.test(S.byId("carrier-systemvu-lc").source.url), "Carrier checklist cites the Carrier brand portal");
@@ -114,7 +115,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v20/.test(sw), "service worker is v19");
+check(/accutemp-ref-v21/.test(sw), "service worker is v21");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 

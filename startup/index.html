@@ -76,6 +76,7 @@
 <script src="data/daikin-rebel-dps.js"></script>
 <script src="data/aaon-rn-series.js"></script>
 <script src="data/rheem-r962v.js"></script>
+<script src="data/mitsubishi-pka-puy-ak36nl.js"></script>
 <script src="startup.js"></script>
 <script>
 (function () {
@@ -139,7 +140,7 @@
     var h = '<div class="lhead"><h2>' + esc(f.label) + "</h2>";
     if (f.modelNote) h += '<p class="small">' + esc(f.modelNote) + "</p>";
     h += '<p class="small">Source: ' + srcLink(f) + ". " + esc(f.source.note || "") + "</p>";
-    h += '<div class="safety">Follow lockout/tagout and Accutemp safety rules before opening the unit.' + (f.refrigerant ? " Refrigerant checks: follow EPA 608 rules." : "") + '</div>';
+    h += '<div class="safety">Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.' + (f.refrigerant ? " Refrigerant checks: follow EPA 608 rules." : "") + '</div>';
     h += '<div class="prog" id="prog">' + pr.done + " of " + pr.total + ' steps checked</div><div class="bar"><div id="barfill" style="width:' + (pr.total ? Math.round(100 * pr.done / pr.total) : 0) + '%"></div></div>';
     h += '<button type="button" class="clear" id="clear">Clear checklist</button></div>';
     f.sections.forEach(function (s, si) {
