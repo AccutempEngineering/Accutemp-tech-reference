@@ -142,3 +142,32 @@ header nav.toollinks > a:active {
     padding: 6px 8px !important;
   }
 }
+
+/* Active pill: the page you are on. Marked aria-current="page" by toollinks.js (or the page fallback). */
+nav.toollinks > a[aria-current="page"] {
+  background: #f2a33a !important;
+  color: #14324f !important;
+  border-color: #b8741a !important;
+  box-shadow: 0 3px 0 #b8741a, 0 4px 8px rgba(0, 0, 0, .18) !important;
+  cursor: default;
+}
+@media (hover: hover) {
+  nav.toollinks > a[aria-current="page"]:hover { background: #f2a33a !important; }
+}
+header nav.toollinks > a[aria-current="page"] {
+  background: #f2a33a !important;
+  color: #14324f !important;
+  border-color: #b8741a !important;
+  box-shadow: 0 3px 0 #b8741a, 0 4px 8px rgba(0, 0, 0, .3) !important;
+}
+/* Six pills on every page: keep them on one row on desktop (768px and up), including the narrower
+   Supply Finder and Pricebook columns. Phones (560px and under) keep the 3x2 grid above. */
+@media (min-width: 768px) {
+  nav.toollinks > a {
+    min-width: 0;
+    padding: 6px 6px !important;
+  }
+  header nav.toollinks {
+    max-width: 720px;
+  }
+}

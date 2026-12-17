@@ -162,8 +162,10 @@ body:has(#type option[value="c10"]:checked) .reg:not(:has(.c10)){display:none}
 <div class="wrap">
 <nav class="toollinks" aria-label="Other Accutemp tools">
 <a href="../">Tech Reference</a>
+<a href="../supplyfinder/" aria-current="page">Supply Finder</a>
 <a href="../estimator/">Pricebook</a>
 <a href="../serial/">Serial Decoder</a>
+<a href="../faultcodes/">Fault Codes</a>
 <a href="../startup/">Start-up</a>
 </nav>
 <header>
@@ -207,5 +209,6 @@ D.getElementById("reset").addEventListener("click",function(){q.value="";area.va
 render();
 })();
 </script>
-<script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js")}</script></body>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js")}</script><script src="../toollinks.js"></script>
+</body>
 </html>
