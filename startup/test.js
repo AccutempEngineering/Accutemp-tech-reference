@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 20, "20 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 21, "21 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -97,8 +97,8 @@ S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).for
 var page = rd("startup/index.html");
 check(page.indexOf("f.refrigerant ? ") !== -1 && page.indexOf("Refrigerant checks: follow EPA 608 rules.") !== -1, "page builds one combined safety notice at the top of the checklist");
 check((page.match(/class="safety"/g) || []).length === 1, "the safety notice is written once in the page template");
-check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi,captiveaire-mua-direct-fired,rheem-r962v", "only the CaptiveAire HMI, CaptiveAire MUA and Rheem R962V checklists leave out the refrigerant line");
-check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id !== "captiveaire-mua-direct-fired" && f.id !== "rheem-r962v"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
+check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi,captiveaire-mua-direct-fired,rheem-r962v,modine-dfp", "only the CaptiveAire HMI, CaptiveAire MUA, Rheem R962V and Modine DFP checklists leave out the refrigerant line");
+check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id !== "captiveaire-mua-direct-fired" && f.id !== "rheem-r962v" && f.id !== "modine-dfp"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
 check(S.byId("daikin-rebel-dps").faultList === "daikin-rebel-microtech", "Daikin Rebel DPS start-up names its fault code list");
 check(S.byId("aaon-rn-series").faultList === "aaon-vccx2", "AAON RN Series start-up names the AAON VCCX2 fault code list");
 check(S.byId("rheem-r962v").faultList === "rheem-r962v", "Rheem R962V start-up names its fault code list");
@@ -110,6 +110,14 @@ m("NC180C00D6AAA2A", "york-nc180");
   check(!!f && !f.faultList, "York NC180 checklist has no fault list link (manual has no fault codes)");
   check(!!f && S.stepIds(f).length === 46, "York NC180 checklist has 46 steps (" + (f ? S.stepIds(f).length : 0) + ")");
   check(!!f && !/accutemp/i.test(JSON.stringify(f)), "York NC180 checklist does not mention Accutemp");
+m("DFP200AFRNN14A1", "modine-dfp");
+(function () {
+  var f = S.byId("modine-dfp");
+  check(!!f && /modine\.worksmartsuite\.com/.test(f.source.url) && /5-564\.4/.test(f.source.name), "Modine DFP checklist cites the official Modine manual 5-564.4");
+  check(!!f && f.refrigerant === false, "Modine DFP checklist leaves out the refrigerant line");
+  check(!!f && f.faultList === "modine-dfp", "Modine DFP start-up names its fault list");
+  check(!!f && S.stepIds(f).length === 33, "Modine DFP checklist has 33 steps (" + (f ? S.stepIds(f).length : 0) + ")");
+  check(!!f && !/accutemp/i.test(JSON.stringify(f)), "Modine DFP checklist does not mention Accutemp");
 })();
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
