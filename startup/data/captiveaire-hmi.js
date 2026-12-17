@@ -4,6 +4,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function ca(t, page, extra) { var s = { t: t, page: page, pageLabel: String(page) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "captiveaire-hmi",
+  faultList: "captiveaire-hmi",
   brand: "CaptiveAire",
   family: "HMI controls (Electrical Controls panel, ECPM03 board)",
   label: "CaptiveAire HMI (Electrical Controls)",
