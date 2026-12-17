@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 7, "7 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 9, "9 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -27,6 +27,7 @@ m("PQHY-P96TLMU-A2", "mitsubishi-pqhy-pqry");
 m("PQRY-P144YLMU-A1", "mitsubishi-pqhy-pqry");
 m("48LC", "carrier-systemvu-lc");
 m("50LC", "carrier-systemvu-lc");
+m("YZJ150A", "trane-symbio-700-precedent");
 check(S.matchModel("").status === "empty", "empty model -> empty");
 check(S.matchModel("XYZ-123").status === "none", "unknown model -> not loaded");
 check(S.matchModel("PURY").status === "none", "plain PURY without P/EP/HP -> not loaded (same as Fault Codes)");
@@ -75,7 +76,11 @@ var files = ["startup/index.html", "startup/startup.js"].concat(fs.readdirSync(p
 var all = files.map(rd).join("\n");
 check(all.indexOf("\u2014") === -1, "no em dashes in startup text");
 check(!/\bjustin\b|@accutemp|\btech bot\b/i.test(all), "no names, emails or Tech Bot in startup text");
-check(!/trane/i.test(all), "no Trane references in startup text");
+var mitsu = rd("startup/data/mitsubishi-citymulti.js");
+check(!/trane/i.test(mitsu), "no Trane references in the Mitsubishi startup data");
+S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).forEach(function (f) {
+  check(!/trane/i.test(JSON.stringify(f)), f.id + " has no Trane references");
+});
 var page = rd("startup/index.html");
 check(page.indexOf("Follow lockout/tagout and Accutemp safety rules before opening the unit.") !== -1, "page shows the lockout/tagout line");
 check(page.indexOf("Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.") !== -1, "page shows the refrigerant line");
@@ -93,7 +98,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v11/.test(sw), "service worker is v11");
+check(/accutemp-ref-v12/.test(sw), "service worker is v12");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
