@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 28, "28 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 29, "29 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -254,7 +254,7 @@ check(sym && sym.startupList === "trane-symbio-700-precedent", "Symbio 700 fault
     var f = L.families().filter(function (x) { return x.id === s.faultList; })[0];
     check(!!f && f.startupList === s.id, "start-up list " + s.id + " links to fault list " + s.faultList + " and back");
   });
-check(pairs === 20, "20 fault lists link to a start-up list (" + pairs + ")");
+check(pairs === 21, "21 fault lists link to a start-up list (" + pairs + ")");
   var fp = fs.readFileSync(path.join(__dirname, "index.html"), "utf8"), sp = fs.readFileSync(path.join(__dirname, "..", "startup", "index.html"), "utf8");
   check(fp.indexOf('../startup/?list=') !== -1 && fp.indexOf("[?&]list=") !== -1, "fault codes page links to start-up lists and opens a linked list");
   check(sp.indexOf('../faultcodes/?list=') !== -1 && sp.indexOf("[?&]list=") !== -1, "start-up page links to fault lists and opens a linked list");
@@ -372,6 +372,16 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   check(r.ok && r.entries.length === 1 && r.entries[0].causes.length === 6, "Modine 'Not Enough Heat' returns its 6 causes");
   var m = L.matchModel("DFP200AFRNN14A1");
   check(m.status === "match" && m.family.id === "modine-dfp", "model DFP200AFRNN14A1 matches Modine DFP (" + m.status + ")");
+})();
+// ICP RGV072 rooftop unit
+(function () {
+  var f = L.families().filter(function (x) { return x.id === "icp-rgv072"; })[0];
+  check(!!f && f.entries.length === 30, "ICP RGV072 has 11 IGC LED codes, 6 fan motor faults and 13 troubleshooting problems (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && /shareddocs\.com/.test(f.source.url) && f.refrigerant === true && f.startupList === "icp-rgv072", "ICP RGV072 fault list cites the official Carrier literature, has the refrigerant line, and links to its start-up list");
+  var r = L.lookup("icp-rgv072", "5");
+  check(r.ok && r.entries.length === 1 && r.entries[0].name === "Ignition Lockout Fault", "ICP RGV072 IGC 5 flashes is Ignition Lockout Fault");
+  var m = L.matchModel("RGV072HFFA0AAAA");
+  check(m.status === "match" && m.family.id === "icp-rgv072", "model RGV072HFFA0AAAA matches ICP RGV072 (" + m.status + ")");
 })();
 
 // "Show all N codes" list under the Product select
