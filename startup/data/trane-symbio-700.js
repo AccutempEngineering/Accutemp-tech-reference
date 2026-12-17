@@ -5,6 +5,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function tr(t, page, extra) { var s = { t: t, page: page, pageLabel: String(page) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "trane-symbio-700-precedent",
+  faultList: "trane-symbio-700-precedent",
   brand: "Trane",
   family: "Symbio 700 controls, Precedent gas/electric rooftop 12.5 to 25 tons (YZJ150 to YZJ300)",
   label: "Trane Symbio 700 (Precedent 12.5 to 25 ton)",

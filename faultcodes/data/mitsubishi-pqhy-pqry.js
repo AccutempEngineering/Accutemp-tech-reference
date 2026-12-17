@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "mitsubishi-pqhy-pqry",
+ "startupList": "mitsubishi-pqhy-pqry",
  "brand": "Mitsubishi Electric",
  "family": "City Multi water-source VRF (PQHY heat pump, PQRY heat recovery, indoor)",
  "label": "Mitsubishi City Multi Water-Source (PQHY/PQRY)",

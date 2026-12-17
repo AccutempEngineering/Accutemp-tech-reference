@@ -4,6 +4,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function cv(t, page, label, extra) { var s = { t: t, page: page, pageLabel: String(label) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "carrier-systemvu-lc",
+  faultList: "carrier-systemvu-lc",
   brand: "Carrier",
   family: "SystemVu controller, 48/50LC 04-26 rooftop",
   label: "Carrier SystemVu (48/50LC)",

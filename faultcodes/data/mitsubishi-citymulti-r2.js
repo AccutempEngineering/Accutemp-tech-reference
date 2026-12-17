@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "mitsubishi-citymulti-r2",
+ "startupList": "mitsubishi-citymulti-r2",
  "brand": "Mitsubishi Electric",
  "family": "City Multi R2 heat recovery VRF (PURY outdoor, BC controller, indoor)",
  "label": "Mitsubishi City Multi R2 (PURY)",

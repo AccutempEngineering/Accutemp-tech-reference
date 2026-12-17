@@ -55,13 +55,16 @@
     var m = norm(model);
     if (!m) return { status: "empty" };
     var hits = families().filter(function (f) {
+      // modelPatterns: optional regexes on the normalized model, for lists that depend on a digit inside the model (Trane ReliaTel digit 9 = R)
+      if (f.modelPatterns && f.modelPatterns.length) return f.modelPatterns.some(function (p) { return new RegExp(p).test(m); });
       return (f.modelPrefixes || []).some(function (p) { return m.indexOf(norm(p)) !== -1; });
     });
     // S8610U also starts with S8610; prefer the longest matching prefix
     if (hits.length > 1) {
       var best = 0;
-      hits.forEach(function (f) { (f.modelPrefixes || []).forEach(function (p) { if (m.indexOf(norm(p)) !== -1) best = Math.max(best, norm(p).length); }); });
-      hits = hits.filter(function (f) { return (f.modelPrefixes || []).some(function (p) { return m.indexOf(norm(p)) !== -1 && norm(p).length === best; }); });
+      function plen(f) { var b = 0; if (f.modelPatterns && f.modelPatterns.length) return 100; (f.modelPrefixes || []).forEach(function (p) { if (m.indexOf(norm(p)) !== -1) b = Math.max(b, norm(p).length); }); return b; }
+      hits.forEach(function (f) { best = Math.max(best, plen(f)); });
+      hits = hits.filter(function (f) { return plen(f) === best; });
     }
     if (hits.length === 1) return { status: "match", family: hits[0] };
     if (hits.length > 1) return { status: "multiple", families: hits };

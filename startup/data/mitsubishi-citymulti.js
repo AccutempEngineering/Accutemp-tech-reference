@@ -101,6 +101,7 @@ function cityMulti(o) {
 
   root.STARTUP_LISTS.push({
     id: o.id,
+    faultList: o.faultList,
     brand: "Mitsubishi Electric",
     family: o.family,
     label: o.label,
@@ -187,7 +188,8 @@ function r2Adjust(o) {
 }
 
 cityMulti({
-  id: "mitsubishi-citymulti-y", family: "City Multi Y series heat pump VRF (PUHY outdoor, indoor)", label: "Mitsubishi City Multi Y (PUHY)",
+  id: "mitsubishi-citymulti-y",
+  faultList: "mitsubishi-citymulti-y", family: "City Multi Y series heat pump VRF (PUHY outdoor, indoor)", label: "Mitsubishi City Multi Y (PUHY)",
   prefixes: ["PUHY"], modelNote: "Y series outdoor models start with PUHY. Written for PUHY-P and PUHY-EP T(S)NU-A and Y(S)NU-A (US). Other City Multi generations can use different steps; use that model's service handbook on MyLinkDrive or call the office.",
   source: src("Mitsubishi Electric CITY MULTI PUHY-P / PUHY-EP T(S)NU-A / Y(S)NU-A Service Handbook, HWE1823D (MyLinkDrive)", "10006%5CM_PUHY-P_PUHY-EP_SERVICE_.pdf"),
   r2: false, p: [164, 165, 166, 167, 168, 169, 170],
@@ -198,7 +200,8 @@ cityMulti({
 });
 
 cityMulti({
-  id: "mitsubishi-citymulti-r2", family: "City Multi R2 heat recovery VRF (PURY outdoor, BC controller, indoor)", label: "Mitsubishi City Multi R2 (PURY)",
+  id: "mitsubishi-citymulti-r2",
+  faultList: "mitsubishi-citymulti-r2", family: "City Multi R2 heat recovery VRF (PURY outdoor, BC controller, indoor)", label: "Mitsubishi City Multi R2 (PURY)",
   prefixes: ["PURY-P", "PURY-EP"], modelNote: "R2 outdoor models start with PURY-P or PURY-EP. Written for PURY-(E)P T(S)NU-A and Y(S)NU-A (US). Other City Multi generations can use different steps; use that model's service handbook on MyLinkDrive or call the office.",
   source: src("Mitsubishi Electric CITY MULTI PURY-(E)P T(S)NU-A / Y(S)NU-A Service Handbook, HWE1821E (MyLinkDrive)", "10006%5CM_PURY-TNU_TSNU_YNU_YSNU-A_SERVICE_.pdf"),
   r2: true, p: [208, 209, 210, 211, 212, 213], adjIdx: 3,
@@ -211,7 +214,8 @@ cityMulti({
 });
 
 cityMulti({
-  id: "mitsubishi-puhy-hp", family: "City Multi Y series Hyper-Heat VRF (PUHY-HP outdoor, indoor)", label: "Mitsubishi City Multi Y Hyper-Heat (PUHY-HP)",
+  id: "mitsubishi-puhy-hp",
+  faultList: "mitsubishi-puhy-hp", family: "City Multi Y series Hyper-Heat VRF (PUHY-HP outdoor, indoor)", label: "Mitsubishi City Multi Y Hyper-Heat (PUHY-HP)",
   prefixes: ["PUHY-HP"], modelNote: "Hyper-Heat Y series outdoor models start with PUHY-HP, including PUHY-HP T(Y)NU-A. Standard PUHY-P and PUHY-EP models use the City Multi Y checklist. Other Hyper-Heat generations can use different steps; use that model's service handbook on MyLinkDrive or call the office.",
   source: src("Mitsubishi Electric CITY MULTI PUHY-HP Y(T)NU-A Service Handbook, HWE1824B (MyLinkDrive)", "10007%5CM_PUHY-HP(Y)(T)-A1_SERVICE.pdf"),
   r2: false, p: [116, 117, 118, 119, 120, 121], adjIdx: 3,
@@ -222,7 +226,8 @@ cityMulti({
 });
 
 cityMulti({
-  id: "mitsubishi-pury-hp", family: "City Multi R2 series Hyper-Heat VRF (PURY-HP outdoor, BC controller, indoor)", label: "Mitsubishi City Multi R2 Hyper-Heat (PURY-HP)",
+  id: "mitsubishi-pury-hp",
+  faultList: "mitsubishi-pury-hp", family: "City Multi R2 series Hyper-Heat VRF (PURY-HP outdoor, BC controller, indoor)", label: "Mitsubishi City Multi R2 Hyper-Heat (PURY-HP)",
   prefixes: ["PURY-HP"], modelNote: "Hyper-Heat R2 outdoor models start with PURY-HP, including PURY-HP T(S)NU-A and Y(S)NU-A. Standard PURY-P and PURY-EP models use the City Multi R2 checklist. Other Hyper-Heat generations can use different steps; use that model's service handbook on MyLinkDrive or call the office.",
   source: src("Mitsubishi Electric CITY MULTI PURY-HP Y(T)NU-A Service Handbook, HWE1822C (MyLinkDrive)", "10007%5CM_PURY-HP%20A1_SERVICE.pdf"),
   r2: true, p: [158, 159, 160, 161, 162, 163], adjIdx: 3,
@@ -237,6 +242,7 @@ cityMulti({
 // Mitsubishi PUMY S series, service manual OCH733, section 8-1 Checkpoints for Test Run
 root.STARTUP_LISTS.push({
   id: "mitsubishi-pumy",
+  faultList: "mitsubishi-pumy",
   brand: "Mitsubishi Electric",
   family: "PUMY S series small VRF (PUMY-P, PUMY-HP outdoor, indoor)",
   label: "Mitsubishi PUMY (S series)",
@@ -287,6 +293,7 @@ root.STARTUP_LISTS.push({
 function pq(t, page, label, extra) { var s = { t: t, page: page, pageLabel: String(label) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "mitsubishi-pqhy-pqry",
+  faultList: "mitsubishi-pqhy-pqry",
   brand: "Mitsubishi Electric",
   family: "City Multi water-source VRF (PQHY heat pump, PQRY heat recovery, indoor)",
   label: "Mitsubishi City Multi Water-Source (PQHY/PQRY)",
