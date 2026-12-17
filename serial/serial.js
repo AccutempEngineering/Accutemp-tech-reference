@@ -196,6 +196,30 @@
       }
     },
     {
+      id: "york",
+      label: "York / Johnson Controls (production after October 6, 2004)",
+      format: "10 characters: plant letter, digit, month letter, digit, 6 digits. Characters 2 and 4 together are the year, character 3 is the month letter: A to H for January to August, K to N for September to December. I and J are not used.",
+      sources: [
+        { name: "YORK Serial Number Information, production after 10/6/2004, form 10/04 SNI (distributor-hosted copy of the York sheet)", url: "https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf" }
+      ],
+      notes: [
+        "Example on the sheet: N0L4123456 is October 2004. N is the Norman plant.",
+        "York serials from 1962 to October 6, 2004 use four letters before the digits, and the year letters repeat, so they are not decoded here.",
+        "The sheet lists years through 2024 as 2 and 4. A two-digit year is read as 2000 plus those digits."
+      ],
+      decode: function (s, now) {
+        var m = /^[A-Z](\d)([A-Z])(\d)\d{6}$/.exec(s);
+        if (!m) return null;
+        var months = { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5, G: 6, H: 7, K: 8, L: 9, M: 10, N: 11 };
+        if (!(m[2] in months)) return { error: "The 3rd character should be a month letter A to H or K to N." };
+        var yy = parseInt(m[1] + m[3], 10);
+        var year = 2000 + yy;
+        if (year < 2004 || year > now.getFullYear()) return { error: "Characters 2 and 4 should be a year from 2004 up to this year." };
+        if (year === 2004 && months[m[2]] < 9) return { error: "This format starts with production after October 6, 2004." };
+        return { readings: [{ year: year, month: months[m[2]] }] };
+      }
+    },
+    {
       id: "goodman",
       label: "Goodman / Daikin / Amana (US built)",
       format: "First 4 digits: 2-digit year, then 2-digit month.",

@@ -50,7 +50,7 @@ check(r.ok && !r.ambiguous, "Carrier 2012 has one reading");
 
 // Brands left out are not offered
 var ids = S.BRANDS.map(function (b) { return b.id; });
-check(ids.indexOf("york") === -1, "York is not offered");
+check(ids.indexOf("york") !== -1, "York is offered");
 check(ids.indexOf("aaon") !== -1 && ids.indexOf("americanstandard") !== -1, "AAON and American Standard are offered");
 S.BRANDS.forEach(function (b) { check(b.sources.length > 0 && b.sources.every(function (s) { return /^https:\/\//.test(s.url) || s.name.indexOf("Accutemp field-verified rating plates") === 0; }), b.label + " lists its source"); });
 
@@ -67,6 +67,16 @@ check(eq(texts("americanstandard", "63720ABCD"), ["September 2006", "September 2
 check(S.decode("americanstandard", "63720ABCD", new Date(2026, 11, 16)).ambiguousText.indexOf("Check the manufacture date on the plate") !== -1, "single-digit year tells the tech to check the plate");
 check(eq(texts("trane", "63720ABCD"), ["September 2006", "September 2016", "September 2026"]), "Trane 9-character 2002-2009 serial uses the same year digit and week");
 check(eq(texts("trane", "63720ABCD", new Date(2016, 0, 10)), ["September 2006"]), "future decades are not listed");
+
+
+// York sheet 10/04 SNI, production after 10/6/2004: example N0L4123456 = October 2004
+check(eq(texts("york", "N0L4123456"), ["October 2004"]), "York N0L4123456 is October 2004 (sheet example)");
+check(eq(texts("york", "N1C4508055"), ["March 2014"]), "York N1C4508055 is March 2014");
+check(eq(texts("york", "W0K5896070"), ["September 2005"]), "York W0K5896070 is September 2005");
+check(eq(texts("york", "W2D4123456"), ["April 2024"]), "York W2D4123456 is April 2024");
+check(texts("york", "N0A4123456")[0].indexOf("October 6, 2004") !== -1, "York 2004 before October is rejected for this format");
+check(texts("york", "N0I4123456")[0].indexOf("month letter") !== -1, "York month letter I is rejected");
+check(texts("york", "NABM123456")[0].indexOf("ERROR") === 0, "older York four-letter serial is not decoded");
 
 check(JSON.stringify(S.BRANDS).indexOf("\u2014") === -1, "no em dashes in decoder text");
 
