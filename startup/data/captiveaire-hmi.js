@@ -10,7 +10,7 @@ root.STARTUP_LISTS.push({
   modelPrefixes: [],
   modelNote: "CaptiveAire kitchen hood Electrical Controls panel with the HMI and ECPM03 board, including the optional CORE fire protection and Self Cleaning options. Written from the Electrical Controls Installation, Operation, and Maintenance Manual, Start-Up Procedure.",
   source: { name: "CaptiveAire Electrical Controls, Installation, Operation, and Maintenance Manual, A0023032, August 2015 Rev. 8", url: "https://www.captiveaire.com/MANUALS/ELECTRICAL/ELECTRICAL%20CONTROL%20OIM.PDF", note: "Official CaptiveAire manuals page PDF. Page numbers are PDF pages; the printed page number is the same." },
-  refrigerant: true,
+  refrigerant: false,
   sections: [
     { title: "Start-Up Procedure", items: [
       ca("NOTE: FIRE system must be in ARMED state before proceeding.", 10, { k: "info" }),

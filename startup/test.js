@@ -82,9 +82,10 @@ S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).for
   check(!/trane/i.test(JSON.stringify(f)), f.id + " has no Trane references");
 });
 var page = rd("startup/index.html");
-check(page.indexOf("Follow lockout/tagout and Accutemp safety rules before opening the unit.") !== -1, "page shows the lockout/tagout line");
-check(page.indexOf("Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.") !== -1, "page shows the refrigerant line");
-check(S.lists().every(function (f) { return f.refrigerant === true; }), "every checklist is marked as involving refrigerant");
+check(page.indexOf("f.refrigerant ? ") !== -1 && page.indexOf("Refrigerant checks: follow EPA 608 rules.") !== -1, "page builds one combined safety notice at the top of the checklist");
+check((page.match(/class="safety"/g) || []).length === 1, "the safety notice is written once in the page template");
+check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi", "only the CaptiveAire HMI checklist leaves out the refrigerant line");
+check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
