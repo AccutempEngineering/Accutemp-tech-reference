@@ -453,7 +453,7 @@ check(cssSrc.indexOf("background-image:") !== -1 && cssSrc.indexOf("background-s
 check(page.indexOf(">Clear/New<") !== -1, "button text is Clear/New");
 check(page.indexOf("test.html") === -1, "test page is not linked");
 var pageLinks = (page.match(/<a\s[^>]*href="([^"]*)"/gi) || []).map(function (a) { return a.match(/href="([^"]*)"/i)[1]; });
-check(pageLinks.length === 4 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1 && pageLinks.indexOf("../serial/") !== -1 && pageLinks.indexOf("../recwriter/") !== -1, "estimator page links only to the tech reference, the supply finder, the serial decoder and the Rec Writer");
+check(pageLinks.length === 5 && pageLinks.indexOf("../") !== -1 && pageLinks.indexOf("../supplyfinder/") !== -1 && pageLinks.indexOf("../serial/") !== -1 && pageLinks.indexOf("../recwriter/") !== -1 && pageLinks.indexOf("../startup/") !== -1, "estimator page links only to the tech reference, the supply finder, the serial decoder, the Rec Writer and Start-up");
 check(page.indexOf("settings.js") !== -1 && page.indexOf("app.js") !== -1, "page loads settings then the app");
 var attachInputMatch = page.match(/<input[^>]*id="vendorAttachInput"[^>]*>/);
 check(!!attachInputMatch, "vendor quote file input is on the page");
