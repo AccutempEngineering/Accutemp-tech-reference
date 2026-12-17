@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "trane-reliatel-rtrm", "trane-symbio-700-precedent"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 17, "17 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 20, "20 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -254,11 +254,44 @@ check(sym && sym.startupList === "trane-symbio-700-precedent", "Symbio 700 fault
     var f = L.families().filter(function (x) { return x.id === s.faultList; })[0];
     check(!!f && f.startupList === s.id, "start-up list " + s.id + " links to fault list " + s.faultList + " and back");
   });
-  check(pairs === 9, "9 fault lists link to a start-up list (" + pairs + ")");
+check(pairs === 12, "12 fault lists link to a start-up list (" + pairs + ")");
   var fp = fs.readFileSync(path.join(__dirname, "index.html"), "utf8"), sp = fs.readFileSync(path.join(__dirname, "..", "startup", "index.html"), "utf8");
   check(fp.indexOf('../startup/?list=') !== -1 && fp.indexOf("[?&]list=") !== -1, "fault codes page links to start-up lists and opens a linked list");
   check(sp.indexOf('../faultcodes/?list=') !== -1 && sp.indexOf("[?&]list=") !== -1, "start-up page links to fault lists and opens a linked list");
 })();
+
+
+// CaptiveAire HMI Electrical Controls, A0023032
+var cah = L.families().filter(function (x) { return x.id === "captiveaire-hmi"; })[0];
+check(cah && cah.entries.length === 18, "CaptiveAire HMI has 14 fault messages and 4 troubleshooting chart problems");
+has("captiveaire-hmi", "proving fault", "Proving Fault", "HMI fault message", "Proving Fault", 26);
+has("captiveaire-hmi", "fuse f1 blown", "Fuse F1 Blown", "HMI fault message", "Fuse F1 Blown", 26);
+has("captiveaire-hmi", "fans spin wrong direction", "Fans Spin Wrong Direction", "Troubleshooting chart problem", "Fans Spin Wrong Direction", 25);
+
+// CaptiveAire direct fired MUA, A0033037
+var cad = L.families().filter(function (x) { return x.id === "captiveaire-mua-direct-fired"; })[0];
+check(cad && cad.entries.length === 59, "CaptiveAire DF MUA has 35 HMI faults and 24 VFD fault rows");
+has("captiveaire-mua-direct-fired", "flame lockout", "Flame Lockout", "HMI fault", "Flame Lockout", 73);
+has("captiveaire-mua-direct-fired", "freezestat", "Freezestat", "HMI fault", "Freezestat", 73);
+has("captiveaire-mua-direct-fired", "co2 override", "CO2 Override", "HMI fault", "CO2 Override", 75);
+has("captiveaire-mua-direct-fired", "vfd 6", "VFD 6", "VFD fault", "High DC BUS", 76);
+has("captiveaire-mua-direct-fired", "vfd 20", "VFD 18 - 27", "VFD fault", "Internal Fault", 76);
+
+// Carrier ComfortLink 48/50HC, 48/50HC-06T
+var cl = L.families().filter(function (x) { return x.id === "carrier-comfortlink-hc"; })[0];
+check(cl && cl.entries.length === 59, "ComfortLink has 48 Table 14 codes and 11 IGC LED codes");
+has("carrier-comfortlink-hc", "T051", "T051", "Alert", "Compressor A1 Safety Trip", 46);
+has("carrier-comfortlink-hc", "A404", "A404", "Alarm", "Fire Shutdown", 47);
+has("carrier-comfortlink-hc", "t414", "T414", "Alert", "Economizer Damper Actuator", 48);
+has("carrier-comfortlink-hc", "IGC 5", "IGC 5 Flashes", "IGC LED flash code", "Ignition Fault", 56);
+[["captiveaire-hmi", "captiveaire.com", "A0023032"], ["captiveaire-mua-direct-fired", "captiveaire.com", "A0033037"], ["carrier-comfortlink-hc", "shareddocs.com", "48/50HC-06T"]].forEach(function (t) {
+  var f = L.families().filter(function (x) { return x.id === t[0]; })[0];
+  check(f && f.source.url.indexOf(t[1]) !== -1 && f.source.name.indexOf(t[2]) !== -1, t[0] + " cites " + t[2] + " from " + t[1]);
+});
+[["48HC-D08A2A5A0A0A0", "carrier-comfortlink-hc"], ["50HC-A06", "carrier-comfortlink-hc"], ["48LC", "carrier-systemvu-lc"]].forEach(function (t) {
+  var r = L.matchModel(t[0]);
+  check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
 
 // Not loaded: never guess
 [["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {

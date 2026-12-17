@@ -5,6 +5,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function hc(t, page, label, extra) { var s = { t: t, page: page, pageLabel: String(label === undefined ? page : label) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "carrier-comfortlink-hc",
+  faultList: "carrier-comfortlink-hc",
   brand: "Carrier",
   family: "ComfortLink controls version 3.X, 48/50HC 04-28 rooftop",
   label: "Carrier ComfortLink (48/50HC)",

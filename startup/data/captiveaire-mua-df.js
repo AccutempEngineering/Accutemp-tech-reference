@@ -5,6 +5,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function mu(t, page, extra) { var s = { t: t, page: page, pageLabel: String(page) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "captiveaire-mua-direct-fired",
+  faultList: "captiveaire-mua-direct-fired",
   brand: "CaptiveAire",
   family: "MUA Controls, standard and modular/recirculating direct fired make-up air heaters",
   label: "CaptiveAire MUA (Direct Fired)",
