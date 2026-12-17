@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 14, "14 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 15, "15 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -35,6 +35,7 @@ m("50HC-A08", "carrier-comfortlink-hc");
 m("48LC", "carrier-systemvu-lc");
 m("DPS010", "daikin-rebel-dps");
 m("RN-025", "aaon-rn-series");
+m("RHER962V1155A24M4SCAP", "rheem-r962v");
 check(S.matchModel("").status === "empty", "empty model -> empty");
 check(S.matchModel("XYZ-123").status === "none", "unknown model -> not loaded");
 check(S.matchModel("PURY").status === "none", "plain PURY without P/EP/HP -> not loaded (same as Fault Codes)");
@@ -95,10 +96,11 @@ S.lists().filter(function (f) { return f.brand === "Mitsubishi Electric"; }).for
 var page = rd("startup/index.html");
 check(page.indexOf("f.refrigerant ? ") !== -1 && page.indexOf("Refrigerant checks: follow EPA 608 rules.") !== -1, "page builds one combined safety notice at the top of the checklist");
 check((page.match(/class="safety"/g) || []).length === 1, "the safety notice is written once in the page template");
-check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi,captiveaire-mua-direct-fired", "only the CaptiveAire HMI and CaptiveAire MUA checklists leave out the refrigerant line");
-check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id !== "captiveaire-mua-direct-fired"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
+check(S.lists().filter(function (f) { return f.refrigerant === false; }).map(function (f) { return f.id; }).join(",") === "captiveaire-hmi,captiveaire-mua-direct-fired,rheem-r962v", "only the CaptiveAire HMI, CaptiveAire MUA and Rheem R962V checklists leave out the refrigerant line");
+check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id !== "captiveaire-mua-direct-fired" && f.id !== "rheem-r962v"; }).every(function (f) { return f.refrigerant === true; }), "Mitsubishi, Carrier and Trane checklists include the refrigerant line");
 check(S.byId("daikin-rebel-dps").faultList === "daikin-rebel-microtech", "Daikin Rebel DPS start-up names its fault code list");
 check(S.byId("aaon-rn-series").faultList === "aaon-vccx2", "AAON RN Series start-up names the AAON VCCX2 fault code list");
+check(S.byId("rheem-r962v").faultList === "rheem-r962v", "Rheem R962V start-up names its fault code list");
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
@@ -112,7 +114,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v19/.test(sw), "service worker is v19");
+check(/accutemp-ref-v20/.test(sw), "service worker is v19");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
