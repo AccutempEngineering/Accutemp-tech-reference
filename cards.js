@@ -1381,6 +1381,12 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Combustion troubleshooting & targets PDF",
          "url": "refs/sauermann-combustion-troubleshooting.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lochinvar KBX Condensing Boiler Service Manual, 100383164, Rev C, page 48, Check flame and combustion, Table 3-5 Flue Products Chart (KBX natural gas CO2 8.4% to 9.4%, O2 4.8% to 6.5%; propane CO2 9.4% to 10.4%, O2 5.4% to 6.9%; CO less than 150 ppm). These are KBX values, not the Sauermann typical values on this card.",
+         "date": "Oct 2025",
+         "url": "https://assets.lochinvar.com/damroot/Original/10017/100383164_2000837544_Rev_C_KBX_Service_(68505).pdf"
         }
        ],
        "quickCheck": [
@@ -3509,7 +3515,7 @@ window.ACCUTEMP_DATA = {
        "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-040/40-10-Catch-All-Filter-Driers.pdf"
       },
       {
-       "name": "Sporlan drier sizing PDF (40-10 page 3)",
+       "name": "Sporlan Bulletin 40-10, Catch-All Filter-Driers, January 2022, page 3 (US edition)",
        "url": "refs/sporlan-catch-all-drier-sizing.pdf"
       }
      ]
@@ -4272,6 +4278,12 @@ window.ACCUTEMP_DATA = {
         {
          "name": "HVAC Electrical Troubleshooting Guide — HVAC Reaper",
          "url": "https://www.hvacreaper.com/blog/hvac-electrical-troubleshooting-technician-guide"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Fluke Application Note 3105934, HVAC applications for electrical testers, A-EN-N Rev A, pages 2 to 4 (voltage drop across contactors, 24 V control voltage checks, checking fuses)",
+         "date": "Sep 2007",
+         "url": "https://media.fluke.com/b62556c1-b59a-4976-a018-b10600676913_original%20file.pdf"
         }
        ],
        "quickCheck": [
@@ -4374,6 +4386,14 @@ window.ACCUTEMP_DATA = {
         {
          "label": "The rub-out",
          "text": "Check the low-voltage wire bundle where it enters the outdoor unit cabinet."
+        }
+       ],
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "Fluke Application Note 2105317, Ghost voltages - phantom readings can lead to the wrong diagnosis, A-ENG-N Rev A, pages 1 and 2 (ghost voltage coupled from adjacent live wires; a low input impedance meter dissipates the ghost voltage)",
+         "date": "Aug 2003",
+         "url": "https://media.fluke.com/493a7acd-f9e0-48c7-9495-b10600669529_original%20file.pdf"
         }
        ]
       },
