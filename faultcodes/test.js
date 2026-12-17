@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 29, "29 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 30, "30 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -408,6 +408,27 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
     check(!!f && !/accutemp/i.test(JSON.stringify(f)) && JSON.stringify(f).indexOf("\u2014") === -1, p[0] + " has no Accutemp mention and no em dashes");
   });
   ["DPSA", "DHSA", "DAHA"].forEach(function (m) { var r = L.matchModel(m + "100"); check(r.status === "match" && r.family.id === "daikin-rebel-applied", "model " + m + " matches Daikin Rebel Applied (" + r.status + (r.family ? ", " + r.family.id : "") + ")"); });
+})();
+
+// Mitsubishi TPEFYP-MA144A / PEFY-P48NMAU indoor unit: service manual HWE2016A
+(function () {
+  var id = "mitsubishi-tpefy-ma144a";
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(!!f && f.entries.length === 15, "TPEFYP-MA144A has 15 entries (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url) && /HWE2016A/.test(f.source.name) && f.refrigerant === true && !f.startupList, "TPEFYP-MA144A cites the MyLinkDrive HWE2016A service manual, has the refrigerant line, and has no start-up link");
+  check(!!f && !/trane/i.test(JSON.stringify(f)) && f.brand === "Mitsubishi Electric", "TPEFYP-MA144A does not cite a Trane document");
+  check(!!f && f.entries.every(function (x) { return x.pageLabel && (x.checks.length || x.causes.length || x.note); }), "TPEFYP-MA144A every entry cites a page and has checks, causes or a note");
+  var d = has(id, "2502", "2502", "Check code", "Drain pump", 29);
+  check(!!d && d.checks.some(function (c) { return /drain float switch works properly/.test(c); }) && d.checks.some(function (c) { return /Red-Black: Input 13V DC/.test(c); }), "TPEFYP-MA144A 2502 has the page 29 drain pump checks");
+  has(id, "float switch", "Drain float switch (CN4F)", "Check method", "Drain float switch (CN4F)", 29);
+  has(id, "fan", "DC fan motor (CNMF)", "Check method", "DC fan motor", 30);
+  has(id, "thermistor", "Thermistor (TH21, TH22, TH23)", "Check method", "Thermistor", 26);
+  ["TPEFYP048MA144A", "TPEFYP048MA144A".toLowerCase(), "PEFY-P48NMAU-E", "PEFY-P48NMAU-E3", "PEFY-P48NMAU"].forEach(function (m) {
+    var r = L.matchModel(m); check(r.status === "match" && r.family.id === id, "model " + m + " matches TPEFYP-MA144A (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
+  [["PUHY-P72TNU-A", "mitsubishi-citymulti-y"], ["PUMY-P48NKMU3", "mitsubishi-pumy"]].forEach(function (t) {
+    var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " still matches " + t[1]);
+  });
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
