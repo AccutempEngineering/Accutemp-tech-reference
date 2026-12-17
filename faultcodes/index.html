@@ -85,6 +85,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 <script src="data/daikin-rebel-microtech.js"></script>
 <script src="data/aaon-vccx2.js"></script>
 <script src="data/rheem-r962v.js"></script>
+<script src="data/mitsubishi-pka-puy-ak36nl.js"></script>
 <script src="lookup.js"></script>
 <script>
 (function () {
@@ -163,8 +164,8 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     }
     if (e.note) h += '<p class="small">' + esc(e.note) + "</p>";
     h += srcLine(f, e);
-    h += '<p class="small">Follow lockout/tagout and Accutemp safety rules before opening the unit.</p>';
-    if (f.refrigerant) h += '<p class="small">Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.</p>';
+    h += '<p class="small">Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</p>';
+    if (f.refrigerant) h += '<p class="small">Refrigerant checks: follow EPA 608 rules.</p>';
     h += "</div>";
     return h;
   }
