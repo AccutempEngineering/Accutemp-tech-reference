@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "trane-reliatel-rtrm", "trane-symbio-700-precedent"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 15, "15 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 17, "17 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -198,6 +198,67 @@ has("lennox-prodigy-m3", "140", "140", "Alarm", "ADVANCED AIRFLOW CFM UNATTAINAB
 has("lennox-prodigy-m3", "80", "80", "Alarm", "ADD ON BOARD COMMUNICATION PROBLEM", 42);
 check(L.families().filter(function (x) { return x.id === "lennox-prodigy-m3"; })[0].entries.length === 131, "Prodigy has all 131 Table 15 codes");
 var r10 = L.lookup("lennox-prodigy-m3", "2"); check(!r10.ok && r10.message === NL, "Prodigy reserved code 2 says not in the library");
+
+
+// Trane ReliaTel (RTRM) LED diagnostics, RT-SVX21AD-EN
+var rel = L.families().filter(function (x) { return x.id === "trane-reliatel-rtrm"; })[0];
+check(rel && rel.entries.length === 43, "ReliaTel has 43 LED and failure entries");
+has("trane-reliatel-rtrm", "heat led flashing", "Heat LED Flashing", "Zone sensor LED 2 (Heat)", "Flashing", 70);
+has("trane-reliatel-rtrm", "IGN 3", "IGN 3 Flashes", "Ignition module (IGN) LED", "Pressure Switch Fail", 71);
+has("trane-reliatel-rtrm", "ECA 11", "ECA 11 Flashes", "Economizer actuator (ECA) LED", "EEPROM Fault", 74);
+has("trane-reliatel-rtrm", "simultaneous heat and cool", "Simultaneous Heat and Cool Failure", "Failure indication", "Simultaneous Heat and Cool Failure", 71);
+
+// Trane Symbio 700 Precedent YZJ gas heat diagnostics, RT-SVX077B-EN
+var sym = L.families().filter(function (x) { return x.id === "trane-symbio-700-precedent"; })[0];
+check(sym && sym.entries.length === 39, "Symbio 700 YZJ has 39 gas heat diagnostic entries");
+has("trane-symbio-700-precedent", "IGN 9", "IGN 9 Flashes", "Ignition module LED (two-stage gas)", "Hardware Mismatch", 38);
+has("trane-symbio-700-precedent", "E01", "E01", "Modulating gas display, 1hr L/O", "Failed Ignition", 40);
+has("trane-symbio-700-precedent", "A03", "A03", "Modulating gas display, Alert", "Insufficient Combustion Air", 40);
+has("trane-symbio-700-precedent", "I6n", "I6n", "Modulating gas display, Status", "Ignition", 39);
+check(sym && sym.startupList === "trane-symbio-700-precedent", "Symbio 700 fault list links to its start-up list");
+[["trane-reliatel-rtrm", "RT-SVX21AD-EN"], ["trane-symbio-700-precedent", "RT-SVX077B-EN"]].forEach(function (t) {
+  var f = L.families().filter(function (x) { return x.id === t[0]; })[0];
+  check(f && f.source.url.indexOf("https://elibrary.tranetechnologies.com/") === 0 && f.source.name.indexOf(t[1]) !== -1, t[0] + " cites " + t[1] + " on the Trane eLibrary");
+});
+
+// Trane model matching stays specific and never crosses into Mitsubishi lists
+[["YZJ150A3RBA", "trane-symbio-700-precedent"], ["YZJ300", "trane-symbio-700-precedent"],
+ ["YSC036E3RB", "trane-reliatel-rtrm"], ["TSC120H4R", "trane-reliatel-rtrm"], ["WSC060H3R", "trane-reliatel-rtrm"], ["DHC048H4RA", "trane-reliatel-rtrm"]].forEach(function (t) {
+  var r = L.matchModel(t[0]);
+  check(t[1] === "none" ? r.status === "none" : (r.status === "match" && r.family.id === t[1]), "model " + t[0] + " matches " + t[1]);
+});
+["YSC036E3EB", "TSC060G3E", "TZJ180"].forEach(function (m) {
+  var r = L.matchModel(m);
+  check(r.status === "none", "model " + m + " (not ReliaTel digit 9 R, not YZJ) is not matched");
+});
+["PUHY-P96TNU-A", "PURY-P120TNU-A", "PUMY-P36NKMU", "PQHY-P72TLMU"].forEach(function (m) {
+  var r = L.matchModel(m);
+  check(r.status === "match" && r.family.brand.indexOf("Mitsubishi") === 0, "Mitsubishi model " + m + " still matches a Mitsubishi list");
+});
+
+// Start-up and fault code pairs link both ways
+(function () {
+  var vm = require("vm");
+  var ctx = { STARTUP_LISTS: [] }; ctx.window = ctx; vm.createContext(ctx);
+  fs.readdirSync(path.join(__dirname, "..", "startup", "data")).filter(function (f) { return /\.js$/.test(f); }).forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "startup", "data", f), "utf8"), ctx); });
+  var su = ctx.STARTUP_LISTS;
+  var pairs = 0;
+  L.families().forEach(function (f) {
+    if (!f.startupList) return;
+    var s = su.filter(function (x) { return x.id === f.startupList; })[0];
+    check(!!s && s.faultList === f.id, f.id + " links to start-up list " + f.startupList + " and back");
+    pairs++;
+  });
+  su.forEach(function (s) {
+    if (!s.faultList) return;
+    var f = L.families().filter(function (x) { return x.id === s.faultList; })[0];
+    check(!!f && f.startupList === s.id, "start-up list " + s.id + " links to fault list " + s.faultList + " and back");
+  });
+  check(pairs === 9, "9 fault lists link to a start-up list (" + pairs + ")");
+  var fp = fs.readFileSync(path.join(__dirname, "index.html"), "utf8"), sp = fs.readFileSync(path.join(__dirname, "..", "startup", "index.html"), "utf8");
+  check(fp.indexOf('../startup/?list=') !== -1 && fp.indexOf("[?&]list=") !== -1, "fault codes page links to start-up lists and opens a linked list");
+  check(sp.indexOf('../faultcodes/?list=') !== -1 && sp.indexOf("[?&]list=") !== -1, "start-up page links to fault lists and opens a linked list");
+})();
 
 // Not loaded: never guess
 [["yaskawa-z1000", "xyz"], ["yaskawa-z1000", "oPE04"], ["abb-ach580", "9999"], ["danfoss-fc102", "999"], ["honeywell-s8610u", "9"], ["honeywell-sv9510", "7"]].forEach(function (t) {

@@ -5,6 +5,7 @@ root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 function rt(t, page, extra) { var s = { t: t, page: page, pageLabel: String(page) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "trane-reliatel-precedent",
+  faultList: "trane-reliatel-rtrm",
   brand: "Trane",
   family: "ReliaTel controls, Precedent gas/electric rooftop 3 to 10 tons (YSC, YHC)",
   label: "Trane ReliaTel (Precedent 3 to 10 ton)",

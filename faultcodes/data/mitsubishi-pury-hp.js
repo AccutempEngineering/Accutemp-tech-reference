@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
   "id": "mitsubishi-pury-hp",
+  "startupList": "mitsubishi-pury-hp",
   "brand": "Mitsubishi Electric",
   "family": "City Multi R2 series Hyper-Heat VRF (PURY-HP outdoor, BC controller, indoor)",
   "label": "Mitsubishi City Multi R2 Hyper-Heat (PURY-HP)",

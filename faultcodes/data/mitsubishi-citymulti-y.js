@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "mitsubishi-citymulti-y",
+ "startupList": "mitsubishi-citymulti-y",
  "brand": "Mitsubishi Electric",
  "family": "City Multi Y series heat pump VRF (PUHY outdoor, indoor)",
  "label": "Mitsubishi City Multi Y (PUHY)",

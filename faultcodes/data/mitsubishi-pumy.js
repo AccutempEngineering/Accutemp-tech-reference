@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "mitsubishi-pumy",
+ "startupList": "mitsubishi-pumy",
  "brand": "Mitsubishi Electric",
  "family": "PUMY S series small VRF (PUMY-P, PUMY-HP outdoor, indoor)",
  "label": "Mitsubishi PUMY (S series)",

@@ -60,6 +60,7 @@
     <select id="brand"></select>
     <label for="family">Product</label>
     <select id="family"></select>
+    <div class="small" id="pairlink"></div>
   </div>
   <div id="out" role="status" aria-live="polite"></div>
   <h2 style="font-size:18px;color:#14324f">Loaded checklists and sources</h2>
@@ -92,14 +93,19 @@
     if (keep && list.some(function (f) { return f.id === keep; })) family.value = keep;
     else if (list.length === 1) family.value = list[0].id;
   }
-  function selectList(f) { brand.value = f.brand; fillFamilies(f.id); family.value = f.id; render(); }
-  brand.addEventListener("change", function () { fillFamilies(); render(); });
-  family.addEventListener("change", render);
+  function selectList(f) { brand.value = f.brand; fillFamilies(f.id); family.value = f.id; render(); showPair(); }
+  var pairlink = document.getElementById("pairlink");
+  function showPair() {
+    var f = S.byId(family.value);
+    pairlink.innerHTML = f && f.faultList ? '<a href="../faultcodes/?list=' + encodeURIComponent(f.faultList) + '">Open the fault codes for ' + esc(f.label) + "</a>" : "";
+  }
+  brand.addEventListener("change", function () { fillFamilies(); render(); showPair(); });
+  family.addEventListener("change", function () { render(); showPair(); });
 
   function checkModel() {
     var r = S.matchModel(model.value);
     if (r.status === "empty") { modelmsg.textContent = ""; return r; }
-    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.list.label + "."; selectList(r.list); return r; }
+    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.list.label + "."; selectList(r.list); showPair(); return r; }
     modelmsg.textContent = "Model not matched to a loaded checklist. " + S.NOT_LOADED;
     return r;
   }
@@ -159,10 +165,14 @@
   var last = S.load(store).last;
   fillFamilies();
   if (last && S.byId(last)) selectList(S.byId(last));
+  // Deep link from the Fault Codes page: startup/?list=<checklist id>
+  var want = (location.search.match(/[?&]list=([^&]+)/) || [])[1];
+  if (want && S.byId(decodeURIComponent(want))) selectList(S.byId(decodeURIComponent(want)));
+  showPair();
 
   document.getElementById("lists").innerHTML = S.lists().map(function (f) {
     var n = S.stepIds(f).length;
-    return '<div class="brand"><h3>' + esc(f.label) + '</h3><p class="small">' + n + " steps. " + esc(f.modelNote || "") + '</p><p class="small">Source: ' + srcLink(f) + "</p></div>";
+    return '<div class="brand"><h3>' + esc(f.label) + '</h3><p class="small">' + n + " steps. " + esc(f.modelNote || "") + '</p><p class="small">Source: ' + srcLink(f) + "</p>" + (f.faultList ? '<p class="small"><a href="../faultcodes/?list=' + encodeURIComponent(f.faultList) + '">Fault codes for this product</a></p>' : "") + "</div>";
   }).join("");
 })();
 </script>

@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "carrier-systemvu-lc",
+ "startupList": "carrier-systemvu-lc",
  "brand": "Carrier",
  "family": "SystemVu controller, 48/50LC 04-26 rooftop",
  "label": "Carrier SystemVu (48/50LC)",

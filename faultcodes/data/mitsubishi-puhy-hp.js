@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "mitsubishi-puhy-hp",
+ "startupList": "mitsubishi-puhy-hp",
  "brand": "Mitsubishi Electric",
  "family": "City Multi Y series Hyper-Heat VRF (PUHY-HP outdoor, indoor)",
  "label": "Mitsubishi City Multi Y Hyper-Heat (PUHY-HP)",

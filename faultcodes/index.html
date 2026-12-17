@@ -45,12 +45,13 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   <p class="small">Pick the brand and product, then type the code on the display or the number of LED flashes. Every answer comes from the manufacturer document listed with it. Codes that are not loaded are never guessed.</p>
   <form class="sbox" id="fform" autocomplete="off">
     <label for="model">Model number (optional)</label>
-    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. CIMR-ZU, ACH580, FC-102, PUHY, PURY, 48LC">
+    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. CIMR-ZU, ACH580, FC-102, PUHY, PURY, 48LC, YZJ">
     <div class="small" id="modelmsg" role="status" aria-live="polite"></div>
     <label for="brand">Brand</label>
     <select id="brand"></select>
     <label for="family">Product</label>
     <select id="family"></select>
+    <div class="small" id="pairlink"></div>
     <label for="code">Fault code or LED flashes</label>
     <input id="code" type="text" list="codelist" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="e.g. oV, GF, 2310, F0007, 6+1, 6607, 4250-104">
     <datalist id="codelist"></datalist>
@@ -59,7 +60,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   </form>
   <h2 style="font-size:18px;color:#14324f">Loaded products and sources</h2>
   <div id="families"></div>
-  <p class="small">Loaded: Yaskawa, ABB and Danfoss HVAC drives, common Honeywell ignition controls, Mitsubishi City Multi VRF (Y, R2, Y Hyper-Heat PUHY-HP, R2 Hyper-Heat PURY-HP and water-source PQHY/PQRY) and Mitsubishi PUMY, Carrier SystemVu rooftop alarms (48/50LC) and Lennox Prodigy 2.0 (M3) alarms. More brands will be added later. If a code is not here, check the unit's wiring diagram or label, or call the office.</p>
+  <p class="small">Loaded: Yaskawa, ABB and Danfoss HVAC drives, common Honeywell ignition controls, Mitsubishi City Multi VRF (Y, R2, Y Hyper-Heat PUHY-HP, R2 Hyper-Heat PURY-HP and water-source PQHY/PQRY) and Mitsubishi PUMY, Carrier SystemVu rooftop alarms (48/50LC) Lennox Prodigy 2.0 (M3) alarms, Trane ReliaTel (RTRM) LED diagnostics and Trane Symbio 700 Precedent (YZJ) gas heat diagnostics. More brands will be added later. If a code is not here, check the unit's wiring diagram or label, or call the office.</p>
 </div>
 <script src="data/yaskawa-z1000.js"></script>
 <script src="data/abb-ach580.js"></script>
@@ -76,6 +77,8 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 <script src="data/mitsubishi-pury-hp.js"></script>
 <script src="data/carrier-systemvu-lc.js"></script>
 <script src="data/lennox-prodigy-m3.js"></script>
+<script src="data/trane-reliatel-rtrm.js"></script>
+<script src="data/trane-symbio-700-precedent.js"></script>
 <script src="lookup.js"></script>
 <script>
 (function () {
@@ -108,15 +111,24 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     family.value = f.id;
     fillCodes();
   }
-  brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; });
-  family.addEventListener("change", function () { fillCodes(); out.innerHTML = ""; });
+  var pairlink = document.getElementById("pairlink");
+  function showPair() {
+    var f = famById(family.value);
+    pairlink.innerHTML = f && f.startupList ? '<a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Open the start-up checklist for ' + esc(f.label) + "</a>" : "";
+  }
+  brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; showPair(); });
+  family.addEventListener("change", function () { fillCodes(); out.innerHTML = ""; showPair(); });
   fillFamilies();
+  // Deep link from the Start-up page: faultcodes/?list=<family id>
+  var want = (location.search.match(/[?&]list=([^&]+)/) || [])[1];
+  if (want && famById(decodeURIComponent(want))) selectFamily(famById(decodeURIComponent(want)));
+  showPair();
 
   function checkModel() {
     var r = L.matchModel(model.value);
     modelmsg.className = "small";
     if (r.status === "empty") { modelmsg.textContent = ""; return r; }
-    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.family.label + "."; selectFamily(r.family); return r; }
+    if (r.status === "match") { modelmsg.textContent = "Model matched: " + r.family.label + "."; selectFamily(r.family); showPair(); return r; }
     modelmsg.textContent = "Model not matched to a loaded product. " + L.NOT_LOADED;
     return r;
   }
@@ -168,6 +180,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   document.getElementById("families").innerHTML = L.families().map(function (f) {
     return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
       '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
+      (f.startupList ? '<p class="small"><a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Start-up checklist for this product</a></p>' : "") +
       "<details><summary>List codes</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details></div>";
   }).join("");
 })();
