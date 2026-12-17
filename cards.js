@@ -2923,7 +2923,7 @@ window.ACCUTEMP_DATA = {
        "tags": [
         "pm-checklist"
        ],
-       "intro": "Field case ATE3671-1 (Nov 2026): a boiler was left with its switch and gas off after the tag was pulled. Follow the lockout/tagout procedure and all applicable safety and compliance requirements; this card is the release checklist, not a replacement for it. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.",
+       "intro": "Field case ATE3671-1 (Nov 2026): a boiler was left with its switch and gas off after the tag was pulled. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements; this card is the release checklist, not a replacement for it.",
        "rows": [
         [
          "1. Equipment ready",
