@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 21, "21 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 22, "22 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -119,6 +119,15 @@ m("DFP200AFRNN14A1", "modine-dfp");
   check(!!f && f.faultList === "modine-dfp", "Modine DFP start-up names its fault list");
   check(!!f && S.stepIds(f).length === 33, "Modine DFP checklist has 33 steps (" + (f ? S.stepIds(f).length : 0) + ")");
   check(!!f && !/accutemp/i.test(JSON.stringify(f)), "Modine DFP checklist does not mention Accutemp");
+})();
+m("RGV072HFFA0AAAA", "icp-rgv072");
+(function () {
+  var f = S.byId("icp-rgv072");
+  check(!!f && /shareddocs\.com/.test(f.source.url) && /RGV-036-072-01SM/.test(f.source.name), "ICP RGV072 checklist cites the official Carrier literature");
+  check(!!f && f.refrigerant === true, "ICP RGV072 checklist includes the refrigerant line");
+  check(!!f && f.faultList === "icp-rgv072", "ICP RGV072 start-up names its fault list");
+  check(!!f && S.stepIds(f).length === 44, "ICP RGV072 checklist has 44 steps (" + (f ? S.stepIds(f).length : 0) + ")");
+  check(!!f && !/accutemp/i.test(JSON.stringify(f)), "ICP RGV072 checklist does not mention Accutemp");
 })();
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");

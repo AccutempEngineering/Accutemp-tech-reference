@@ -17,14 +17,14 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toolli
   "faultcodes/data/carrier-systemvu-lc.js", "faultcodes/data/lennox-prodigy-m3.js",
   "faultcodes/data/trane-reliatel-rtrm.js", "faultcodes/data/trane-symbio-700-precedent.js",
   "faultcodes/data/captiveaire-hmi.js", "faultcodes/data/captiveaire-mua-direct-fired.js", "faultcodes/data/carrier-comfortlink-hc.js",
-  "faultcodes/data/daikin-rebel-microtech.js", "faultcodes/data/aaon-vccx2.js", "faultcodes/data/rheem-r962v.js", "faultcodes/data/mitsubishi-pka-puy-ak36nl.js", "faultcodes/data/modine-dfp.js",
+  "faultcodes/data/daikin-rebel-microtech.js", "faultcodes/data/aaon-vccx2.js", "faultcodes/data/rheem-r962v.js", "faultcodes/data/mitsubishi-pka-puy-ak36nl.js", "faultcodes/data/modine-dfp.js", "faultcodes/data/icp-rgv072.js",
   "startup/", "startup/index.html", "startup/startup.js",
   "startup/data/mitsubishi-citymulti.js", "startup/data/carrier-systemvu-lc.js",
   "startup/data/captiveaire-hmi.js", "startup/data/trane-symbio-700.js",
   "startup/data/captiveaire-mua-df.js", "startup/data/trane-reliatel-precedent.js",
   "startup/data/carrier-comfortlink-hc.js",
   "startup/data/daikin-rebel-dps.js", "startup/data/aaon-rn-series.js", "startup/data/rheem-r962v.js", "startup/data/mitsubishi-pka-puy-ak36nl.js", "startup/data/york-nc180.js", "startup/data/daikin-rebel-applied.js", "startup/data/trane-symbio-800-intellipak.js", "startup/data/captiveaire-paragon.js",
-  "faultcodes/data/daikin-rebel-applied.js", "faultcodes/data/trane-symbio-800-intellipak.js", "faultcodes/data/captiveaire-paragon.js", "startup/data/modine-dfp.js"];
+  "faultcodes/data/daikin-rebel-applied.js", "faultcodes/data/trane-symbio-800-intellipak.js", "faultcodes/data/captiveaire-paragon.js", "startup/data/modine-dfp.js", "startup/data/icp-rgv072.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
 var TOOL_PAGES = ["serial", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;
