@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 30, "30 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 31, "31 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -441,6 +441,23 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   check(!!d2 && d2.causes.some(function (c) { return /Stuck float switch/.test(c); }) && /chapter 7 - 16/.test(d2.note || ""), "TPEFYP-MA144A 2502 has the handbook float switch causes, chapter 7 - 16");
   check(!!f && /City Multi system service handbook/.test(f.codeNote) && /no full code table/.test(f.codeNote), "TPEFYP-MA144A list notes the codes come from the City Multi system handbook");
   check(!!f && !f.entries.some(function (x) { return /^(1102|1301|1302|1500|4121|5105|5106|5107|5201)$/.test(x.code); }), "TPEFYP-MA144A has no outdoor-unit-only codes");
+})();
+
+// Cleaver-Brooks CB / CB-LE packaged boiler: Startup Manual 750-00454-000, 1/2025
+(function () {
+  var id = "cleaver-brooks-cb-le";
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(!!f && f.entries.length === 13, "Cleaver-Brooks CB/CB-LE has 13 entries (" + (f ? f.entries.length : 0) + ")");
+  check(!!f && /cleaverbrooks\.sharepoint\.com/.test(f.source.url) && /750-00454-000/.test(f.source.name) && f.refrigerant === false && !f.startupList, "Cleaver-Brooks list cites the official Cleaver-Brooks manual, has no refrigerant line, and has no start-up link");
+  check(!!f && f.brand === "Cleaver-Brooks" && /Honeywell 7800 Series/.test(f.modelNote) && /exact RM model is not confirmed/.test(f.codeNote) && !/unknown/i.test(f.codeNote + f.modelNote), "Cleaver-Brooks list names the Honeywell 7800 Series burner control and does not call it unknown");
+  check(!!f && f.entries.every(function (x) { return x.pageLabel && (x.checks.length || x.causes.length || x.note || x.meaning); }), "Cleaver-Brooks every entry cites a page");
+  check(!!f && !f.entries.some(function (x) { return /^\d+$/.test(x.code); }), "Cleaver-Brooks list has no numeric flame safeguard codes");
+  has(id, "Burner does not start", "Burner does not start", "Troubleshooting chart problem", "Burner does not start", 111);
+  has(id, "No ignition", "No ignition", "Troubleshooting chart problem", "No ignition", 111);
+  has(id, "Loss of flame", "Loss of flame", "Lockout and shutdown behavior", "Loss of flame", 99);
+  ["CB", "CB-LE", "CBLE", "CB-LE-300"].forEach(function (mm) {
+    var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches Cleaver-Brooks CB/CB-LE (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
