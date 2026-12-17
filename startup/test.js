@@ -110,6 +110,7 @@ m("NC180C00D6AAA2A", "york-nc180");
   check(!!f && !f.faultList, "York NC180 checklist has no fault list link (manual has no fault codes)");
   check(!!f && S.stepIds(f).length === 46, "York NC180 checklist has 46 steps (" + (f ? S.stepIds(f).length : 0) + ")");
   check(!!f && !/accutemp/i.test(JSON.stringify(f)), "York NC180 checklist does not mention Accutemp");
+})();
 m("DFP200AFRNN14A1", "modine-dfp");
 (function () {
   var f = S.byId("modine-dfp");
@@ -132,7 +133,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v26/.test(sw), "service worker is v25");
+check(/accutemp-ref-v27/.test(sw), "service worker is v27");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
