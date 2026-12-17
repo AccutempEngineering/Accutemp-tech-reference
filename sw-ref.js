@@ -23,7 +23,7 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toolli
   "startup/data/captiveaire-hmi.js", "startup/data/trane-symbio-700.js",
   "startup/data/captiveaire-mua-df.js", "startup/data/trane-reliatel-precedent.js",
   "startup/data/carrier-comfortlink-hc.js",
-  "startup/data/daikin-rebel-dps.js", "startup/data/aaon-rn-series.js", "startup/data/rheem-r962v.js", "startup/data/mitsubishi-pka-puy-ak36nl.js"];
+  "startup/data/daikin-rebel-dps.js", "startup/data/aaon-rn-series.js", "startup/data/rheem-r962v.js", "startup/data/mitsubishi-pka-puy-ak36nl.js", "startup/data/york-nc180.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
 var TOOL_PAGES = ["serial", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;

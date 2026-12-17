@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 16, "16 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 17, "17 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -102,6 +102,15 @@ check(S.lists().filter(function (f) { return f.id !== "captiveaire-hmi" && f.id 
 check(S.byId("daikin-rebel-dps").faultList === "daikin-rebel-microtech", "Daikin Rebel DPS start-up names its fault code list");
 check(S.byId("aaon-rn-series").faultList === "aaon-vccx2", "AAON RN Series start-up names the AAON VCCX2 fault code list");
 check(S.byId("rheem-r962v").faultList === "rheem-r962v", "Rheem R962V start-up names its fault code list");
+m("NC180C00D6AAA2A", "york-nc180");
+(function () {
+  var f = S.byId("york-nc180");
+  check(!!f && /docs\.johnsoncontrols\.com\/ductedsystems/.test(f.source.url) && /5282466-YIM-D-0620/.test(f.source.name), "York NC180 checklist cites the official JCI manual 5282466-YIM-D-0620");
+  check(!!f && f.refrigerant === true, "York NC180 checklist includes the refrigerant line");
+  check(!!f && !f.faultList, "York NC180 checklist has no fault list link (manual has no fault codes)");
+  check(!!f && S.stepIds(f).length === 46, "York NC180 checklist has 46 steps (" + (f ? S.stepIds(f).length : 0) + ")");
+  check(!!f && !/accutemp/i.test(JSON.stringify(f)), "York NC180 checklist does not mention Accutemp");
+})();
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
