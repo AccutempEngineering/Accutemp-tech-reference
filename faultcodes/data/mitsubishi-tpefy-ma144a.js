@@ -18,12 +18,12 @@
     "sources": [
       {
         "name": "Installation Manual, TPEFYP-MA144A, KJ79M727H02",
-        "url": "https://www.mylinkdrive.com/",
+        "url": "https://www.mylinkdrive.com/viewPdf?srcUrl=http://docs.mylinkdrive.com/DAMRoot/Original/10006%5CT_TPEFYP_MA144A_INSTALL_KJ79M727H02_07-21.pdf",
         "note": "Cited only on the drain discharge confirmation entry, printed page 12."
       },
       {
         "name": "Operation Manual, TPEFYP-MA144A, KJ79M728H01",
-        "url": "https://www.mylinkdrive.com/",
+        "url": "https://www.mylinkdrive.com/viewPdf?srcUrl=http://docs.mylinkdrive.com/DAMRoot/Original/10006%5CKJ79M728H01_w.pdf",
         "note": "Cited only on the operation manual troubleshooting entries, printed page 8."
       },
       {
