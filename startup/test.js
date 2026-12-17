@@ -91,7 +91,7 @@ check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the refere
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
 
 // Pills on every page with a Tools row
-["index.html", "serial/index.html", "recwriter/index.html", "faultcodes/index.html", "supplyfinder/index.html", "estimator/index.html"].forEach(function (f) {
+["index.html", "serial/index.html", "faultcodes/index.html", "supplyfinder/index.html", "estimator/index.html"].forEach(function (f) {
   var s = rd(f);
   var nav = (s.match(/<nav class="toollinks[^"]*"[\s\S]*?<\/nav>/) || [""])[0];
   check(/href="(\.\.\/)?startup\/"[^>]*>Start-up<\/a>/.test(nav), f + " has the Start-up pill");
@@ -99,7 +99,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v12/.test(sw), "service worker is v12");
+check(/accutemp-ref-v13/.test(sw), "service worker is v13");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 

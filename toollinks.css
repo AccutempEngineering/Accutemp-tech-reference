@@ -1,4 +1,4 @@
-/* Tool buttons: the links between the Accutemp tool pages (Field Reference, Supply Finder, Pricebook, Serial Decoder, Fault Codes, Rec Writer).
+/* Tool buttons: the links between the Accutemp tool pages (Field Reference, Supply Finder, Pricebook, Serial Decoder, Fault Codes, Start-up).
    Solid navy buttons with a raised edge, a small arrow and a 44px tap height, so they clearly read as tappable. */
 nav.toollinks {
   align-items: stretch;

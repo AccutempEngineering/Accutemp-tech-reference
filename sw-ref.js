@@ -2,12 +2,11 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v12";
+var VERSION = "accutemp-ref-v13";
 var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "cards.js", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
   "serial/", "serial/index.html", "serial/serial.js",
-  "recwriter/", "recwriter/index.html", "recwriter/recwriter.js",
   "faultcodes/", "faultcodes/index.html", "faultcodes/lookup.js",
   "faultcodes/data/yaskawa-z1000.js", "faultcodes/data/abb-ach580.js", "faultcodes/data/danfoss-fc102.js",
   "faultcodes/data/honeywell-s8610u.js", "faultcodes/data/honeywell-s8600.js", "faultcodes/data/honeywell-sv9510.js",
@@ -20,7 +19,7 @@ var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "cards.
   "startup/data/mitsubishi-citymulti.js", "startup/data/carrier-systemvu-lc.js",
   "startup/data/captiveaire-hmi.js", "startup/data/trane-symbio-700.js"];
 /* Tool pages under this scope that are saved by their own address, so they open offline. */
-var TOOL_PAGES = ["serial", "recwriter", "faultcodes", "startup"];
+var TOOL_PAGES = ["serial", "faultcodes", "startup"];
 var TIMEOUT_MS = 5000;
 
 self.addEventListener("install", function (e) {
