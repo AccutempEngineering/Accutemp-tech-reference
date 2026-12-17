@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 20, "20 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 22, "22 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -342,6 +342,26 @@ check(fp.indexOf('register("../sw-ref.js"') !== -1, "fault codes page registers 
 // Data files are registered for the browser
 check(rd("faultcodes/index.html").indexOf("lookup.js") !== -1, "page loads lookup.js");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(fp.indexOf('<script src="data/' + f + '"></script>') !== -1, "page loads data/" + f); });
+
+// Daikin Rebel DPS MicroTech, OM 1382-2
+has("daikin-rebel-microtech", "208", "208", "Fault", "Airflow: Fault", 125);
+has("daikin-rebel-microtech", "Airflow Fault", "208", "Fault", "Airflow: Fault", 125);
+has("daikin-rebel-microtech", "24", "24", "Warning", "Main Filter: Warning", 120);
+has("daikin-rebel-microtech", "62", "62", "Problem", "Condensate Overflow Problem", 122);
+has("daikin-rebel-microtech", "L1", "L1", "Inverter compressor fault code", "Current Sensor Alm", 126);
+check(one("daikin-rebel-microtech", "L1").length === 2, "Daikin L1 returns compressor and outdoor fan entries");
+has("daikin-rebel-microtech", "E7", "E7", "Outdoor fan fault code", "IPM Prot Active", 126);
+(function () { var r = L.matchModel("DPS010"); check(r.status === "match" && r.family.id === "daikin-rebel-microtech", "model DPS010 matches Daikin Rebel (" + r.status + ")"); })();
+// AAON VCCX2, ASM01698 Rev. AA
+has("aaon-vccx2", "FAN POF FAILURE", "FAN POF FAILURE", "LCD alarm screen", "Proof of flow interlock alarm", 70);
+has("aaon-vccx2", "REFRIG 3 MISSING", "REFRIG # MISSING", "LCD alarm screen", "refrigeration module is missing", 70);
+has("aaon-vccx2", "MODULE 2 ALARM", "MODULE # ALARM", "LCD alarm screen", "Refrigerant Module", 70);
+has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never display", 70);
+["daikin-rebel-microtech", "aaon-vccx2"].forEach(function (id) {
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  var t = JSON.stringify(f);
+  check(t.indexOf("\u2014") === -1, id + " has no em dashes");
+});
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);
