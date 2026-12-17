@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 14, "14 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 15, "15 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -152,7 +152,23 @@ check(L.families().filter(function (x) { return x.id === "mitsubishi-puhy-hp"; }
  ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"], ["PURY-EP96TNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
   var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
 });
-check(L.matchModel("PURY-HP96TNU-A").status === "none", "PURY-HP is not matched to the R2 list (its own list is not loaded yet)");
+// Mitsubishi PURY-HP R2 Hyper-Heat: HWE1822C
+has("mitsubishi-pury-hp", "5103", "5103", "Error", "Heat exchanger outlet temperature sensor (TH3) fault", 206);
+has("mitsubishi-pury-hp", "5115", "5103", "Error", "Compressor shell bottom temperature sensor (TH15) fault", 206);
+check(one("mitsubishi-pury-hp", "5120") === null, "PURY-HP has no 5120, as in HWE1822C");
+check(one("mitsubishi-pury-hp", "4230-126") === null, "PURY-HP has no 4230 detail 126, as in HWE1822C");
+check(L.families().filter(function (x) { return x.id === "mitsubishi-pury-hp"; })[0].entries.length === 95, "PURY-HP has 95 entries");
+["mitsubishi-pury-hp"].forEach(function (id) {
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(f.entries.every(function (x) { return x.pageLabel && String(x.pageLabel).length > 0; }), id + " every entry cites the printed page");
+  check(f.entries.every(function (x) { return (x.checks.length || x.causes.length || x.note); }), id + " every entry has causes, checks or a note");
+  check(f.refrigerant === true && /^https:\/\/www\.mylinkdrive\.com\/viewPdf\?srcUrl=/.test(f.source.url), id + " has the refrigerant safety line and the MyLinkDrive source link");
+  check(!/trane/i.test(JSON.stringify(f)), id + " does not cite a Trane document");
+});
+[["PURY-HP96TNU-A", "mitsubishi-pury-hp"], ["PURY-HP192YSNU-A", "mitsubishi-pury-hp"], ["PURY-HP240TSNU-A", "mitsubishi-pury-hp"],
+ ["PURY-P144YSNU-A", "mitsubishi-citymulti-r2"], ["PURY-EP96TNU-A", "mitsubishi-citymulti-r2"]].forEach(function (t) {
+  var r = L.matchModel(t[0]); check(r.status === "match" && r.family.id === t[1], "model " + t[0] + " matches " + t[1]);
+});
 check(L.brands().indexOf("Mitsubishi Electric") !== -1, "Mitsubishi Electric is a brand choice");
 
 // Carrier SystemVu 48/50LC: S-VU-LC-4-26-06T, Table 19 (PDF pages 39-41)
