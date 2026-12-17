@@ -29,6 +29,9 @@
 .small { font-size: 13px; color: #444; }
 details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 .codelist { font-size: 13px; columns: 2; margin: 6px 0 0; padding-left: 18px; }
+#allcodes details { margin: 8px 0 0; }
+#allcodes summary { cursor: pointer; font-weight: 600; color: #14324f; }
+#allcodes .codelist { max-height: 60vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 </style>
 </head>
 <body>
@@ -52,6 +55,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     <label for="family">Product</label>
     <select id="family"></select>
     <div class="small" id="pairlink"></div>
+    <div id="allcodes"></div>
     <label for="code">Fault code or LED flashes</label>
     <input id="code" type="text" list="codelist" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="e.g. oV, GF, 2310, F0007, 6+1, 6607, 4250-104">
     <datalist id="codelist"></datalist>
@@ -119,9 +123,15 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     fillCodes();
   }
   var pairlink = document.getElementById("pairlink");
+  // Same code list markup as the "List codes" dropdown on the product cards below.
+  function codeListHtml(f, label) {
+    return "<details><summary>" + esc(label) + "</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details>";
+  }
+  var allcodes = document.getElementById("allcodes");
   function showPair() {
     var f = famById(family.value);
     pairlink.innerHTML = f && f.startupList ? '<a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Open the start-up checklist for ' + esc(f.label) + "</a>" : "";
+    allcodes.innerHTML = f ? codeListHtml(f, "Show all " + f.entries.length + " codes for this product") : "";
   }
   brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; showPair(); });
   family.addEventListener("change", function () { fillCodes(); out.innerHTML = ""; showPair(); });
@@ -188,7 +198,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
       '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
       (f.startupList ? '<p class="small"><a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Start-up checklist for this product</a></p>' : "") +
-      "<details><summary>List codes</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details></div>";
+      codeListHtml(f, "List codes") + "</div>";
   }).join("");
 })();
 </script>

@@ -363,5 +363,20 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   check(t.indexOf("\u2014") === -1, id + " has no em dashes");
 });
 
+// "Show all N codes" list under the Product select
+(function () {
+  var fp = rd("faultcodes/index.html");
+  check(fp.indexOf('<div id="allcodes"></div>') > fp.indexOf('id="pairlink"') && fp.indexOf('<div id="allcodes"></div>') < fp.indexOf('for="code"'), "all-codes list sits under the Product select and start-up link, above the code box");
+  check(/function codeListHtml\(f, label\)/.test(fp) && (fp.match(/codeListHtml\(f, /g) || []).length === 3, "top list and product-card List codes use the same renderer");
+  check(fp.indexOf('codeListHtml(f, "Show all " + f.entries.length + " codes for this product")') !== -1, "top list label is 'Show all N codes for this product'");
+  check(fp.indexOf('codeListHtml(f, "List codes")') !== -1, "product cards keep the List codes dropdown");
+  var pair = fp.slice(fp.indexOf("function showPair()"), fp.indexOf("brand.addEventListener"));
+  check(pair.indexOf("allcodes.innerHTML = f ?") !== -1 && pair.indexOf(': "";') !== -1, "all-codes list shows only when a product is selected");
+  check(!/<details[^>]*open/.test(fp.slice(fp.indexOf("function codeListHtml"), fp.indexOf("var allcodes"))), "all-codes list is collapsed by default");
+  check(fp.indexOf('brand.addEventListener("change", function () { fillFamilies(); out.innerHTML = ""; showPair(); });') !== -1 && fp.indexOf('family.addEventListener("change", function () { fillCodes(); out.innerHTML = ""; showPair(); });') !== -1, "changing brand or product refreshes the all-codes list");
+  var loto = rd("cards.js");
+  check(loto.indexOf("this card is the release checklist, not a replacement for it. Follow lockout/tagout") === -1, "LOTO card intro says the generic safety sentence once");
+})();
+
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);
