@@ -226,22 +226,20 @@ var all = files.map(function (f) { return fs.readFileSync(f, "utf8"); }).join("\
 check(all.indexOf("\u2014") === -1, "no em dashes in faultcodes text");
 check(!/\bjustin\b|@accutemp/i.test(all), "no names or emails in faultcodes");
 
-// Pills: Fault Codes only on the root reference page (Justin, Dec 16)
 var root = path.join(dir, "..");
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
+// Pills: every page shows the same six Tools row pills (Justin, Dec 16). Full check in tools/test_toollinks.js
 check(/href="faultcodes\/"[^>]*>Fault Codes<\/a>/.test(rd("index.html")), "reference has the Fault Codes pill");
-check(!/faultcodes/.test(rd("supplyfinder/index.html")), "supply finder does not have the Fault Codes pill");
-check(!/faultcodes/.test(rd("estimator/index.html")), "Pricebook does not have the Fault Codes pill");
-check(!/faultcodes/.test(rd("serial/index.html")), "serial decoder does not have the Fault Codes pill");
+["supplyfinder/index.html", "estimator/index.html", "serial/index.html"].forEach(function (f) {
+  check(/href="\.\.\/faultcodes\/"[^>]*>Fault Codes<\/a>/.test(rd(f)), f + " has the Fault Codes pill");
+});
 var fp = rd("faultcodes/index.html");
 check(['href="../"', 'href="../supplyfinder/"', 'href="../estimator/"', 'href="../serial/"'].every(function (h) { return fp.indexOf(h) !== -1; }), "fault codes page links back to the reference, supply finder, Pricebook and serial decoder");
 check(fp.indexOf('href="../startup/"') !== -1, "fault codes page links to Start-up");
-// Pill order on the reference: Supply Finder, Pricebook, Serial Decoder, Fault Codes
-var order = ["supplyfinder/", "estimator/", "serial/", "faultcodes/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
-check(order.every(function (v, i) { return v > 0 && (i === 0 || v > order[i - 1]); }), "reference pill order is Supply Finder, Pricebook, Serial Decoder, Fault Codes");
+// Pill order on the reference: Tech Reference, Supply Finder, Pricebook, Serial Decoder, Fault Codes, Start-up
+var order = ["href=\"./\"", "supplyfinder/", "estimator/", "serial/", "faultcodes/", "startup/"].map(function (h) { return rd("index.html").indexOf(h.indexOf("href=") === 0 ? h : "href=\"" + h); });
+check(order.every(function (v, i) { return v > 0 && (i === 0 || v > order[i - 1]); }), "reference pill order is Tech Reference, Supply Finder, Pricebook, Serial Decoder, Fault Codes, Start-up");
 
-var order2 = ["supplyfinder/", "estimator/", "serial/", "faultcodes/", "startup/"].map(function (h) { return rd("index.html").indexOf('href="' + h + '"'); });
-check(order2[4] > order2[3] && order2[3] > 0, "reference pill order ends with Fault Codes, Start-up");
 var sw = rd("sw-ref.js");
 check(/"faultcodes"/.test(sw) && sw.indexOf('"faultcodes/lookup.js"') !== -1, "service worker saves the fault codes page");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(sw.indexOf('"faultcodes/data/' + f + '"') !== -1, "service worker saves faultcodes/data/" + f); });

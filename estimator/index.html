@@ -26,7 +26,9 @@
 <nav class="toollinks no-print" aria-label="Other Accutemp tools">
   <a href="../">Tech Reference</a>
   <a href="../supplyfinder/">Supply Finder</a>
+  <a href="../estimator/" aria-current="page">Pricebook</a>
   <a href="../serial/">Serial Decoder</a>
+  <a href="../faultcodes/">Fault Codes</a>
   <a href="../startup/">Start-up</a>
 </nav>
 </header>
@@ -287,5 +289,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   navigator.serviceWorker.register("sw-pricebook.js", { scope: "./" }).catch(function () {});
 }
 </script>
+<script src="../toollinks.js"></script>
 </body>
 </html>
