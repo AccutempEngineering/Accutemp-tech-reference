@@ -1,7 +1,7 @@
 (function (root) {
 root.STARTUP_LISTS = root.STARTUP_LISTS || [];
 // Carrier 48/50HC 04-28 with ComfortLink Controls Version 3.X, 48/50HC-06T (11-2020):
-// START-UP chapter (Unit Preparation through Gas Heat), CONTROLS QUICK SET-UP, EnergyX Unit Start-Up Checklist CL-1 and CL-2
+// START-UP chapter (Unit Preparation through Gas Heat), CONTROLS QUICK SET-UP
 function hc(t, page, label, extra) { var s = { t: t, page: page, pageLabel: String(label === undefined ? page : label) }; for (var k in (extra || {})) s[k] = extra[k]; return s; }
 root.STARTUP_LISTS.push({
   id: "carrier-comfortlink-hc",
@@ -9,8 +9,8 @@ root.STARTUP_LISTS.push({
   family: "ComfortLink controls version 3.X, 48/50HC 04-28 rooftop",
   label: "Carrier ComfortLink (48/50HC)",
   modelPrefixes: ["48HC", "50HC"],
-  modelNote: "Carrier 48HC (gas/electric) and 50HC (electric/electric) 04-28 single package rooftop units with ComfortLink controls version 3.X. Written from the Controls, Start-Up, Operation and Troubleshooting manual: Start-Up, Controls Quick Set-Up, and the EnergyX Unit Start-Up Checklist.",
-  source: { name: "Carrier 48/50HC 04-28 Single Package Rooftop Units with ComfortLink Controls Version 3.X and Puron (R-410A) Refrigerant, Controls, Start-Up, Operation and Troubleshooting, 48/50HC-06T, 11-2020", url: "https://www.shareddocs.com/hvac/docs/1005/Public/08/48-50HC-06T.pdf", note: "Official Carrier literature PDF (shareddocs.com). Page numbers are PDF pages; the printed page number is shown too (the EnergyX checklist pages are printed CL-1 and CL-2)." },
+  modelNote: "Carrier 48HC (gas/electric) and 50HC (electric/electric) 04-28 single package rooftop units with ComfortLink controls version 3.X. Written from the Controls, Start-Up, Operation and Troubleshooting manual: Start-Up and Controls Quick Set-Up.",
+  source: { name: "Carrier 48/50HC 04-28 Single Package Rooftop Units with ComfortLink Controls Version 3.X and Puron (R-410A) Refrigerant, Controls, Start-Up, Operation and Troubleshooting, 48/50HC-06T, 11-2020", url: "https://www.shareddocs.com/hvac/docs/1005/Public/08/48-50HC-06T.pdf", note: "Official Carrier literature PDF (shareddocs.com). Page numbers are PDF pages; the printed page number is the same." },
   refrigerant: true,
   sections: [
     { title: "Start-Up", items: [
@@ -84,27 +84,6 @@ root.STARTUP_LISTS.push({
       hc("Electric Heat: If an electric heat accessory was field installed, the unit must be configured for it by setting Configuration\u2192HEAT\u2192HT.TY to a value of 2. The number of electric heat stages must be configured by setting Configuration\u2192HEAT\u2192N.HTR per the installed heater.", 12),
       hc("Fire Shutdown: If a fire shutdown or smoke detector accessory was field installed, the unit must be configured for it by setting Configuration\u2192UNIT\u2192FS.SW to normally open (1) or normally closed (2) when there is not a fire alarm. Normally open (1) is the preferred configuration.", 12)
     ] },
-    { title: "EnergyX Unit Start-Up Checklist (EnergyX units only)", items: [
-      hc("To be used in conjunction with base Rooftop Unit Start-Up Checklist. Remove and Store in Job File.", 143, "CL-1", { k: "info" }),
-      hc("NOTE: To avoid injury to personnel and damage to equipment or property when completing the procedures listed in this start-up checklist, use good judgment, follow safe practices, and adhere to the safety considerations/information as outlined in preceding sections of this Controls, Start-Up, Operation, Service and Troubleshooting document.", 143, "CL-1", { k: "info" }),
-      hc("I. Pre-Start-Up: Verify that all packaging materials have been removed from unit", 143, "CL-1"),
-      hc("I. Pre-Start-Up: Verify installation of outdoor air hoods and tubing", 143, "CL-1"),
-      hc("I. Pre-Start-Up: Check that air filters are clean and in place on supply and exhaust of ERV wheel", 143, "CL-1"),
-      hc("I. Pre-Start-Up: Check that outdoor air inlet screens are in place", 143, "CL-1"),
-      hc("I. Pre-Start-Up: Verify configuration values for electronic controls", 143, "CL-1"),
-      hc("II. Start-Up (Refer to unit service/maintenance manual for start-up instructions): record Supply Voltage, ERV Supply Fan-1 Amps, ERV Supply Fan-2 Amps, ERV Exhaust Fan-1 Amps and ERV Exhaust Fan-2 Amps for L1-L2, L2-L3 and L3-L1", 143, "CL-1", undefined, { notes: [
-        "*Distribution Block on 575v units will be 230v or 460v"
-      ] }),
-      hc("II. Start-Up, Temperatures: record Outdoor-Air Temperature (OAT) \u00b0F DB, Return-Air Temperature (SPT or RAT) \u00b0F DB/\u00b0F WB, ERV Intake Leaving Air Temperature (LAT) \u00b0F, and ERV Exhaust Air Temperature (EXAT) \u00b0F", 143, "CL-1"),
-      hc("II. Start-Up, General: ComfortLink controller minimum damper position set to \u201c0\u201d", 143, "CL-1"),
-      hc("II. Start-Up, General: ERV minimum ventilation position per job requirements", 143, "CL-1"),
-      hc("II. Start-Up, General: Verify energy recovery wheel is rotating", 143, "CL-1"),
-      hc("II. Start-Up, General: Verify supply and exhaust blower fans rotating in proper direction", 143, "CL-1"),
-      hc("II. Start-Up, General: Verify all external panels fully shut and latched", 143, "CL-1"),
-      hc("II. Start-Up, General: Verify no active alarms", 143, "CL-1"),
-      hc("II. Start-Up, General: Follow all accessory start-up procedures", 143, "CL-1"),
-      hc("III. Configuration (Used in conjunction with base unit start-up configurations): record Minimum DCV Outside Air CFM (DCV.M), Minimum Outside Air CFM (OA.MN), Exhaust Air Offset CFM (PE.OF), Building Pressure Setpoint (BP.SP), and Frost Protection Dial Setpoint", 144, "CL-2")
-    ] }
   ]
 });
 })(typeof window !== "undefined" ? window : globalThis);

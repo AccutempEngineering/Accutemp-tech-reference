@@ -62,6 +62,7 @@ check(/brandportal\.carrier\.com/.test(S.byId("carrier-systemvu-lc").source.url)
 check(/shareddocs\.com/.test(S.byId("carrier-comfortlink-hc").source.url), "Carrier ComfortLink checklist cites official Carrier literature");
 check(/elibrary\.tranetechnologies\.com/.test(S.byId("trane-reliatel-precedent").source.url), "Trane ReliaTel checklist cites the Trane eLibrary");
 check(/captiveaire\.com\/Manuals\/MakeUpAir/.test(S.byId("captiveaire-mua-direct-fired").source.url), "CaptiveAire MUA checklist cites the CaptiveAire manuals page");
+check(!/energyx/i.test(JSON.stringify(S.byId("carrier-comfortlink-hc"))) && S.stepIds(S.byId("carrier-comfortlink-hc")).length === 27, "Carrier ComfortLink checklist has no EnergyX section (27 steps)");
 
 // Saved progress uses startup-v1 only and never touches the quote key
 var mem = {};
