@@ -54,7 +54,7 @@
   <p class="small">Pick the brand and product, or type the model number. Tap each step when it is done. Every step is in the manual's own wording and order, with its page. Checks are saved on this phone until you clear them.</p>
   <div class="sbox">
     <label for="model">Model number (optional)</label>
-    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. PUHY, PURY, PUMY, PQHY, 48LC">
+    <input id="model" type="text" autocapitalize="characters" spellcheck="false" placeholder="From the label, e.g. PUHY, PURY, PUMY, PQHY, 48LC, YZJ">
     <div class="small" id="modelmsg" role="status" aria-live="polite"></div>
     <label for="brand">Brand</label>
     <select id="brand"></select>
@@ -67,6 +67,8 @@
 </div>
 <script src="data/mitsubishi-citymulti.js"></script>
 <script src="data/carrier-systemvu-lc.js"></script>
+<script src="data/captiveaire-hmi.js"></script>
+<script src="data/trane-symbio-700.js"></script>
 <script src="startup.js"></script>
 <script>
 (function () {
@@ -125,8 +127,7 @@
     var h = '<div class="lhead"><h2>' + esc(f.label) + "</h2>";
     if (f.modelNote) h += '<p class="small">' + esc(f.modelNote) + "</p>";
     h += '<p class="small">Source: ' + srcLink(f) + ". " + esc(f.source.note || "") + "</p>";
-    h += '<div class="safety">Follow lockout/tagout and Accutemp safety rules before opening the unit.</div>';
-    if (f.refrigerant) h += '<div class="safety">Refrigerant checks: follow EPA 608 rules and Accutemp safety rules.</div>';
+    h += '<div class="safety">Follow lockout/tagout and Accutemp safety rules before opening the unit.' + (f.refrigerant ? " Refrigerant checks: follow EPA 608 rules." : "") + '</div>';
     h += '<div class="prog" id="prog">' + pr.done + " of " + pr.total + ' steps checked</div><div class="bar"><div id="barfill" style="width:' + (pr.total ? Math.round(100 * pr.done / pr.total) : 0) + '%"></div></div>';
     h += '<button type="button" class="clear" id="clear">Clear checklist</button></div>';
     f.sections.forEach(function (s, si) {
