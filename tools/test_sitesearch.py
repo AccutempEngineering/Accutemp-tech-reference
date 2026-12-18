@@ -9,6 +9,17 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
 
+def cf_local(m):
+    """Cloudflare Web Analytics refuses its visit report from localhost test ports (CORS);
+    the live github.io site is allowed. Ignore only those local-only messages."""
+    loc = str(m.location.get("url", ""))
+    local = lambda s: "localhost" in s or "127.0.0.1" in s
+    if "cloudflareinsights.com" in loc:
+        # "Failed to load resource" for the visit report: only ignored when the page itself is local.
+        return local(str(m.page.url)) if m.page else False
+    return local(loc) and "cloudflareinsights.com" in m.text
+
+
 def check(cond, msg):
     print(("PASS " if cond else "FAIL ") + msg)
     if not cond:
@@ -39,7 +50,7 @@ def main():
         errors, pricebook = [], []
         def watch(pg):
             pg.on("pageerror", lambda e: errors.append(str(e)))
-            pg.on("console", lambda m: errors.append(m.text + " " + str(m.location.get("url", ""))) if m.type == "error" and "favicon" not in str(m.location.get("url", "")) else None)
+            pg.on("console", lambda m: errors.append(m.text + " " + str(m.location.get("url", ""))) if m.type == "error" and "favicon" not in str(m.location.get("url", "")) and not cf_local(m) else None)
             pg.on("request", lambda r: pricebook.append(r.url) if "/estimator/" in r.url else None)
         pg = ctx.new_page(); watch(pg)
 
@@ -136,7 +147,7 @@ def main():
         pg.goto(base); pg.wait_for_timeout(500)
         pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.wait_for_timeout(3000)
         keys = pg.evaluate("caches.keys()")
-        check("accutemp-ref-v32" in keys, f"reference service worker cache is v32 ({keys})")
+        check("accutemp-ref-v33" in keys, f"reference service worker cache is v33 ({keys})")
         ctx.set_offline(True)
         pg.goto(base + "faultcodes/"); pg.wait_for_selector("#xs-q", timeout=8000)
         pg.fill("#xs-q", "yaskawa"); pg.wait_for_selector("#xs-out .xs-results", timeout=10000); pg.wait_for_timeout(300)

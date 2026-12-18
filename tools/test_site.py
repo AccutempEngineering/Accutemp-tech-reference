@@ -36,6 +36,17 @@ def search(pg, q):
     return head, titles
 
 
+def cf_local(m):
+    """Cloudflare Web Analytics refuses its visit report from localhost test ports (CORS);
+    the live github.io site is allowed. Ignore only those local-only messages."""
+    loc = str(m.location.get("url", ""))
+    local = lambda s: "localhost" in s or "127.0.0.1" in s
+    if "cloudflareinsights.com" in loc:
+        # "Failed to load resource" for the visit report: only ignored when the page itself is local.
+        return local(str(m.page.url)) if m.page else False
+    return local(loc) and "cloudflareinsights.com" in m.text
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shots", default="")
@@ -52,7 +63,7 @@ def main():
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True, has_touch=True)
         pg = ctx.new_page()
         errors = []
-        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" and not cf_local(m) else None)
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(base)
         pg.wait_for_selector("details.cd")
@@ -193,7 +204,7 @@ def main():
         d = b.new_page(viewport={"width": 1280, "height": 900})
         derr = []
         d.on("pageerror", lambda e: derr.append(str(e)))
-        d.on("console", lambda m: derr.append(m.text) if m.type == "error" else None)
+        d.on("console", lambda m: derr.append(m.text) if m.type == "error" and not cf_local(m) else None)
         d.goto(base); d.wait_for_selector("details.cd")
         check(d.evaluate("document.documentElement.scrollWidth") <= 1280, "desktop: no horizontal scroll")
         if a.shots:
