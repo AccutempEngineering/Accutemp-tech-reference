@@ -178,7 +178,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">The referenced Mitsubishi SM-series documentation lists a 50% minimum combination ratio (sum of connected indoor unit capacity vs outdoor unit rated capacity) for that platform. Falling below the documented minimum for a given outdoor unit causes compressor modulation failures that look like a charge problem but aren't.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Formula</div><div class=\"fval\">Combination ratio = total connected IDU capacity &divide; ODU rated capacity &times; 100</div></div><div class=\"frow\"><div class=\"flabel\">Minimum ratio (per referenced SM-series documentation)</div><div class=\"fval\">50% &mdash; confirm this figure against the current spec sheet for the exact outdoor unit before relying on it</div></div><div class=\"frow\"><div class=\"flabel\">Symptom if violated</div><div class=\"fval\">Compressor won't modulate down properly, short cycling, capacity control faults</div></div></div><div class=\"tip\"><b>Field tip:</b> Don't chase charge or SH/SC on an undersized combination ratio system &mdash; fix the ratio (add IDUs or downsize the ODU) first, then re-evaluate.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Symptom if violated",
+         "text": "Compressor won't modulate down properly, short cycling, capacity control faults"
+        },
+        {
+         "label": "Field tip",
+         "text": "Don't chase charge or SH/SC on an undersized combination ratio system. Fix the ratio (add IDUs or downsize the ODU) first, then re-evaluate."
+        },
+        {
+         "label": "Minimum ratio",
+         "text": "50% minimum combination ratio. Confirm this figure against the current spec sheet for the exact outdoor unit before relying on it."
+        }
+       ]
       },
       {
        "id": "vrf-2",
@@ -192,7 +206,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Use manufacturer charging chart for the specific model &mdash; VRF systems don't use a universal SH/SC target the way single-circuit systems do, since branch circuit controllers add their own SC/SH stages.</p><div class=\"tip\"><b>Field tip:</b> Always confirm combination ratio and indoor unit count match the design before adjusting charge.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Charging chart",
+         "text": "Use manufacturer charging chart for the specific model. VRF systems don't use a universal SH/SC target."
+        },
+        {
+         "label": "Field tip",
+         "text": "Always confirm combination ratio and indoor unit count match the design before adjusting charge."
+        }
+       ]
       },
       {
        "id": "vrf-3",
@@ -206,7 +230,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Indoor unit symptoms are diagnosed as part of the whole VRF circuit, not in isolation &mdash; check the branch circuit controller and outdoor unit before condemning an indoor unit.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">4-way cassette</div><div class=\"fval\">Most common commercial IDU. Check drain pump operation on low-static units.</div></div><div class=\"frow\"><div class=\"flabel\">Slim duct / mid-static duct</div><div class=\"fval\">Verify external static matches unit rating; airflow issues mimic charge issues.</div></div><div class=\"frow\"><div class=\"flabel\">High wall</div><div class=\"fval\">Simplest IDU, fewest failure points. Check EEV coil resistance if not modulating.</div></div><div class=\"frow\"><div class=\"flabel\">Convertible AHU (V-AHU)</div><div class=\"fval\">Requires EEV kit sized to tonnage &mdash; confirm correct EEV kit before troubleshooting undercharge symptoms.</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Whole circuit first",
+         "text": "Check the branch circuit controller and outdoor unit before condemning an indoor unit."
+        },
+        {
+         "label": "Slim duct / mid-static duct",
+         "text": "Verify external static matches unit rating; airflow issues mimic charge issues."
+        },
+        {
+         "label": "Convertible AHU (V-AHU)",
+         "text": "Confirm correct EEV kit before troubleshooting undercharge symptoms."
+        }
+       ]
       },
       {
        "id": "vrf-4",
@@ -220,7 +258,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">R2-Series (heat recovery, branch circuit controller) and Y-Series (heat pump only) have different target values and terminology.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">R2 Cooling &mdash; ODU</div><div class=\"fval\">Te = 32&deg;F, TC = >100&deg;F, TH4 = 160&ndash;200&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">R2 Heating &mdash; ODU</div><div class=\"fval\">Te = < Ambient, TC = 120&deg;F, TH4 = 160&ndash;200&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">R2 Cooling &mdash; BC controller</div><div class=\"fval\">DPHM = 0&ndash;10 psi, SC1 = 9&ndash;27&deg;F, SC6 = 18&ndash;54&deg;F, SH = 4&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">R2 Heating &mdash; BC controller</div><div class=\"fval\">DPHM = 44&ndash;73 psi, L1 = 110 pulses, L2 = 60 pulses, L3 = modulating</div></div><div class=\"frow\"><div class=\"flabel\">R2 Cooling &mdash; IDU</div><div class=\"fval\">SH = 0&ndash;15&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">R2 Heating &mdash; IDU</div><div class=\"fval\">SC = 9&ndash;27&deg;F, TH3 = 130&ndash;155&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Y-Series Cooling</div><div class=\"fval\">SCo = 12&ndash;18&deg;F, SCc = 36&ndash;52&deg;F, SHb = 5&ndash;15&deg;F, IDU SH = 0&ndash;15&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Sensor key</div><div class=\"fval\">TH1 = return air, TH2 = liquid pipe after LEV, TH3 = gas pipe, TC = condensing temp, TE = evaporating temp</div></div></div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div>"
         }
        ],
-       "updated": "2026-10-29"
+       "updated": "2026-10-29",
+       "quickCheck": [
+        {
+         "label": "Know the series",
+         "text": "R2-Series (heat recovery, branch circuit controller) and Y-Series (heat pump only) have different target values and terminology."
+        },
+        {
+         "label": "Unit-specific",
+         "text": "Confirm with current manufacturer service manual for the exact model."
+        }
+       ]
       },
       {
        "id": "vrf-5",
@@ -235,7 +283,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Trane VRF outdoor and indoor units are built by Samsung. Use this when pulling parts or cross-referencing specs under the Samsung name.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">4TVH0072C300NA (6T VRF HP, 208-230V/3ph)</div><div class=\"fval\">AM072FXVAFH2AA</div></div><div class=\"frow\"><div class=\"flabel\">4TVH0120C300NA (10T VRF HP, 208-230V/3ph)</div><div class=\"fval\">AM120FXVAFH2AA</div></div><div class=\"frow\"><div class=\"flabel\">4TVR0096C300NA (8T VRF HR/Recovery)</div><div class=\"fval\">AM096FXVAFR2AA</div></div><div class=\"frow\"><div class=\"flabel\">4TVC0024B100ND (24 MBh 4-way cassette IDU)</div><div class=\"fval\">AM024FN4DCH/AA</div></div><div class=\"frow\"><div class=\"flabel\">4TVW0018D100NA (18 MBh high wall IDU)</div><div class=\"fval\">AM018MNVDCH/AA</div></div><div class=\"frow\"><div class=\"flabel\">4TVM0018C100NB (18 MBh convertible AHU)</div><div class=\"fval\">AM018JNZDCH/AA</div></div></div><div class=\"tip\"><b>Field tip:</b> Sample only &mdash; pull current full cross-reference from Trane/Samsung documentation.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Why it matters",
+         "text": "Trane VRF outdoor and indoor units are built by Samsung. Use this when pulling parts or cross-referencing specs under the Samsung name."
+        },
+        {
+         "label": "Field tip",
+         "text": "Sample only. Pull current full cross-reference from Trane/Samsung documentation."
+        }
+       ]
       },
       {
        "id": "vrf-6",
@@ -255,6 +313,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "21S4 reversing valve diagnosis PDF",
          "url": "refs/21s4-reversing-valve-diagnosis.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Magnet and ruler",
+         "text": "Confirm the working position of a 21S4-series reversing valve using a strong magnet and a ruler rather than guessing from line temps alone."
+        },
+        {
+         "label": "Field tip",
+         "text": "A unit stuck in cooling with the valve physically stuck in heat position is a classic mechanical failure that reads confusingly on gauges. The magnet-and-ruler check confirms actual slide position independent of pressures."
         }
        ]
       },
@@ -277,6 +345,20 @@ window.ACCUTEMP_DATA = {
          "name": "City Multi compressor replacement PDF",
          "url": "refs/city-multi-compressor-replacement.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Recover charge",
+         "text": "Both high and low side service ports. Heat may be needed at accumulator/compressor to fully recover charge; never use open flame."
+        },
+        {
+         "label": "8-10. Oil check",
+         "text": "Less than 1 liter (32 oz) or any foreign matter: consult Mitsubishi rep."
+        },
+        {
+         "label": "Field tip",
+         "text": "Note the missing mounting nut on step 7 is normal, not a prior tech's mistake. Don't waste time hunting for a 4th nut that was never there."
+        }
        ]
       },
       {
@@ -297,6 +379,20 @@ window.ACCUTEMP_DATA = {
          "name": "Electronic Expansion Valve Troubleshooting — HVAC School",
          "url": "https://www.hvacrschool.com/electronic-expansion-valve-troubleshooting/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Don't try to diagnose an EEV by clicking sound alone. A coil continuity test plus a mechanical range-of-motion test gives a real answer instead of a guess."
+        },
+        {
+         "label": "Power head continuity test",
+         "text": "Power off, unplug the power head from the controller, identify the common wire, then check resistance from each remaining wire to common. Always confirm the manufacturer's spec."
+        },
+        {
+         "label": "Powered tool caution",
+         "text": "Avoid unplugging or inserting an EEV connector into a control board while it's still powered. Risk of board damage."
+        }
        ]
       },
       {
@@ -316,6 +412,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Troubleshooting Inverter Boards — HVAC School",
          "url": "https://www.hvacrschool.com/troubleshooting-inverter-boards/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Service manual first",
+         "text": "Always confirm exact readings against the specific equipment's service manual. The numbers here are examples, not universal specs."
+        },
+        {
+         "label": "Universal red flag",
+         "text": "No part of a healthy inverter board circuit should measure to ground on any connecting terminal."
+        },
+        {
+         "label": "Capacitor discharge",
+         "text": "Power down and remove compressor leads first, and confirm capacitors have discharged below 34VDC (they're fully charged at power-off) before touching anything."
         }
        ]
       }
@@ -339,7 +449,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Confirm airflow and voltage independently before any of this points at charge.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Amps at/above RLA</div><div class=\"fval\">Hot discharge + liquid line at cond outlet &rarr; high head. Check condenser fan amps/airflow before blaming charge.</div></div><div class=\"frow\"><div class=\"flabel\">Amps below RLA</div><div class=\"fval\">Warm-to-cool suction, reduced discharge temp &rarr; undercharge or worn valves. Sharp cold spot on liquid line = restriction instead.</div></div><div class=\"frow\"><div class=\"flabel\">Low &Delta;T (below ~18&deg;F)</div><div class=\"fval\">Confirm blower amps vs rated tap first. Excess airflow (wrong tap) is an air problem &mdash; fix airflow before touching charge.</div></div><div class=\"frow\"><div class=\"flabel\">High &Delta;T (above ~24&deg;F)</div><div class=\"fval\">Check blower amps vs tap &mdash; low airflow (dirty filter/coil, closed damper) starves evap and mimics undercharge.</div></div><div class=\"frow\"><div class=\"flabel\">Frost migrating past coil onto suction line</div><div class=\"fval\">Overfeeding &mdash; bad TXV, or straight overcharge on a piston system.</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Before blaming charge",
+         "text": "Confirm airflow and voltage independently before any of this points at charge."
+        },
+        {
+         "label": "Low Delta T (below ~18°F)",
+         "text": "Confirm blower amps vs rated tap first. Excess airflow (wrong tap) is an air problem. Fix airflow before touching charge."
+        },
+        {
+         "label": "High Delta T (above ~24°F)",
+         "text": "Check blower amps vs tap. Low airflow (dirty filter/coil, closed damper) starves evap and mimics undercharge."
+        }
+       ]
       },
       {
        "id": "rtu-8",
@@ -359,6 +483,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "HVAC School Diagnostic Quick Sheet",
          "url": "https://www.hvacrschool.com/wp-content/uploads/2020/05/Cheat_Sheet_chart.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "TXV charge indicator",
+         "text": "SH is the controlled variable on a TXV. It holds unless charge is way off. SC is the primary charge indicator."
+        },
+        {
+         "label": "Liquid line restriction",
+         "text": "Amps starved, sharp cold spot at the drier or a fitting."
         }
        ]
       },
@@ -380,6 +514,16 @@ window.ACCUTEMP_DATA = {
          "name": "HVAC School Diagnostic Quick Sheet",
          "url": "https://www.hvacrschool.com/wp-content/uploads/2020/05/Cheat_Sheet_chart.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Piston charge indicator",
+         "text": "SH is the primary charge indicator, SC follows charge directly."
+        },
+        {
+         "label": "Restriction",
+         "text": "Amps below RLA, localized frost at the drier, sight glass flashing."
+        }
        ]
       },
       {
@@ -394,7 +538,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Don't chase a component until the SH/SC pattern matches one bucket cleanly. If it doesn't fit any bucket, suspect a compound fault &mdash; undercharge stacked with a restriction, or non-condensables masking an actual overcharge.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Protocol</div><div class=\"fval\">Resolve the most obvious candidate first, document readings, then re-check the remaining axis. Don't correct two variables at once.</div></div><div class=\"frow\"><div class=\"flabel\">Document</div><div class=\"fval\">Get customer acknowledgment on any deferred safety item before leaving site if full remediation isn't happening same visit.</div></div><div class=\"frow\"><div class=\"flabel\">Target numbers (ballpark only)</div><div class=\"fval\">Evap &Delta;T 18&ndash;22&deg;F &middot; TXV superheat (evaporator, coil outlet) 8&ndash;12&deg;F &middot; Air-cooled SC 10&ndash;15&deg;F &middot; Compressor amps &plusmn;10% RLA</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Match a bucket first",
+         "text": "Don't chase a component until the SH/SC pattern matches one bucket cleanly. If it doesn't fit any bucket, suspect a compound fault."
+        },
+        {
+         "label": "Protocol",
+         "text": "Resolve the most obvious candidate first, document readings, then re-check the remaining axis. Don't correct two variables at once."
+        }
+       ]
       },
       {
        "id": "rtu-13",
@@ -818,7 +972,21 @@ window.ACCUTEMP_DATA = {
          "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/507410-07a.pdf"
         }
        ],
-       "updated": "2026-12-16"
+       "updated": "2026-12-16",
+       "quickCheck": [
+        {
+         "label": "Safety",
+         "text": "Before opening the burner or control section: shut the gas off at the unit and LOTO the unit disconnect, then verify zero voltage."
+        },
+        {
+         "label": "Stop if unsure",
+         "text": "If a reading will not come into the rating plate or IOM range, a safety does not trip, or you are not sure the unit is set up for the gas on site, stop and call the office before going further. Never jumper or bypass a rollout, limit or pressure switch."
+        },
+        {
+         "label": "Field tip",
+         "text": "Set pressures to the unit rating plate, not to a typical number. If the plate is missing or unreadable, get the IOM for the model and serial."
+        }
+       ]
       }
      ]
     },
@@ -870,6 +1038,16 @@ window.ACCUTEMP_DATA = {
          "name": "CLO operation procedure PDF",
          "url": "refs/carrier-clo-compressor-lock-out.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "A compressor that won't restart after a nuisance trip, with no obvious fault present, is often just waiting on the CLO to be reset by cycling power. Check the CLO before condemning the compressor or contactor."
+        },
+        {
+         "label": "What trips it",
+         "text": "HPS (high pressure switch), LPS (low pressure switch), or FPT (freeze protection thermostat) opening in the C1 compressor contactor circuit"
+        }
        ]
       },
       {
@@ -889,6 +1067,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Compressor unloaders instruction sheet PDF",
          "url": "refs/carrier-unloaders-electric-mechanical.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field check",
+         "text": "Solenoid should give an audible click when actuated (electric type). No click with 24V present: suspect solenoid coil."
+        },
+        {
+         "label": "Field tip",
+         "text": "Cylinder head assemblies include the capacity control valve. For electrically actuated heads, the solenoid coil is purchased separately."
         }
        ]
       },
@@ -914,6 +1102,20 @@ window.ACCUTEMP_DATA = {
          "name": "Browning Belt Tensioning Guide PDF",
          "url": "https://hvacrschool.com/wp-content/uploads/2017/09/belttensioning.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "If you're chasing high blower amps or premature bearing wear on a rooftop, check belt tension before anything else."
+        },
+        {
+         "label": "Phase balance (3-phase)",
+         "text": "Check voltage leg to leg on all three legs. Imbalance over 2% is detrimental, over 4% is unacceptable."
+        },
+        {
+         "label": "Pulley alignment",
+         "text": "Align both pulley centers (left-right) and camber (angle)."
+        }
        ]
       },
       {
@@ -933,6 +1135,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Tandem Compressors and Their Efficiency Benefits — HVAC School",
          "url": "https://www.hvacrschool.com/tandem-compressors-and-their-efficiency-benefits/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Oil equalization line",
+         "text": "Must be level. Sloped OEL piping starves one compressor of oil and floods the other, causing premature failure."
+        },
+        {
+         "label": "Field tip",
+         "text": "Never replace a tandem-ready compressor with a standard (non-tandem) compressor even if the ports look close. A non-tandem compressor has no oil equalization port."
         }
        ]
       },
@@ -954,6 +1166,20 @@ window.ACCUTEMP_DATA = {
          "name": "Field Guide to Crankcase Heaters — HVAC School",
          "url": "https://www.hvacrschool.com/field-guide-to-crankcase-heaters/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Pre-startup requirement",
+         "text": "On a new install or after extended shutdown, energize the heater a minimum of 24 hours before first start."
+        },
+        {
+         "label": "Scroll compressors",
+         "text": "Never add a hard start kit to a scroll that's stalling on liquid migration; the extra torque can force it to start against a slug and break the scroll set."
+        },
+        {
+         "label": "Diagnosing a failed heater",
+         "text": "Resistance: OL means open/failed element. Ground: any reading other than OL indicates a short to ground."
+        }
        ]
       },
       {
@@ -974,6 +1200,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Scroll Compressors in a Changing Regulatory Landscape — HVAC School",
          "url": "https://www.hvacrschool.com/scroll-compressors-in-a-changing-regulatory-landscape/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Don't assume \"A2L\" means propane is involved. Check the actual refrigerant name (R-32, R-454B, etc.) before making assumptions about flammability handling or charge limits."
+        },
+        {
+         "label": "Copeland model numbers",
+         "text": "Traditional A1 scroll models start with Z. A2L/flammable-refrigerant models start with Y: YA for R-454B, YP for R-32."
         }
        ]
       },
@@ -1180,6 +1416,16 @@ window.ACCUTEMP_DATA = {
          "name": "21S4 reversing valve diagnosis PDF",
          "url": "refs/21s4-reversing-valve-diagnosis.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Magnet check",
+         "text": "Same 21S4 magnet-and-ruler method used on VRF outdoor units applies here."
+        },
+        {
+         "label": "Field tip",
+         "text": "A unit that stays in cool while the valve is mechanically stuck in heat position (or vice versa) reads confusingly on gauges alone; confirming physical slide position with a magnet settles it fast."
+        }
        ]
       },
       {
@@ -1225,6 +1471,20 @@ window.ACCUTEMP_DATA = {
          "name": "Understand Heat Pumps — HVAC School",
          "url": "https://www.hvacrschool.com/understand-heat-pumps/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "High head pressure on a heat pump running in heat mode almost always points to indoor airflow first, since the indoor coil is acting as the condenser. Check filters and blower before touching charge."
+        },
+        {
+         "label": "Reading suction pressure in heat mode",
+         "text": "Connect the low-side gauge to the dedicated \"common suction\" port between compressor and reversing valve."
+        },
+        {
+         "label": "Pressure needed to shift",
+         "text": "A compressor that isn't running or has poor compression can cause a valve misdiagnosis when the valve itself is fine."
+        }
        ]
       },
       {
@@ -1245,6 +1505,20 @@ window.ACCUTEMP_DATA = {
          "name": "Drain Trap Depth and Negative Pressure — HVAC School",
          "url": "https://www.hvacrschool.com/drain-trap-depth-and-negative-pressure/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Why it backs up",
+         "text": "Coil-under-blower arrangement (most heat pumps and many retrofit straight-cool air handlers) puts the drain under negative pressure, which sucks air back into the drain. A trap that's too shallow lets that air back in and the condensate backs up."
+        },
+        {
+         "label": "Trap sizing rule of thumb",
+         "text": "Trap depth (inches) ≈ 2 × return-side static pressure (inches w.c.). Always follow the manufacturer's spec over this rule of thumb where one is given."
+        },
+        {
+         "label": "Field tip",
+         "text": "This is a negative-pressure problem specifically. It won't show up on positively pressurized furnace drains. Don't forget to cap the cleanouts once the trap is sized correctly."
+        }
        ]
       },
       {
@@ -1264,6 +1538,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "What You Need to Know About Microchannel — HVAC School",
          "url": "https://www.hvacrschool.com/need-know-microchannel/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Never pump one down",
+         "text": "Attempting to pump down a system with a microchannel condenser risks catastrophic coil failure. Always recover the charge for a refrigerant circuit repair, then carefully weigh the correct charge back in."
+        },
+        {
+         "label": "Contamination risk",
+         "text": "Flow nitrogen while brazing, install a new liquid line drier after any refrigerant circuit repair, pull a proper vacuum, and keep shavings out when cutting/reaming."
+        },
+        {
+         "label": "Washing carefully",
+         "text": "Most manufacturers advise against chemical cleaners on microchannel coils."
         }
        ]
       }
@@ -1287,7 +1575,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Types</div><div class=\"fval\">Air-cooled (condenser fans reject to ambient, easier install/maintain) vs water-cooled (condenser water + tower, more efficient for large systems)</div></div><div class=\"frow\"><div class=\"flabel\">Typical chilled water temps</div><div class=\"fval\">Leaving 42&ndash;45&deg;F, entering 52&ndash;55&deg;F, &Delta;T typically 8&ndash;12&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Condenser water temps (water-cooled)</div><div class=\"fval\">In/out typically 85&deg;F / 95&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">R410A pressures (air-cooled example)</div><div class=\"fval\">Suction 115&ndash;130 psi, discharge 350&ndash;400 psi (varies with ambient)</div></div><div class=\"frow\"><div class=\"flabel\">R134a pressures (water-cooled example)</div><div class=\"fval\">Suction 65&ndash;75 psi, discharge 120&ndash;140 psi typical at 44&deg;F evap / 95&deg;F cond</div></div><div class=\"frow\"><div class=\"flabel\">Water flow requirements</div><div class=\"fval\">Chilled water 2.4 GPM/ton, condenser water 3.0 GPM/ton</div></div><div class=\"frow\"><div class=\"flabel\">Evaporator approach</div><div class=\"fval\">Leaving water temp &minus; evaporating temp, typically 8&ndash;12&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Condenser approach</div><div class=\"fval\">Condensing temp &minus; leaving condenser water temp, typically 10&ndash;15&deg;F. High approach = fouled tubes or low flow</div></div></div><div class=\"tip\"><b>Field tip:</b> If chilled water temps fluctuate or the unit short cycles, check water flow and &Delta;T before adjusting refrigerant charge &mdash; roughly 80% of chiller faults are water-side, not refrigerant-side.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "If chilled water temps fluctuate or the unit short cycles, check water flow and ΔT before adjusting refrigerant charge. Roughly 80% of chiller faults are water-side, not refrigerant-side."
+        },
+        {
+         "label": "Condenser approach",
+         "text": "High approach = fouled tubes or low flow"
+        }
+       ]
       },
       {
        "id": "chill-68",
@@ -1301,7 +1599,17 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Same basic refrigeration cycle as any DX system &mdash; the difference is the evaporator chills water (or glycol) instead of cooling air directly, and that water is then piped out to air handlers/fan coils elsewhere in the building.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Reciprocating</div><div class=\"fval\">Older/smaller chillers, largely phased out on new equipment but still common in the field. Piston-driven, multiple cylinders, capacity staged by unloading cylinder banks (see Compressor unloaders card under RTU/Package Units)</div></div><div class=\"frow\"><div class=\"flabel\">Scroll</div><div class=\"fval\">Small-to-mid tonnage chillers, often multiple scrolls manifolded together for capacity steps. Quiet, few moving parts, common on air-cooled packaged chillers</div></div><div class=\"frow\"><div class=\"flabel\">Screw</div><div class=\"fval\">Mid-to-large tonnage. Twin rotating screws compress refrigerant continuously &mdash; smooth capacity modulation via a sliding slide valve, no on/off cylinder banks. Oil management is critical (oil separator, oil cooler)</div></div><div class=\"frow\"><div class=\"flabel\">Centrifugal</div><div class=\"fval\">Large tonnage (100+ tons), common in big commercial/campus plants. Impeller-driven, most efficient per ton at full load. Often runs refrigerants below atmospheric pressure at the evaporator (R-123, R-1233zd) &mdash; requires a purge unit to remove air/non-condensables that leak in</div></div><div class=\"frow\"><div class=\"flabel\">Absorption</div><div class=\"fval\">No mechanical compressor at all &mdash; uses heat (steam, hot water, or direct gas fire) plus a lithium bromide/water absorption cycle to move refrigerant. Rare, but shows up where cheap waste heat or steam is available</div></div></div><div class=\"tip\"><b>Field tip:</b> If you can't tell what compressor type you're looking at, check the nameplate first &mdash; screw and centrifugal chillers will call it out directly, and the compressor housing shape is a giveaway (screws are a long cylindrical housing, centrifugals have a distinct volute/impeller housing).</div>"
         }
        ],
-       "updated": "2026-08-19"
+       "updated": "2026-08-19",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "If you can't tell what compressor type you're looking at, check the nameplate first. Screw and centrifugal chillers will call it out directly."
+        },
+        {
+         "label": "Centrifugal",
+         "text": "Often runs refrigerants below atmospheric pressure at the evaporator (R-123, R-1233zd). Requires a purge unit to remove air/non-condensables that leak in."
+        }
+       ]
       },
       {
        "id": "chill-69",
@@ -1443,7 +1751,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Flue gas temp</div><div class=\"fval\">Condensing ~100&ndash;140&deg;F vs non-condensing ~300&ndash;450&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Return water temp requirement</div><div class=\"fval\">Condensing must stay below ~130&deg;F (ideal 110&ndash;120&deg;F) or it operates like non-condensing and loses efficiency</div></div><div class=\"frow\"><div class=\"flabel\">Heat exchanger material</div><div class=\"fval\">Condensing: stainless steel/aluminum (acid-resistant). Non-condensing: copper/cast iron/steel</div></div><div class=\"frow\"><div class=\"flabel\">Venting</div><div class=\"fval\">Condensing: PVC/CPVC/polypropylene, sealed combustion. Non-condensing: metal Category I vent with draft hood</div></div><div class=\"frow\"><div class=\"flabel\">Common field mistake</div><div class=\"fval\">Piping a condensing boiler to a high-temp loop without a mixing valve &mdash; no condensation occurs, efficiency is lost</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Venting",
+         "text": "Condensing: PVC/CPVC/polypropylene, sealed combustion. Non-condensing: metal Category I vent with draft hood."
+        },
+        {
+         "label": "Common field mistake",
+         "text": "Piping a condensing boiler to a high-temp loop without a mixing valve. No condensation occurs, efficiency is lost."
+        }
+       ]
       },
       {
        "id": "boil-22",
@@ -1482,7 +1800,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Purpose</div><div class=\"fval\">Absorbs expansion of heated water in a closed loop to prevent overpressure</div></div><div class=\"frow\"><div class=\"flabel\">Types</div><div class=\"fval\">Diaphragm/bladder (most common) vs compression (no bladder, needs frequent air charge checks)</div></div><div class=\"frow\"><div class=\"flabel\">Location</div><div class=\"fval\">At the point of no pressure change (PONPC), typically on the suction side near the fill point</div></div><div class=\"frow\"><div class=\"flabel\">Pre-charge pressure</div><div class=\"fval\">Factory ~12 psi, adjust to system static fill pressure &mdash; rule of thumb: 1 psi per 2.31 ft of system height</div></div><div class=\"frow\"><div class=\"flabel\">Failure symptoms</div><div class=\"fval\">Relief valve leaking, pressure fluctuating, noisy pump cavitation, tank heavy and full of water (no air charge)</div></div></div><div class=\"tip\"><b>Field tip:</b> Always test air charge cold, with the system isolated and drained. A waterlogged or undercharged tank is one of the most common causes of relief valve discharge.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Always test air charge cold, with the system isolated and drained. A waterlogged or undercharged tank is one of the most common causes of relief valve discharge."
+        },
+        {
+         "label": "Failure symptoms",
+         "text": "Relief valve leaking, pressure fluctuating, noisy pump cavitation, tank heavy and full of water (no air charge)"
+        }
+       ]
       },
       {
        "id": "boil-24",
@@ -1496,7 +1824,21 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Flow formula</div><div class=\"fval\">GPM = BTU &divide; (500 &times; &Delta;T). Example: 60,000 BTU coil at 20&deg;F &Delta;T = 6 GPM</div></div><div class=\"frow\"><div class=\"flabel\">&Delta;T reference</div><div class=\"fval\">Heating coil 15&ndash;25&deg;F, cooling coil 8&ndash;12&deg;F. Low &Delta;T = over-pumping/low load, high &Delta;T = low flow/plugged coil</div></div><div class=\"frow\"><div class=\"flabel\">Verification steps</div><div class=\"fval\">Record entering/leaving temps &rarr; measure &Delta;P across circuit setter &rarr; use chart to confirm GPM &rarr; adjust valve &rarr; recheck &Delta;T</div></div><div class=\"frow\"><div class=\"flabel\">Air binding</div><div class=\"fval\">Entrapped air reduces/blocks flow at high points. Purge and check auto air vents &mdash; air-bound coils show low &Delta;P and erratic &Delta;T</div></div></div><div class=\"tip\"><b>Field tip:</b> Balance main loops first, then branches. A 1&deg;F sensor error causes a 5%+ error in GPM calculation &mdash; use calibrated sensors.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Verification steps",
+         "text": "Record entering/leaving temps → measure ΔP across circuit setter → use chart to confirm GPM → adjust valve → recheck ΔT"
+        },
+        {
+         "label": "Air binding",
+         "text": "Entrapped air reduces/blocks flow at high points. Purge and check auto air vents."
+        },
+        {
+         "label": "Field tip",
+         "text": "Balance main loops first, then branches. Use calibrated sensors."
+        }
+       ]
       },
       {
        "id": "boil-25",
@@ -1510,7 +1852,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Primary loop</div><div class=\"fval\">Main loop connected directly to boiler/chiller. Constant flow, sized for the heat source. Protects it from flow starvation.</div></div><div class=\"frow\"><div class=\"flabel\">Secondary loop</div><div class=\"fval\">Connected via closely spaced tees, variable flow via zone valves/VFD pumps to meet zone load.</div></div><div class=\"frow\"><div class=\"flabel\">Decoupling</div><div class=\"fval\">Closely spaced tees or a hydraulic separator decouple the loops' pressure while allowing temperature transfer between them.</div></div><div class=\"frow\"><div class=\"flabel\">Common problems</div><div class=\"fval\">Incorrect tee spacing, undersized pump, or reverse flow causing temperature fluctuations on the primary side</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Decoupling",
+         "text": "Closely spaced tees or a hydraulic separator decouple the loops' pressure while allowing temperature transfer between them."
+        },
+        {
+         "label": "Common problems",
+         "text": "Incorrect tee spacing, undersized pump, or reverse flow causing temperature fluctuations on the primary side"
+        }
+       ]
       },
       {
        "id": "boil-26",
@@ -1524,7 +1876,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Identify assembly generation first: first-gen burners use 1/4x20 studs with no stud under the air arms; second-gen use 3/8 studs with an extra stud under each air arm.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Burner cleaning</div><div class=\"fval\">90 psi continuous air, tight circular pattern from the inside out, unit upside down. 30&ndash;60 min typical. Pay special attention to the flame sensor 2 shield inside the burner.</div></div><div class=\"frow\"><div class=\"flabel\">Reassembly</div><div class=\"fval\">Loctite 567 around each stud above/below each gasket. 1/4x20 studs torque to 6&ndash;8 ft-lb, 3/8 studs to 25 ft-lb. Watch for gasket bulging at either torque.</div></div><div class=\"frow\"><div class=\"flabel\">Leak check</div><div class=\"fval\">Remove 4-wire PWM plugs from the fans, use Windex-type spray to generate pressure and check all gaskets. Run to operating temp, cool down, retorque all bolts a second time.</div></div><div class=\"frow\"><div class=\"flabel\">Flame pattern check</div><div class=\"fval\">Two techs: one up top, one at the control. Gas valve 1&2 high: flame blue, &frac34;\"&ndash;1&frac12;\" long, well defined. Gas valve 1&2 low: flame mostly orange, tight to burner.</div></div><div class=\"frow\"><div class=\"flabel\">Flame signal target</div><div class=\"fval\">Both flame signals 9.0 microamps or better &mdash; 11&ndash;13 is a good range</div></div><div class=\"frow\"><div class=\"flabel\">Combustion targets</div><div class=\"fval\">CO 20ppm or less at low fire, 80ppm or less at high fire</div></div></div><div class=\"tip\"><b>Field tip:</b> Do not adjust combustion to book numbers if operational testing is already complete and you meet the final criteria (no leaks, no noise, good flame signals, good flame patterns).</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Identify assembly generation first",
+         "text": "First-gen burners use 1/4x20 studs with no stud under the air arms; second-gen use 3/8 studs with an extra stud under each air arm."
+        },
+        {
+         "label": "Burner cleaning",
+         "text": "Pay special attention to the flame sensor 2 shield inside the burner."
+        },
+        {
+         "label": "Field tip",
+         "text": "Do not adjust combustion to book numbers if operational testing is already complete and you meet the final criteria (no leaks, no noise, good flame signals, good flame patterns)."
+        }
+       ]
       },
       {
        "id": "boil-169",
@@ -1767,7 +2133,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Open loop</div><div class=\"fval\">Tower water exposed directly to atmosphere. Open-cell/crossflow/counterflow tower. Prone to contamination, scaling, algae.</div></div><div class=\"frow\"><div class=\"flabel\">Closed loop</div><div class=\"fval\">Sealed system, no air contact, heat exchanged through a coil. Closed-circuit fluid cooler. Cleaner, less oxygen corrosion.</div></div><div class=\"frow\"><div class=\"flabel\">Visual tell</div><div class=\"fval\">Spray nozzles/fill media visible = open loop. Finned coils with fan above sealed coil section = closed loop.</div></div></div><div class=\"tip\"><b>Field tip:</b> If water contacts air directly, it's open loop. If water/glycol is isolated inside coils or piping, it's closed loop.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Visual tell",
+         "text": "Spray nozzles/fill media visible = open loop. Finned coils with fan above sealed coil section = closed loop."
+        },
+        {
+         "label": "Field tip",
+         "text": "If water contacts air directly, it's open loop. If water/glycol is isolated inside coils or piping, it's closed loop."
+        }
+       ]
       },
       {
        "id": "tower-29",
@@ -1787,6 +2163,20 @@ window.ACCUTEMP_DATA = {
          "name": "Cooling Tower Winterization Checklist — Goodway",
          "url": "https://www.goodway.com/hvac-blog/2026/09/cooling-tower-winterization-checklist-how-to-prepare-for-the-cold-seasonal-shutdowns/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Startup checklist",
+         "text": "Verify basin cleaned/filled → check float valve → confirm pump prime → inspect belts/fan/bearings → energize fan and check rotation"
+        },
+        {
+         "label": "Approach temperature",
+         "text": "Leaving water temp − ambient wet bulb temp. High approach = fouled fill, poor airflow, or reduced water flow."
+        },
+        {
+         "label": "Field tip",
+         "text": "If approach temperature rises above 10°F, inspect fill, basin, and fan system. Low airflow = dirty blades or fan motor. Low water flow = clogged strainers or blocked nozzles."
+        }
        ]
       },
       {
@@ -1801,7 +2191,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">This is the concept that makes the approach/wet-bulb numbers elsewhere in this section make sense. A cooling tower doesn't cool water by blowing air past it like a condenser coil &mdash; it cools water by evaporating a small portion of it.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Why evaporation cools</div><div class=\"fval\">Turning liquid water into vapor takes a large amount of heat (latent heat of vaporization) &mdash; that heat gets pulled from the remaining water, cooling it. This is the same principle as sweat cooling skin</div></div><div class=\"frow\"><div class=\"flabel\">Why wet bulb, not dry bulb, is the limit</div><div class=\"fval\">Because the process depends on evaporation, a tower's performance is limited by how much moisture the air can still absorb &mdash; that's what wet-bulb temperature measures. A tower can cool water close to (but never below) the entering air's wet-bulb temp, regardless of the dry-bulb (regular thermometer) temp outside</div></div><div class=\"frow\"><div class=\"flabel\">Why this matters in humid weather</div><div class=\"fval\">High humidity means wet-bulb temp is close to dry-bulb temp, so the air can't absorb much more moisture &mdash; tower performance drops even if it doesn't feel especially hot outside. This is normal, not a fault</div></div><div class=\"frow\"><div class=\"flabel\">Water loss</div><div class=\"fval\">Evaporation constantly loses water to the atmosphere &mdash; this is why towers need continuous makeup water and a float valve, unlike a sealed closed-loop system</div></div></div><div class=\"tip\"><b>Field tip:</b> If a customer asks why the tower \"isn't cooling as well\" on a humid day, this is usually the answer &mdash; check approach temp against wet bulb, not against the air temp on your phone's weather app.</div>"
         }
        ],
-       "updated": "2026-08-19"
+       "updated": "2026-08-19",
+       "quickCheck": [
+        {
+         "label": "Wet bulb is the limit",
+         "text": "A tower can cool water close to (but never below) the entering air's wet-bulb temp, regardless of the dry-bulb (regular thermometer) temp outside."
+        },
+        {
+         "label": "Humid weather",
+         "text": "Tower performance drops even if it doesn't feel especially hot outside. This is normal, not a fault."
+        },
+        {
+         "label": "Field tip",
+         "text": "If a customer asks why the tower \"isn't cooling as well\" on a humid day, this is usually the answer. Check approach temp against wet bulb, not against the air temp on your phone's weather app."
+        }
+       ]
       },
       {
        "id": "tower-71",
@@ -1815,7 +2219,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Splash fill</div><div class=\"fval\">Water splashes over stacked bars/grids, breaking into droplets to increase surface area for evaporation. More open, less prone to clogging, but lower efficiency than film fill</div></div><div class=\"frow\"><div class=\"flabel\">Film fill</div><div class=\"fval\">Water flows as a thin film over closely spaced PVC sheets. More surface area and more efficient than splash fill, but fouls more easily &mdash; needs cleaner water and is more sensitive to scaling/algae</div></div><div class=\"frow\"><div class=\"flabel\">Drift eliminators</div><div class=\"fval\">Baffles at the air discharge that catch water droplets carried by the airflow, so the tower loses water only to evaporation, not to droplets blowing out with the exhaust air. Damaged/missing eliminators show up as excessive water loss and wet surfaces/staining near the tower discharge</div></div><div class=\"frow\"><div class=\"flabel\">Fan drive types</div><div class=\"fval\">Belt-driven (adjustable via sheave, most common on smaller towers), gear-driven (right-angle gearbox, common on larger induced-draft towers, needs its own oil service), and direct-drive (motor shaft-mounted straight to the fan, fewer wear points)</div></div><div class=\"frow\"><div class=\"flabel\">Induced vs forced draft</div><div class=\"fval\">Induced draft: fan at the top pulls air up through the fill (most common). Forced draft: fan at the bottom pushes air in &mdash; more prone to recirculating warm discharge air back into the intake</div></div><div class=\"frow\"><div class=\"flabel\">VFD fan control</div><div class=\"fval\">Modulates fan speed to hold a target leaving water temp instead of just cycling on/off &mdash; saves energy and reduces belt/bearing wear from constant starts. See Mounted bearing lubrication under Motor & Drive Reference for gearbox/fan shaft bearing service</div></div></div><div class=\"tip\"><b>Field tip:</b> Excessive water loss with no obvious leak is almost always drift eliminators &mdash; check them before assuming a piping or basin leak.</div>"
         }
        ],
-       "updated": "2026-08-19"
+       "updated": "2026-08-19",
+       "quickCheck": [
+        {
+         "label": "Drift eliminators",
+         "text": "Damaged/missing eliminators show up as excessive water loss and wet surfaces/staining near the tower discharge."
+        },
+        {
+         "label": "Field tip",
+         "text": "Excessive water loss with no obvious leak is almost always drift eliminators. Check them before assuming a piping or basin leak."
+        }
+       ]
       },
       {
        "id": "tower-72",
@@ -1836,6 +2250,20 @@ window.ACCUTEMP_DATA = {
          "name": "BAC Series 3000 Cooling Tower Operation & Maintenance Manual, RGOM300E01 R6.0 (Table 8, passivation, start-up disinfection)",
          "date": "Mar 2023",
          "url": "https://baltimoreaircoil.com/download_api_endpoint/5765/RGOM300E01_R6.0_20230314_0.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "If a tower has sat idle",
+         "text": "Towers that have been offline (seasonal shutdown, unoccupied building) need to be disinfected before restart per manufacturer/local requirements."
+        },
+        {
+         "label": "Biocide",
+         "text": "Needs to be maintained at proper levels continuously, not just shocked occasionally."
+        },
+        {
+         "label": "Field tip",
+         "text": "If a building's water treatment program looks neglected (no test records, cloudy/slimy basin water), flag it. This is a liability issue for the customer, not just a maintenance one."
         }
        ]
       },
@@ -1929,7 +2357,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Control method</div><div class=\"fval\">CV: cycling compressors or modulating coil valves. VAV: adjusting zone damper position to vary airflow</div></div><div class=\"frow\"><div class=\"flabel\">Airflow</div><div class=\"fval\">CV: constant at all times. VAV: modulated continuously by VAV boxes while supply temp stays relatively constant</div></div><div class=\"frow\"><div class=\"flabel\">Energy efficiency</div><div class=\"fval\">CV: less efficient, fans run full speed at partial load. VAV: highly efficient, fan speed reduces via VFD</div></div><div class=\"frow\"><div class=\"flabel\">Typical equipment</div><div class=\"fval\">CV: RTUs, small AHUs, simple systems. VAV: large AHUs, multi-zone buildings</div></div><div class=\"frow\"><div class=\"flabel\">Controls/BAS</div><div class=\"fval\">CV: usually thermostat-based, minimal BAS. VAV: fully BAS-integrated with static pressure reset, scheduling, trending</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Airflow",
+         "text": "CV: constant at all times. VAV: modulated continuously by VAV boxes while supply temp stays relatively constant."
+        },
+        {
+         "label": "Controls/BAS",
+         "text": "CV: usually thermostat-based, minimal BAS. VAV: fully BAS-integrated with static pressure reset, scheduling, trending."
+        }
+       ]
       },
       {
        "id": "term-119",
@@ -1948,6 +2386,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "HRVs and ERVs in Commercial Buildings — HVAC School",
          "url": "https://www.hvacrschool.com/hrvs-and-ervs-in-commercial-buildings/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "HRV vs ERV",
+         "text": "HRV: sensible heat exchange only. ERV: sensible AND latent exchange via a desiccant-coated medium."
+        },
+        {
+         "label": "Climate matching matters",
+         "text": "An HRV in a humid climate or an ERV in a very cold, dry climate is the wrong tool."
         }
        ]
       },
@@ -1968,6 +2416,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Kitchen Exhaust and Makeup Air — HVAC School",
          "url": "https://www.hvacrschool.com/kitchen-exhaust-and-makeup-air/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Negative pressure risk",
+         "text": "Negative pressure can also backdraft open-combustion appliances, which is dangerous."
+        },
+        {
+         "label": "Makeup air",
+         "text": "Makeup air must be provided at a rate approximately equal to exhaust for kitchen exhaust systems exceeding 400 CFM. Always check the applicable state/local code."
+        },
+        {
+         "label": "Field tip",
+         "text": "A nuisance complaint about a smoky kitchen or a backdrafting water heater near a big range hood is often a makeup air problem, not an exhaust problem."
         }
        ]
       }
@@ -2116,7 +2578,21 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-13",
-       "reviewNote": "Velocity range, 0-10 VDC signal, rotation, wiring, jumper motor test, min/max limits and VNOM checked against the KMC CSP-5001/5002 installation guide. The troubleshooting row is not in that guide."
+       "reviewNote": "Velocity range, 0-10 VDC signal, rotation, wiring, jumper motor test, min/max limits and VNOM checked against the KMC CSP-5001/5002 installation guide. The troubleshooting row is not in that guide.",
+       "quickCheck": [
+        {
+         "label": "No damper movement",
+         "text": "Check 24VAC at ~/-, 16VDC at (16VDC)/(-), and Requested Flow voltage on IN/-."
+        },
+        {
+         "label": "Min/max flow limits",
+         "text": "Set at either the CSP controller or the CTE-5100 thermostat, never both."
+        },
+        {
+         "label": "Field tip",
+         "text": "Never jumper terminal 16VDC to terminal - directly. This shorts and can damage the power supply. Use the documented manual open/close jumper method instead."
+        }
+       ]
       },
       {
        "id": "bas-110",
@@ -2135,6 +2611,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Shielded Control Cable & Communicating Controls — HVAC School",
          "url": "https://www.hvacrschool.com/shielded-control-cable-communicating-controls/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Grounding rule",
+         "text": "Bond the shield to a good equipment ground on ONE end only. Grounding both ends risks turning the shield into a ground-fault path and can create a ground loop."
+        },
+        {
+         "label": "Field tip",
+         "text": "A system that throws intermittent communication faults, especially correlating with nearby electrical storms or equipment, is a classic sign of unshielded (or improperly grounded) low-voltage signal wiring picking up induced noise."
         }
        ]
       },
@@ -2155,6 +2641,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "4-20mA Control Basics — HVAC School",
          "url": "https://www.hvacrschool.com/4-20ma-control-basics/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "The basic idea",
+         "text": "The bottom of any sensor's range is set to output 4mA, the top of its range to 20mA."
+        },
+        {
+         "label": "Field tip",
+         "text": "If a 4-20mA sensor is reading a value that seems physically impossible rather than just wrong, check whether it's reading below 4mA first. That range is reserved for signaling an out-of-range or open-circuit condition."
         }
        ]
       },
@@ -2334,6 +2830,16 @@ window.ACCUTEMP_DATA = {
          "date": "Jul 8, 2025",
          "url": "https://www.indoorcomfortmarketing.com/understanding-low-voltage-wiring/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Coil voltage",
+         "text": "Must match the control signal exactly, including AC vs DC."
+        },
+        {
+         "label": "Field tip",
+         "text": "A relay that hums or chatters instead of pulling in cleanly is usually low coil voltage or a worn/misaligned armature. Check coil voltage first before condemning the relay."
+        }
        ]
       },
       {
@@ -2353,6 +2859,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Short Cycling — HVAC School",
          "url": "https://www.hvacrschool.com/short-cycling/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Never rapid-cycle",
+         "text": "Never intentionally rapid-cycle equipment to try to \"spread out\" runtime (some utilities have proposed this for load-shedding). It's a hard no."
+        },
+        {
+         "label": "Field tip",
+         "text": "If a customer complains a system \"never shuts off,\" check comfort and efficiency before assuming a problem. Continuous run time at design conditions on a properly sized system is expected, not a fault."
         }
        ]
       },
@@ -2505,6 +3021,20 @@ window.ACCUTEMP_DATA = {
          "name": "Mounting the TXV Bulb — HVAC School",
          "url": "https://www.hvacrschool.com/mounting-the-txv-bulb/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Avoid 6 o'clock",
+         "text": "Mounting at 6 o'clock risks the bulb picking up oil temperature pooled at the bottom of the line instead of refrigerant temperature."
+        },
+        {
+         "label": "Strapping",
+         "text": "Never use zip ties or tape. Mount to a straight section of tubing, not a joint."
+        },
+        {
+         "label": "Field tip",
+         "text": "Good contact beats precise clock position. If you can't hit the textbook clock position but can get solid contact on a straight section of pipe, take the contact every time."
+        }
        ]
       },
       {
@@ -2554,6 +3084,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "TXV External Equalizers and Distributors — HVAC School",
          "url": "https://www.hvacrschool.com/txv-external-equalizers-and-distributors/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Common causes of a blockage",
+         "text": "Solder blockage, or an undepressed Schrader core where the equalizer connects via a Schrader port"
+        },
+        {
+         "label": "Field tip",
+         "text": "A TXV that's permanently slammed shut with no charge movement at all is worth checking the external equalizer line for a blockage before condemning the valve itself."
         }
        ]
       }
@@ -2821,6 +3361,20 @@ window.ACCUTEMP_DATA = {
          "name": "KBX User's Information Manual PDF",
          "url": "https://assets.lochinvar.com/damroot/Original/10014/100332295_2000589039_Rev_C_(KBX_User_57785).pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Annual start-up: verification",
+         "text": "Flame signal at least 10 microamps at high fire. Clean heat exchanger if flue temp is more than 54°F (30°C) above return water temp."
+        },
+        {
+         "label": "Control module fuses",
+         "text": "Verify the actual fuse rating printed on the physical fuse before replacing."
+        },
+        {
+         "label": "Field tip",
+         "text": "The condensate trap has a ball inside that seals against flue gas escape when there's no condensate present. Confirm that ball is still in place every time the trap is cleaned."
+        }
        ]
       },
       {
@@ -2840,6 +3394,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Nortec NHU Manual PDF",
          "url": "https://www.nortechumidifierparts.com/amfile/file/download/file/1111/category/11663/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Mandatory at every cylinder change",
+         "text": "Clean the drain valve. Not optional, do this every time regardless of drain valve symptoms."
+        },
+        {
+         "label": "Extended shutdown",
+         "text": "Always drain the cylinder before disconnecting power for extended shutdown. Undrained electrodes corrode rapidly."
+        },
+        {
+         "label": "Field tip",
+         "text": "When ordering a replacement cylinder, quote the 3- or 5-digit model number on the cylinder's own label, or the unit's serial number/model/voltage from the nameplate."
         }
        ]
       }
@@ -2868,6 +3436,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Wide, Narrow, Wide Diagnosis — HVAC School",
          "url": "https://www.hvacrschool.com/wide-narrow-wide-diagnosis/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "First \"wide\"",
+         "text": "Talk to the customer, read call history, understand past failures and current concerns. Look over the equipment for obvious signs before touching anything."
+        },
+        {
+         "label": "\"Narrow\"",
+         "text": "Find the current problem, specifically."
+        },
+        {
+         "label": "Field tip",
+         "text": "Skipping the first \"wide\" pass is how techs miss the actual root cause and fix a symptom instead."
         }
        ]
       },
@@ -3002,6 +3584,16 @@ window.ACCUTEMP_DATA = {
          "name": "How to Eliminate Surprises on Install Jobs — HVAC School",
          "url": "https://www.hvacrschool.com/how-to-eliminate-surprises-on-install-jobs/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Sales call / first site visit",
+         "text": "Take complete measurements (existing unit dimensions, clearances, total available space, platform size) · photos of platform and plenum condition · photos of condenser access and obstacles (bushes, other units, gates) · note any access challenges in writing."
+        },
+        {
+         "label": "On-site pre-install huddle",
+         "text": "Hold the safety meeting · verify measurements from the sales call still hold · verify condition/needs for electrical infrastructure, platform, and ductwork · confirm access points before starting"
+        }
        ]
       },
       {
@@ -3098,7 +3690,21 @@ window.ACCUTEMP_DATA = {
        "The build date is not the install date. If the serial does not match the listed format, check every character or look for a date printed on the plate. Each brand's format and source are shown on the decoder page."
       ]
      ],
-     "tip": "Snap the rating plate so the model and serial are readable, then decode it before you write the rec."
+     "tip": "Snap the rating plate so the model and serial are readable, then decode it before you write the rec.",
+     "quickCheck": [
+      {
+       "label": "Field tip",
+       "text": "Snap the rating plate so the model and serial are readable, then decode it before you write the rec."
+      },
+      {
+       "label": "Check the date",
+       "text": "The build date is not the install date. If the serial does not match the listed format, check every character or look for a date printed on the plate."
+      },
+      {
+       "label": "Not covered",
+       "text": "York / Johnson Controls is not decoded yet. Look for a manufacture date printed on the rating plate."
+      }
+     ]
     },
     {
      "html": "<div class=\"disclaimer\"><b>Note:</b> Specific target values, sensor readings, combination ratios, and model cross-references are taken from manufacturer service literature for the indicated platforms. Always verify against the current service manual and exact unit model/serial before using for diagnosis or adjustment.</div>"
@@ -3123,7 +3729,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Oxygen in the air combines with copper to form surface oxide (light-to-dark brown discoloration). At brazing temperature a heavier black \"cupric oxide\" forms, which flakes off as scale that circulates through the system and can restrict flow through metering devices or reversing valve pilot capillary tubes.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Why it matters more now</div><div class=\"fval\">POE oils (used with R-410A and other HFCs) have a solvent effect and can \"scrub\" tube walls, circulating oxide and scale that mineral oil (R-22 era) didn't</div></div><div class=\"frow\"><div class=\"flabel\">Procedure</div><div class=\"fval\">Flow dry nitrogen through the tube during brazing to displace oxygen and prevent scale formation</div></div><div class=\"frow\"><div class=\"flabel\">Starting flow rate</div><div class=\"fval\">2&ndash;3 cfh or 1.5&ndash;2 psi. Some techs set pressure until a slight flow is felt at the exit point on the back of the hand</div></div><div class=\"frow\"><div class=\"flabel\">Timing</div><div class=\"fval\">Initiate flow before heating and continue until the part has cooled</div></div><div class=\"frow\"><div class=\"flabel\">Avoid excessive flow</div><div class=\"fval\">High flow rate cools the tube (reducing brazing heat efficiency) and can reduce braze alloy penetration. A small hole in an end cap lets nitrogen escape without building pressure</div></div></div><div class=\"tip\"><b>Field tip:</b> Test-braze on the bench and section the finished assembly to inspect for a clean inner-tube wall before relying on a given flow rate setting in the field.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Procedure",
+         "text": "Flow dry nitrogen through the tube during brazing to displace oxygen and prevent scale formation."
+        },
+        {
+         "label": "Starting flow rate",
+         "text": "2-3 cfh or 1.5-2 psi. Initiate flow before heating and continue until the part has cooled."
+        },
+        {
+         "label": "Avoid excessive flow",
+         "text": "High flow rate cools the tube (reducing brazing heat efficiency) and can reduce braze alloy penetration."
+        }
+       ]
       },
       {
        "id": "braz-74",
@@ -3137,7 +3757,21 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Cut & clean</div><div class=\"fval\">Cut tube square (tube cutter or hacksaw with a sawing fixture), ream/deburr inside and out. Joint surfaces must be clean and free of oil/grease/oxide &mdash; stainless wire brush or emery cloth, solvent for oil/grease, then wipe away any grit before assembly</div></div><div class=\"frow\"><div class=\"flabel\">Joint clearance</div><div class=\"fval\">Hold .002\"&ndash;.006\" at brazing temperature (varies by alloy) &mdash; too loose or too tight both cause problems, this is not a \"press-fit is fine\" situation</div></div><div class=\"frow\"><div class=\"flabel\">Heating sequence</div><div class=\"fval\">Heat the tube first, working the flame alternately around tube and fitting until both reach brazing temperature, before applying filler metal. On vertical joints, heat the tube first then the fitting, keeping the flame directed toward the fitting</div></div><div class=\"frow\"><div class=\"flabel\">Applying alloy</div><div class=\"fval\">Only add filler metal once base metals are at brazing temperature. Feed into the joint, not the flame. Stop once the joint is filled &mdash; excess fillets waste material and don't improve joint quality</div></div><div class=\"frow\"><div class=\"flabel\">Flux behavior as a heat guide</div><div class=\"fval\">Flux bubbles as it heats, then goes clear and quiet around 1100&deg;F/593&deg;C &mdash; that's your visual cue the joint is close to brazing temperature</div></div><div class=\"frow\"><div class=\"flabel\">Cleanup</div><div class=\"fval\">Remove all flux residue after brazing &mdash; quench or wet-brush while still warm, emery cloth/wire brush if needed. Flux left in place is corrosive over time</div></div></div><div class=\"tip\"><b>Field tip:</b> If the outside of the joint is hot but the alloy won't flow, the inside isn't actually up to temperature yet &mdash; heat the tube first so heat conducts into the fitting, not just the fitting surface.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Cut & clean",
+         "text": "Joint surfaces must be clean and free of oil/grease/oxide."
+        },
+        {
+         "label": "Heating sequence",
+         "text": "Heat the tube first, working the flame alternately around tube and fitting until both reach brazing temperature, before applying filler metal."
+        },
+        {
+         "label": "Field tip",
+         "text": "If the outside of the joint is hot but the alloy won't flow, the inside isn't actually up to temperature yet."
+        }
+       ]
       },
       {
        "id": "braz-75",
@@ -3151,7 +3785,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Oxy-acetylene</div><div class=\"fval\">Use a neutral-to-slightly-carburizing flame (well-defined inner cone). Avoid an oxidizing flame &mdash; it promotes oxide formation right when you're trying to prevent it</div></div><div class=\"frow\"><div class=\"flabel\">Air-acetylene</div><div class=\"fval\">Set delivery pressure 14&ndash;15 psi if the tank has a delivery gauge. Open the torch valve about 3/4 turn for sufficient gas flow &mdash; don't try to throttle the flame size with the torch handle valve, change tip size instead</div></div><div class=\"frow\"><div class=\"flabel\">Sizing the flame to the joint</div><div class=\"fval\">Air-fuel gives a wider heat pattern than oxy-acetylene, which helps larger tube diameters since heat wraps around the pipe. Oxy-acetylene gives the hottest, most focused heat zone</div></div></div><div class=\"tip\"><b>Field tip:</b> If you're constantly adjusting the torch handle valve mid-joint to control heat, you're using the wrong tip size for that connection &mdash; swap tips instead of fighting the flame.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Oxy-acetylene",
+         "text": "Use a neutral-to-slightly-carburizing flame (well-defined inner cone). Avoid an oxidizing flame."
+        },
+        {
+         "label": "Field tip",
+         "text": "If you're constantly adjusting the torch handle valve mid-joint to control heat, you're using the wrong tip size for that connection. Swap tips instead of fighting the flame."
+        }
+       ]
       },
       {
        "id": "braz-76",
@@ -3171,6 +3815,20 @@ window.ACCUTEMP_DATA = {
          "name": "Harris Guide to Brazing and Soldering PDF",
          "url": "https://hvacrschool.com/wp-content/uploads/2016/11/GuidetoBrazingandSoldering.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Ferrous metals (steel, stainless)",
+         "text": "Never use phosphorus-bearing alloys on steel or other ferrous metals. It forms a brittle phosphide prone to cracking."
+        },
+        {
+         "label": "Copper-to-brass",
+         "text": "Same phos-copper alloys work, but now require Stay-Silv white brazing flux. The self-fluxing property only applies to bare copper-to-copper."
+        },
+        {
+         "label": "Field tip",
+         "text": "Check what you're actually joining before reaching for the rod."
+        }
        ]
       },
       {
@@ -3185,7 +3843,21 @@ window.ACCUTEMP_DATA = {
          "html": "<p class=\"ptext\">Roughly 90% of joints that leak in service trace back to technique, not the alloy itself.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Alloy melts and fillets but won't flow into the joint</div><div class=\"fval\">Outside of the joint is hot but the inside isn't at brazing temp yet &mdash; heat the tube first so heat conducts inward</div></div><div class=\"frow\"><div class=\"flabel\">Alloy balls up instead of wetting/flowing</div><div class=\"fval\">Base metals aren't clean, or the joint was overheated and flux broke down (saturated with oxides, no longer active). Try a softer flame and/or heavier flux coating</div></div><div class=\"frow\"><div class=\"flabel\">Alloy flows away from the joint instead of into it</div><div class=\"fval\">Fitting isn't up to temperature &mdash; redirect the flame toward the fitting, not just the tube</div></div><div class=\"frow\"><div class=\"flabel\">Filler metal cracks after solidifying</div><div class=\"fval\">Dissimilar metal CTE mismatch (e.g. copper-to-steel, copper expands/contracts more), excessive joint clearance, or quenching too fast right after brazing &mdash; let it cool more before flushing flux residue</div></div><div class=\"frow\"><div class=\"flabel\">Repairing pinhole leaks</div><div class=\"fval\">On phos-copper brazed joints, Blockade solder can often repair a pinhole without re-melting the original braze. On high-silver alloy joints, Stay-Brite solder works for pinhole repair. Never braze over a joint that was previously soldered with tin/lead &mdash; the low-melting solder residue interferes with proper alloying</div></div></div><div class=\"tip\"><b>Field tip:</b> If a joint leaked in service and you're about to re-braze it exactly the same way, stop and figure out which of these five it actually was first &mdash; otherwise you're just re-making the same mistake with fresh alloy.</div><div class=\"unitnote\">Unit-specific &mdash; confirm with current manufacturer service manual for the exact model.</div>"
         }
        ],
-       "updated": "2026-08-20"
+       "updated": "2026-08-20",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "If a joint leaked in service and you're about to re-braze it exactly the same way, stop and figure out which of these five it actually was first."
+        },
+        {
+         "label": "Alloy balls up instead of wetting/flowing",
+         "text": "Base metals aren't clean, or the joint was overheated and flux broke down."
+        },
+        {
+         "label": "Repairing pinhole leaks",
+         "text": "Never braze over a joint that was previously soldered with tin/lead."
+        }
+       ]
       },
       {
        "id": "braz-131",
@@ -3204,6 +3876,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Vacuum: Moisture vs. System Leak — HVAC School",
          "url": "https://www.hvacrschool.com/vacuum-moisture-vs-system-leak/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Reading the decay curve",
+         "text": "A leak: the gauge keeps climbing toward atmospheric pressure. Moisture in an otherwise tight system: the rise levels off and stabilizes."
+        },
+        {
+         "label": "Don't leak-test under vacuum",
+         "text": "A standing pressure test is the correct way to find a leak. Never open the system to atmosphere while it's under vacuum."
+        },
+        {
+         "label": "Field tip",
+         "text": "A vacuum reading that keeps climbing in a straight line toward atmospheric is a leak, not moisture. Go find the leak under nitrogen pressure instead."
         }
        ]
       },
@@ -3225,6 +3911,20 @@ window.ACCUTEMP_DATA = {
          "name": "Understanding \"P\" Traps in Refrigerant Lines — HVAC School",
          "url": "https://www.hvacrschool.com/understanding-p-traps-in-refrigerant-lines/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "When a suction P-trap is required",
+         "text": "Whenever the compressor sits above the evaporator, or when line length exceeds the manufacturer's specification."
+        },
+        {
+         "label": "Sizing a P-trap",
+         "text": "Never size a trap larger than 4x the refrigerant line's diameter, measured outside-to-outside."
+        },
+        {
+         "label": "Field tip",
+         "text": "A compressor above the evaporator, or a line set longer than spec, is your cue to double-check for a required suction P-trap."
+        }
        ]
       },
       {
@@ -3244,6 +3944,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Refrigerant Oil Basics — HVAC School",
          "url": "https://www.hvacrschool.com/refrigerant-oil-basics/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Oil breakdown from heat",
+         "text": "Discharge line temp shouldn't exceed 225°F (roughly 300°F at the discharge valves on a reciprocating compressor) or the oil starts to \"carbonize.\""
+        },
+        {
+         "label": "Oil quantity",
+         "text": "Diagnose WHY the old compressor failed before assuming the new one just needs a full charge."
+        },
+        {
+         "label": "Field tip",
+         "text": "Before topping off oil on a compressor that \"lost\" its charge, figure out whether the oil actually left the system or the old compressor was simply removed with its oil intact."
         }
        ]
       }
@@ -3273,6 +3987,20 @@ window.ACCUTEMP_DATA = {
          "name": "Coil Cleaners: A Guide — HVAC School",
          "url": "https://www.hvacrschool.com/coil-cleaners-a-guide-to-which-cleaners-to-use-in-various-applications/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Coated coils",
+         "text": "Never use high-alkaline or acidic cleaners on a coated coil. They strip the coating away."
+        },
+        {
+         "label": "Acid cleaners",
+         "text": "NEVER use hydrofluoric (HF) cleaner on coils. It dissolves fins (and skin) quickly."
+        },
+        {
+         "label": "Field tip",
+         "text": "The mildest cleaner that gets the job done is usually the better call for the coil's long-term condition."
+        }
        ]
       }
      ]
@@ -3295,6 +4023,20 @@ window.ACCUTEMP_DATA = {
        "name": "Why Compression Ratio Matters — HVAC School",
        "url": "https://www.hvacrschool.com/compression-ratio-matters/"
       }
+     ],
+     "quickCheck": [
+      {
+       "label": "Formula",
+       "text": "Compression ratio = absolute discharge pressure / absolute suction pressure. Absolute = gauge pressure + atmospheric (14.7 psi at sea level)."
+      },
+      {
+       "label": "Ratio lower than designed",
+       "text": "Possible indication of mechanical failure and poor compression."
+      },
+      {
+       "label": "Field tip",
+       "text": "A customer setting a thermostat unusually low, or a freezer working hard on a hot day, will show a high compression ratio that isn't a fault by itself. Know the expected range for the application before treating it as a problem."
+      }
      ]
     },
     {
@@ -3315,6 +4057,20 @@ window.ACCUTEMP_DATA = {
       {
        "name": "HVAC Air/Refrigerant Diagnostic Quick Sheet — HVAC School",
        "url": "https://www.hvacrschool.com/wp-content/uploads/2020/05/Cheat_Sheet_chart.pdf"
+      }
+     ],
+     "quickCheck": [
+      {
+       "label": "Gas appliance outlet pressure",
+       "text": "Natural gas 3.5\" W.C. · LP 11\" W.C."
+      },
+      {
+       "label": "CFM (airflow)",
+       "text": "400 CFM per ton of cooling (nominal, rule of thumb)"
+      },
+      {
+       "label": "Field tip",
+       "text": "This chart's companion fault-matrix (TXV vs fixed metering, by symptom) is included in the linked PDF as a visual chart."
       }
      ]
     },
@@ -3518,6 +4274,20 @@ window.ACCUTEMP_DATA = {
        "name": "Sporlan Bulletin 40-10, Catch-All Filter-Driers, January 2022, page 3 (US edition)",
        "url": "refs/sporlan-catch-all-drier-sizing.pdf"
       }
+     ],
+     "quickCheck": [
+      {
+       "label": "How to read this",
+       "text": "Sporlan 40-10 page 3, field replacement, air conditioning (R-22, R-407C, R-410A), sealed liquid line driers. R-134a and refrigeration picks differ: use the full chart."
+      },
+      {
+       "label": "Heat pump / bi-directional",
+       "text": "Use a bi-flow (heat pump rated) drier when refrigerant flow reverses."
+      },
+      {
+       "label": "Field tip",
+       "text": "Oversize when unsure, as long as pressure drop remains acceptable. Never install a single-direction drier on a heat pump liquid line unless it's in a position that never sees flow reversal. Always verify OEM requirements."
+      }
      ]
     },
     {
@@ -3538,7 +4308,21 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Typical target</div><div class=\"fval\">350–450 CFM per ton (400 CFM/ton ideal). Example: 3-ton system → ~1,200 CFM target</div></div><div class=\"frow\"><div class=\"flabel\">Temperature split (ΔT)</div><div class=\"fval\">Return − supply, typically 18–22°F for cooling</div></div><div class=\"frow\"><div class=\"flabel\">Heating airflow check</div><div class=\"fval\">CFM = BTU output ÷ (1.08 × ΔT). Example: 80,000 BTU / (1.08 × 55°F) ≈ 1,360 CFM</div></div><div class=\"frow\"><div class=\"flabel\">Low airflow signs</div><div class=\"fval\">Frozen coil, high head/low suction, hot spots, long run times</div></div><div class=\"frow\"><div class=\"flabel\">High airflow signs</div><div class=\"fval\">Low temperature split, noisy ducts, poor humidity control</div></div></div><div class=\"tip\"><b>Field tip:</b> Verify airflow before charging or adjusting refrigerant. Below 350 CFM/ton, fix airflow first — refrigerant readings will be misleading.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Verify airflow before charging or adjusting refrigerant. Below 350 CFM/ton, fix airflow first. Refrigerant readings will be misleading."
+        },
+        {
+         "label": "Low airflow signs",
+         "text": "Frozen coil, high head/low suction, hot spots, long run times"
+        },
+        {
+         "label": "High airflow signs",
+         "text": "Low temperature split, noisy ducts, poor humidity control"
+        }
+       ]
       },
       {
        "id": "fund-105",
@@ -3558,6 +4342,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Air Changes Confusion — HVAC School",
          "url": "https://www.hvacrschool.com/air-changes-confusion/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "What it is NOT",
+         "text": "Not the heat gain/loss of the space. ACH is generally used as a design guideline/reference, not the actual basis for sizing airflow."
+        },
+        {
+         "label": "Field tip",
+         "text": "If a customer or design calls out an ACH number, confirm whether they mean whole-structure tightness (ACH50) or per-room ventilation rate."
         }
        ]
       },
@@ -3579,6 +4373,20 @@ window.ACCUTEMP_DATA = {
          "name": "Inches of Water Column — HVAC School",
          "url": "https://www.hvacrschool.com/inches-water-column/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Calibration requirement",
+         "text": "Manometers and Magnehelic gauges read relative to atmospheric pressure, not absolute. Must be recalibrated/zeroed before each use."
+        },
+        {
+         "label": "Gas pressure",
+         "text": "Always confirm against manufacturer specs, combustion analysis, and meter clocking, this varies by unit."
+        },
+        {
+         "label": "Field tip",
+         "text": "If your manometer reading looks off, check calibration/zero before questioning the system."
+        }
        ]
       },
       {
@@ -3598,6 +4406,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Static Pressure, Manometers, and Magnehelics — HVAC School",
          "url": "https://www.hvacrschool.com/static-pressure-manometers-and-magnehelics/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Setup",
+         "text": "Zero the tool to room pressure first. Negative probe goes in the return side after the filter but before the blower. Positive probe goes in the supply duct."
+        },
+        {
+         "label": "Isolating high static",
+         "text": "Read return and supply separately (move the probe/hose between them) to find which side is driving the problem."
+        },
+        {
+         "label": "Field tip",
+         "text": "If total static is high, don't guess which side is the culprit. Read return and supply separately."
         }
        ]
       },
@@ -3619,6 +4441,16 @@ window.ACCUTEMP_DATA = {
          "name": "Air Filter Static Pressure Drop — HVAC School",
          "url": "https://www.hvacrschool.com/air-filter-static-pressure-drop/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Check the filter's pressure drop",
+         "text": "Higher-quality filters often print their static pressure drop at a given CFM right on the frame."
+        },
+        {
+         "label": "Field tip",
+         "text": "Just because a filter physically fits the slot doesn't mean it's the right filter for that system. Check the pressure drop rating against the system's static budget before recommending an upgrade to a higher MERV."
+        }
        ]
       },
       {
@@ -3639,6 +4471,16 @@ window.ACCUTEMP_DATA = {
          "name": "Use Static Pressure Responsibly — HVAC School",
          "url": "https://www.hvacrschool.com/use-static-pressure-responsibly/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "A common mistake",
+         "text": "Assuming static above the equipment's max ESP automatically means low airflow. Not always true."
+        },
+        {
+         "label": "Field tip",
+         "text": "High static pressure alone isn't proof of a performance problem. Pair it with an actual airflow reading before making a recommendation."
+        }
        ]
       },
       {
@@ -3658,6 +4500,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Total External Static Pressure (TESP): A Basic Review — HVAC School",
          "url": "https://www.hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Before drilling",
+         "text": "Verify system cleanliness first: filter, both sides of the coil, and the blower wheel."
+        },
+        {
+         "label": "Setup",
+         "text": "Zero the manometer with the tips attached BEFORE inserting them into the ductwork."
+        },
+        {
+         "label": "Where to drill",
+         "text": "Never drill into internal components (coils, heat exchangers, heat strips, drain pans). Never puncture flex duct."
         }
        ]
       }
@@ -3681,7 +4537,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Normal ΔT — cooling</div><div class=\"fval\">Residential 18–22°F, commercial 16–20°F</div></div><div class=\"frow\"><div class=\"flabel\">Normal ΔT — heating</div><div class=\"fval\">Gas furnace 40–70°F, heat pump 20–30°F, hydronic coil 25–40°F</div></div><div class=\"frow\"><div class=\"flabel\">Low ΔT cooling</div><div class=\"fval\">Possible undercharge, low airflow, or inefficient compressor. Low ΔT + high superheat = low charge</div></div><div class=\"frow\"><div class=\"flabel\">High ΔT cooling</div><div class=\"fval\">Restricted airflow, dirty filters, or undersized return duct</div></div><div class=\"frow\"><div class=\"flabel\">Evaporator coil clues</div><div class=\"fval\">Even frost = normal. Frost only at metering device = restriction. Ice across whole coil = low airflow</div></div></div><div class=\"tip\"><b>Field tip:</b> Low ΔT + high amps = airflow issue. Low ΔT + low amps = refrigerant or compressor issue.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Low ΔT + high amps = airflow issue. Low ΔT + low amps = refrigerant or compressor issue."
+        },
+        {
+         "label": "Evaporator coil clues",
+         "text": "Even frost = normal. Frost only at metering device = restriction. Ice across whole coil = low airflow."
+        }
+       ]
       },
       {
        "id": "fund-93",
@@ -3700,6 +4566,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Flash Gas — HVAC School",
          "url": "https://www.hvacrschool.com/flash-gas/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Field tip",
+         "text": "Hissing or surging at the liquid line near the evaporator, or bubbles in the sight glass, means check subcool at the condenser first. That single reading tells you whether you're chasing a restriction or a charge problem."
+        },
+        {
+         "label": "Bubbles in a sight glass",
+         "text": "Could genuinely be true flash gas in the liquid line. Could also just mean the refrigerant was never fully condensed to liquid in the first place (low charge)."
         }
        ]
       },
@@ -3721,6 +4597,16 @@ window.ACCUTEMP_DATA = {
          "name": "Wet Bulb and Enthalpy — HVAC School",
          "url": "https://www.hvacrschool.com/wet-bulb-enthalpy-left-side-chart/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "At 100% RH",
+         "text": "Dry-bulb, wet-bulb, and dew point are all the same. Air is fully saturated, zero evaporative effect available."
+        },
+        {
+         "label": "Field tip",
+         "text": "This is the concept behind the cooling tower approach/wet-bulb numbers elsewhere in this reference."
+        }
        ]
       },
       {
@@ -3740,6 +4626,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Refrigerant Charging Basics — HVAC School",
          "url": "https://www.hvacrschool.com/refrigerant-charging-basics-for-air-conditioning-heat-pump-systems/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Before touching charge",
+         "text": "Full visual inspection first: filter, blower wheel, evaporator coil, condenser coil cleanliness, correct wiring/mode."
+        },
+        {
+         "label": "Which method",
+         "text": "Fixed orifice/piston systems: primarily superheat method. TXV/EEV systems: primarily subcool method."
+        },
+        {
+         "label": "Field tip",
+         "text": "Test everything, not just the one number you're chasing. Airflow, delta T, SH, SC, suction pressure, head pressure, amps, and incoming voltage all need to check out together before you call a charge correct."
         }
        ]
       },
@@ -3761,6 +4661,16 @@ window.ACCUTEMP_DATA = {
          "name": "It's All Relative… Humidity — HVAC School",
          "url": "https://www.hvacrschool.com/its-all-relative-humidity/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Supply air RH",
+         "text": "The remaining air leaving the coil is close to fully saturated (near 100% RH) even though its total moisture content (grains) is much lower than the return air. This is normal, not a sign of poor dehumidification."
+        },
+        {
+         "label": "Field tip",
+         "text": "A high RH reading right at the supply register is not by itself evidence of a dehumidification problem. Check total moisture removal (grains, or space RH) before condemning the coil or charge."
+        }
        ]
       },
       {
@@ -3781,6 +4691,16 @@ window.ACCUTEMP_DATA = {
          "name": "Wet-Bulb and Dry-Bulb Temps in HVAC Service — HVAC School",
          "url": "https://www.hvacrschool.com/wet-bulb-and-dry-bulb-temps-in-hvac-service/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Superheat charging charts",
+         "text": "Indoor wet-bulb temp is taken at the evaporator coil. Outdoor dry-bulb temp is taken at the condenser."
+        },
+        {
+         "label": "Field tip",
+         "text": "If two psychrometric probes on the truck start disagreeing with each other, that's your cue to calibrate. Don't assume the newer or more expensive one is automatically the accurate one."
+        }
        ]
       },
       {
@@ -3800,6 +4720,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "One Way to Picture Superheat and Subcool — HVAC School",
          "url": "https://www.hvacrschool.com/one-way-to-picture-superheat-and-subcool/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Three questions",
+         "text": "Is there enough refrigerant in the system? Is heat transferring properly between the air and the refrigerant? Is something restricting the flow of refrigerant?"
+        },
+        {
+         "label": "Field tip",
+         "text": "High superheat by itself doesn't tell you which of low charge, a restriction, or high airflow is the cause. Treat it as a prompt to check all three, not a final answer."
         }
        ]
       }
@@ -3830,6 +4760,16 @@ window.ACCUTEMP_DATA = {
          "name": "HVAC/R Refrigerant Cycle Basics — HVAC School",
          "url": "https://www.hvacrschool.com/hvacr-refrigerant-cycle-basics/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "The order",
+         "text": "Compressor → Discharge line → Condenser → Liquid Line → Metering Device → Expansion Line → Evaporator → Suction line → back to Compressor."
+        },
+        {
+         "label": "Superheat vs subcool vs saturation",
+         "text": "Fully liquid = subcooled. Fully vapor = superheated. Actively changing state (boiling or condensing) = at saturation."
+        }
        ]
       },
       {
@@ -3845,7 +4785,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Heat rejection</div><div class=\"fval\">Air-cooled: direct to outdoor air via coils/fans. Water-cooled: to a water loop, cooled by tower/fluid cooler</div></div><div class=\"frow\"><div class=\"flabel\">Efficiency</div><div class=\"fval\">Air-cooled drops in hot weather. Water-cooled is higher efficiency, more stable, especially at scale</div></div><div class=\"frow\"><div class=\"flabel\">Maintenance</div><div class=\"fval\">Air-cooled: coil cleaning, fan motors. Water-cooled: water treatment, basin cleaning, pump seals, tube cleaning</div></div><div class=\"frow\"><div class=\"flabel\">Common applications</div><div class=\"fval\">Air-cooled: small-medium RTUs, splits, VRF. Water-cooled: large commercial/industrial, process cooling, data centers</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Heat rejection",
+         "text": "Air-cooled: direct to outdoor air via coils/fans. Water-cooled: to a water loop, cooled by tower/fluid cooler."
+        },
+        {
+         "label": "Maintenance",
+         "text": "Air-cooled: coil cleaning, fan motors. Water-cooled: water treatment, basin cleaning, pump seals, tube cleaning."
+        }
+       ]
       },
       {
        "id": "fund-38",
@@ -3860,7 +4810,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Cooling method</div><div class=\"fval\">DX: refrigerant absorbs heat directly at the evaporator coil. Chilled water: water cooled by a chiller, circulated to AHU coils</div></div><div class=\"frow\"><div class=\"flabel\">System type</div><div class=\"fval\">DX: closed refrigerant circuit, self-contained per unit. Chilled water: central plant, multiple AHUs share one loop</div></div><div class=\"frow\"><div class=\"flabel\">Chilled water supply/return</div><div class=\"fval\">Typically 42–45°F supply, 55–58°F return</div></div><div class=\"frow\"><div class=\"flabel\">Applications</div><div class=\"fval\">DX: small-medium buildings, RTUs, splits, VRF. Chilled water: large commercial, industrial, hospital, campus</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Cooling method",
+         "text": "DX: refrigerant absorbs heat directly at the evaporator coil. Chilled water: water cooled by a chiller, circulated to AHU coils."
+        },
+        {
+         "label": "System type",
+         "text": "DX: closed refrigerant circuit, self-contained per unit. Chilled water: central plant, multiple AHUs share one loop."
+        }
+       ]
       },
       {
        "id": "fund-39",
@@ -3875,7 +4835,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Key component</div><div class=\"fval\">Heat pump has a reversing valve to switch heating/cooling. Straight AC has none — fixed refrigerant flow direction</div></div><div class=\"frow\"><div class=\"flabel\">Heating method</div><div class=\"fval\">Heat pump extracts heat from outdoor air. Straight AC relies on a separate furnace or electric heat</div></div><div class=\"frow\"><div class=\"flabel\">Control wiring</div><div class=\"fval\">Heat pump includes O/B terminal for reversing valve + aux heat. Straight AC has no O/B terminal</div></div><div class=\"frow\"><div class=\"flabel\">Defrost</div><div class=\"fval\">Heat pumps need an automatic defrost cycle. Straight AC doesn't.</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Key component",
+         "text": "Heat pump has a reversing valve to switch heating/cooling. Straight AC has none."
+        },
+        {
+         "label": "Control wiring",
+         "text": "Heat pump includes O/B terminal for reversing valve + aux heat. Straight AC has no O/B terminal."
+        }
+       ]
       },
       {
        "id": "fund-40",
@@ -3889,7 +4859,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Control type</div><div class=\"fval\">TXV: mechanical, sensing bulb pressure. Fixed orifice: fixed hole size, flow varies with pressure. EEV: electronic, stepper motor/solenoid via board feedback</div></div><div class=\"frow\"><div class=\"flabel\">Superheat control</div><div class=\"fval\">TXV: maintains constant SH at evap outlet. Fixed orifice: no control, SH varies widely. EEV: precisely maintains target SH electronically</div></div><div class=\"frow\"><div class=\"flabel\">Responsiveness</div><div class=\"fval\">TXV: moderate (mechanical delay). Fixed orifice: slow. EEV: fast and accurate</div></div><div class=\"frow\"><div class=\"flabel\">Typical applications</div><div class=\"fval\">TXV: standard splits/commercial. Fixed orifice: budget/residential. EEV: VRF/VRV, chillers, modern inverter-driven systems</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Superheat control",
+         "text": "TXV: maintains constant SH at evap outlet. Fixed orifice: no control, SH varies widely. EEV: precisely maintains target SH electronically."
+        },
+        {
+         "label": "Typical applications",
+         "text": "TXV: standard splits/commercial. Fixed orifice: budget/residential. EEV: VRF/VRV, chillers, modern inverter-driven systems."
+        }
+       ]
       },
       {
        "id": "fund-42",
@@ -3903,7 +4883,17 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Scroll</div><div class=\"fval\">Small-medium tonnage, high efficiency, very quiet. Common failures: scroll separation, flooded starts, liquid slugging damage</div></div><div class=\"frow\"><div class=\"flabel\">Reciprocating</div><div class=\"fval\">Small-medium tonnage, older/budget units. More moving parts (valves, pistons, rods), more wear points, noisier</div></div><div class=\"frow\"><div class=\"flabel\">Screw</div><div class=\"fval\">Medium-large tonnage, big RTUs/chillers/industrial. Excellent modulation via slide valve or VFD, but higher maintenance (oil management)</div></div></div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Scroll",
+         "text": "Common failures: scroll separation, flooded starts, liquid slugging damage"
+        },
+        {
+         "label": "Screw",
+         "text": "Excellent modulation via slide valve or VFD, but higher maintenance (oil management)"
+        }
+       ]
       },
       {
        "id": "fund-146",
@@ -3923,6 +4913,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Conduction, Convection, and Radiation — HVAC School",
          "url": "https://www.hvacrschool.com/conduction-convection-and-radiation/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Three mechanisms",
+         "text": "Conduction: heat transfer through direct contact. Convection: heat transfer via a moving fluid (air or liquid). Radiation: heat transfer via electromagnetic waves. No contact or fluid medium needed, works even through a vacuum."
+        },
+        {
+         "label": "Field tip",
+         "text": "When a customer asks why a sunny-side room runs hotter despite good insulation, radiation (through windows) rather than conduction is usually the bigger factor."
         }
        ]
       }
@@ -3956,7 +4956,17 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "reviewed": "2026-11-29",
-       "reviewNote": "Every D, 2F, U, keyseat and C-face BA value compared to the Baldor NEMA Quick Reference Chart (nema_chart_04, Apr 2004). Corrected 182T 2F and U, and 213T D and U; added 2F for each frame."
+       "reviewNote": "Every D, 2F, U, keyseat and C-face BA value compared to the Baldor NEMA Quick Reference Chart (nema_chart_04, Apr 2004). Corrected 182T 2F and U, and 213T D and U; added 2F for each frame.",
+       "quickCheck": [
+        {
+         "label": "Reference only",
+         "text": "Refer to manufacturer data for exact specs on a given model. These are reference only."
+        },
+        {
+         "label": "Field tip",
+         "text": "Contact the local Baldor office (or equivalent) for exact \"C\" dimensions on face-mount replacements. The quick chart is for identifying frame size, not for final fitment."
+        }
+       ]
       },
       {
        "id": "mot-67",
@@ -3976,6 +4986,16 @@ window.ACCUTEMP_DATA = {
          "name": "NEMA conduit box orientation PDF",
          "url": "refs/nema-conduit-box-orientation.pdf"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Why it matters",
+         "text": "Conduit box position and mounting orientation affect wiring access and installation clearance. Confirm the arrangement before final mounting, not after."
+        },
+        {
+         "label": "Chart",
+         "text": "Chart is primarily diagrams. Use the full PDF to identify the specific arrangement for a given motor."
+        }
        ]
       },
       {
@@ -3990,7 +5010,21 @@ window.ACCUTEMP_DATA = {
          "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Why it matters</div><div class=\"fval\">Too little tension = slippage, excess heat, premature belt/pulley wear. Too much = excess stress on belts, bearings, shafts</div></div><div class=\"frow\"><div class=\"flabel\">Feel method accuracy</div><div class=\"fval\">Only 1% of experienced techs tension a belt correctly by feel in controlled testing &mdash; most land at 7&ndash;50% of correct tension</div></div><div class=\"frow\"><div class=\"flabel\">Force-deflection method</div><div class=\"fval\">Measure span length P. Apply force F perpendicular to the span, enough to deflect 1/64\" per inch of span. For a 32\" span, deflect 1/2\". Force value is per belt/rib &mdash; multiply by rib count for multi-rib belts.</div></div><div class=\"frow\"><div class=\"flabel\">Minimum pulley diameters (examples)</div><div class=\"fval\">Belt type A: 3.00\" pitch dia. &middot; B: 5.40\" &middot; 3V: 2.65\" &middot; 5V: 7.10\". Undersized pulleys dramatically increase belt tension and shorten belt life.</div></div><div class=\"frow\"><div class=\"flabel\">Installation method</div><div class=\"fval\">Rolling a belt on causes low tension (slip, heat). Prying damages internal cables. Neither method should be used &mdash; use proper tensioning tools.</div></div></div><div class=\"tip\"><b>Field tip:</b> Belts lose tension over time even when correctly installed &mdash; high-quality belts still lose nearly 50% of installed tension over their life. Re-check tension during PMs, don't assume it holds.</div>"
         }
        ],
-       "updated": "2026-08-13"
+       "updated": "2026-08-13",
+       "quickCheck": [
+        {
+         "label": "Why it matters",
+         "text": "Too little tension = slippage, excess heat, premature belt/pulley wear. Too much = excess stress on belts, bearings, shafts."
+        },
+        {
+         "label": "Force-deflection method",
+         "text": "Measure span length P. Apply force F perpendicular to the span, enough to deflect 1/64\" per inch of span."
+        },
+        {
+         "label": "Field tip",
+         "text": "Belts lose tension over time even when correctly installed. Re-check tension during PMs, don't assume it holds."
+        }
+       ]
       },
       {
        "id": "mot-34",
@@ -4060,6 +5094,20 @@ window.ACCUTEMP_DATA = {
          "name": "Baart Group mounted bearing lubrication guide",
          "url": "https://baartgroup.com/how-to-lubricate-a-mounted-bearing/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Before relubricating",
+         "text": "Check the manual for the specific grease type, fill level, and interval."
+        },
+        {
+         "label": "Prep",
+         "text": "Clean the grease fitting, surrounding area, and gun nozzle before greasing. Contamination is a leading cause of premature bearing failure."
+        },
+        {
+         "label": "Best practice",
+         "text": "Relubricate with the bearing in motion when possible."
+        }
        ]
       },
       {
@@ -4079,6 +5127,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Motor Overheating — HVAC School",
          "url": "https://www.hvacrschool.com/motor-overheating/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Common overheating pattern",
+         "text": "Condensing fan motor overheats and trips on internal thermal overload during peak heat, which drives head pressure up until the compressor also trips. System may cool overnight and run fine when the tech arrives."
+        },
+        {
+         "label": "Voltage",
+         "text": "Check motor voltage is in proper range while running under load, not just at idle."
+        },
+        {
+         "label": "Field tip",
+         "text": "A thermal camera is best used to compare a suspect motor against a similar unit running under similar conditions nearby, not as a single pass/fail reading."
         }
        ]
       },
@@ -4100,6 +5162,20 @@ window.ACCUTEMP_DATA = {
          "name": "3-Phase Motors—The Basics — HVAC School",
          "url": "https://www.hvacrschool.com/3-phase-motors-the-basics/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Rotation",
+         "text": "Swapping any two phases reverses rotation. Always confirm correct rotation before leaving a job."
+        },
+        {
+         "label": "Voltage/current imbalance",
+         "text": "Check phase-to-phase (not phase-to-ground) with the motor running."
+        },
+        {
+         "label": "Field tip",
+         "text": "Always verify rotation direction on a 3-phase blower and compressor independently before leaving a job. A VFD-driven blower correcting its own rotation can hide a compressor that's still wired backward."
+        }
        ]
       },
       {
@@ -4119,6 +5195,20 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Three-Phase Voltage Imbalance — HVAC School",
          "url": "https://www.hvacrschool.com/3-phase-power-voltage-imbalance/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Look for the obvious first",
+         "text": "Melted wires, loose terminals/lugs, undersized wire, pitted contacts, poor disconnect/fuse contact."
+        },
+        {
+         "label": "Where to measure",
+         "text": "Check voltage as close to the motor as possible first. Then work back toward the distribution point."
+        },
+        {
+         "label": "Severity threshold",
+         "text": "Over 4% imbalance, don't leave the motor running. The risk of damage and an expensive repair is real."
         }
        ]
       },
@@ -4170,7 +5260,17 @@ window.ACCUTEMP_DATA = {
        "html": "<div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Subcooling &mdash; where measured</div><div class=\"fval\">Liquid line leaving the condenser (high side)</div></div><div class=\"frow\"><div class=\"flabel\">Evaporator superheat &mdash; where measured</div><div class=\"fval\">Suction line at or near the evaporator coil outlet (low side)</div></div><div class=\"frow\"><div class=\"flabel\">Compressor / total superheat &mdash; where measured</div><div class=\"fval\">Suction line at the compressor suction service valve &mdash; includes any heat gain along the suction line beyond the evaporator</div></div><div class=\"frow\"><div class=\"flabel\">SC normal range</div><div class=\"fval\">TXV system 8&ndash;15&deg;F typical, piston system 10&ndash;20&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Evaporator SH normal range (coil outlet)</div><div class=\"fval\">TXV system 8&ndash;12&deg;F typical, piston system 15&ndash;25&deg;F</div></div><div class=\"frow\"><div class=\"flabel\">Compressor / total SH normal range</div><div class=\"fval\">17&ndash;22&deg;F typical, measured at compressor suction</div></div><div class=\"frow\"><div class=\"flabel\">High SC means</div><div class=\"fval\">Overcharge, restricted liquid line, dirty condenser, or low airflow</div></div><div class=\"frow\"><div class=\"flabel\">Low SC means</div><div class=\"fval\">Undercharge, weak compressor, low head pressure, or undersized metering device</div></div><div class=\"frow\"><div class=\"flabel\">High evaporator SH means</div><div class=\"fval\">Undercharge, low evaporator load, or restriction before the metering device</div></div><div class=\"frow\"><div class=\"flabel\">Low evaporator SH means</div><div class=\"fval\">Overcharge, TXV stuck open, or poor airflow</div></div></div><div class=\"tip\"><b>Field tip:</b> The 8&ndash;12&deg;F figure is <b>evaporator</b> SH, taken right at the coil outlet, and reflects evaporator performance and metering device operation. The 17&ndash;22&deg;F figure is <b>compressor/total</b> SH, taken at the compressor suction valve, and includes suction line superheat gain. The two are not interchangeable &mdash; a normal evaporator SH alongside an abnormally high compressor SH points to the suction line (undersized, poorly insulated, excess length) rather than the metering device. SC checks the condenser and charge on the high side; SH checks the evaporator and metering device on the low side. If both SC and evaporator SH are low, the system is undercharged or underloaded; if both are high, suspect restriction or non-condensables.</div>"
       }
      ],
-     "updated": "2026-08-13"
+     "updated": "2026-08-13",
+     "quickCheck": [
+      {
+       "label": "Where measured",
+       "text": "Subcooling: liquid line leaving the condenser. Evaporator superheat: suction line at or near the evaporator coil outlet. Compressor / total superheat: suction line at the compressor suction service valve."
+      },
+      {
+       "label": "Field tip",
+       "text": "The two are not interchangeable. A normal evaporator SH alongside an abnormally high compressor SH points to the suction line (undersized, poorly insulated, excess length) rather than the metering device."
+      }
+     ]
     },
     {
      "id": "eq-102",
@@ -4190,6 +5290,20 @@ window.ACCUTEMP_DATA = {
       {
        "name": "Solving Delta T — HVAC School",
        "url": "https://www.hvacrschool.com/solving-delta-t/"
+      }
+     ],
+     "quickCheck": [
+      {
+       "label": "Probe placement",
+       "text": "Take the supply reading just above the air handler, not at a register."
+      },
+      {
+       "label": "Not a charge test",
+       "text": "Delta T is NOT a reliable charge-verification test on its own. Use it alongside suction/head pressure, superheat, and subcool."
+      },
+      {
+       "label": "Field tip",
+       "text": "If you're only checking delta T at the return grille and a random supply register, you're not really measuring delta T. Get the supply probe right at the air handler outlet."
       }
      ]
     },
@@ -4211,6 +5325,20 @@ window.ACCUTEMP_DATA = {
        "name": "Solving Subcool — HVAC School",
        "url": "https://www.hvacrschool.com/solving-subcool/"
       }
+     ],
+     "quickCheck": [
+      {
+       "label": "Step 1",
+       "text": "Clamp a temperature probe to the liquid line to get the actual liquid line temperature."
+      },
+      {
+       "label": "Step 2",
+       "text": "Attach a pressure manifold to the liquid line service port, then convert that pressure to a saturation temperature using a PT chart for the refrigerant in use."
+      },
+      {
+       "label": "Step 3",
+       "text": "Subcool = liquid saturation temp - actual liquid line temp"
+      }
      ]
     },
     {
@@ -4230,6 +5358,12 @@ window.ACCUTEMP_DATA = {
       {
        "name": "Daikin technical support contacts PDF",
        "url": "refs/daikin-tech-support-contacts-2022.pdf"
+      }
+     ],
+     "quickCheck": [
+      {
+       "label": "Daikin technical support (ABCO)",
+       "text": "Territory reps and field tech support contacts on file. Confirm current before relying on it, list dated 2022."
       }
      ]
     },
@@ -4258,6 +5392,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Understanding Electrical Schematics PDF",
          "url": "refs/understanding-electrical-schematics.pdf"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Reading junctions",
+         "text": "A dot (solid black circle) = wires connected. No dot at a crossing = wires cross without connecting."
+        },
+        {
+         "label": "Field tip",
+         "text": "Always read the notes and legend first before tracing a schematic. Not all manufacturers use the same conventions for dots, crossovers, or line weights."
         }
        ]
       },
@@ -4415,6 +5559,16 @@ window.ACCUTEMP_DATA = {
          "name": "Parallel Circuit Resistance — HVAC School",
          "url": "https://www.hvacrschool.com/parallel-circuit-resistance/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Formula",
+         "text": "1/Rt = 1/R1 + 1/R2 + 1/R3 (add as many loads as are actually in parallel)"
+        },
+        {
+         "label": "Myth to drop",
+         "text": "Electricity doesn't only take the path of least resistance. It takes all available paths."
+        }
        ]
       },
       {
@@ -4436,6 +5590,16 @@ window.ACCUTEMP_DATA = {
          "name": "What You Know About Start Winding Inrush Might Be Wrong — HVAC School",
          "url": "https://www.hvacrschool.com/what-you-know-about-start-winding-inrush-might-be-wrong/"
         }
+       ],
+       "quickCheck": [
+        {
+         "label": "Where inrush happens",
+         "text": "Nearly all inrush happens on the run winding, not the start winding."
+        },
+        {
+         "label": "Field tip",
+         "text": "Don't try to explain start winding amperage with static ohm readings and Ohm's law alone. The capacitor is doing the current-limiting, not the winding resistance."
+        }
        ]
       },
       {
@@ -4455,6 +5619,16 @@ window.ACCUTEMP_DATA = {
         {
          "name": "Short Circuits — HVAC School",
          "url": "https://www.hvacrschool.com/short-circuits/"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "Short vs open",
+         "text": "Open circuit = no path at all, power applied but nothing happens. Short circuit = fuses/breakers trip, or something energizes at the wrong time."
+        },
+        {
+         "label": "Field tip",
+         "text": "Before calling something \"shorted,\" identify which of the two technical definitions actually applies. It changes where you should be looking for the fault."
         }
        ]
       },
