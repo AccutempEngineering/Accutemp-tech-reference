@@ -203,6 +203,7 @@ function render(){
  D.getElementById("empty").classList.toggle("hide",n>0);
  D.getElementById("reset").classList.toggle("on",!!(s||area.value||type.value));
 }
+var wantQ=(location.search.match(/[?&]q=([^&]*)/)||[])[1];if(wantQ){try{q.value=decodeURIComponent(wantQ.replace(/\+/g," "))}catch(e){}}
 q.addEventListener("input",render);area.addEventListener("change",render);type.addEventListener("change",render);
 [].forEach.call(D.querySelectorAll("input[name=st]"),function(r){r.addEventListener("change",function(){area.value="";render()})});
 D.getElementById("reset").addEventListener("click",function(){q.value="";area.value="";type.value="";render()});
@@ -210,5 +211,6 @@ render();
 })();
 </script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("sw.js")}</script><script src="../toollinks.js"></script>
+<script src="../sitesearch.js"></script>
 </body>
 </html>
