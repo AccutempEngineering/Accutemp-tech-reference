@@ -2,8 +2,8 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v31";
-var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toollinks.js", "cards.js", "app.webmanifest",
+var VERSION = "accutemp-ref-v32";
+var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toollinks.js", "cards.js", "sitesearch.js", "supplyfinder/", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
   "serial/", "serial/index.html", "serial/serial.js",
@@ -79,7 +79,10 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   var scope = new URL(self.registration.scope);
   if (url.origin !== location.origin || url.pathname.indexOf(scope.pathname) !== 0) return;
-  if (url.pathname.indexOf(scope.pathname + "supplyfinder/") === 0) return; // supply finder handles itself
+  // The supply finder handles its own pages. Its page HTML is still saved here (not for page loads)
+  // so cross-section search can read the supply house list offline.
+  var supplyData = url.pathname === scope.pathname + "supplyfinder/" || url.pathname === scope.pathname + "supplyfinder/index.html";
+  if (url.pathname.indexOf(scope.pathname + "supplyfinder/") === 0 && !(supplyData && req.mode !== "navigate")) return;
   var estimatorPath = scope.pathname + "estimator";
   if (url.pathname === estimatorPath || url.pathname.indexOf(estimatorPath + "/") === 0) return; // quote estimator is a separate page
   var isNav = req.mode === "navigate";

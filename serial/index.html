@@ -70,6 +70,9 @@
   brand.innerHTML = '<option value="">Choose brand</option>' + S.BRANDS.map(function (b) {
     return '<option value="' + b.id + '">' + esc(b.label) + "</option>";
   }).join("");
+  // Deep link from cross-section search: serial/?brand=<brand id>
+  var wantBrand = decodeURIComponent((location.search.match(/[?&]brand=([^&]*)/) || [])[1] || "");
+  if (wantBrand && S.BRANDS.some(function (b) { return b.id === wantBrand; })) { brand.value = wantBrand; setTimeout(function () { serial.focus(); }, 0); }
   document.getElementById("brands").innerHTML = S.BRANDS.map(function (b) {
     return '<div class="brand"><h3>' + esc(b.label) + "</h3><p>" + esc(b.format) + "</p>" +
       (b.notes && b.notes.length ? "<ul>" + b.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" : "") +
@@ -98,5 +101,6 @@
 })();
 </script>
 <script src="../toollinks.js"></script>
+<script src="../sitesearch.js"></script>
 </body>
 </html>

@@ -149,7 +149,6 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   var want = (location.search.match(/[?&]list=([^&]+)/) || [])[1];
   if (want && famById(decodeURIComponent(want))) selectFamily(famById(decodeURIComponent(want)));
   showPair();
-
   function checkModel() {
     var r = L.matchModel(model.value);
     modelmsg.className = "small";
@@ -204,6 +203,26 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     out.innerHTML = h;
   });
 
+  // Deep link from cross-section search: faultcodes/?list=<family id>&code=<code>[&kind=<kind>]
+  var wantCode = (location.search.match(/[?&]code=([^&]*)/) || [])[1];
+  if (want && wantCode != null && family.value === decodeURIComponent(want)) {
+    code.value = decodeURIComponent(wantCode.replace(/\+/g, " "));
+    document.getElementById("fform").dispatchEvent(new Event("submit", { cancelable: true }));
+    var wantKind = (location.search.match(/[?&]kind=([^&]*)/) || [])[1];
+    if (wantKind != null) {
+      wantKind = decodeURIComponent(wantKind.replace(/\+/g, " "));
+      var rs = [].slice.call(out.querySelectorAll(".res"));
+      var pick = rs.filter(function (d) { var k = d.querySelector(".kind"); return k && k.textContent === wantKind; })[0];
+      if (pick && rs.length > 1) {
+        rs.forEach(function (d) { if (d !== pick) d.parentNode.removeChild(d); });
+        var inf = out.querySelector(".info"); if (inf) inf.parentNode.removeChild(inf);
+      }
+    }
+    var first = out.querySelector(".res");
+    if (first) first.scrollIntoView({ block: "start" });
+  }
+
+
   document.getElementById("families").innerHTML = L.families().map(function (f) {
     return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
       '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
@@ -219,5 +238,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
 <script src="../toollinks.js"></script>
+<script src="../sitesearch.js"></script>
 </body>
 </html>
