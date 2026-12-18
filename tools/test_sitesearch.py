@@ -147,7 +147,7 @@ def main():
         pg.goto(base); pg.wait_for_timeout(500)
         pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.wait_for_timeout(3000)
         keys = pg.evaluate("caches.keys()")
-        check("accutemp-ref-v33" in keys, f"reference service worker cache is v33 ({keys})")
+        check("accutemp-ref-v34" in keys, f"reference service worker cache is v33 ({keys})")
         ctx.set_offline(True)
         pg.goto(base + "faultcodes/"); pg.wait_for_selector("#xs-q", timeout=8000)
         pg.fill("#xs-q", "yaskawa"); pg.wait_for_selector("#xs-out .xs-results", timeout=10000); pg.wait_for_timeout(300)
