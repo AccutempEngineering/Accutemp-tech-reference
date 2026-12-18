@@ -2,8 +2,8 @@
    Network first: when there is signal, techs always get the newest cards.
    No signal: the last copy saved on the phone is used.
    Bump VERSION when this file's caching rules change. The supplyfinder/ page and the estimator/ page are separate and are left alone. */
-var VERSION = "accutemp-ref-v34";
-var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toollinks.js", "cards.js", "sitesearch.js", "supplyfinder/", "app.webmanifest",
+var VERSION = "accutemp-ref-v35";
+var CORE = ["./", "index.html", "app.js", "styles.css", "toollinks.css", "toollinks.js", "reqbox.js", "cards.js", "sitesearch.js", "supplyfinder/", "app.webmanifest",
   "app-icon-180.png", "app-icon-192.png", "app-icon-512.png",
   "refs/capacitor-load-test-guide.jpg", "refs/emerson-compressor-not-running-flowchart.jpg",
   "serial/", "serial/index.html", "serial/serial.js",
