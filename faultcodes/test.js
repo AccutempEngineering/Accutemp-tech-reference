@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le", "honeywell-7800"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le", "honeywell-7800", "yaskawa-hv600-bypass"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 32, "32 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 33, "33 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -484,6 +484,34 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   ["CB", "CB-LE"].forEach(function (mm) {
     var r = L.matchModel(mm); check(r.status === "match" && r.family.id === "cleaver-brooks-cb-le", "model " + mm + " still matches Cleaver-Brooks (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
   });
+})();
+
+// Yaskawa HV600 Narrow Bypass TOEPYAIH6B01 and Enclosed Bypass TOEPYAIH6B03
+(function () {
+  var id = "yaskawa-hv600-bypass";
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(!!f && f.entries.length === 260, "HV600 bypass list has 260 entries (" + (f ? f.entries.length : "missing") + ")");
+  var es = one(id, "AL02") || [];
+  var a = es[0];
+  check(es.length === 1 && a.code === "AL02" && a.kind === "Alarm" && a.name === "Interlock Open" && a.page === 94 &&
+    a.causes.length === 1 && a.causes[0] === "The digital input set to interlock is open" &&
+    a.checks.length === 1 && a.checks[0] === "Make sure that the damper is functioning correctly. The damper could be opening and the switch could be open.",
+    "HV600 bypass AL02 Interlock Open, alarm, page 94, cause and damper check from the manual");
+  has(id, "FB02", "FB02", "System Fault", "Wait For Interlock Timeout", 83);
+  has(id, "INTLK", "INTLK", "Alarm", "BAS Interlock", 98);
+  has(id, "SAFE", "SAFE", "Alarm", "Safety Open", 101);
+  check((one(id, "bUS") || []).length === 2, "HV600 bypass bUS returns the drive fault and the alarm");
+  check((one(id, "CE") || []).length === 3, "HV600 bypass CE returns the drive fault and both alarms");
+  has(id, "PE2", "PE1 / PE2", "Drive Fault", "PLC Faults", 92);
+  has(id, "oPE01", "oPE01", "Parameter Setting Error", "Drive Capacity Setting Error", 102);
+  has(id, "Er-03", "Er-03", "An Auto-Tuning Error", "OFF Button was Pressed", 105);
+  has(id, "CPyE", "CPyE", "Backup Function Runtime Error", "Error Writing Data", 107);
+  has(id, "dEv", "dEv", "Drive Fault", "Speed Deviation", 82);
+  has(id, "L24v", "L24v", "Minor fault / alarm", "Loss of External Power 24 Supply", 98);
+  ["HV600", "H6BP", "H6B1", "H6BPD024", "H6B1A0046"].forEach(function (mm) {
+    var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches HV600 bypass (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
+  var z = L.matchModel("CIMR-ZU4A0011"); check(z.status === "match" && z.family.id === "yaskawa-z1000", "Z1000 model still matches Z1000");
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
