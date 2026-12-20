@@ -540,5 +540,48 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   var y = L.matchModel("YZJ"); check(y.status === "match" && y.family.id === "trane-symbio-700-precedent", "YZJ still matches Symbio 700 Precedent");
 })();
 
+// Partial lookup and clickable code lists (Dec 20)
+(function () {
+  var id = "trane-cgam";
+  var want = ["Evaporator Water Flow Lost", "Evaporator Water Flow Lost \u2013 Pump 1", "Evaporator Water Flow Lost \u2013 Pump 2", "Evaporator Water Flow Lost Lockout",
+    "Evaporator Water Flow Overdue", "Evaporator Water Flow Overdue \u2013 Pump 1", "Evaporator Water Flow Overdue \u2013 Pump 2", "Evaporator Water Flow Too Low", "Comm Loss: Evaporator Water Flow Switch"];
+  ["EVAPORATOR WATER FLOW", "evaporator water flow", "Evap. Water-Flow"].forEach(function (q) {
+    var r = L.lookup(id, q);
+    var got = r.ok ? r.entries.map(function (e) { return e.code; }) : [];
+    check(r.ok && r.partial === true && want.every(function (w) { return got.indexOf(w) !== -1; }) && got.length === want.length,
+      "CGAM partial '" + q + "' returns the " + want.length + " Evaporator Water Flow entries (got " + got.length + ": " + got.join(" | ") + ")");
+  });
+  var ex = L.lookup(id, "Evaporator Water Flow Lost");
+  check(ex.ok && !ex.partial && ex.entries.length === 1 && ex.entries[0].code === "Evaporator Water Flow Lost", "CGAM exact 'Evaporator Water Flow Lost' still returns only the exact entry");
+  var al = L.lookup(id, "Evap Water Flow Lost");
+  check(al.ok && !al.partial && al.entries.every(function (e) { return /^Evaporator Water Flow Lost/.test(e.code); }), "CGAM alias 'Evap Water Flow Lost' still returns its exact entries, not partial ones");
+  var em = L.lookup(id, "emergency");
+  check(em.ok && em.partial && em.entries.length === 2 && em.entries[0].code === "Emergency Stop", "CGAM partial 'emergency' puts Emergency Stop (starts with it) first");
+  var nf = L.lookup(id, "zzzz qqqq");
+  check(!nf.ok && nf.message === NL, "CGAM partial with no match keeps the not in the library message");
+  var one1 = L.lookup(id, "E");
+  check(!one1.ok, "CGAM one-character query does not partial match");
+
+  // Other products
+  var m = L.lookup("mitsubishi-citymulti-y", "660");
+  check(m.ok && m.partial && m.entries.length > 1 && m.entries.every(function (e) { return String(e.code).indexOf("660") === 0; }), "Mitsubishi Y partial '660' returns the 660x codes");
+  var sv = L.lookup("carrier-systemvu-lc", "f01");
+  check(sv.ok && sv.partial && sv.entries.length > 1, "SystemVu partial 'f01' returns several F01x codes");
+  var yk = L.lookup("yaskawa-z1000", "oV");
+  check(yk.ok && !yk.partial && yk.entries.length === 2, "Yaskawa exact 'oV' is unchanged and not treated as partial");
+  check(!L.lookup("lennox-prodigy-m3", "2").ok && !L.lookup("danfoss-fc102", "35").ok, "short numeric codes with no exact match are still not in the library");
+  var d3 = L.lookup("mitsubishi-pumy", "0403");
+  check(d3.ok && !d3.partial, "Mitsubishi exact 0403 is unchanged");
+
+  // Clickable lists
+  var fp = rd("faultcodes/index.html");
+  var cl = fp.slice(fp.indexOf("function codeListHtml"), fp.indexOf("var allcodes"));
+  check(/<button type=.+button.+ class=.+codepick./.test(cl) && /data-index=/.test(cl), "code lists render each fault as a button");
+  check(fp.indexOf('document.addEventListener("click"') !== -1 && /function openListed\(btn\)/.test(fp) && fp.indexOf("out.innerHTML = renderEntry(f, e);") !== -1, "tapping a listed fault shows that entry with the normal result rendering");
+  check(/\.codelist \.codepick[^{]*\{[^}]*text-decoration: underline/.test(fp), "listed faults look like links");
+  check(/res\.scrollIntoView/.test(fp), "opened list entry scrolls into view when off screen");
+  check(fp.indexOf('r.partial') !== -1, "partial results show a match note");
+})();
+
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);
