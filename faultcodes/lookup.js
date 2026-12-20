@@ -46,8 +46,34 @@
       var ek = keysFor(e);
       return qk.some(function (q) { return ek.indexOf(q) !== -1; });
     });
-    if (!hits.length) return { ok: false, message: NOT_LOADED, family: fam };
-    return { ok: true, family: fam, entries: hits };
+    if (hits.length) return { ok: true, family: fam, entries: hits };
+    // No exact match: try a partial match on the code, alternate codes, or name.
+    var part = partialHits(fam, query);
+    if (part.length) return { ok: true, family: fam, entries: part, partial: true };
+    return { ok: false, message: NOT_LOADED, family: fam };
+  }
+
+  // Partial matching only runs when nothing matched exactly, so exact lookups behave as before.
+  // Needs at least 2 letters or digits. A query made only of digits must have at least 3,
+  // so a short code like "35" or "12" never pulls in "135", "120" and other unrelated codes.
+  function partialHits(fam, query) {
+    var n = norm(query);
+    if (n.length < 2) return [];
+    if (/^\d+$/.test(n) && n.length < 3) return [];
+    var pre = [], mid = [];
+    fam.entries.forEach(function (e) {
+      var fields = [norm(e.code), norm(e.name)].concat((e.codes || []).map(norm));
+      var best = -1;
+      fields.forEach(function (h) {
+        var at = h.indexOf(n);
+        if (at === 0) best = 0;
+        else if (at > 0 && best !== 0) best = 1;
+      });
+      if (best === 0) pre.push(e);
+      else if (best === 1) mid.push(e);
+    });
+    // Entries that start with the typed text come first; each group keeps the manual's order.
+    return pre.concat(mid);
   }
 
   // Match a typed model number to a family, only when the manual's model naming makes it certain.

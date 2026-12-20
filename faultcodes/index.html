@@ -32,6 +32,9 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 #allcodes details { margin: 8px 0 0; }
 #allcodes summary { cursor: pointer; font-weight: 600; color: #14324f; }
 #allcodes .codelist { max-height: 60vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.codelist li { margin: 2px 0; }
+.codelist .codepick, .sbox .codelist .codepick { display: inline; width: auto; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; color: #0b4f8a; font: inherit; font-size: inherit; font-weight: 600; text-align: left; text-decoration: underline; cursor: pointer; -webkit-tap-highlight-color: rgba(11, 79, 138, 0.2); }
+.codelist .codepick:focus-visible { outline: 2px solid #14324f; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -135,7 +138,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   var pairlink = document.getElementById("pairlink");
   // Same code list markup as the "List codes" dropdown on the product cards below.
   function codeListHtml(f, label) {
-    return "<details><summary>" + esc(label) + "</summary><ul class=\"codelist\">" + f.entries.map(function (e) { return "<li>" + esc(e.code) + ": " + esc(e.name) + "</li>"; }).join("") + "</ul></details>";
+    return "<details><summary>" + esc(label) + "</summary><ul class=\"codelist\">" + f.entries.map(function (e, i) { return "<li><button type=\"button\" class=\"codepick\" data-family=\"" + esc(f.id) + "\" data-index=\"" + i + "\">" + esc(e.code) + ": " + esc(e.name) + "</button></li>"; }).join("") + "</ul></details>";
   }
   var allcodes = document.getElementById("allcodes");
   function showPair() {
@@ -199,11 +202,27 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     var r = L.lookup(family.value, code.value);
     if (!r.ok) { out.innerHTML = '<div class="bad">' + esc(r.message) + "</div>"; return; }
     var h = "";
-    if (r.entries.length > 1) h += '<div class="info">' + r.entries.length + " entries use this code on this product. Check which one matches what the display or LED is doing.</div>";
+    if (r.partial) h += '<div class="info">' + r.entries.length + (r.entries.length === 1 ? " entry contains" : " entries contain") + " this text on this product. Check which one matches what the display shows.</div>";
+    else if (r.entries.length > 1) h += '<div class="info">' + r.entries.length + " entries use this code on this product. Check which one matches what the display or LED is doing.</div>";
     h += r.entries.map(function (e) { return renderEntry(r.family, e); }).join("");
     if (r.family.codeNote) h += '<p class="small">' + esc(r.family.codeNote) + "</p>";
     out.innerHTML = h;
   });
+
+  // Tapping a code in "Show all N codes for this product" or a product card's "List codes" opens that entry in the result area.
+  function openListed(btn) {
+    var f = famById(btn.getAttribute("data-family"));
+    var e = f && f.entries[Number(btn.getAttribute("data-index"))];
+    if (!e) return;
+    if (family.value !== f.id) { selectFamily(f); showPair(); }
+    out.innerHTML = renderEntry(f, e);
+    var res = out.querySelector(".res");
+    if (!res) return;
+    var box = res.getBoundingClientRect();
+    if (box.top < 0 || box.top > (window.innerHeight || document.documentElement.clientHeight) - 40) res.scrollIntoView({ block: "start" });
+  }
+  function listedButton(t) { return t && t.closest ? t.closest("button.codepick") : null; }
+  document.addEventListener("click", function (ev) { var b = listedButton(ev.target); if (b) openListed(b); });
 
   // Deep link from cross-section search: faultcodes/?list=<family id>&code=<code>[&kind=<kind>]
   var wantCode = (location.search.match(/[?&]code=([^&]*)/) || [])[1];
