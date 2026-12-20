@@ -136,9 +136,16 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     fillCodes();
   }
   var pairlink = document.getElementById("pairlink");
+  // Show the code once when the code and the name are the same text.
+  function codeLabel(e) {
+    var c = String(e.code || "").trim(), n = String(e.name || "").trim();
+    if (!n || c.toLowerCase() === n.toLowerCase()) return c || n;
+    if (!c) return n;
+    return c + ": " + n;
+  }
   // Same code list markup as the "List codes" dropdown on the product cards below.
   function codeListHtml(f, label) {
-    return "<details><summary>" + esc(label) + "</summary><ul class=\"codelist\">" + f.entries.map(function (e, i) { return "<li><button type=\"button\" class=\"codepick\" data-family=\"" + esc(f.id) + "\" data-index=\"" + i + "\">" + esc(e.code) + ": " + esc(e.name) + "</button></li>"; }).join("") + "</ul></details>";
+    return "<details><summary>" + esc(label) + "</summary><ul class=\"codelist\">" + f.entries.map(function (e, i) { return "<li><button type=\"button\" class=\"codepick\" data-family=\"" + esc(f.id) + "\" data-index=\"" + i + "\">" + esc(codeLabel(e)) + "</button></li>"; }).join("") + "</ul></details>";
   }
   var allcodes = document.getElementById("allcodes");
   function showPair() {
@@ -170,7 +177,7 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
     return '<p class="small">Source: <a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.name) + "</a>, page " + esc(e.page) + (e.pageLabel ? " (printed " + esc(e.pageLabel) + ")" : "") + (e.section ? ", section " + esc(e.section) : "") + ".</p>";
   }
   function renderEntry(f, e) {
-    var h = '<div class="res"><span class="kind">' + esc(e.kind) + "</span><h3>" + esc(e.code) + ": " + esc(e.name) + "</h3>";
+    var h = '<div class="res"><span class="kind">' + esc(e.kind) + "</span><h3>" + esc(codeLabel(e)) + "</h3>";
     if (e.meaning && e.meaning !== e.name) h += "<p>" + esc(e.meaning) + "</p>";
     if (e.causes && e.causes.length) {
       h += "<h4>Possible causes (from the manual)</h4><ol>" + e.causes.slice(0, 3).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ol>";
