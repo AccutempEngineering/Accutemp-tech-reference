@@ -1,6 +1,6 @@
 /* Tests for the Fault Codes lookup. Run: node faultcodes/test.js */
 var path = require("path"), fs = require("fs");
-["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le", "honeywell-7800", "yaskawa-hv600-bypass"].forEach(function (f) { require("./data/" + f + ".js"); });
+["yaskawa-z1000", "abb-ach580", "danfoss-fc102", "honeywell-s8610u", "honeywell-s8600", "honeywell-sv9510", "honeywell-s9200u", "mitsubishi-citymulti-y", "mitsubishi-citymulti-r2", "mitsubishi-pumy", "mitsubishi-pqhy-pqry", "mitsubishi-puhy-hp", "mitsubishi-pury-hp", "carrier-systemvu-lc", "lennox-prodigy-m3", "captiveaire-hmi", "captiveaire-mua-direct-fired", "carrier-comfortlink-hc", "trane-reliatel-rtrm", "trane-symbio-700-precedent", "daikin-rebel-microtech", "aaon-vccx2", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "mitsubishi-tpefy-ma144a", "cleaver-brooks-cb-le", "honeywell-7800", "yaskawa-hv600-bypass", "trane-cgam"].forEach(function (f) { require("./data/" + f + ".js"); });
 var L = require("./lookup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
@@ -16,7 +16,7 @@ function has(fam, q, code, kind, name, page) {
 
 // Families loaded
 var ids = L.families().map(function (f) { return f.id; });
-check(ids.length === 33, "33 families loaded (" + ids.join(", ") + ")");
+check(ids.length === 34, "34 families loaded (" + ids.join(", ") + ")");
 L.families().forEach(function (f) {
   check(/^https:\/\//.test(f.source.url) && f.source.name.length > 10, f.id + " names its source document and link");
   check(f.entries.every(function (e) { return typeof e.page === "number" && e.page > 0 && e.name; }), f.id + " every entry has a name and page");
@@ -512,6 +512,32 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
     var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches HV600 bypass (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
   });
   var z = L.matchModel("CIMR-ZU4A0011"); check(z.status === "match" && z.family.id === "yaskawa-z1000", "Z1000 model still matches Z1000");
+})();
+
+// Trane CGAM air-cooled scroll chiller CG-SVX17F-EN (October 2012), CH530 controls with DynaView
+(function () {
+  var id = "trane-cgam";
+  var f = L.families().filter(function (x) { return x.id === id; })[0];
+  check(!!f && f.entries.length === 135, "Trane CGAM list has 135 entries (" + (f ? f.entries.length : "missing") + ")");
+  check(!!f && f.label === "Trane CGAM Air-Cooled Scroll Chiller", "Trane CGAM label");
+  check(!!f && /CG-SVX17F-EN/.test(f.source.name) && /^https:\/\/www\.trane\.com\//.test(f.source.url), "Trane CGAM source is CG-SVX17F-EN on trane.com");
+  has(id, "Emergency Stop", "Emergency Stop", "Immediate, Latch", "Emergency Stop", 140);
+  has(id, "Compressor Fault", "Compressor Fault", "Immediate, NonLatch", "Compressor Fault", 140);
+  has(id, "Evaporator Water Flow Lost", "Evaporator Water Flow Lost", null, "Evaporator Water Flow Lost", 140);
+  has(id, "Evap Water Flow Lost", "Evaporator Water Flow Lost", null, "Evaporator Water Flow Lost", 140);
+  has(id, "Phase Protection Fault", "Phase Protection Fault", "Immediate, NonLatch", "Phase Protection Fault", 145);
+  has(id, "Low Pressure Cutout", "Low Pressure Cutout", "Immediate, Latch", "Low Pressure Cutout", 144);
+  has(id, "High Pressure Cutout", "High Pressure Cutout", "Immediate, Latch", "High Pressure Cutout", 142);
+  has(id, "Suction Pressure Xdcr", "Suction Pressure Transducer", null, "Suction Pressure Transducer", 146);
+  has(id, "Comm: Evap Water Flow Sw", "Comm Loss: Evaporator Water Flow Switch", null, "Comm Loss: Evaporator Water Flow Switch", 148);
+  has(id, "Excessive Loss of Comm", "Excessive Loss of Comm", null, "Excessive Loss of Comm", 149);
+  has(id, "Err3: CRC Failure", "App Present. Running Selftest", "Boot message", "Err3: CRC Failure", 150);
+  var es = one(id, "Emergency Stop")[0];
+  check(es.causes[0] === "Emergency Stop input is open." && /Reset level: Local/.test(es.note), "CGAM Emergency Stop criteria and Local reset from p140");
+  ["CGAM", "CGAM130", "CGAM130A2", "cgam 130"].forEach(function (mm) {
+    var r = L.matchModel(mm); check(r.status === "match" && r.family.id === id, "model " + mm + " matches Trane CGAM (" + r.status + (r.family ? ", " + r.family.id : "") + ")");
+  });
+  var y = L.matchModel("YZJ"); check(y.status === "match" && y.family.id === "trane-symbio-700-precedent", "YZJ still matches Symbio 700 Precedent");
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
