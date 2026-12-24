@@ -35,6 +35,12 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
 .codelist li { margin: 2px 0; }
 .codelist .codepick, .sbox .codelist .codepick { display: inline; width: auto; margin: 0; padding: 5px 0; border: 0; border-radius: 0; background: none; color: #0b4f8a; font: inherit; font-size: inherit; font-weight: 600; text-align: left; text-decoration: underline; cursor: pointer; -webkit-tap-highlight-color: rgba(11, 79, 138, 0.2); }
 .codelist .codepick:focus-visible { outline: 2px solid #14324f; outline-offset: 2px; }
+.brand .otherm { margin: 6px 0 0; font-size: 13px; }
+.brand .otherm summary { cursor: pointer; font-weight: 600; color: #14324f; padding: 6px 0; }
+.brand .otherm summary:focus-visible { outline: 2px solid #14324f; outline-offset: 2px; }
+.brand .otherm ul { margin: 2px 0 4px 18px; padding: 0; }
+.brand .otherm li { margin: 4px 0; }
+.brand .otherm a { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -251,9 +257,30 @@ details summary { cursor: pointer; font-weight: 600; color: #14324f; }
   }
 
 
+  // Extra manuals saved in a product's sources list, shown closed under its main Source link.
+  // Entries that repeat the main link, have no link or label, or repeat an earlier extra are left out.
+  function extraSources(f) {
+    var seen = {}, out = [];
+    if (f.source && f.source.url) seen[f.source.url] = 1;
+    (Array.isArray(f.sources) ? f.sources : []).forEach(function (s) {
+      if (!s || typeof s !== "object" || !s.url || !s.name || seen[s.url]) return;
+      seen[s.url] = 1;
+      out.push(s);
+    });
+    return out;
+  }
+  function otherManualsHtml(f) {
+    var xs = extraSources(f);
+    if (!xs.length) return "";
+    return '<details class="otherm"><summary>Other manuals (' + xs.length + ')</summary><ul>' +
+      xs.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a></li>"; }).join("") +
+      "</ul></details>";
+  }
+
   document.getElementById("families").innerHTML = L.families().map(function (f) {
     return '<div class="brand"><h3>' + esc(f.label) + "</h3><p class=\"small\">" + f.entries.length + " codes loaded. " + esc(f.modelNote || "") + "</p>" +
       '<p class="small">Source: <a href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.name) + "</a></p>" +
+      otherManualsHtml(f) +
       (f.startupList ? '<p class="small"><a href="../startup/?list=' + encodeURIComponent(f.startupList) + '">Start-up checklist for this product</a></p>' : "") +
       (f.relatedList ? '<p class="small"><a href="?list=' + encodeURIComponent(f.relatedList) + '">' + esc(f.relatedLabel) + "</a></p>" : "") +
       codeListHtml(f, "List codes") + "</div>";
