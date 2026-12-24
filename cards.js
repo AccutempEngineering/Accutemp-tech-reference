@@ -1634,6 +1634,81 @@ window.ACCUTEMP_DATA = {
          "text": "Never bypass this to keep a unit running"
         }
        ]
+      },
+      {
+       "id": "chill-70",
+       "title": "Trane CGAM (CH530) chiller emergency troubleshooting: no flow, BAS lost, external stop, power surge",
+       "level": "sub",
+       "tags": [
+        "chiller",
+        "wiring",
+        "low-voltage"
+       ],
+       "intro": "For a Trane CGAM air-cooled scroll chiller with CH530 controls and the DynaView display that is down or not cooling: evaporator no flow, BAS communication lost, an external stop, or after a power surge. Page numbers are from Trane CG-SVX17F-EN (Oct 2012).",
+       "rows": [
+        [
+         "Safety",
+         "Hazardous voltage: disconnect all electric power, including remote disconnects, before servicing, and verify de-energized. Never apply 120V to the flow switch; it is on a 24V circuit. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
+        ],
+        [
+         "1. What do the alarms say?",
+         "Touch the Alarms key on the DynaView to see active diagnostics, and note each name. The word \"Remote\" at the end of a diagnostic is its reset level, not where the chiller is controlled from. A diagnostic with reset level Local can only be cleared by a local reset at the chiller. One with reset level Remote can be cleared by a local or a remote reset."
+        ],
+        [
+         "2. BAS communication lost: run from the front panel",
+         "\"BAS Communication Lost\" is a non-latching special action; the manual says to refer to setpoint arbitration to see how setpoints and operating modes are affected. To control from the front panel: Settings > Setpoint Source, set it to Front Panel, then check the Front Panel Chilled Water Setpt. Setpoint Source choices: BAS/Ext/FP, Ext/Front Panel, Front Panel (default BAS/Ext/FP). Some settings are password-protected; the password is 314. If the display is locked, enter 159. Check the Active Chilled Water Setpoint Source to see which source is in control. Put Setpoint Source back the way you found it when BAS is back."
+        ],
+        [
+         "3. Flow switch LEDs",
+         "The sensor head has 3 LEDs, two yellow and one green. Wait 15 seconds after power is applied to the sensor before reading them. Green ON, both yellow OFF = Flow. Green and outside yellow ON = No Flow. Center yellow ON continuously = Miswire."
+        ],
+        [
+         "4. Flow switch shows no flow",
+         "Confirm the chilled water pump is running and check water pressure drop across the evaporator. Check the strainer; pressure gauges on its inlet and outlet show differential pressure to tell when it needs cleaning. On the DynaView, Evap Water Flow Switch Status reads Flow or No Flow. If auxiliary flow sensing is used: both yellow LEDs come on at first when flow stops, and the center yellow turns off after about 7 seconds. Auxiliary contacts go to 1X5-3 and 1X5-9; using 1X5-4 and 1X5-9 gives a FALSE FLOW indication. Factory jumper W11 must be removed when auxiliary contacts are used."
+        ],
+        [
+         "5. Power to the flow switch",
+         "The flow switch is on a 24V circuit. If the DynaView shows \"Comm Loss: Evaporator Water Flow Switch\" (immediate shutdown, latching), the main processor has lost communication with the flow switch input for 35 to 40 seconds. If \"Excessive Loss of Comm\" shows (10 or more LLIDs lost), check power supply(s) and power disconnects. The manual does not give the flow switch input board's supply, fuses or connectors: verify on the unit wiring diagram."
+        ],
+        [
+         "6. External Auto/Stop and Emergency Stop",
+         "External Auto/Stop (contact 6K4, 1A13 J2-1 and 2): closed = runs normally; open = compressors unload and cycle off, and unit operation is inhibited until the contact closes again. Emergency Stop (contact 6K5, 1A13 J2-3 and 4): closed = runs normally; open = trips on a manually resettable diagnostic, reset at the chiller switch on the front of the control panel. \"Emergency Stop\" diagnostic: immediate shutdown, latching, reset level Local."
+        ],
+        [
+         "7. Flow loss lockout and reset",
+         "\"Evaporator Water Flow Lost\": flow was established, then lost. Non-latching; the evap pump request stays on. \"Evaporator Water Flow Lost Lockout\": 4 water flow loss events in a moving 4 day window. Immediate shutdown, latching, reset level Local, so reset it at the chiller. Find and fix the cause before resetting. Do not enable or disable the chiller by removing water flow."
+        ],
+        [
+         "8. After a power surge",
+         "Check the DynaView for boot errors or a blank or stuck display. \"Err4: UnHandled Interrupt\" can be caused by a severe electromagnetic transient such as a near lightning strike; the chiller shuts down and restarts if no damage resulted. Check the power supply voltage at the main fused-disconnect; it must be within the voltage utilization range on the unit nameplate. Voltage imbalance must not exceed 2 percent. \"Phase Protection Fault\" means phase loss or phase reversal; it resets after good power for 30 continuous seconds. Look through active diagnostics for comm loss alarms."
+        ]
+       ],
+       "tip": "Record the Setpoint Source setting and every active diagnostic before you change or reset anything.",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "url": "https://www.trane.com/getyourliterature/downLoad.aspx?OID=1669994&LON=CG-SVX17F-EN&creditjobNbr=F395026",
+         "name": "Trane Installation, Operation, and Maintenance, Air-Cooled Scroll Chillers Model CGAM, CG-SVX17F-EN (CH530/DynaView)",
+         "date": "October 2012"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. What do the alarms say?",
+         "text": "Touch the Alarms key on the DynaView to see active diagnostics, and note each name."
+        },
+        {
+         "label": "3. Flow switch LEDs",
+         "text": "Wait 15 seconds after power is applied to the sensor before reading them. Green ON, both yellow OFF = Flow. Green and outside yellow ON = No Flow. Center yellow ON continuously = Miswire."
+        },
+        {
+         "label": "6. External Auto/Stop and Emergency Stop",
+         "text": "External Auto/Stop (contact 6K4, 1A13 J2-1 and 2): closed = runs normally; open = compressors unload and cycle off, and unit operation is inhibited until the contact closes again."
+        }
+       ],
+       "reviewed": "2026-12-24",
+       "reviewNote": "Every LED state, terminal, diagnostic name, reset level, setting, password and voltage on this card checked against Trane CG-SVX17F-EN (Oct 2012), pages 47, 70, 72, 74, 89, 102, 104, 109, 121, 122, 139, 140, 141, 145, 148, 149 and 150.",
+       "updated": "2026-12-24"
       }
      ]
     },
