@@ -5796,9 +5796,9 @@ window.ACCUTEMP_DATA = {
        ],
        "sources": [
         {
-         "name": "Honeywell Solstice 454B PT Chart (TCS-24-09-EN)",
-         "date": "May 2024",
-         "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/hon-ess-am-3161690-adm-tds-pt-chart-solstice-454b-ltr-en.pdf",
+         "name": "Solstice 454B (R-454B) Technical Data Sheet (3300074)",
+         "date": "Apr 2026",
+         "url": "https://prod-edam.solstice.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/3300074-ras-tds-solstice-r-454b-ltr-en.pdf",
          "label": "Chart"
         },
         {
@@ -6006,9 +6006,9 @@ window.ACCUTEMP_DATA = {
        ],
        "sources": [
         {
-         "name": "Honeywell Pressure based PT Charts for A/C and Refrigeration (G525-710)",
-         "date": "Aug 2017",
-         "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/pmt-am-refrigeration-ac-pressure-temp-charts-tech-tool1.pdf",
+         "name": "Solstice N40 (R-448A) P-T Chart (6580508)",
+         "date": "Jul 2026",
+         "url": "https://prod-edam.solstice.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/6580508-ras-chr-solstice-n40-ltr-en.pdf",
          "label": "Chart"
         },
         {
