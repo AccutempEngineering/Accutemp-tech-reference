@@ -5061,7 +5061,7 @@ window.ACCUTEMP_DATA = {
         "startup",
         "motors"
        ],
-       "intro": "For starting up a Yaskawa HV600 drive, or an HV600 bypass package (Yaskawa bypass: Narrow Bypass or Enclosed Bypass). Covers HAND / OFF / AUTO, Drive Mode vs Bypass Mode, the AL02 Interlock Open alarm, and the rotation check. Rows are marked <b>Drive</b> or <b>Bypass</b>. Also matches the search \"hv6000\".",
+       "intro": "For starting up a Yaskawa HV600 drive, or an HV600 bypass package (Yaskawa bypass: Narrow Bypass or Enclosed Bypass). Covers HAND / OFF / AUTO, Drive Mode vs Bypass Mode, the AL02 Interlock Open alarm, and the rotation check. Rows are marked <b>Drive</b> or <b>Bypass</b>. If you searched HV6000, the HV600 is the drive this covers.",
        "rows": [
         [
          "Safety",

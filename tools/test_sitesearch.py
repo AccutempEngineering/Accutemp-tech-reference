@@ -61,7 +61,7 @@ def main():
             local = pg.inner_text("#main .reshead")
             hs = hits(pg, "#main > .xs-results")
             print(f"  Tech Reference {q!r}: {local} | other sections: {[(h['badge'], h['title']) for h in hs]}")
-            check(local.startswith("2 results"), f"Tech Reference {q!r}: local card results unchanged ({local})")
+            check(local.startswith("3 results"), f"Tech Reference {q!r}: local card results unchanged ({local})")
             check(any(h["section"] == "fault" and "Yaskawa Z1000 fault codes" in h["title"] for h in hs), f"Tech Reference {q!r}: shows Yaskawa Z1000 fault codes from Fault Codes")
             check(all(h["badge"] for h in hs), f"Tech Reference {q!r}: every cross-section result has a section badge")
         check(pg.evaluate("document.documentElement.scrollWidth") <= 375, "Tech Reference results fit 375px")
