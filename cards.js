@@ -1656,7 +1656,7 @@ window.ACCUTEMP_DATA = {
         ],
         [
          "2. BAS communication lost: run from the front panel",
-         "\"BAS Communication Lost\" is a non-latching special action; the manual says to refer to setpoint arbitration to see how setpoints and operating modes are affected. To control from the front panel: Settings > Setpoint Source, set it to Front Panel, then check the Front Panel Chilled Water Setpt. Setpoint Source choices: BAS/Ext/FP, Ext/Front Panel, Front Panel (default BAS/Ext/FP). Some settings are password-protected; the password is 314. If the display is locked, enter 159. Check the Active Chilled Water Setpoint Source to see which source is in control. Put Setpoint Source back the way you found it when BAS is back."
+         "\"BAS Communication Lost\" is a non-latching special action; the manual says to refer to setpoint arbitration to see how setpoints and operating modes are affected. To control from the front panel: on the Settings screens, find Setpoint Source and set it to Front Panel, then check the Front Panel Chilled Water Setpt. Setpoint Source choices: BAS/Ext/FP, Ext/Front Panel, Front Panel (default BAS/Ext/FP). Some settings are password-protected; the password is 314. If the display is locked, enter 159. Check the Active Chilled Water Setpoint Source to see which source is in control. Put Setpoint Source back the way you found it when BAS is back."
         ],
         [
          "3. Flow switch LEDs",
@@ -1680,7 +1680,7 @@ window.ACCUTEMP_DATA = {
         ],
         [
          "8. After a power surge",
-         "Check the DynaView for boot errors or a blank or stuck display. \"Err4: UnHandled Interrupt\" can be caused by a severe electromagnetic transient such as a near lightning strike; the chiller shuts down and restarts if no damage resulted. Check the power supply voltage at the main fused-disconnect; it must be within the voltage utilization range on the unit nameplate. Voltage imbalance must not exceed 2 percent. \"Phase Protection Fault\" means phase loss or phase reversal; it resets after good power for 30 continuous seconds. Look through active diagnostics for comm loss alarms."
+         "Check the DynaView for boot errors. \"Err4: UnHandled Interrupt\" can be caused by a severe electromagnetic transient such as a near lightning strike; the chiller shuts down and restarts if no damage resulted. Check the power supply voltage at the main fused-disconnect; it must be within the voltage utilization range on the unit nameplate. Voltage imbalance must not exceed 2 percent. \"Phase Protection Fault\" means phase loss or phase reversal; it resets after good power for 30 continuous seconds. Look through active diagnostics for comm loss alarms."
         ]
        ],
        "tip": "Record the Setpoint Source setting and every active diagnostic before you change or reset anything.",
