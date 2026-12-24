@@ -254,7 +254,7 @@ check(sym && sym.startupList === "trane-symbio-700-precedent", "Symbio 700 fault
     var f = L.families().filter(function (x) { return x.id === s.faultList; })[0];
     check(!!f && f.startupList === s.id, "start-up list " + s.id + " links to fault list " + s.faultList + " and back");
   });
-check(pairs === 21, "21 fault lists link to a start-up list (" + pairs + ")");
+check(pairs === 22, "22 fault lists link to a start-up list (" + pairs + ")");
   var fp = fs.readFileSync(path.join(__dirname, "index.html"), "utf8"), sp = fs.readFileSync(path.join(__dirname, "..", "startup", "index.html"), "utf8");
   check(fp.indexOf('../startup/?list=') !== -1 && fp.indexOf("[?&]list=") !== -1, "fault codes page links to start-up lists and opens a linked list");
   check(sp.indexOf('../faultcodes/?list=') !== -1 && sp.indexOf("[?&]list=") !== -1, "start-up page links to fault lists and opens a linked list");

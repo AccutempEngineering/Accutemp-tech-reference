@@ -58,7 +58,7 @@ check(js.indexOf('aria-current="page"') !== -1, "toollinks.js marks the current 
 
 // Offline copies
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v38/.test(sw), "reference service worker is v33");
+check(/accutemp-ref-v39/.test(sw), "reference service worker is v39");
 check(sw.indexOf('"toollinks.js"') !== -1, "reference service worker saves toollinks.js");
 var sf = rd("supplyfinder/sw.js");
 check(sf.indexOf('"../toollinks.js"') !== -1, "supply finder service worker saves toollinks.js");
