@@ -5053,6 +5053,93 @@ window.ACCUTEMP_DATA = {
        ]
       },
       {
+       "id": "mot-183",
+       "title": "Yaskawa HV600 drive start-up and bypass basics",
+       "level": "sub",
+       "tags": [
+        "vfd",
+        "startup",
+        "motors"
+       ],
+       "intro": "For starting up a Yaskawa HV600 drive, or an HV600 bypass package (Yaskawa bypass: Narrow Bypass or Enclosed Bypass). Covers HAND / OFF / AUTO, Drive Mode vs Bypass Mode, the AL02 Interlock Open alarm, and the rotation check. Rows are marked <b>Drive</b> or <b>Bypass</b>. Also matches the search \"hv6000\".",
+       "rows": [
+        [
+         "Safety",
+         "Follow lockout/tagout, local codes, and all applicable safety and compliance requirements. Before opening covers, remove all power and wait for the capacitors to discharge (row 2)."
+        ],
+        [
+         "1. Before power",
+         "<b>Drive:</b> check input voltage matches the drive rating and the drive and motor are grounded. Output U/T1, V/T2, W/T3 go to motor U, V, W. Control inputs from all devices and switches OFF.<br><b>Bypass:</b> confirm no power with a meter. Record the motor nameplate. Motor FLA must not be more than the bypass output current rating on the bypass nameplate. Input voltage must match the bypass rating."
+        ],
+        [
+         "2. Capacitor discharge",
+         "<b>Drive and Bypass:</b> wait at least 5 minutes after removing power, until the charge LED is off, before opening covers or touching wiring."
+        ],
+        [
+         "3. Motor nameplate and setup",
+         "<b>Drive:</b> Auto-Tuning asks for motor nameplate data: rated power (HP), voltage, current, base frequency, poles and base speed. Set E2-01 [Motor Rated Current (FLA)] to the motor nameplate FLA. Set E1-06 [Base Frequency] to the rated frequency on the motor nameplate.<br><b>Bypass:</b> on first power-up the keypad offers the Setup Wizard. It sets the clock, motor FLA, frequency reference, run command, accel/decel times, safety interlocks and speed search."
+        ],
+        [
+         "4. HAND / OFF / AUTO",
+         "<b>HAND:</b> runs from the keypad. Speed comes from S5-01 [HAND Frequency Reference Source]. Default S5-01 = 1 uses the keypad value S5-05 [HAND Frequency Reference].<br><b>OFF:</b> stops the motor. OFF has highest priority and stops the motor even with an external Run command active.<br><b>AUTO:</b> speed comes from b1-01 [Frequency Reference Selection 1] (default 1 = Analog Input). The Run command comes from b1-02 [Run Command Selection 1] (default 7 = AUTO Command + Term Run)."
+        ],
+        [
+         "5. Bypass: Drive Mode vs Bypass Mode",
+         "<b>Bypass:</b> Drive Mode runs the motor through the HV600 drive. \"DRIVE\" flashes at the lower left of the keypad. Bypass Mode runs the motor directly from the AC line at full speed. \"BYPASS\" flashes at the lower right. If it is not in Bypass Mode, push F3 (BYPASS) to switch."
+        ],
+        [
+         "6. Bypass: AL02 Interlock Open",
+         "<b>Bypass:</b> AL02 is an alarm. The digital input set to interlock is open. With a Run command in HAND or AUTO, AL02 shows if the BAS / damper interlock between DI-3 (TB2-3 by default) and IG24 (TB2-10) is open, and the unit will not run in drive or bypass. Check the damper and its end switch, the interlock wiring, or the jumper at TB2-3 to IG24.<br>\"Safety Open\" is different: check the safety circuit or jumper between DI-2 (TB2-2) and IG24."
+        ],
+        [
+         "7. First run and rotation",
+         "<b>Drive:</b> push OFF so it won't answer an AUTO run. In HAND, set S5-05 to 6.00 Hz and run. Check rotation and watch for faults. Raise speed in steps of 10 Hz if needed, checking output current (U1-03) stays at or below motor rated current.<br><b>Bypass:</b> check Drive Mode first, then Bypass Mode. Drive Mode wrong: swap any two phases on the customer wiring side of the motor terminal block or overload. Bypass Mode wrong: swap any two phases on the customer side of incoming power. Never change wiring on the HV600 drive itself. In Bypass Mode the motor starts at full speed."
+        ],
+        [
+         "8. Faults and alarms",
+         "Look up the code on the <a href=\"faultcodes/\">Fault Codes</a> page, Yaskawa HV600 Narrow / Enclosed Bypass list."
+        ]
+       ],
+       "tip": "On a bypass, wrong rotation is fixed in different places: motor wiring for Drive Mode, incoming power wiring for Bypass Mode.",
+       "sources": [
+        {
+         "label": "Drive",
+         "name": "Yaskawa HV600 Drive Maintenance & Troubleshooting, TOEPYAIHV6001 (Rev. 1, Oct 2025)",
+         "url": "https://www.yaskawa.com/delegate/getAttachment?documentId=TOEPYAIHV6001&cmd=documents&documentName=TOEPYAIHV6001.pdf",
+         "date": "Oct 2025"
+        },
+        {
+         "label": "Bypass",
+         "name": "Yaskawa HV600 Narrow Bypass Installation & Startup, TOEPYAIH6B01, Rev. F",
+         "url": "https://www.yaskawa.com/delegate/getAttachment?documentId=TOEPYAIH6B01&cmd=documents&documentName=TOEPYAIH6B01.pdf",
+         "date": "Sep 2025"
+        },
+        {
+         "label": "Bypass",
+         "name": "Yaskawa HV600 Enclosed Bypass Installation & Startup, TOEPYAIH6B03, Rev. F",
+         "url": "https://www.yaskawa.com/delegate/getAttachment?documentId=TOEPYAIH6B03&cmd=documents&documentName=TOEPYAIH6B03.pdf",
+         "date": "Sep 2025"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "2. Capacitor discharge",
+         "text": "Drive and Bypass: wait at least 5 minutes after removing power, until the charge LED is off, before opening covers or touching wiring."
+        },
+        {
+         "label": "6. Bypass: AL02 Interlock Open",
+         "text": "AL02 is an alarm. The digital input set to interlock is open. Check the damper and its end switch, the interlock wiring, or the jumper at TB2-3 to IG24."
+        },
+        {
+         "label": "7. First run and rotation",
+         "text": "Bypass: check Drive Mode first, then Bypass Mode."
+        }
+       ],
+       "reviewed": "2026-12-24",
+       "reviewNote": "Every parameter, terminal, time, alarm and step compared to the Yaskawa HV600 Drive Maintenance & Troubleshooting manual (TOEPYAIHV6001B), the HV600 Narrow Bypass manual (TOEPYAIH6B01F) and the HV600 Enclosed Bypass manual (TOEPYAIH6B03F) on Dec 24, 2026.",
+       "updated": "2026-12-24"
+      },
+      {
        "id": "mot-35",
        "title": "VFD basics & troubleshooting (general)",
        "level": "sub",
