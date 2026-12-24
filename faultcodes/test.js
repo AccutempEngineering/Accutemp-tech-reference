@@ -583,5 +583,40 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   check(fp.indexOf('r.partial') !== -1, "partial results show a match note");
 })();
 
+// Collapsed "Other manuals" section on the product cards (extra sources saved in the data)
+(function () {
+  var fp = rd("faultcodes/index.html");
+  var withExtras = L.families().filter(function (f) { return Array.isArray(f.sources) && f.sources.length; }).map(function (f) { return f.id; }).sort();
+  check(withExtras.join(",") === "mitsubishi-tpefy-ma144a,yaskawa-hv600-bypass", "products with extra sources: " + withExtras.join(", "));
+  L.families().forEach(function (f) {
+    (f.sources || []).forEach(function (s) { check(/^https:\/\//.test(s.url) && s.name && s.name.length > 5, f.id + " extra source has its own label and https link: " + s.name); });
+  });
+  var tp = L.families().filter(function (f) { return f.id === "mitsubishi-tpefy-ma144a"; })[0];
+  var hv = L.families().filter(function (f) { return f.id === "yaskawa-hv600-bypass"; })[0];
+  check(tp.sources.length === 3 && tp.sources.every(function (s) { return s.url !== tp.source.url; }), "TPEFYP-MA144A has 3 extra manuals, none repeating the main link");
+  check(hv.sources.length === 1 && hv.sources[0].url !== hv.source.url, "HV600 bypass has 1 extra manual, not repeating the main link");
+
+  var fnStart = fp.indexOf("  function extraSources(f)");
+  var fnEnd = fp.indexOf("  document.getElementById(\"families\").innerHTML");
+  check(fnStart !== -1 && fnEnd > fnStart, "page defines the Other manuals helpers");
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var html = new Function("esc", fp.slice(fnStart, fnEnd) + "; return otherManualsHtml;")(esc);
+  var h = html(tp);
+  check(/^<details class="otherm"><summary>Other manuals \(3\)<\/summary>/.test(h), "TPEFYP-MA144A shows Other manuals (3)");
+  check(!/<details[^>]*\sopen/.test(h), "Other manuals is closed by default");
+  tp.sources.forEach(function (s) { check(h.indexOf('href="' + esc(s.url) + '"') !== -1 && h.indexOf(">" + esc(s.name) + "</a>") !== -1, "TPEFYP-MA144A lists " + s.name + " with its own link"); });
+  var h2 = html(hv);
+  check(h2.indexOf("<summary>Other manuals (1)</summary>") !== -1 && h2.indexOf(esc(hv.sources[0].name)) !== -1, "HV600 bypass shows Other manuals (1) with its label");
+  L.families().filter(function (f) { return !f.sources || !f.sources.length; }).forEach(function (f) { check(html(f) === "", f.id + " shows no Other manuals section"); });
+  var dup = { source: { name: "Main", url: "https://example.com/a.pdf" }, sources: [{ name: "Main again", url: "https://example.com/a.pdf" }, { name: "Extra", url: "https://example.com/b.pdf" }, { name: "Extra copy", url: "https://example.com/b.pdf" }, { name: "No link" }] };
+  var hd = html(dup);
+  check(hd.indexOf("<summary>Other manuals (1)</summary>") !== -1 && hd.indexOf("a.pdf") === -1 && hd.indexOf("No link") === -1 && hd.indexOf("Extra copy") === -1, "entries repeating the main link, repeats, and entries without a link are left out");
+  check(html({ source: { name: "Main", url: "https://example.com/a.pdf" }, sources: [{ name: "Main again", url: "https://example.com/a.pdf" }] }) === "", "a product whose only extra repeats the main link shows nothing");
+  var card = fp.slice(fp.indexOf('document.getElementById("families").innerHTML'));
+  check(card.indexOf('esc(f.source.name) + "</a></p>" +\n      otherManualsHtml(f) +') !== -1, "Other manuals renders right under the product's main Source link");
+  check(/\.brand \.otherm summary \{[^}]*color: #14324f/.test(fp) && /details summary \{ cursor: pointer/.test(fp), "Other manuals uses the page's details and summary style");
+  check(rd("sw-ref.js").indexOf('var VERSION = "accutemp-ref-v39";') !== -1, "offline cache version is accutemp-ref-v39");
+})();
+
 console.log(fails ? fails + " FAILED" : "ALL PASSED");
 process.exit(fails ? 1 : 0);
