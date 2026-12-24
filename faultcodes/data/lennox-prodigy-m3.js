@@ -2,6 +2,7 @@
 (function (root) {
   var fam = {
  "id": "lennox-prodigy-m3",
+ "startupList": "lennox-prodigy-m3",
  "brand": "Lennox",
  "family": "Prodigy 2.0 (M3 unit controller) rooftop",
  "label": "Lennox Prodigy 2.0 (M3)",

@@ -1,14 +1,14 @@
 /* Tests for the Start-up checklists. Run: node startup/test.js */
 var path = require("path"), fs = require("fs");
 var dir = __dirname, root = path.join(dir, "..");
-["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072"].forEach(function (f) { require("./data/" + f + ".js"); });
+["mitsubishi-citymulti", "carrier-systemvu-lc", "captiveaire-hmi", "trane-symbio-700", "captiveaire-mua-df", "trane-reliatel-precedent", "carrier-comfortlink-hc", "daikin-rebel-dps", "aaon-rn-series", "rheem-r962v", "mitsubishi-pka-puy-ak36nl", "york-nc180", "daikin-rebel-applied", "trane-symbio-800-intellipak", "captiveaire-paragon", "modine-dfp", "icp-rgv072", "lennox-prodigy-m3"].forEach(function (f) { require("./data/" + f + ".js"); });
 var S = require("./startup.js");
 var fails = 0;
 function check(cond, msg) { console.log((cond ? "PASS  " : "FAIL  ") + msg); if (!cond) fails++; }
 function rd(f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 
 var ids = S.lists().map(function (f) { return f.id; });
-check(ids.length === 22, "22 checklists loaded (" + ids.join(", ") + ")");
+check(ids.length === 23, "23 checklists loaded (" + ids.join(", ") + ")");
 
 // Model matching, same rules as Fault Codes
 function m(model, id) {
@@ -129,6 +129,17 @@ m("RGV072HFFA0AAAA", "icp-rgv072");
   check(!!f && S.stepIds(f).length === 44, "ICP RGV072 checklist has 44 steps (" + (f ? S.stepIds(f).length : 0) + ")");
   check(!!f && !/accutemp/i.test(JSON.stringify(f)), "ICP RGV072 checklist does not mention Accutemp");
 })();
+["LGH242H4ES1Y", "LCH242H", "LGH300H4", "LCH300H", "LGH360H4", "LCH360H4"].forEach(function (x) { m(x, "lennox-prodigy-m3"); });
+["LGH300U", "LGM300U", "LGH150H"].forEach(function (x) { check(S.matchModel(x).status === "none", "model '" + x + "' is not covered by the Lennox checklist"); });
+(function () {
+  var f = S.byId("lennox-prodigy-m3");
+  check(!!f && /lennox\.com/.test(f.source.url) && /506765-05/.test(f.source.name) && /507241-07/.test(f.source.name), "Lennox start-up checklist cites the Lennox installation instructions and Prodigy 2.0 Setup Guide");
+  check(!!f && f.faultList === "lennox-prodigy-m3", "Lennox start-up names its fault list");
+  check(!!f && f.refrigerant === true, "Lennox start-up checklist includes the refrigerant line");
+  check(!!f && !/accutemp/i.test(JSON.stringify(f)), "Lennox start-up checklist does not mention Accutemp");
+  var fc = require("../faultcodes/data/lennox-prodigy-m3.js");
+  check(fc.startupList === "lennox-prodigy-m3", "Lennox Prodigy M3 fault list links back to its start-up checklist");
+})();
 check(page.indexOf('id="clear"') !== -1 && page.indexOf("Clear checklist") !== -1, "page has the Clear checklist button");
 check(page.indexOf('register("../sw-ref.js"') !== -1, "page registers the reference service worker");
 fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf('<script src="data/' + f + '"><\/script>') !== -1, "page loads data/" + f); });
@@ -142,7 +153,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v38/.test(sw), "service worker is v33");
+check(/accutemp-ref-v39/.test(sw), "service worker is v39");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
