@@ -200,6 +200,13 @@ check(L.families().filter(function (x) { return x.id === "lennox-prodigy-m3"; })
 var r10 = L.lookup("lennox-prodigy-m3", "2"); check(!r10.ok && r10.message === NL, "Prodigy reserved code 2 says not in the library");
 
 
+["LGH242H", "LCH242H", "LGH300H", "LCH300H", "LGH360H", "LCH360H", "LCH360H4", "LGH242H4ES1Y", "lgh-242h", "Lennox LGH300H", "LGH", "LCH", "lgh", "LGH24", "LCH300", "Lennox LGH"].forEach(function (mm) {
+  var r = L.matchModel(mm); check(r.status === "match" && r.family.id === "lennox-prodigy-m3", "model " + mm + " matches Lennox Prodigy M3 (" + r.status + ")");
+});
+["LGH300U", "LCH300U", "LGM300U", "LGH150H", "LGH060H4EH1Y", "LGH600H", "LCH420H", "LGH242K", "Landmark", "LG"].forEach(function (mm) {
+  var r = L.matchModel(mm); check(r.status === "none", "model " + mm + " does not match Lennox Prodigy M3 (" + r.status + ")");
+});
+
 // Trane ReliaTel (RTRM) LED diagnostics, RT-SVX21AD-EN
 var rel = L.families().filter(function (x) { return x.id === "trane-reliatel-rtrm"; })[0];
 check(rel && rel.entries.length === 43, "ReliaTel has 43 LED and failure entries");
@@ -615,7 +622,7 @@ has("aaon-vccx2", "UNKNOWN ALARM", "UNKNOWN ALARM", "LCD alarm screen", "never d
   var card = fp.slice(fp.indexOf('document.getElementById("families").innerHTML'));
   check(card.indexOf('esc(f.source.name) + "</a></p>" +\n      otherManualsHtml(f) +') !== -1, "Other manuals renders right under the product's main Source link");
   check(/\.brand \.otherm summary \{[^}]*color: #14324f/.test(fp) && /details summary \{ cursor: pointer/.test(fp), "Other manuals uses the page's details and summary style");
-  check(rd("sw-ref.js").indexOf('var VERSION = "accutemp-ref-v39";') !== -1, "offline cache version is accutemp-ref-v39");
+  check(rd("sw-ref.js").indexOf('var VERSION = "accutemp-ref-v40";') !== -1, "offline cache version is accutemp-ref-v40");
 })();
 
 console.log(fails ? fails + " FAILED" : "ALL PASSED");

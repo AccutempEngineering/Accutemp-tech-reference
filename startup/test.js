@@ -130,6 +130,7 @@ m("RGV072HFFA0AAAA", "icp-rgv072");
   check(!!f && !/accutemp/i.test(JSON.stringify(f)), "ICP RGV072 checklist does not mention Accutemp");
 })();
 ["LGH242H4ES1Y", "LCH242H", "LGH300H4", "LCH300H", "LGH360H4", "LCH360H4"].forEach(function (x) { m(x, "lennox-prodigy-m3"); });
+["LGH", "LCH", "LGH24", "LCH300", "Lennox LGH"].forEach(function (x) { m(x, "lennox-prodigy-m3"); });
 ["LGH300U", "LGM300U", "LGH150H"].forEach(function (x) { check(S.matchModel(x).status === "none", "model '" + x + "' is not covered by the Lennox checklist"); });
 (function () {
   var f = S.byId("lennox-prodigy-m3");
@@ -153,7 +154,7 @@ fs.readdirSync(path.join(dir, "data")).forEach(function (f) { check(page.indexOf
 
 // Service worker
 var sw = rd("sw-ref.js");
-check(/accutemp-ref-v39/.test(sw), "service worker is v39");
+check(/accutemp-ref-v40/.test(sw), "service worker is v40");
 check(/"startup"/.test(sw) && sw.indexOf('"startup/startup.js"') !== -1, "service worker saves the start-up page");
 files.filter(function (f) { return f.indexOf("data/") !== -1; }).forEach(function (f) { check(sw.indexOf('"' + f + '"') !== -1, "service worker saves " + f); });
 
