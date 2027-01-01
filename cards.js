@@ -3299,7 +3299,7 @@ window.ACCUTEMP_DATA = {
        ],
        "content": [
         {
-         "html": "<p class=\"ptext\">Use when a walk-in cooler or freezer door gaps on one side, frosts at the jamb, or will not pull tight. New gasket, sweep and latch with the gap still there usually means alignment, not parts.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">Support the door before loosening hinge screws: never remove all hinge screws on an unsupported door. LOTO the door heater / light circuit and verify de-energized before opening the junction or touching heater wire. Watch footing on ice in freezers. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</div></div><div class=\"frow\"><div class=\"flabel\">1. Dollar-bill test</div><div class=\"fval\">Close the door on a bill every 6 to 12\" around the whole perimeter. Drag = sealing, slides out = gap. Mark the gaps and note the side: hinge, latch, top or bottom.</div></div><div class=\"frow\"><div class=\"flabel\">2. Gasket</div><div class=\"fval\">Correct profile for that door (by manufacturer part number), fully seated in the retainer channel, corners not stretched or kinked, magnet pulls to the frame. Torn, hard or flattened = replace.</div></div><div class=\"frow\"><div class=\"flabel\">3. Gap on hinge side</div><div class=\"fval\">Tight hinges are not aligned hinges. Shim and adjust per the door maker. Kolpak adjustable hinge: close door, remove hinge covers, loosen the 4 leaf screws slightly, shim to center the door in the opening, snug the micro-adjust screws (upper clockwise, lower counter-clockwise), retighten without over-torquing. Norlake: shim under the door for 1/4\" gap at the top, then tighten hinge blade screws.</div></div><div class=\"frow\"><div class=\"flabel\">4. Gap on latch side</div><div class=\"fval\">Latch strike set too shallow or loose, or hinge sag swinging the door away. Adjust the strike so the latch pulls the door into the gasket.</div></div><div class=\"frow\"><div class=\"flabel\">5. Warped door</div><div class=\"fval\">Straightedge or string line corner to corner across the door face. Twist or bow shows as a gap. Common after ice buildup or heat damage. Twisted slab = door or door section quote, not hinge chasing.</div></div><div class=\"frow\"><div class=\"flabel\">6. Racked frame</div><div class=\"fval\">4 ft level on both jambs and the header (plumb and flat). Measure the opening diagonals: unequal = racked. Causes: settled floor, frost heave, loose panel cam-locks. Flag to the office for box/panel repair.</div></div><div class=\"frow\"><div class=\"flabel\">7. Heater wire &amp; ice</div><div class=\"fval\">Freezer doors (and many coolers with metal thresholds) have an anti-condensate heater around the opening. Feel or IR the jamb and threshold for a warm side and a cold side. Ice on the frame holds the door off the gasket. Verify the heater has power and compare amps or resistance to the door section label. Cold section = open heater wire or bad connection.</div></div><div class=\"frow\"><div class=\"flabel\">8. Sweep gasket</div><div class=\"fval\">Should lightly touch the threshold through the swing. Adjust or trim it, seal any gap between the bottom of the door gasket and the top of the sweep, and check floor tile is level with the threshold.</div></div><div class=\"frow\"><div class=\"flabel\">9. Self-closing (flag separately)</div><div class=\"fval\">Non-self-closing hinges are a separate finding, not the seal fix. Federal walk-in standard (10 CFR 431.306) requires automatic closers on walk-ins built on or after Jan 1, 2009 (doors up to 3' 9\" wide and 7' tall). Note it on the ticket and recommend self-closing hinges or a closer.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): freezer with new gasket, sweep and latch, no spring hinges, right side not compressing. Parts were new, so start with hinge shim / door twist / frame plumb checks, then heater and ice.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://www.webstaurantstore.com/documents/pdf/kolpak_walk-in_installation_operation_manual.pdf\" target=\"_blank\">Kolpak Walk-In Installation &amp; Operation Manual (door, hinge and sweep adjustment)</a></div><div class=\"reflink\">Manufacturer source: <a href=\"https://norlake.com/wp-content/uploads/2024/03/132617-Walk-in-Manual.pdf\" target=\"_blank\">Norlake Walk-In Installation Manual (hinge shim, gasket replacement, door heater)</a></div><div class=\"reflink\">Regulation: <a href=\"https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/section-431.306\" target=\"_blank\">10 CFR 431.306 walk-in cooler / freezer standards (eCFR)</a></div>"
+         "html": "<p class=\"ptext\">Use when a walk-in cooler or freezer door gaps on one side, frosts at the jamb, or will not pull tight. New gasket, sweep and latch with the gap still there usually means alignment, not parts.</p><div class=\"ftable\"><div class=\"frow\"><div class=\"flabel\">Safety</div><div class=\"fval\">Support the door before loosening hinge screws: never remove all hinge screws on an unsupported door. LOTO the door heater / light circuit and verify de-energized before opening the junction or touching heater wire. Watch footing on ice in freezers. Follow lockout/tagout, local codes, and all applicable safety and compliance requirements.</div></div><div class=\"frow\"><div class=\"flabel\">1. Dollar-bill test</div><div class=\"fval\">Close the door on a bill every 6 to 12\" around the whole perimeter. Drag = sealing, slides out = gap. Mark the gaps and note the side: hinge, latch, top or bottom.</div></div><div class=\"frow\"><div class=\"flabel\">2. Gasket</div><div class=\"fval\">Correct profile for that door (by manufacturer part number), fully seated in the retainer channel, corners not stretched or kinked, magnet pulls to the frame. Torn, hard or flattened = replace.</div></div><div class=\"frow\"><div class=\"flabel\">3. Gap on hinge side</div><div class=\"fval\">Tight hinges are not aligned hinges. Shim and adjust per the door maker. Kolpak adjustable hinge: close door, remove hinge covers, loosen the 4 leaf screws slightly, shim to center the door in the opening, snug the micro-adjust screws (upper clockwise, lower counter-clockwise), retighten without over-torquing. Norlake: shim under the door for 1/4\" gap at the top, then tighten hinge blade screws.</div></div><div class=\"frow\"><div class=\"flabel\">4. Gap on latch side</div><div class=\"fval\">Latch strike set too shallow or loose, or hinge sag swinging the door away. Adjust the strike so the latch pulls the door into the gasket.</div></div><div class=\"frow\"><div class=\"flabel\">5. Warped door</div><div class=\"fval\">Straightedge or string line corner to corner across the door face. Twist or bow shows as a gap. Common after ice buildup or heat damage. Twisted slab = door or door section quote, not hinge chasing.</div></div><div class=\"frow\"><div class=\"flabel\">6. Racked frame</div><div class=\"fval\">4 ft level on both jambs and the header (plumb and flat). Measure the opening diagonals: unequal = racked. Causes: settled floor, frost heave, loose panel cam-locks. Flag to the office for box/panel repair.</div></div><div class=\"frow\"><div class=\"flabel\">7. Heater wire &amp; ice</div><div class=\"fval\">Freezer doors (and many coolers with metal thresholds) have an anti-condensate heater around the opening. Feel or IR the jamb and threshold for a warm side and a cold side. Ice on the frame holds the door off the gasket. Verify the heater has power and compare amps or resistance to the door section label. Cold section = open heater wire or bad connection.</div></div><div class=\"frow\"><div class=\"flabel\">8. Sweep gasket</div><div class=\"fval\">Should lightly touch the threshold through the swing. Adjust or trim it, seal any gap between the bottom of the door gasket and the top of the sweep, and check floor tile is level with the threshold.</div></div><div class=\"frow\"><div class=\"flabel\">9. Self-closing (flag separately)</div><div class=\"fval\">Non-self-closing hinges are a separate finding, not the seal fix. Federal walk-in standard (10 CFR 431.306) requires automatic closers on walk-ins built on or after Jan 1, 2009 (doors up to 3' 9\" wide and 7' tall). Note it on the ticket and recommend self-closing hinges or a closer.</div></div></div><div class=\"tip\"><b>Field tip:</b> Real case (Nov 2026): freezer with new gasket, sweep and latch, no spring hinges, right side not compressing. Parts were new, so start with hinge shim / door twist / frame plumb checks, then heater and ice.</div><div class=\"reflink\">Manufacturer source: <a href=\"https://www.webstaurantstore.com/documents/pdf/kolpak_walk-in_installation_operation_manual.pdf\" target=\"_blank\">Kolpak Walk-In Installation &amp; Operation Manual (door, hinge and sweep adjustment)</a></div><div class=\"reflink\">Manufacturer source: <a href=\"https://norlake.com/wp-content/uploads/2024/03/132617-Walk-in-Manual.pdf\" target=\"_blank\">Norlake Walk-In Installation Manual (hinge shim, gasket replacement, door heater)</a></div><div class=\"reflink\">Regulation: <a href=\"https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-R/section-431.306\" target=\"_blank\">10 CFR 431.306 walk-in cooler / freezer standards (eCFR)</a></div><div class=\"reflink\">Related: <a href=\"#svc-186\">Write-up rules: measurements, photos, flags vs notes</a></div>"
         }
        ],
        "updated": "2026-11-09",
@@ -3632,6 +3632,55 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "updated": "2026-11-25"
+      },
+      {
+       "id": "svc-186",
+       "title": "Write-up rules: measurements, photos, flags vs notes",
+       "level": "sub",
+       "tags": [
+        "pm-checklist"
+       ],
+       "rows": [
+        [
+         "1. Measurements",
+         "For door gaskets, sweeps, and anything needing exact dimensions, always give measurements along with pictures."
+        ],
+        [
+         "Why measure",
+         "Missing measurements add time for sales to ask the vendor, restrict cross-referencing, and leave only OEM quotes. Measurements save time and allow a cross-reference if the OEM part is backordered or out of stock."
+        ],
+        [
+         "2. Visit Flags",
+         "BuildOps Visit Flags (internal use) are for dispatch scheduling only: finishing earlier or longer than expected, access issues, and similar. They put red flags on the dispatch board. Not for job notes, parts, or needed repairs."
+        ],
+        [
+         "3. Technician Notes",
+         "Technician Notes (internal use) are for internal notes and do not create a flag. Put technical information in job notes or recommendations."
+        ],
+        [
+         "4. Finished early",
+         "Finished a quoted job early (e.g. quoted 16 hours, done in 10 or 12)? Double-check the work so no callback comes back. A callback within 48 hours of a repair or replacement looks bad. Attention to detail and doing the job right is the top priority."
+        ],
+        [
+         "Source",
+         "Branch write-up guidance, Dec 2026"
+        ]
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Measurements",
+         "text": "For door gaskets, sweeps, and anything needing exact dimensions, always give measurements along with pictures."
+        },
+        {
+         "label": "2. Visit Flags",
+         "text": "BuildOps Visit Flags (internal use) are for dispatch scheduling only: finishing earlier or longer than expected, access issues, and similar. They put red flags on the dispatch board."
+        },
+        {
+         "label": "4. Finished early",
+         "text": "Finished a quoted job early (e.g. quoted 16 hours, done in 10 or 12)? Double-check the work so no callback comes back."
+        }
+       ],
+       "updated": "2027-01-01"
       }
      ]
     },
