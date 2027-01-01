@@ -1554,6 +1554,152 @@ window.ACCUTEMP_DATA = {
          "text": "Most manufacturers advise against chemical cleaners on microchannel coils."
         }
        ]
+      },
+      {
+       "id": "split-184",
+       "title": "Heat pump blowing fuses or blower not running: quick checks",
+       "level": "sub",
+       "tags": [
+        "wiring",
+        "compressor",
+        "motors",
+        "defrost"
+       ],
+       "intro": "Diagnose each heat pump separately. Start at step 1 for blown fuses, step 6 for a blower that isn't running, or step 8 for a possible low charge.",
+       "rows": [
+        [
+         "Safety",
+         "Follow lockout/tagout, local codes, and all applicable safety and compliance requirements. Before touching, testing, or removing a capacitor, disconnect power, verify it is dead with a meter, and discharge the capacitor with a high-resistance resistor. Ohm checks only with power off."
+        ],
+        [
+         "1. Fuses",
+         "Compare the installed supply fuse rating to the MOCP (maximum fuse or breaker size) on the unit nameplate. Do not exceed it. Don't just replace blown fuses; find the cause first."
+        ],
+        [
+         "2. Contactor and wiring",
+         "With power off, check the contactor for pitted, burnt, or welded points. Look for loose or burnt connections and cut or rubbed wires, and compare the wiring to the unit diagram. For live checks, see <a href=\"#wire-177\">Contactor and fuse checks under load, and recording readings with units</a>."
+        ],
+        [
+         "3. Compressor windings",
+         "Power off, disconnect the compressor wires. Wear gloves and safety glasses, and keep your face clear of the compressor terminals. Check from each terminal to a clean ground with an ohmmeter or megger; continuity or low resistance means grounded. Check between terminals for open or shorted windings: <a href=\"#wire-84\">Compressor electrical diagnostics</a>. Don't use a megger to condemn a modern scroll compressor. Check to ground with a standard ohmmeter."
+        ],
+        [
+         "4. Fan motor windings",
+         "If the compressor checks out, check the condenser fan and blower motors for a short or ground, plus the crankcase heater and high-voltage wiring. On an ECM, meter each fan motor winding to the motor casing as described in step 6."
+        ],
+        [
+         "5. Run capacitor",
+         "A failed run capacitor can keep a compressor from starting, or make a fan run slowly, backward, or at high amps. With power off and the capacitor discharged, remove its leads and measure capacitance; compare to the MFD rating on the capacitor. See <a href=\"#wire-83\">Capacitor & contactor testing</a>."
+        ],
+        [
+         "6. Blower / ECM",
+         "Check for proper line voltage and 24V calls at the equipment. Then check that the control signal reaches the motor from the field wiring or board. Don't condemn the motor before confirming the signal. On an ECM, shut power off and disconnect the module from the motor before metering winding to winding and each winding to the motor casing. See <a href=\"#mot-124\">Diagnosing ECM & X13 motors</a>."
+        ],
+        [
+         "7. Defrost board",
+         "The outdoor fan normally stops during defrost; the compressor keeps running. If the outdoor fan stays off, check the board for fault codes, loose or arcing connections, and sensor wiring, per the unit manual. See <a href=\"#split-15\">Defrost operation & troubleshooting</a>."
+        ],
+        [
+         "8. Low-charge signs",
+         "Possible signs: low suction and head pressure, high superheat, low subcooling, low evaporator air temperature split, or oil on a coil that may mark a leak. Fix or rule out airflow problems first; other faults can cause the same readings. In heat mode, suction pressure drops as outdoor temp drops, so don't add refrigerant just to raise it. See <a href=\"#eq-45\">Split Systems & Heat Pumps</a>, <a href=\"#split-113\">Understanding heat pump fundamentals</a>, <a href=\"#fund-39\">Heat pump vs straight AC</a>, and <a href=\"#fund-106\">Refrigerant charging basics</a>."
+        ]
+       ],
+       "tip": "Record each reading with its unit and whether the unit was running, off, or under load.",
+       "sources": [
+        {
+         "label": "Source",
+         "name": "Why Many Techs Confuse Overload, Short, & Ground Fault, HVAC School",
+         "url": "https://www.hvacrschool.com/techs-confuse-overload-short-ground-fault/",
+         "date": "February 2023"
+        },
+        {
+         "label": "Source",
+         "name": "Compressor Failure: Diagnosis and Replacement Checklist for Residential and Light Commercial Equipment, HVAC School",
+         "url": "https://www.hvacrschool.com/compressor-failure-diagnosis-and-replacement-checklist-for-residential-and-light-commercial-equipment/",
+         "date": "September 2025"
+        },
+        {
+         "label": "Source",
+         "name": "Capacitor Testing and Replacement Procedure, HVAC School",
+         "url": "https://www.hvacrschool.com/capacitor-testing-and-replacement-procedure/",
+         "date": "March 2024"
+        },
+        {
+         "label": "Source",
+         "name": "Diagnosing ECM & X13 Motors, HVAC School",
+         "url": "https://www.hvacrschool.com/diagnosing-ecm-x13-motors/",
+         "date": "June 2024"
+        },
+        {
+         "label": "Source",
+         "name": "Heat Pump Defrost Troubleshooting Tips, HVAC School",
+         "url": "https://www.hvacrschool.com/heat-pump-defrost-troubleshooting-tips/",
+         "date": "November 2024"
+        },
+        {
+         "label": "Source",
+         "name": "The “5 Pillars” of Residential A/C Refrigerant Circuit Diagnosis, HVAC School",
+         "url": "https://www.hvacrschool.com/the-5-pillars-of-residential-ac-refrigerant-circuit-diagnosis/",
+         "date": "July 2019"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Contactor and fuse checks under load, and recording readings with units",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#wire-177"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Compressor electrical diagnostics",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#wire-84"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Capacitor & contactor testing",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#wire-83"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Diagnosing ECM & X13 motors",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#mot-124"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Defrost operation & troubleshooting",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#split-15"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Understanding heat pump fundamentals",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#split-113"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: What you need to know about microchannel",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#split-141"
+        },
+        {
+         "label": "Source",
+         "name": "Existing card: Refrigerant charging basics",
+         "url": "https://accutempengineering.github.io/Accutemp-tech-reference/#fund-106"
+        }
+       ],
+       "quickCheck": [
+        {
+         "label": "1. Fuses",
+         "text": "Compare the installed supply fuse rating to the MOCP (maximum fuse or breaker size) on the unit nameplate. Do not exceed it."
+        },
+        {
+         "label": "2. Contactor and wiring",
+         "text": "With power off, check the contactor for pitted, burnt, or welded points. Look for loose or burnt connections and cut or rubbed wires, and compare the wiring to the unit diagram."
+        },
+        {
+         "label": "6. Blower / ECM",
+         "text": "Check for proper line voltage and 24V calls at the equipment. Then check that the control signal reaches the motor from the field wiring or board."
+        }
+       ],
+       "reviewed": "2027-01-01",
+       "reviewNote": "Every check on this card was compared with the listed HVAC School articles and existing cards; no numeric fuse sizes or resistance limits are listed.",
+       "updated": "2027-01-01"
       }
      ]
     },
