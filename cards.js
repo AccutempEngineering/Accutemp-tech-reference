@@ -2301,6 +2301,129 @@ window.ACCUTEMP_DATA = {
         }
        ],
        "updated": "2026-11-25"
+      },
+      {
+       "id": "boil-185",
+       "title": "Building heating shutdown and winterize (drain-down) checklist",
+       "level": "sub",
+       "tags": [
+        "hydronic",
+        "boiler-safety",
+        "pump",
+        "expansion-tank",
+        "pm-checklist"
+       ],
+       "intro": "For shutting down heating and draining a vacant building that will be exposed to freezing. Manufacturer examples below are from the listed manuals; follow the IOM for the equipment on site.",
+       "rows": [
+        [
+         "Safety",
+         "Follow lockout/tagout, local codes, and all applicable safety and compliance requirements."
+        ],
+        [
+         "1. Confirm scope",
+         "Confirm scope with customer docs and job notes: which heating loops and domestic water to drain, which loops to leave filled with glycol, and what must stay in service, such as fire sprinklers, fire alarms and security systems."
+        ],
+        [
+         "2. Shut down boilers",
+         "Follow each boiler's turn-off procedure. Shut off fuel and power and apply lockout/tagout to boilers and pumps. Let boilers cool before draining (Peerless p. 33; Lochinvar p. 71)."
+        ],
+        [
+         "3. Drain hydronic loops",
+         "Close the fill or makeup water supply. Isolate the loops in scope and drain the boilers and piping. Run drains to a suitable drain. Collect glycol for disposal per local rules (Peerless pp. 33, 39; Dow p. 43)."
+        ],
+        [
+         "4. Drain domestic water",
+         "If in scope, close and tag the main water supply. Shut off fuel or power to domestic water heaters, then valve off and drain the domestic hot and cold water systems (USACE pp. 66, 68, 72)."
+        ],
+        [
+         "5. Drains and vents",
+         "Open low-point drains and high-point vents on the loops being drained. On Trane coils, remove the vent and drain plugs per the coil manual (Trane pp. 32-33). Open hot and cold domestic fixtures to vent that piping (USACE p. 67)."
+        ],
+        [
+         "6. Blow out lines",
+         "Low spots hold water that won't drain by gravity. Blow out lines with compressed air where needed. Use only the air pressure the equipment IOM allows. Follow the backflow preventer IOM before blowing downstream lines (USACE pp. 66, 68, 72; Watts front)."
+        ],
+        [
+         "7. Glycol option",
+         "If a hydronic loop is to stay filled, use inhibited glycol approved in the boiler IOM. Check the concentration before leaving it through winter: <a href=\"#boil-169\">Glycol loop freeze test and top-off</a>. Do not put glycol into domestic water (Lochinvar pp. 34, 50)."
+        ],
+        [
+         "8. Pumps and coils",
+         "Drain pumps that will be exposed to freezing (Bell &amp; Gossett circulator manual p. 4). Winterize inactive water coils exposed to freezing: drain them and use compressed air where needed. Use any antifreeze only as allowed by the coil and boiler IOMs (Trane pp. 32-33)."
+        ],
+        [
+         "9. Traps, tanks, backflow",
+         "Plumbing traps: add RV antifreeze to fixture traps; check floor drains too (USACE pp. 67, 82). Expansion tanks: protect from freezing and handle per the tank IOM (Bell &amp; Gossett HFT pp. 1-2). Backflow preventers: drain per the device IOM; the Watts/FEBCO 765 can't be fully drained through its test cocks (Watts front)."
+        ],
+        [
+         "10. Tag and label",
+         "Tag and label everything drained or shut off, and note what was left filled or in service. Confirm the main water shutoff is still closed so the system can't refill."
+        ],
+        [
+         "11. Document",
+         "Take photos of shutoffs, drains, tags and protected equipment. Write a Rec listing what was drained, what was left with glycol, and anything not completed or still needing work."
+        ]
+       ],
+       "tip": "A drained boiler must be refilled before it goes back into service (Peerless p. 33).",
+       "sources": [
+        {
+         "label": "Manufacturer source",
+         "name": "PB Heat Peerless Series 63 & 64 IOM, TT8066-R22 (pp. 33, 39)",
+         "url": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/TT8066-R22_6364_IOM_web0426.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Lochinvar Knight XL Installation & Operation Manual, KBX-I-O Rev H (pp. 34, 50, 71)",
+         "url": "https://assets.lochinvar.com/damroot/Original/10014/KBX-I-O-Rev%20H.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Trane Air Heating and Cooling Coils IOM, COIL-SVX01G-EN (pp. 32-33)",
+         "date": "Dec 2025",
+         "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/COIL-SVX01G-EN_12012025.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Bell & Gossett Iron and Bronze Circulator Pumps manual, P81748 Rev H (p. 4)",
+         "url": "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/p81748j.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Bell & Gossett HFT Expansion Tanks manual, V1000002 Rev C (pp. 1-2)",
+         "url": "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/hft-expansion-tanks-for-hydronic-heating-systems-iom-en-es-fr-v1000002-rev-c.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Watts/FEBCO Model 765 Pressure Vacuum Breaker Draining Procedure for Freeze Protection, IS-F-765-Winterization",
+         "date": "2020",
+         "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Watts-T765EBV-Winterization-Instructions.pdf"
+        },
+        {
+         "label": "Manufacturer source",
+         "name": "Dow Engineering and Operating Guide for DOWFROST and DOWFROST HD, Form No. 180-01286-0208 (pp. 9, 43)",
+         "date": "Feb 2008",
+         "url": "https://cdn.shopify.com/s/files/1/0299/3356/8138/files/DOWFROST_Inhibited_Propylene_Glycol_Heat_Transfer_Fluid_Engineering_and_Operating_Guide.pdf?168"
+        },
+        {
+         "label": "Reference",
+         "name": "US Army ERDC Standard Protocol for Protective Storage of Dormant Army Facilities, ERDC/CERL TR-18-20 (pp. 66-68, 72, 82)",
+         "date": "Aug 2018",
+         "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Standard_protocol_for_protective_storage_of_dormant_Army_facilities_-_USACE-p266001coll1-7947.pdf"
+        }
+       ],
+       "reviewed": "2027-01-01",
+       "reviewNote": "Shutdown, draining, freeze protection and glycol steps checked against the listed documents. Scope, tagging and documentation steps are job checklist items.",
+       "updated": "2027-01-01",
+       "quickCheck": [
+        {
+         "label": "1. Confirm scope",
+         "text": "Confirm scope with customer docs and job notes: which heating loops and domestic water to drain, which loops to leave filled with glycol, and what must stay in service, such as fire sprinklers, fire alarms and security systems."
+        },
+        {
+         "label": "2. Shut down boilers",
+         "text": "Follow each boiler's turn-off procedure. Shut off fuel and power and apply lockout/tagout to boilers and pumps. Let boilers cool before draining (Peerless p. 33; Lochinvar p. 71)."
+        }
+       ]
       }
      ]
     },
