@@ -6,8 +6,16 @@
  "brand": "Lennox",
  "family": "Prodigy 2.0 (M3 unit controller) rooftop",
  "label": "Lennox Prodigy 2.0 (M3)",
- "modelPrefixes": [],
- "modelNote": "Prodigy 2.0 M3 unit controller on Lennox commercial rooftops. Pick it from the list; model numbers are not matched.",
+ "modelPrefixes": [
+  "LGH242H",
+  "LCH242H",
+  "LGH300H",
+  "LCH300H",
+  "LGH360H",
+  "LCH360H"
+ ],
+ "allowPartialModel": true,
+ "modelNote": "Prodigy 2.0 M3 unit controller on Lennox commercial rooftops. Model number lookup covers only Lennox Energence LGH/LCH242H, LGH/LCH300H and LGH/LCH360H, per Installation Instructions 506765-05. For other units with this controller, pick it from the list.",
  "source": {
   "name": "Lennox Prodigy 2.0 (M3 Unit Controller) Setup Guide, 507241-07",
   "url": "https://www.lennox.com/dA/2b19b90e67/507241-07b.pdf",

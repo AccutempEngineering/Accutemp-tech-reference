@@ -11,6 +11,7 @@ root.STARTUP_LISTS.push({
   family: "Energence LGH/LCH242H, 300H, 360H (20 to 30 ton) rooftop with Prodigy 2.0 (M3) unit controller",
   label: "Lennox Energence LGH/LCH242H-360H Rooftop (Prodigy 2.0 M3)",
   modelPrefixes: ["LGH242H", "LCH242H", "LGH300H", "LCH300H", "LGH360H", "LCH360H"],
+  allowPartialModel: true,
   modelNote: "Lennox Energence gas/electric (LGH) and electric/electric (LCH) rooftop units, 242H (20 ton), 300H (25 ton) and 360H (30 ton), with the Prodigy 2.0 (M3) unit controller. Covers only the models on the cover of Installation Instructions 506765-05. Other Lennox rooftops with an M3 controller are not covered by this checklist; use the installation instructions for that unit. Steps are from Installation Instructions 506765-05 and the Prodigy 2.0 (M3 Unit Controller) Setup Guide 507241-07. Variable air volume, multi-staged air volume and hot gas reheat start-up sections are left out. Where a value depends on the model or option, verify it on the unit nameplate / manual.",
   source: {
     name: "Lennox Installation Instructions, LGH/LCH242H (20 Ton), LGH/LCH300H (25 Ton), LGH/LCH360H (30 Ton) Gas and Cooling Packaged Units, 506765-05 (4/2022), and Lennox Prodigy 2.0 (M3 Unit Controller) Setup Guide, 507241-07 (5/2022)",

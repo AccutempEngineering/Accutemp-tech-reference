@@ -12,6 +12,18 @@
     var hits = lists().filter(function (f) {
       return (f.modelPrefixes || []).some(function (p) { return m.indexOf(norm(p)) !== -1; });
     });
+    // Opt-in fallback for an incomplete model number, such as LGH. Only the typed
+    // beginning of a listed model matches; other complete model numbers do not.
+    if (!hits.length) {
+      var incomplete = lists().filter(function (f) {
+        if (!f.allowPartialModel) return false;
+        var brandName = norm(f.brand);
+        var typed = brandName && m.indexOf(brandName) === 0 ? m.slice(brandName.length) : m;
+        if (typed.length < 3) return false;
+        return (f.modelPrefixes || []).some(function (p) { return norm(p).indexOf(typed) === 0; });
+      });
+      hits = incomplete;
+    }
     if (hits.length > 1) {
       var best = 0;
       hits.forEach(function (f) { (f.modelPrefixes || []).forEach(function (p) { if (m.indexOf(norm(p)) !== -1) best = Math.max(best, norm(p).length); }); });
